@@ -6,6 +6,10 @@ Owner accepted 2026-11-29, during D-R. Approved design direction, not verified b
 
 Every substantive player or worker action contributes to its actor's history. Productive activity shapes an adjustable affinity composition and developmental depth. Reward continuing a successful trajectory through useful complementary investment, not artificial penalties for switching. No permanent class selection, switching fee, cooldown, elapsed-time-only streak reward, mandatory rotation, or universal optimal purity. Player may rebalance whenever legal productive opportunities permit. Division of labor and specialist lineages should often be better than continually reorienting the lich to obtain transient access.
 
+## D2-05 approved amendment
+
+[Development contract](D2-05%20Development%20Contract.md) removes passive time-based wear, separates theoretical study from demonstrated practical competence, and adds capacity-consuming wear-free mentorship. Knowledge transfer must not duplicate practical achievements or confer absent physical capabilities. This supersedes conflicting decay assumptions; numerical rules and recovery proofs remain open.
+
 ## Entity state and action credit
 
 Separate five dimensions: current affinity (adaptive orientation), permanent action history (including unsuccessful attempts), demonstrated competence (successful meaningful work and depth), physical architecture (actual supported operations), and lineage (which achievements survive transformation). Maintain separate lich history from worker history, including origin work. Substantive investigation, preparation and developmental actions may contribute knowledge/history without necessarily modifying Thermal/Binding. Interface clicks, denied commands, idle time and unearned outputs confer no competence. Failed/interrupted/aborted attempts are recorded but do not earn successful mastery, productive affinity credit or outcomes. Delegated labor credits actual worker; player direction credits separately demonstrated planning/development, not duplicated worker service.
