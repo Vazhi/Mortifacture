@@ -4,7 +4,7 @@ gdd_version: "0.6"
 status: experimental
 ---
 
-# Initial headless simulation — review
+# Headless simulation — experimental review
 
 ## Run
 
@@ -13,11 +13,28 @@ Dependency-free JavaScript ES modules. Execute locally with Node.js:
 ```sh
 node prototype/experiments.mjs
 node prototype/reference.mjs
+node prototype/filters.mjs
 ```
 
 The initial assertions and reference sequence were executed as JavaScript in the tool runtime. The modules contain the same function bodies; the Node CLI wrappers have not been executed in Node itself.
 
-## Findings
+## Revised developmental-filter experiment
+
+Executed the revised JavaScript engine in the tool runtime: 15/15 original assertions, the existing legal reference sequence, and 12/12 new assertions passed. Node CLI execution remains unverified. `results-initial.json` is the historical pre-revision result, not a current rerun. `results-filters.json` records the new experiment.
+
+A common Continuity fixture runs for 100 cycles under a chosen staffing target of eight. Continuing the same policy to tick 314 maintains 6–8 workers over the final 100 observations, ends with 2,126 mana and no specialists or mastery, and cannot perform reincarnation. Nine manual commands after the common checkpoint demonstrate runic and thermal forging and two renewal paths by tick 114. No inventory or entity state is injected. From that checkpoint three policies run for 200 cycles without manual commands:
+
+| Policy | Final population | Automatic renewals | Specialist births | Retirements | Thermal conversions |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Renewal | 8 | 22 | 0 | 0 | 92 |
+| Horizontal | 8 | 0 | 10 | 10 | 132 |
+| Mixed | 8 | 35 | 1 | 1 | 237 |
+
+Renewal retains original runic lineage 43 and thermal lineage 44; horizontal succession maintains thermal capacity but loses the runic lineage and replaces the original thermal lineage; mixed retains both and another thermal lineage. All four branches exhibit nonnegative endpoint stock drift for remains, material and mana over the final 100 observations. This is bounded evidence of operation under chosen supply and policy conditions, not proof of indefinite sustainability. The basic policy's chosen staffing target is not a new global cap. The initial runic specialist expires naturally during the common prefix, so the subsequent capability is a recovery of an inherited-but-lost possibility, not proof of entirely novel campaign discovery.
+
+Engine changes: nonzero binding allocation for small workforces, demonstrated retirement plus forge gate for automatic specialist construction, explicit property-specific renewal path mastery, optional guarded horizontal succession and idle reserve. These are provisional controller contracts; manual retirement/forge provenance is still coarse, and automation is not a research planner. The initial failed population-equality assertion was corrected to check lineage replacement and unrelated births/losses separately; the counterfactual tick included four unrelated births, not a reincarnation-created population gain.
+
+## Initial findings (historical)
 
 - 15/15 initial assertions passed; these are not the complete 36 GDD requirements.
 - The paired history probe distinguishes fixed crafting from service-dependent extraction. The initial A/B/C comparison is not a cost-matched gameplay experiment.
@@ -53,3 +70,8 @@ Default rates: 30 integrity, 1 natural decay plus 1 wear per productive operatio
 Use the existing workshop to test that stable autonomous reproduction need not confer new qualitative abilities. Compare prolonged operation of a mastered policy against a legal change in lifecycle configuration or newly demonstrated principle. The former should be permitted to remain sustainable; the latter should unlock a meaningful capability rather than merely increase output. After demonstration, automation should execute the solved path. Do not interpret an unattended completion of a previously mastered objective as failure. No scripted catastrophe, artificial extinction trigger, or mandatory reset. This is a new experimental requirement, not a result of the recorded runs.
 
 Do not add content, increase numerical multipliers, or implement the UI to conceal these weaknesses. No commercial originality or player enjoyment is established by this experiment.
+
+
+## Remaining validation
+
+The developmental-filter gate is partially supported in one fixture. The same policy waiting cannot perform a new operation, and adaptation changes actual legal operations. This is not evidence that all alternative strategies are meaningful or that the campaign cannot be fully automated. Mana remains abundant, the mixed strategy consumes more remains but has not been shown to face a consequential scarcity trade-off, and holding population near eight conceals expansion dynamics. Next compare constrained supply and costs across all scenarios, use meaningful objective predicates and complete mastery provenance, and test reachable capabilities under comparable costs and without a chosen low staffing target. Do not create arbitrary milestones or forced collapses to manufacture a filter.
