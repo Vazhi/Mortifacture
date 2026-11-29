@@ -64,6 +64,10 @@ Launch with `node prototype/web/serve.mjs` and open http://127.0.0.1:4173/. No h
 - [ ] DR7: integrated native/browser verification, Android-ready artifact, guide and exportable event log.
 - [ ] DR8: uncoached owner retest before resuming comparative human trials.
 
+### D2-03 scoped opening retest
+
+[Candidate handoff](D2-03%20Timed%20Awakening%20Candidate.md) records the implemented event-time core, scoped protected session, seeded specialist trials, grouped assignments, standalone portrait candidate, replay and tests. Owner requested first-five-minute handoff before the full D-R exit; DR1–DR7 remain open where later scenario/transition/oracle/comparison coverage is missing. Actual human results pending. No change to legacy default or lab.
+
 ## Deferred campaign design
 
 Genesis Threshold: deliberate adoption of demonstrated self-reproducing biological life irreversibly ends mandatory protection within the civilization, unlocking population-level adaptive inheritance. Living/undead conditional complementarity and economic competition are accepted directions; exact adoption dependencies and biological mechanics remain open. T48–T51 are campaign-level requirements, outside the five-node headless scope. A proxy would not validate biological development. Full historical qualification, legacy access, campaign ending, civilization generation, archaeology, biological simulation and NG+ remain deferred. See GDD v0.7 and review for accepted contracts.
