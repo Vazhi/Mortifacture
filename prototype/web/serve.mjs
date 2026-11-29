@@ -6,12 +6,12 @@ import {networkInterfaces} from 'node:os';
 const root=fileURLToPath(new URL('../',import.meta.url)),port=Number(process.env.PORT??4173);
 const host=process.env.HOST??'127.0.0.1';
 if(!['127.0.0.1','0.0.0.0'].includes(host))throw Error('HOST must be 127.0.0.1 or 0.0.0.0');
-const allowed=new Set(['web/index.html','web/style.css','web/app.mjs','engine.mjs','recovery.mjs','lifecycle.mjs','objectives.mjs','scarcity.mjs','session.mjs','workshop-api.mjs']);
+const allowed=new Set(['web/play.html','web/play.css','web/play.mjs','origin.mjs','web/index.html','web/style.css','web/app.mjs','engine.mjs','recovery.mjs','lifecycle.mjs','objectives.mjs','scarcity.mjs','session.mjs','workshop-api.mjs']);
 const types={'.html':'text/html; charset=utf-8','.mjs':'text/javascript; charset=utf-8','.css':'text/css; charset=utf-8','.json':'application/json; charset=utf-8'};
 createServer(async(req,res)=>{
  try{
   const path=new URL(req.url,'http://localhost').pathname;
-  if(path==='/'){res.writeHead(302,{Location:'/web/index.html'});return res.end();}
+  if(path==='/'){res.writeHead(302,{Location:'/web/play.html'});return res.end();}
   const relative=decodeURIComponent(path.slice(1));
   const full=resolve(root,relative);
   if(!allowed.has(relative)||!full.startsWith(root.endsWith(sep)?root:root+sep)||!types[extname(full)]){res.writeHead(404);return res.end('Not found');}
