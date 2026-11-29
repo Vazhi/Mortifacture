@@ -236,10 +236,42 @@ export function createRecoveryEngine(createEngine){
     if(n.events.some(x=>x.type==="blocked"&&x.action==="reincarnate"))return resolve(n,witness(n)?"stagnation":"unverified","inputs or participant unavailable");
     return n;
   }
+  // Read-only one-step recovery probe, not an exhaustive advanced-strategy solver.
+  function assess(s,exclude=[]){
+    const certificate=witness(s,exclude);
+    if(certificate)return {status:"certified",certificate,alternatives:[]};
+    if(!s.workers.length)return {status:"collapsed",certificate:null,alternatives:[]};
+    const blocked=new Set(exclude),actors=s.workers.filter(w=>!blocked.has(w.id)),requests=[];
+    for(const w of actors){
+      requests.push({op:"animate",operator:w.id,mode:"ambitious"});
+      if(w.property==="thermal")requests.push({op:"convert",operator:w.id});
+      if(w.property==="binding")requests.push({op:"reconstruct",operator:w.id});
+      if(w.binding>=s.config.bindingNeed)for(const property of ["thermal","binding","runic"])requests.push({op:"forge",operator:w.id,property});
+      if(w.property==="runic")for(const t of actors)for(const property of ["none","thermal","binding","runic"])requests.push({op:"reincarnate",operator:w.id,target:t.id,property,retain:"both"});
+    }
+    const alternatives=[];
+    for(const command of requests){
+      if(!validRoutine(s,command))continue;
+      const q=branches(s,[command],exclude);
+      if(q.success.events.some(v=>v.type==="blocked")||q.failure.events.some(v=>v.type==="blocked"))continue;
+      if(!witness(q.success,exclude))continue;
+      const operator=s.workers.find(w=>w.id===command.operator);
+      alternatives.push({command,probability:e.reliability(s,command.op,operator),failureCertified:!!witness(q.failure,exclude),cost:q.success.recovery.flow.spent});
+    }
+    return {status:"uncertified",certificate:null,alternatives};
+  }
+  function attemptRecovery(s,command){
+    if(s.recovery.transition||witness(s)||!s.workers.length)throw Error("Explicit conditional recovery unavailable");
+    const route=assess(s).alternatives.find(r=>Object.keys(r.command).length===Object.keys(command).length&&Object.entries(r.command).every(([k,v])=>command[k]===v));
+    if(!route)throw Error("No verified conditional recovery route for request");
+    const n=raw(s,[command]);n.stats.manual++;
+    n.events.push({type:"explicit-recovery-attempt",command,certified:!!witness(n)});
+    return n;
+  }
   function abort(s){
     if(!s.recovery.transition)throw Error("No active transition");
     const n=copy(s);n.events=[];
     return resolve(n,n.workers.length?(witness(n)?"stagnation":"unverified"):"collapse","player aborted");
   }
-  return {e,enable,witness,routine,routineBatch,demonstrate,preview,authorize,transitionStep,abort};
+  return {e,enable,witness,routine,routineBatch,demonstrate,preview,authorize,transitionStep,abort,assess,attemptRecovery};
 }
