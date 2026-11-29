@@ -41,7 +41,7 @@ try{
   async function batch(commands){
     for(const c of commands){await fields(c);await click("queue-add");}
     if(commands.length)await action("execute",{type:"tick",commands});
-    else if(expected.schema==="comparison-1")await action("step",{type:"tick",commands:[]});
+    else if(expected.schema==="comparison-1")await action("step",{type:"tick"});
     else await action("step",{type:"tick"});
   }
   async function demo(c){await fields(c);await click("demo-preview");await action("demonstrate",{type:"demonstrate",command:c});}
@@ -55,7 +55,7 @@ try{
   async function steps(n,until=null){
     // Exercise actual button listeners, not a test-only dispatch hook. Stop
     // precisely at the number of reference actions computed below.
-    let count=0;while(count<n&&(!until||!until(expected))){expected=apiFor(expected).dispatch(expected,expected.state.recovery.transition?{type:"resolve"}:expected.schema==="comparison-1"?{type:"tick",commands:[]}:{type:"tick"});count++;}
+    let count=0;while(count<n&&(!until||!until(expected))){expected=apiFor(expected).dispatch(expected,expected.state.recovery.transition?{type:"resolve"}:{type:"tick"});count++;}
     await page.locator("#step").evaluate((b,n)=>{for(let i=0;i<n;i++){if(b.disabled)throw Error("Step disabled at "+i);b.click();}},count);
     await parity("autonomous "+count+" steps");return count;
   }
@@ -102,6 +102,11 @@ try{
    await begin("conservation","baseline");await prepConservation("baseline");await policy("reconstruction");const f0=expected.state.stats.forged,r0=expected.state.stats.retired;
    await steps(180);assert.ok(expected.state.stats.forged-f0>=2&&expected.state.stats.retired-r0>=2);
    mark("C3-repeatable-retire-forge",{forged:expected.state.stats.forged-f0,retired:expected.state.stats.retired-r0});
+   await begin("conservation","baseline");await prepConservation("baseline");
+   await policy("routes",{property:"binding",retire:true,forge:true,cultivate:true,reclaim:true,target:10,specialists:2});
+   await batch([{op:"assign",id:1,role:"reconstruct"},{op:"assign",id:4,role:"animate"},{op:"assign",id:5,role:"ambient"}]);const customStart=expected.state.stats;
+   await steps(180);assert.ok(expected.state.stats.forged-customStart.forged>=2&&expected.state.stats.retired-customStart.retired>=2&&expected.state.stats.manual===customStart.manual);
+   mark("C3-custom-succession",{forged:expected.state.stats.forged-customStart.forged,retired:expected.state.stats.retired-customStart.retired});
    await begin("continuity","baseline");await prepContinuity();await policy("renew",{renewAt:15});const n0=expected.state.stats.renewed;await steps(100);assert.ok(expected.state.stats.renewed-n0>=2);
    mark("C3-repeatable-renewal",{renewed:expected.state.stats.renewed-n0});
    // Every mode, actual risky operation, active-transition persistence.
@@ -114,6 +119,13 @@ try{
    await begin("continuity");await auth(renew(1,1));await action("abort",{type:"abort"});assert.equal(expected.state.recovery.history.at(-1).outcome,"stagnation");
    await auth(renew(1,1));await action("resolve",{type:"resolve"});assert.equal(expected.state.recovery.history.at(-1).outcome,"advancement");
    mark("C5-protected-outcomes",{history:expected.state.recovery.history});
+   await begin("continuity","baseline","seeded",{weights:{thermal:.8,binding:.1,runic:.1}});
+   await action("lich",{type:"manualAnimate"});await demo(retire(2,"none",3));await batch([amb(3)]);await steps(22);
+   await action("lich",{type:"manualAnimate"});await steps(1);assert.equal(expected.state.tick,27);
+   await auth(renew(1,3,"none"),false);
+   while(expected.state.recovery.transition)await action("resolve",{type:"resolve"});
+   assert.equal(expected.state.recovery.history.at(-1).outcome,"stagnation");assert.ok(expected.state.recovery.history.at(-1).attempts>0);await parity("protected failure");
+   mark("C5-protected-stochastic-stagnation",{history:expected.state.recovery.history});
    await begin("continuity","baseline","seeded",{weights:{thermal:.8,binding:.1,runic:.1}});
    await action("lich",{type:"manualAnimate"});await demo(retire(2,"none",3));await batch([amb(3)]);await steps(24);
    assert.equal(expected.state.tick,27);
@@ -128,6 +140,12 @@ try{
    await importState(u);assert.match(await page.locator("#recovery-status").innerText(),/^uncertified/);
    const alternatives=session.inspect(expected).recoveryAssessment.alternatives,idx=alternatives.findIndex(r=>r.command.op==="reconstruct");assert.ok(idx>=0);await action("alternative-"+idx,{type:"attemptRecovery",command:alternatives[idx].command});await parity("conditional");assert.equal(session.inspect(expected).recoveryStatus,"protected");
    mark("C5-conditional-boundary",{constructed:true,alternatives});
+   const failing=JSON.parse(session.save(u));failing.state.reliability.rng=123456789;await importState(failing);
+   await action("alternative-"+idx,{type:"attemptRecovery",command:alternatives[idx].command});assert.equal(session.inspect(expected).recoveryStatus,"uncertified");
+   for(let i=0;i<30&&session.inspect(expected).recoveryStatus==="uncertified";i++)await action("recover",{type:"recover"});
+   if(session.inspect(expected).recoveryStatus==="collapsed")await action("founder",{type:"founder"});
+   assert.equal(session.inspect(expected).recoveryStatus,"protected");await parity("conditional failure recovery");
+   mark("C5-conditional-failure-recovery",{constructed:true,failures:expected.state.reliability.failures});
    // Invalid save cannot replace a session; saved active state replays.
    await begin("expansion");const original=expected;await fill("save-text",'{"schema":99}');await click("import");assert.match(await page.locator("#notice").innerText(),/Import rejected/);await parity("invalid save leaves state");
    await fields(amb(1));await click("queue-add");await fill("save-text",session.save(original));await click("import");expected=original;await parity("valid import clears queue");assert.equal(await page.locator("#queue li").count(),0);
@@ -137,6 +155,13 @@ try{
    await parity("timer parity");await page.waitForTimeout(400);await parity("pause stable");
    await page.locator("#step").focus();await page.keyboard.press("Enter");expected=session.dispatch(expected,{type:"tick"});await parity("keyboard step");
    mark("C6-timing-persistence",{ticks,keyboard:true});
+   await begin("expansion");const foundation=expected;await steps(3);
+   acceptDialog=false;await click("restart");acceptDialog=true;await parity("declined restart");
+   await click("restart");expected=foundation;await parity("confirmed restart");
+   await select("speed",250);await click("run");await page.waitForTimeout(100);await select("speed",2000);await page.waitForTimeout(200);
+   await click("pause");await parity("speed change cancels prior timer");
+   await select("speed",250);await click("run");await page.evaluate(()=>window.dispatchEvent(new PageTransitionEvent("pagehide")));await page.waitForTimeout(400);await parity("pagehide cancels timer");
+   mark("C1-C6-restart-and-race",{confirmedRestart:true,declinedRestart:true,oldTimerCancelled:true,pagehide:true});
    // Deterministic matched tasks. Explicit commands use identical resources,
    // and all variants must actually forge the chosen property.
    for(const variant of ["A","B","C"]){
@@ -149,10 +174,14 @@ try{
     assert.ok(expected.completed);await parity("comparison "+variant);const newForm=expected.state.workers.find(w=>w.id===expected.completed.form);
     assert.equal(newForm.property,variant==="C"?"thermal":"none");
     if(variant==="C"){await batch([{op:"convert",operator:newForm.id}]);assert.ok(expected.state.stats.converted>0);}
+    await policy("repeat");const beforeRepeat=expected.state.stats;await steps(90);
+    assert.ok(expected.state.stats.forged-beforeRepeat.forged>=2);assert.equal(expected.state.stats.manual,beforeRepeat.manual);
+    const repeatForges=expected.state.stats.forged-beforeRepeat.forged;
+    const logDownload=page.waitForEvent("download");await click("download-log");const file=await logDownload;await file.saveAs(output+name+"-variant-"+variant+".json");
     const saved=expected;await importState(saved);await parity("comparison journal replay");
-    mark("C7-variant-"+variant,{task:expected.completed,property:newForm.property});
+    mark("C7-variant-"+variant,{task:expected.completed,property:newForm.property,repeatForges});
    }
-   const logDownload=page.waitForEvent("download");await click("download-log");const file=await logDownload;const path=await file.path();assert.ok(path);await file.saveAs(output+name+"-experiment.json");
+   const {readFile}=await import("node:fs/promises"),record=JSON.parse(await readFile(output+name+"-variant-C.json","utf8"));assert.ok(record.initialSave&&record.finalSave&&record.actions.length>0&&record.activeMs>=record.runningMs);mark("C7-local-experiment-export",{activeMs:record.activeMs,actions:record.actions.length});
    await begin("continuity","baseline");await prepContinuity();await policy("renew");await steps(12);await page.screenshot({path:output+name+"-workshop.png",fullPage:true});
    assert.equal(errors.length,0,errors.join("\n"));mark("C8-C9-browser",{version:browser.version(),errors});
    reports.push({browser:name,version:browser.version(),checks,passed:checks.length});
