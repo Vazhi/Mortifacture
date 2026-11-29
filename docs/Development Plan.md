@@ -40,6 +40,13 @@ See [initial headless review](../prototype/README.md). 15 initial assertions and
 - [ ] Extend the initial passing developmental-filter experiment across fixtures, constrained resources and selected objective predicates: show a legitimately sustainable existing policy that cannot by mere waiting attain a different qualitative capability; show a legal reconfiguration or demonstrated new principle that crosses that limit. Confirm the mastered path can subsequently be automated. No injected disaster or arbitrary milestone penalty.
 - [ ] Tune deterioration and time-to-mastery so automation removes recurring manual work rather than creating a maintenance simulator.
 
+### Optional reliability experiment (accepted)
+
+- [x] Implement opt-in seeded asymmetric reliability; preserve deterministic reference.
+- [x] Execute initial 720-run sweep and six targeted assertions. Equal-commitment continuity fails, but focused continuity is also fragile; no conclusion of overall mixed-strategy unviability.
+- [ ] Test recovery from failed renewal, redundancy, architecture-linked compatibility and constrained resources; establish reliable viable focused and complementary paths with objective predicates. Avoid repeated unavoidable fatal rolls and deterministic manual bypass.
+- [ ] Verify seed/state persistence, failure accounting, no RNG-gated discovery and all-fixture statistical results before making reliability the default.
+
 ## Phase C — minimal interface
 
 - [ ] Implement configurable lifecycle graph, entity/integrity inspector, transition preview, blocker feedback, objective selection and policy controls.
