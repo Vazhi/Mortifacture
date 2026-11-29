@@ -156,11 +156,21 @@ The economy should progress from dependency (losses exceed automated creation), 
 
 Population accounting: net change = newly created entities minus permanent removals. A reincarnation that replaces exactly one form is net zero; retirement with a separately constructed replacement counts one removal and one creation. Record autonomous births, retirements, terminal losses, reincarnations, manual actions, resource drift and productive availability. Reincarnation prevents loss of a lineage only if a legal replacement transaction completes; do not count it as a birth or double-count avoided loss. Verify sustainable growth under bounded supply rather than assume indefinite exponential expansion.
 
+### Choice-dependent asymmetric operational reliability (accepted direction; experimental variant)
+
+Productive execution may fail. Individual experience, civilizational commitment and compatibility between systems can improve the reliability of some operations while reducing the reliability of others. The primary design goal is architectural compatibility rather than a universal success-rate upgrade. Indiscriminate equal investment should be capable of producing statistically unviable strategies; deliberately complementary mixed architectures must remain possible. This is a hypothesis to test, not a mandated penalty or guaranteed outcome for every mixed strategy.
+
+Valid failed attempts may consume inputs, labor time, integrity, a recoverable imprint or a physical form/lineage, depending on the operation. Failure earns no successful-service experience. Invalid or blocked commands do not consume assets or advance random state. Distinguish successful atomic execution, committed failure outcomes and rejected transactions. Exact affected operations, probability functions and consequences are provisional; do not make every action stochastic by default. Knowledge and mastery remain permanent. Mandatory discovery and the zero-workforce recovery path must not depend on rare rolls or compulsory rerolling. Probabilities and their causes must be visible before commitment.
+
+Use reproducible seeded randomness, persist PRNG state and log attempts/failures separately from blocked operations. The deterministic baseline remains available. Test multiple seeds and actual viability/qualitative capabilities, not merely higher expected output. A stable population with no useful inherited lineages may be a successful basic economy but a failed continuity strategy. Avoid unavoidable cumulative destruction of a unique lineage as a substitute for architectural trade-offs.
+
+The first optional kernel variant uses a fixed normalized commitment vector, operator property and capped experience effects; automated conversion, animation, reconstruction, forging and reincarnation can fail. These are provisional experimental choices, not an accepted permanent skill allocation UI. Direct manual commands remain deterministic in this variant to isolate operational risk and preserve demonstration; evaluate whether this creates an exploit before promoting the variant. No new currency, random catastrophe or arbitrary stage gate.
+
 ### Discovery and automation
 
-The starting artifact describes an achievable target and clues about the missing capabilities. Deterministic experimentation reveals exact requirements. Failed attempts communicate what is missing without destroying the asset. After discovery, requirements are transparent.
+The starting artifact describes an achievable target and clues about the missing capabilities. Deterministic experimentation reveals exact requirements. Invalid discovery attempts communicate what is missing without destroying the asset; distinguish this from a valid stochastic production attempt. After discovery, requirements are transparent.
 
-One manual demonstration of the complete relevant lifecycle unlocks the reusable pathway. Basic automation remains available immediately. No repeated proof, extra research currency or RNG. Policies use fixed paths, service and integrity thresholds, explicit retirement/reincarnation choice, replacement guard, and destination; no scripting language. Allow pause, edit, copy and override.
+One manual demonstration of the complete relevant lifecycle unlocks the reusable pathway. Basic automation remains available immediately. No repeated proof, extra research currency or RNG-gated discovery; optional operational risk is a separate experimental variant. Policies use fixed paths, service and integrity thresholds, explicit retirement/reincarnation choice, replacement guard, and destination; no scripting language. Allow pause, edit, copy and override.
 
 A policy should keep useful workers active unless its transition conditions are met or exhaustion prevents work. It must consider remaining integrity and reserve inputs/slots for legal succession; a replacement guard cannot indefinitely prevent physical deterioration. A hybrid cultivation policy transfers the worker between thermal and binding service and retires when both requirements are fulfilled and its guards permit. A validated reincarnation policy may instead transform an eligible entity, with atomic consumption and replacement. Preview what is lost, recovered, and inherited.
 
@@ -222,7 +232,7 @@ Before implementing affected mechanics, specify:
 - Exact service inputs/outputs, protagonist animation action, qualification thresholds, binding transformations, thermal conversion and reincarnation costs; confirm conservation and legal nonduplicative transfer.
 - Total action order for manual commands, replacement reservations, reassignment, retirement, binding transactions, work and deterioration; specify terminal-form disposition, outputs and save/load.
 - Mastery awarded once at committed successful manual retirement with output acceptance guaranteed; document the precise manual demonstration requirement.
-- Atomic reservations of assets, inventory and replacement; failed operations leave state unchanged.
+- Atomic reservations of assets, inventory and replacement; rejected transactions leave assets unchanged, while valid stochastic failures commit only their explicit costs and consequences.
 - Distinct mechanical versus comparison-variant behavior; objective predicates and population-accounting rules.
 
 ### Required deterministic test matrix
@@ -340,7 +350,7 @@ Alternative routes to restoring life are a proposed direction: the player need n
 - Player selects intended specialization, allowable inheritance and a meaningful legacy objective before foundation. Inherited starting capabilities and mastery bypass solved foundational steps when prerequisites permit.
 - Past accomplishments determine much of the available legacy and recovery content.
 - Visible structural constraints (workforce capacity, binding cost, extraction throughput, remains or mana supply) change relative opportunity costs. Contextual variation is secondary to historical and player-directed variation; procedural randomization is deferred unless deterministic diversity proves inadequate.
-- An offered objective has a viable route under its starting conditions; no rare mandatory unlocks, RNG crafting, reroll-dependent progression or luck-gated targets.
+- An offered objective has a viable route under its starting conditions; no rare mandatory unlocks, reroll-dependent progression or luck-gated discovery; operational reliability may vary under the experimental variant.
 - Guarantee reachability, not effortless completion. Validate any future generated foundation before exposing it and offer multiple viable approaches.
 - Vary the route and strategic architecture, not merely waiting time.
 - Recover desired technology through cultivating and directing historical legacies, not repeated random drops.
@@ -355,7 +365,7 @@ Every major developmental breakthrough should expand what a civilization can acc
 
 - A filter arises from actual dependencies, constraints, or incompatibilities of the current system. It is not a scripted catastrophe, hidden population trigger, random extinction roll, arbitrary resource threshold, or recurring maintenance task.
 - Failure may mean stagnation, declining capability, or collapse where the actual system dynamics warrant it. Extinction is neither mandatory nor the default outcome of reaching a milestone.
-- A civilization that has achieved sustainable operation may continue under unchanged conditions. Do not invalidate successful automation to manufacture player activity.
+- A civilization that has achieved sustainable operation may continue under unchanged conditions; in stochastic operation evaluate survival and capability retention distributions rather than guarantee indefinite survival. Do not invalidate successful automation to manufacture player activity.
 - Automate execution of mastered operations and reusable policies; the player chooses new objectives and investigates new principles or configurations. Ordinary accumulation or the passage of time alone must not guarantee new qualitative breakthroughs or campaign completion.
 - A filter can be overcome by adapting the current civilization or by founding a new one when its architecture makes succession preferable. No forced reset, fixed universal stage sequence, or compulsory civilization-type checklist.
 - Historically significant failures may yield attributable experimental knowledge or legacies under the existing qualification rules. Failure itself is not a farmable reward.
