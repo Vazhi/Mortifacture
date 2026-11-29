@@ -14,7 +14,7 @@ Review: [[Design Review v0.4]].
 ## Phase 0 — capability and simulation contracts
 
 - [ ] Specify exact base service operations and distinct thermal, archival and runic successor capabilities. Avoid generic upgrades or new resource systems.
-- [ ] Specify animation bootstrap, body/material conservation, thermal specialization, and nonduplicative reincarnation (including limited self-succession). Define preserved experience and opportunity costs; revise redundant capabilities.
+- [ ] Specify normal-cost protagonist animation with zero animated workers, body/material conservation, thermal specialization, and nonduplicative reincarnation (including limited self-succession). Define preserved experience and opportunity costs; revise redundant capabilities.
 - [ ] Define Expansion, Conservation and Continuity fixtures (starting inheritance, visible constraints, legacy objectives, mastery), legal reference schedules, shared inventories, entity routes, source timers and action ordering.
 - [ ] Define mastery provenance, guarded replacement and atomic transactions.
 - [ ] Choose minimal implementation stack; values data-driven.
