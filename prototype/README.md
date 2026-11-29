@@ -108,3 +108,7 @@ The existing reliability.mjs sweep and engine are historical experimental contro
 ### Accepted productive-capacity commitment (not implemented)
 
 A transition stakes existing productive workers, qualified lineages and their assignments. Committed capacity cannot simultaneously serve its former function. Uncommitted production and normal deterioration continue; failed attempts apply temporary extra deterioration. Preparation should distinguish reserves from actual independent replacement and recovery paths. Abort releases surviving reversible commitments, not spent resources, elapsed wear or completed transformations. Test T44–T45 alongside T37–T43. No new infrastructure mechanic or universal commitment slider. Recovery-path definition and proof remain the immediate blocker; no new simulation results.
+
+### Accepted conservative recovery (not implemented)
+
+Define a dependable basic reproduction cycle through resource access, energy and reproduction, using ordinary inputs, time and deterioration. Conservative operation is limited to basic recovery, not new capabilities; exact costs and duration remain provisional. Routine guards must preserve a constructive recovery witness for all permitted failures, not arbitrary resource or worker floors. Loss of advanced properties is regression if basic recovery remains viable. Test T46–T47 alongside T37–T45; no new simulation has been executed. The next gate is proving the conservative cycle before testing risk commitments.
