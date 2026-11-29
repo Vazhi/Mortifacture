@@ -42,9 +42,9 @@ export function createSessionAPI(createEngine,createRecoveryEngine,lifecycleRequ
    }
    demand(Array.isArray(s.mastery)&&s.mastery.every(masteryKey)&&new Set(s.mastery).size===s.mastery.length&&s.mastery.filter(k=>k.startsWith("forge:")).every(k=>s.mastery.includes(k.replace("forge:","retire:")))&&(!s.mastery.some(k=>k.startsWith("renew:"))||s.mastery.includes("reincarnate")),"Invalid mastery");
    const st=s.stats;demand(exact(st,statKeys)&&statKeys.filter(k=>k!=="harvested").every(k=>nat(st[k]))&&exact(st.harvested,props.slice(1))&&Object.values(st.harvested).every(nat)&&st.births===st.animated+st.reconstructed+st.forged&&s.nextId===3+st.births+st.renewed&&s.workers.length===2+st.births-st.retired-st.expired,"Invalid accounting");
-   const q=s.reliability;demand(exact(q,["rng","weights","attempts","failures"])&&id(q.rng)&&q.rng<=4294967295&&weights(q.weights)&&countMap(q.attempts)&&countMap(q.failures)&&Object.entries(q.failures).every(([k,v])=>v<=(q.attempts[k]??0)),"Invalid random state");
+   const q=s.reliability;demand(subset(q,["rng","weights","attempts","failures","architecture"])&&(q.architecture===undefined||q.architecture===true)&&id(q.rng)&&q.rng<=4294967295&&weights(q.weights)&&countMap(q.attempts)&&countMap(q.failures)&&Object.entries(q.failures).every(([k,v])=>v<=(q.attempts[k]??0)),"Invalid random state");
    const r=s.recovery;demand(subset(r,["productive","conservativeMana","conservativeBirths","failureStress","maxStress","transition","history","authorizations","guarded","flow","deterministic"])&&r.productive===true&&r.conservativeMana===c.bindMana+1&&r.failureStress===2&&r.maxStress===3&&nat(r.conservativeBirths)&&r.conservativeBirths<=st.animated&&nat(r.authorizations)&&nat(r.guarded)&&Array.isArray(r.history)&&Array.isArray(s.events)&&s.events.every(ev=>obj(ev)&&typeof ev.type==="string"),"Invalid recovery state");
-   demand(r.deterministic===undefined||r.deterministic===true&&Object.keys(q.attempts).length===0&&Object.keys(q.failures).length===0,"Invalid deterministic mode");
+   demand(r.deterministic===undefined||r.deterministic===true&&!q.architecture&&Object.keys(q.attempts).length===0&&Object.keys(q.failures).length===0,"Invalid deterministic mode");
    if(r.flow!==undefined)demand(exact(r.flow,["spent","produced"])&&stocks(r.flow.spent)&&stocks(r.flow.produced),"Invalid resource flow");
    for(const h of r.history)demand(exact(h,["path","started","ended","outcome","reason","attempts","expose"])&&masteryKey(h.path)&&h.path.startsWith("renew:")&&nat(h.started)&&nat(h.ended)&&h.started<=h.ended&&h.ended<=s.tick&&["advancement","stagnation","collapse","unverified"].includes(h.outcome)&&typeof h.reason==="string"&&nat(h.attempts)&&typeof h.expose==="boolean","Invalid transition history");
    demand(r.authorizations===r.history.length+(r.transition===null?0:1),"Invalid authorization count");
@@ -112,11 +112,11 @@ export function createSessionAPI(createEngine,createRecoveryEngine,lifecycleRequ
    if(op==="forge")return {operation:op,property:p,binding:c.bindingNeed,cost:{material:c.forgeMaterial,mana:c.forgeMana,[p]:1},prerequisite:"retire:"+p};
    return {operation:"reincarnate",from:p,to,retain:keep,operator:"runic",cost:{material:c.renewMaterial,mana:c.renewMana,...(to!=="none"&&to!==p?{[to]:1}:{})},consumesForm:true};
  }
- function inspect(v){validateSession(v);const s=v.state;return {artifact:{target:v.artifact.target,clue:{thermal:"Gather mana through successful thermal service.",binding:"Create forms through successful binding service.",runic:"Cultivate both service histories on the same form."}[v.artifact.target],known:Object.fromEntries(v.artifact.investigated.map(k=>[k,requirements(s,k)]))},objective:clone(v.objective),policy:v.policy,recovery:x.witness(s,s.recovery.transition?.ids??[]),activeTransition:clone(s.recovery.transition)};}
+ function inspect(v){validateSession(v);const s=v.state;return {artifact:{target:v.artifact.target,clue:{thermal:"Gather mana through successful thermal service.",binding:"Create forms through successful binding service.",runic:"Cultivate both service histories on the same form."}[v.artifact.target],known:Object.fromEntries(v.artifact.investigated.map(k=>[k,requirements(s,k)]))},objective:clone(v.objective),policy:v.policy,recovery:x.witness(s,s.recovery.transition?.ids??[]),activeTransition:clone(s.recovery.transition),reliability:s.recovery.deterministic?{mode:"deterministic"}:{mode:s.reliability.architecture?"architecture":"seeded",weights:s.reliability.architecture?e.architectureWeights(s):clone(s.reliability.weights)}};}
  function start(name,seed,w,{lineage=null,policy:p=null,config={},mode="deterministic",fixture="baseline"}={}){
    // Baseline mana zero is a stress fixture, not an advertised depleted-founder start.
-   demand(names.includes(name)&&["deterministic","seeded"].includes(mode)&&weights(w)&&exact(config,[])&&["baseline","constrained"].includes(fixture),"Unsupported public foundation");
-   const s=x.enable(e.initial(name,fixture==="constrained"?candidate[name]:{}),seed,w,{productive:true,deterministic:mode==="deterministic"});
+   demand(names.includes(name)&&["deterministic","seeded","architecture"].includes(mode)&&weights(w)&&exact(config,[])&&["baseline","constrained"].includes(fixture),"Unsupported public foundation");
+   const s=x.enable(e.initial(name,fixture==="constrained"?candidate[name]:{}),seed,w,{productive:true,deterministic:mode==="deterministic",architecture:mode==="architecture"});
    return validateSession({schema:1,fixture,state:s,policy:policy(s,p),objective:objective(s,lineage),artifact:{target:artifactTarget(name),investigated:[]}});
  }
  function dispatch(original,action){
@@ -140,12 +140,13 @@ export function createSessionAPI(createEngine,createRecoveryEngine,lifecycleRequ
        demand(exact(action,["type"])&&!s.recovery.transition&&s.inventory.remains>=1&&s.inventory.mana>=s.config.bindMana&&s.workers.length<s.config.technicalCap,"Manual animation unavailable");
        next=e.step(s,[{op:"animate"}],null,{explicitOnly:true});demand(next.stats.animated===s.stats.animated+1&&(!x.witness(s)||!!x.witness(next)),"Manual animation would violate protection");break;
      }
+     case "recover":
      case "founder":{
-       demand(exact(action,["type"])&&!s.recovery.transition&&!s.workers.length&&s.config.baselineMana>0,"Founder action requires an empty workforce and supported source supply");
+       demand(exact(action,["type"])&&!s.recovery.transition&&(action.type==="founder"?!s.workers.length:!x.witness(s))&&s.config.baselineMana>0,"Explicit recovery requires lost recovery witness or empty workforce and supported source supply");
        // The lich waits for actual source income, or pays normal animation cost.
        const can=s.inventory.remains>=1&&s.inventory.mana>=s.config.bindMana;
        next=e.step(s,can?[{op:"animate"}]:[],null,{explicitOnly:true});
-       if(next.workers.length)v.objective=objective(next,next.name==="continuity"?next.workers[0].lineage:null);
+       if(!s.workers.length&&next.workers.length)v.objective=objective(next,next.name==="continuity"?next.workers[0].lineage:null);
        break;
      }
      default:throw Error("Unknown action");
