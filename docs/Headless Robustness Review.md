@@ -1,6 +1,6 @@
 # Headless robustness review — revision 2
 
-Status: mechanical evidence passed; native acceptance run pending at time of this record. The first closure was superseded by the R1–R7 gates in [Headless Definition of Done](Headless%20Definition%20of%20Done.md). All parameter changes remain provisional; no graphical interface or campaign implementation.
+Status: verified; revision 2 headless gates complete. The first closure was superseded by the R1–R7 gates in [Headless Definition of Done](Headless%20Definition%20of%20Done.md). All parameter changes remain provisional; no graphical interface or campaign implementation.
 
 ## R1/R2 — protection and recovery assessment
 
@@ -62,3 +62,7 @@ Long-run final 300-cycle averages (four fresh seeds per policy):
 Thermal maintenance requires 930.25 successful work cycles vs basic 1069 in late window, trades labor for raw/material cost and lower workforce. No blanket advantage. Conservation remains zero in 250/300 late cycles for both, material-first material zero 65.25 cycles, demonstrating actual repeated supply exhaustion. Continuity corrected policy remains zero 57.25 cycles, material zero 1 cycle. Original middle policy stranded selected runic alone with growing stocks; corrected policy permits guarded conservative self-support when no other operator available and enough integrity/material reserve remains. Corrected middle retains original qualified lineage throughout final window vs late 50%; all first-passage objectives complete in 4/4. Public continuity renew/late policy defaults enable self-support, old behavior remains explicit comparison control. Count actual late lineage use separately from historical first-passage objective. All forced-failure runs retain basic recovery but no successful late advanced operations. Finite stock drift and positive late work do not establish infinite stochastic specialist survival; indefinite **basic protected recovery** is the constructive proof, not a claim about advanced capabilities.
 
 See [results](../prototype/results-sensitivity.json), [portfolio](../prototype/results-portfolio.json), [recovery](../prototype/results-robustness.json), and [acceptance map](../prototype/acceptance-map.json). R7 is the full native regression and audit.
+
+## R7 — native acceptance
+
+[Native Node 22 CI](https://github.com/Vazhi/Mortifacture/actions/runs/46257485089): 20 suites, 158/158 assertions, legal reference PASS, all 47 headless evidence links and all six revised mechanical gate evidence checks pass; no remaining scope-limited headless requirement status. T48–T51 campaign-deferred. Verified code commit `b7650a5f218f184a88cee6c1034e166300f0488f`, Node v22.23.5. Reproduce with `node prototype/run-tests.mjs`. T39/T42/T47 now have passing statuses in the acceptance map, with proof domain and interpretation limits explicitly documented. This is not production-security certification, universal strategic optimality, final balancing or campaign completion.
