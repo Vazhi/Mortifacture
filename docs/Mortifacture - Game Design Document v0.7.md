@@ -78,6 +78,16 @@ A transition must expose genuine system dependencies or incompatibilities. Prepa
 
 Do not equate ordinary loss of an entity, an empty inventory, or failure of one specialized domain with civilization collapse. No artificial disaster trigger. Exact recovery-path representation, transition boundaries, risk preview and resolution predicates remain implementation contracts.
 
+### Productive-capacity commitment (accepted)
+
+The principal stake of a developmental transition is existing productive capability, not accumulated wealth. The player selects existing workers, specialized lineages and their assigned productive or recovery functions, and commits them to the attempted transformation. Committed capacity is temporarily unavailable to its former assignments; normal production and physical deterioration continue in the rest of the economy. Actual transformations can irreversibly consume a form or redistribute its property under the existing lifecycle rules. Resources fund experiments and absorb shortages but cannot universally substitute for absent operators, qualifications or compatible recovery paths. Learned principles are never put at risk.
+
+Preparation is architectural: redundant workers, compatible specialization, independent recovery routes, preserved qualifications and reserves can mitigate distinct vulnerabilities. Each has an opportunity cost. A conservative commitment should be able to preserve an independent recovery path; a more aggressive commitment may expose every path in pursuit of a different or greater breakthrough. No universal commitment slider, imposed risk surcharge, mandatory sacrifice of a fixed fraction of workforce, or standalone infrastructure damage mechanic is accepted. Test the commitment through existing entity assignments and transformations first.
+
+Valid failures impose bounded transient deterioration and may compound through actual replacement and production dependencies. Do not add direct fatal random rolls. Ordinary autonomous operation remains subject to the recoverability invariant. Only a consequential player-authorized commitment may compromise all essential recovery routes; it need not automatically cause collapse. A preview should identify displaced functions, committed entities and resources, surviving recovery routes, and known reliability assumptions.
+
+The player should generally be able to abort an active experiment and redirect surviving capacity to recovery. Abort releases remaining reversible commitments but does not undo spent resources, elapsed deterioration, completed retirement or transformation, or other already committed consequences. Abort is neither a free retry nor automatically a successful recovery; resolution follows the actual surviving architecture. Exact reservation semantics, release order, transition objectives, success probabilities and recovery predicates remain to be defined and tested.
+
 ### Entity-scale production loop
 
 ```mermaid
@@ -313,6 +323,8 @@ Before implementing affected mechanics, specify:
 | T41 | Legal player-initiated transition can resolve as advancement, survival without breakthrough, or collapse through actual mechanics; surviving alone is not mastery |
 | T42 | Preparation strategies change transition viability through real dependencies and opportunity costs; excess waiting alone does not universally remove risk |
 | T43 | A mastered successful pathway remains automatable without repeated discretionary transition authorization; knowledge survives civilizational collapse |
+| T44 | Committed productive capacity cannot simultaneously perform its former work; uncommitted capacity continues under ordinary rules; preview accurately identifies displaced functions |
+| T45 | Abort releases surviving reversible commitments without restoring spent inputs, elapsed wear or already transformed assets; actual recoverability determines resolution |
 
 Strategic diversity is a playtest/design gate, not something guaranteed by passing deterministic unit tests.
 
