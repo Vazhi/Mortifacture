@@ -2,7 +2,7 @@ import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { readFileSync } from 'node:fs';
 
-const scripts=["experiments","reference","filters","reliability","recovery-experiments","opportunity-experiments","lifecycle-experiments","objective-experiments","scarcity-experiments","session-experiments","conservation-experiments","constraint-experiments","comparison-experiments","architecture-experiments","capability-experiments","contract-experiments","robustness-experiments","preparation-experiments","portfolio-experiments","sensitivity-experiments"];
+const scripts=["experiments","reference","filters","reliability","recovery-experiments","opportunity-experiments","lifecycle-experiments","objective-experiments","scarcity-experiments","session-experiments","conservation-experiments","constraint-experiments","comparison-experiments","architecture-experiments","capability-experiments","contract-experiments","robustness-experiments","preparation-experiments","portfolio-experiments","sensitivity-experiments","interface-contract-experiments"];
 const reports={},summary=[];
 for(const name of scripts){
   const path=fileURLToPath(new URL(name+'.mjs',import.meta.url));
