@@ -1,0 +1,25 @@
+{
+  "verifiedCommit": "ebee5fa5ed5f8e248eddb19d712b75bf7cc4ddf2",
+  "workflowRun": 46254768801,
+  "workflowUrl": "https://github.com/Vazhi/Mortifacture/actions/runs/46254768801",
+  "job": 141320793092,
+  "node": "v22.23.5",
+  "suites": 16,
+  "passed": 133,
+  "total": 133,
+  "referencePassed": true,
+  "requirements": 47,
+  "evidenceChecksPassed": 47,
+  "scopeLimited": [
+    "T39",
+    "T42",
+    "T47"
+  ],
+  "campaignDeferred": [
+    "T48",
+    "T49",
+    "T50",
+    "T51"
+  ],
+  "ok": true
+}
