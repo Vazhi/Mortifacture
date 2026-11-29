@@ -38,3 +38,7 @@ Use the matched A/B/C task and a separate normal C developmental transition sess
 Observed blocker: information overload before meaningful first action. Owner rejects player-controlled pausing because protected recovery is intended to support uninterrupted play. No save/log or later objective outcome received.
 
 Accepted direction: progressive disclosure, continuous active gameplay without pause/step controls. Proposed implementation: simplified normal first-play interface introducing mechanics through successful actions; keep technical controls separate. Background/closed-app progression remains deferred. Reopen affected interface/time gates. Exact lesson sequence and pacing are provisional.
+
+## C′ pre-playtest iteration
+
+Owner clarified that the player is the first productive entity, then approved the phylactery opening and the portrait visual mock-up. The next owner session starts from the phylactery in the separate default Awakening build, not from the prepopulated scenario laboratory. No human retest outcome has been received. Exact mechanics/costs and fixed cycle pacing remain provisional. See [phase gates](Awakening%20Definition%20of%20Done.md).
