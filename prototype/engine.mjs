@@ -14,11 +14,11 @@ export function createEngine(){
     const id=s.nextId++;
     return {id,lineage:history?.lineage??id,predecessor:history?.id??null,property,thermal:history?.thermal??0,binding:history?.binding??0,integrity:s.config.integrity,role:"idle"};
   }
-  function initial(name="expansion",overrides={},variant="C",{matchedStart=false}={}){
+  function initial(name="expansion",overrides={},variant="C",{matchedStart=false,emptyStart=false}={}){
     if(!fixtures[name]||!["A","B","C"].includes(variant))throw Error("Unknown scenario/variant");
     const f=fixtures[name],config={...defaults,remainsRate:f.remainsRate,baselineMana:f.baselineMana,...overrides};
-    const s={version:1,name,variant,config,tick:0,nextId:1,inventory:Object.fromEntries(keys.map(k=>[k,f.initial[k]??0])),workers:[],mastery:[],stats:{manual:0,births:0,retired:0,expired:0,renewed:0,work:0,blocked:0,harvested:{thermal:0,binding:0,runic:0},ambient:0,converted:0,animated:0,reconstructed:0,forged:0,reclaimed:0},events:[]};
-    for(const p of f.start)s.workers.push(form(s,variant==="C"&&!matchedStart?p:"none"));
+    const s={version:1,name,variant,config,tick:0,nextId:1,inventory:Object.fromEntries(keys.map(k=>[k,emptyStart?0:f.initial[k]??0])),workers:[],mastery:[],stats:{manual:0,births:0,retired:0,expired:0,renewed:0,work:0,blocked:0,harvested:{thermal:0,binding:0,runic:0},ambient:0,converted:0,animated:0,reconstructed:0,forged:0,reclaimed:0},events:[]};
+    for(const p of emptyStart?[]:f.start)s.workers.push(form(s,variant==="C"&&!matchedStart?p:"none"));
     return s;
   }
   function eligibility(s,w,p){
@@ -174,7 +174,7 @@ export function createEngine(){
       return fail("unknown command");
     }
     // Phase 1: source output, manual actions in listed order. Output is next-tick usable.
-    give("remains",s.tick%(c.remainsInterval??1)===0?c.remainsRate:0);give("mana",s.tick%(c.manaInterval??1)===0?c.baselineMana:0);
+    if(!experimental.noSource){give("remains",s.tick%(c.remainsInterval??1)===0?c.remainsRate:0);give("mana",s.tick%(c.manaInterval??1)===0?c.baselineMana:0);}
     for(const cmd of commands){
       const automatic=!!s.recovery&&!!experimental.automatic;
       if(!automatic)s.stats.manual++;
@@ -255,10 +255,37 @@ export function createEngine(){
     for(const k of keys)s.inventory[k]+=pending[k];
     return s;
   }
+  // Pre-civilization: the immortal essence is the sole actor. No passive
+  // source output, mortal forms, decay or inherited capabilities before founding.
+  function awakeningStart(){return {tick:0,mana:0,remains:0,embodied:false,ready:false,manual:0,drawn:false,events:[]};}
+  function awakeningStep(original,action=null){
+    if(original.ready)throw Error("Already founded");
+    if(![null,"draw","recover","embody","animate"].includes(action))throw Error("Unknown awakening action");
+    const s=clone(original),cost=defaults.bindMana;s.tick++;s.events=[];
+    const pay=(r,m)=>{if(s.remains<r||s.mana<m)throw Error("Insufficient remains or mana");s.remains-=r;s.mana-=m;};
+    if(action==="draw"){s.mana+=defaults.ambient;s.drawn=true;s.events.push({type:"essence-draw",mana:defaults.ambient});}
+    if(action==="recover"){if(!s.drawn)throw Error("First draw ambient mana");if(!s.embodied)pay(0,1);s.remains++;s.events.push({type:"personal-recovery",remains:1,mana:s.embodied?0:1});}
+    if(action==="embody"){if(s.embodied)throw Error("Already embodied");pay(1,cost);s.embodied=true;s.events.push({type:"embodiment",remains:1,mana:cost});}
+    if(action==="animate"){if(!s.embodied)throw Error("Create your own vessel first");pay(1,cost);s.ready=true;s.events.push({type:"first-animation",remains:1,mana:cost});}
+    if(action!==null)s.manual++;
+    return s;
+  }
+  function replayAwakening(journal){
+    if(!Array.isArray(journal)||journal.length>100000)throw Error("Invalid awakening journal");
+    let s=awakeningStart();for(const action of journal)s=awakeningStep(s,action);return s;
+  }
+  function originFoundation(journal){
+    const end=replayAwakening(journal);if(!end.ready||journal.at(-1)!=="animate")throw Error("First worker has not been paid for");
+    const prior=replayAwakening(journal.slice(0,-1));
+    let s=initial("expansion",{}, "C",{emptyStart:true});s.tick=prior.tick;s.stats.manual=prior.manual;s.inventory.mana=prior.mana;s.inventory.remains=prior.remains;
+    s=step(s,[{op:"animate"}],null,{explicitOnly:true,noSource:true});
+    if(s.tick!==end.tick||s.inventory.mana!==end.mana||s.inventory.remains!==end.remains||s.workers.length!==1||s.stats.births!==1)throw Error("Origin accounting mismatch");
+    return s;
+  }
   function run(s,n,policy=null,commandsAt={}){
     const trace=[];
     for(let i=0;i<n;i++){s=step(s,commandsAt[i]??[],policy);trace.push({tick:s.tick,population:s.workers.length,...s.inventory,births:s.stats.births,losses:s.stats.expired+s.stats.retired,renewed:s.stats.renewed,manual:s.stats.manual});}
     return {state:s,trace};
   }
-  return {initial,step,run,eligibility,fixtures,defaults,enableReliability,reliability,architectureWeights};
+  return {initial,step,run,eligibility,fixtures,defaults,enableReliability,reliability,architectureWeights,awakeningStart,awakeningStep,replayAwakening,originFoundation};
 }
