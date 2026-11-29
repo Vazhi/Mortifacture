@@ -88,6 +88,19 @@ try{
     assert.ok(expected.objective.completed,"Unreachable objective "+scenario+" "+fixture);
     mark("C1-C4-"+scenario+"-"+fixture,{tick:expected.objective.completed.tick,mastery:expected.state.mastery,evidence:expected.objective.completed.evidence});
    }
+   for(const fixture of ["baseline","constrained"]){
+    await begin("continuity",fixture,"deterministic",{lineage:2});
+    for(let i=0;i<2;i++)await batch([birth(2),amb(1)]);
+    for(let i=0;i<3;i++)await batch([amb(3),amb(4)]);
+    for(let i=0;i<2;i++)await batch([birth(3),amb(2)]);
+    await demo(retire(3,"runic",5));await auth(renew(1,2));await action("resolve",{type:"resolve"});
+    const id=expected.state.workers.find(w=>w.lineage===2).id;
+    await demo(retire(4,"thermal",6));await demo(forge(id,"thermal"));await auth(renew(id,id));await action("resolve",{type:"resolve"});
+    await policy("renew",{renewAt:fixture==="baseline"?23:15,materialReserve:4,reclaimMinimum:1,allowSelfSupport:true});
+    await steps(180,v=>v.objective.completed);
+    assert.ok(expected.objective.completed);assert.equal(expected.objective.completed.evidence.lineage,2);
+    mark("C1-C4-selected-lineage-2-"+fixture,{tick:expected.objective.completed.tick,evidence:expected.objective.completed.evidence});
+   }
    await begin("expansion");
    await select("investigation","retire:thermal");await action("investigate",{type:"investigate",path:"retire:thermal"});assert.equal(expected.state.mastery.length,0);
    assert.match(await page.locator("#known").innerText(),/thermal/);
@@ -143,7 +156,7 @@ try{
    const failing=JSON.parse(session.save(u));failing.state.reliability.rng=123456789;await importState(failing);
    await action("alternative-"+idx,{type:"attemptRecovery",command:alternatives[idx].command});assert.equal(session.inspect(expected).recoveryStatus,"uncertified");
    for(let i=0;i<30&&session.inspect(expected).recoveryStatus==="uncertified";i++)await action("recover",{type:"recover"});
-   if(session.inspect(expected).recoveryStatus==="collapsed")await action("founder",{type:"founder"});
+   for(let i=0;i<30&&session.inspect(expected).recoveryStatus==="collapsed";i++)await action("founder",{type:"founder"});
    assert.equal(session.inspect(expected).recoveryStatus,"protected");await parity("conditional failure recovery");
    mark("C5-conditional-failure-recovery",{constructed:true,failures:expected.state.reliability.failures});
    // Invalid save cannot replace a session; saved active state replays.
@@ -158,9 +171,9 @@ try{
    await begin("expansion");const foundation=expected;await steps(3);
    acceptDialog=false;await click("restart");acceptDialog=true;await parity("declined restart");
    await click("restart");expected=foundation;await parity("confirmed restart");
-   await select("speed",250);await click("run");await page.waitForTimeout(100);await select("speed",2000);await page.waitForTimeout(200);
+   await select("speed",250);await page.evaluate(()=>{document.getElementById("run").click();const s=document.getElementById("speed");s.value="2000";s.dispatchEvent(new Event("change"));});await page.waitForTimeout(400);
    await click("pause");await parity("speed change cancels prior timer");
-   await select("speed",250);await click("run");await page.evaluate(()=>window.dispatchEvent(new PageTransitionEvent("pagehide")));await page.waitForTimeout(400);await parity("pagehide cancels timer");
+   await select("speed",250);await page.evaluate(()=>{document.getElementById("run").click();window.dispatchEvent(new PageTransitionEvent("pagehide"));});await page.waitForTimeout(400);await parity("pagehide cancels timer");
    mark("C1-C6-restart-and-race",{confirmedRestart:true,declinedRestart:true,oldTimerCancelled:true,pagehide:true});
    // Deterministic matched tasks. Explicit commands use identical resources,
    // and all variants must actually forge the chosen property.
