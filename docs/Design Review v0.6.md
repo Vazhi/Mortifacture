@@ -35,6 +35,10 @@ The five-node scope, three authored configurations and deferred campaign systems
 | P1 | Different starts may only alter waiting time; thresholds may still be crafting timers. | Compare candidate policies and matched rule variants; observe actual player decisions. |
 | P1 | Deterioration may punish experimentation too early. | Tune time/work wear, warning and automation availability; measure interventions and avoid unnecessary manual replacement. |
 
+## Accepted progression clarification
+
+Developmental filters (Great Filter-inspired) separate solved autonomous execution from new qualitative breakthroughs. Test whether an existing sustainable policy can remain viable without automatically acquiring a new capability, and whether a different legal configuration or demonstrated principle can cross that limit. This is an additional design gate, not evidence already obtained. No forced collapse or new disaster system. Specific later filters remain deferred.
+
 ## Deferred
 
 Historical qualification, contextual system unlocks, civilization succession incentives, restoration of life, campaign endings and NG+ remain outside the prototype. Exact terminal-form disposition, recipe values, qualification rules, objective windows, rates and scenario fixtures are implementation contracts, not verified balance.
