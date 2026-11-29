@@ -1,6 +1,6 @@
 # Phase D — Human playtesting and core-loop validation — Definition of Done
 
-Status: active; human evidence not yet collected.
+Status: active; initial owner feedback identifies onboarding and clock-control blockers.
 Prerequisite: Phase C verified at 9a202876d4988500bf269659c418dd2eb5b4b218.
 Purpose: determine whether the validated lifecycle mechanics produce understandable, consequential, engaging decisions during real play, rather than assume mechanical correctness establishes enjoyment.
 
@@ -24,9 +24,13 @@ Then conduct matched A/B/C comparisons using the same scenario, seed, target imp
 
 ## First-session protocol
 
-Start normal C, deterministic, Expansion, baseline, default seed 123456789; keep paused initially. The user may change pace, inspect, experiment and stop freely. Ask them to report what they tried, what they expected, and any confusing or frustrating interaction; do not provide solution steps unless requested. Capture initial and final logs and optional screenshots. Time target 10–20 minutes is a hypothesis, not a deadline or completion criterion. Actual Android feedback is indispensable; browser emulation does not substitute for it.
+Start normal C, deterministic, Expansion, baseline, default seed 123456789. Revised normal first-play flow runs continuously while active, without player pause, step or speed controls. Introduce one mechanic at a time through relevant successful actions, not an opening management console. The player may inspect, experiment or end the session freely. Ask them to report what they tried, what they expected, and any confusing or frustrating interaction; do not provide solution steps unless requested. Capture initial and final logs and optional screenshots. Time target 10–20 minutes is a hypothesis, not a deadline or completion criterion. Actual Android feedback is indispensable; browser emulation does not substitute for it.
 
 Next matched comparison: Expansion baseline, thermal imprint, default seed, same initial inputs. Pick the order before trials; initial owner order A/B/C is a provisional choice, not a counterbalanced study. Each session includes first construction and a chance to automate/repeat, unless the player chooses to stop. Record whether they would continue voluntarily and why; do not reduce this to a single score. Then normal C Continuity or Conservation for deeper decisions and risk, with actual player choices.
+
+## D2 revision — mandatory onboarding and time gate
+
+Before resuming the owner session, provide a compact default first-play experience with one initial actionable mechanic, clear actual costs and feedback, and event-based progressive disclosure. Normal gameplay runs automatically while active; editing or inspecting does not suspend the clock, and manual requests are applied at cycle boundaries. Preserve mandatory recovery; no free grants, invented training currency or tutorial-driven mastery. Keep technical test harness controls separate. Background/closed-app progress is deferred. Verify uninterrupted protected operation, disclosure gates, no double ticks and save/resume behavior. Actual owner retest is required to close the blocker.
 
 ## Evidence and stopping rule
 
