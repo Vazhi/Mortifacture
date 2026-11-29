@@ -31,7 +31,7 @@ export function createSessionAPI(createEngine,createRecoveryEngine,lifecycleRequ
    return c;
  }
  const statKeys=["manual","births","retired","expired","renewed","work","blocked","harvested","ambient","converted","animated","reconstructed","forged","reclaimed"];
- function validateState(s){
+ function validateState(s,initialPopulation=2){
    demand(exact(s,["version","name","variant","config","tick","nextId","inventory","workers","mastery","stats","events","reliability","recovery"])&&s.version===1&&names.includes(s.name)&&s.variant==="C"&&nat(s.tick)&&id(s.nextId),"Invalid engine state");
    const c=s.config,base=Object.keys(e.defaults);demand(subset(c,[...base,"remainsInterval","manaInterval"])&&base.every(k=>nat(c[k]))&&(!Object.hasOwn(c,"remainsInterval")||id(c.remainsInterval))&&(!Object.hasOwn(c,"manaInterval")||id(c.manaInterval)),"Invalid configuration");
    demand(c.baselineMana>=1&&c.integrity>=1&&c.integrity<=1000&&c.decay>=1&&c.ambient>=1&&c.bindMana>=1&&c.remainsRate>=1&&c.technicalCap>=3*c.integrity+3&&c.technicalCap<=10000&&c.integrity>Math.max(c.remainsInterval??1,Math.ceil((c.bindMana+1)/c.ambient))*c.decay+Math.ceil((c.bindMana+1)/c.ambient)*c.wear+c.decay&&["thermalNeed","bindingNeed","conversion","rebuildMaterial","forgeMaterial","forgeMana","renewMaterial","renewMana","reclaimYield","retireYield"].every(k=>id(c[k])),"Unsupported protected configuration");
@@ -43,7 +43,7 @@ export function createSessionAPI(createEngine,createRecoveryEngine,lifecycleRequ
      ids.add(w.id);lineages.add(w.lineage);
    }
    demand(Array.isArray(s.mastery)&&s.mastery.every(masteryKey)&&new Set(s.mastery).size===s.mastery.length&&s.mastery.filter(k=>k.startsWith("forge:")).every(k=>s.mastery.includes(k.replace("forge:","retire:")))&&(!s.mastery.some(k=>k.startsWith("renew:"))||s.mastery.includes("reincarnate")),"Invalid mastery");
-   const st=s.stats;demand(exact(st,statKeys)&&statKeys.filter(k=>k!=="harvested").every(k=>nat(st[k]))&&exact(st.harvested,props.slice(1))&&Object.values(st.harvested).every(nat)&&st.births===st.animated+st.reconstructed+st.forged&&s.nextId===3+st.births+st.renewed&&s.workers.length===2+st.births-st.retired-st.expired,"Invalid accounting");
+   const st=s.stats;demand(exact(st,statKeys)&&statKeys.filter(k=>k!=="harvested").every(k=>nat(st[k]))&&exact(st.harvested,props.slice(1))&&Object.values(st.harvested).every(nat)&&st.births===st.animated+st.reconstructed+st.forged&&s.nextId===initialPopulation+1+st.births+st.renewed&&s.workers.length===initialPopulation+st.births-st.retired-st.expired,"Invalid accounting");
    const q=s.reliability;demand(subset(q,["rng","weights","attempts","failures","architecture"])&&(q.architecture===undefined||q.architecture===true)&&id(q.rng)&&q.rng<=4294967295&&weights(q.weights)&&countMap(q.attempts)&&countMap(q.failures)&&Object.entries(q.failures).every(([k,v])=>v<=(q.attempts[k]??0)),"Invalid random state");
    const r=s.recovery;demand(subset(r,["productive","conservativeMana","conservativeBirths","failureStress","maxStress","transition","history","authorizations","guarded","flow","deterministic"])&&r.productive===true&&r.conservativeMana===c.bindMana+1&&r.failureStress===2&&r.maxStress===3&&nat(r.conservativeBirths)&&r.conservativeBirths<=st.animated&&nat(r.authorizations)&&nat(r.guarded)&&Array.isArray(r.history)&&Array.isArray(s.events)&&s.events.every(ev=>obj(ev)&&typeof ev.type==="string"),"Invalid recovery state");
    demand(r.deterministic===undefined||r.deterministic===true&&!q.architecture&&Object.keys(q.attempts).length===0&&Object.keys(q.failures).length===0,"Invalid deterministic mode");
@@ -127,7 +127,7 @@ export function createSessionAPI(createEngine,createRecoveryEngine,lifecycleRequ
  }
  function validateSession(v){
    demand(exact(v,["schema","fixture","state","policy","objective","artifact","exposure"])&&v.schema===2,"Unknown session schema");
-   const s=validateState(v.state),j=v.objective;policy(s,v.policy);
+   const s=validateState(v.state,v.fixture==="origin"?0:2),j=v.objective;policy(s,v.policy);
    const status=recoveryStatus(v),r=s.recovery;
    if(status==="protected")demand(v.exposure===null,"Stale exposure marker");
    else{
@@ -135,7 +135,7 @@ export function createSessionAPI(createEngine,createRecoveryEngine,lifecycleRequ
      if(status==="exposed")demand(r.transition?.expose===true,"Invalid active exposure");
      else demand(!r.transition&&r.history.at(-1)?.expose===true&&["unverified","collapse"].includes(r.history.at(-1).outcome),"Uncertified import lacks exposure outcome");
    }
-   demand(["baseline","constrained"].includes(v.fixture),"Unknown fixture");const expected=e.initial(s.name,v.fixture==="constrained"?candidate[s.name]:{}).config;demand(exact(s.config,Object.keys(expected))&&Object.keys(expected).every(k=>s.config[k]===expected[k]),"Unadvertised fixture configuration");
+   demand(["baseline","constrained","origin"].includes(v.fixture)&&(v.fixture!=="origin"||s.name==="expansion"&&s.stats.animated>=1),"Unknown fixture");const expected=e.initial(s.name,v.fixture==="constrained"?candidate[s.name]:{}).config;demand(exact(s.config,Object.keys(expected))&&Object.keys(expected).every(k=>s.config[k]===expected[k]),"Unadvertised fixture configuration");
    demand(exact(v.artifact,["target","investigated"])&&v.artifact.target===artifactTarget(s.name)&&Array.isArray(v.artifact.investigated)&&v.artifact.investigated.every(k=>masteryKey(k)&&k!=="reincarnate")&&new Set(v.artifact.investigated).size===v.artifact.investigated.length,"Invalid artifact knowledge");
    demand(exact(j,["name","lineage","trace","renewals","qualifiedUses","completed"])&&j.name===s.name&&(s.name==="continuity"?id(j.lineage)&&j.lineage<s.nextId:j.lineage===null)&&Array.isArray(j.trace)&&j.trace.length>=1&&j.trace.length<=31&&nat(j.renewals)&&j.renewals<=s.stats.renewed&&nat(j.qualifiedUses)&&j.qualifiedUses<=s.stats.forged,"Invalid selected objective");
    for(let i=0;i<j.trace.length;i++){const t=j.trace[i];demand(exact(t,["tick","pop","births","reconstructed","retired","material"])&&Object.values(t).every(nat)&&t.tick<=s.tick&&t.births<=s.stats.births&&t.reconstructed<=s.stats.reconstructed&&t.retired<=s.stats.retired&&(!i||t.tick===j.trace[i-1].tick+1&&["births","reconstructed","retired"].every(k=>t[k]>=j.trace[i-1][k])),"Invalid objective history");}
@@ -175,6 +175,12 @@ export function createSessionAPI(createEngine,createRecoveryEngine,lifecycleRequ
    demand(names.includes(name)&&["deterministic","seeded","architecture"].includes(mode)&&weights(w)&&exact(config,[])&&["baseline","constrained"].includes(fixture),"Unsupported public foundation");
    const s=x.enable(e.initial(name,fixture==="constrained"?candidate[name]:{}),seed,w,{productive:true,deterministic:mode==="deterministic",architecture:mode==="architecture"});
    return validateSession({schema:2,fixture,state:s,exposure:null,policy:policy(s,p),objective:objective(s,lineage),artifact:{target:artifactTarget(name),investigated:[]}});
+ }
+ function foundOrigin(journal,seed=123456789,mode="architecture"){
+   demand(["deterministic","architecture"].includes(mode),"Invalid origin mode");
+   const w={thermal:1/3,binding:1/3,runic:1/3};
+   const s=x.enable(e.originFoundation(journal),seed,w,{productive:true,deterministic:mode==="deterministic",architecture:mode==="architecture"});
+   return validateSession({schema:2,fixture:"origin",state:s,exposure:null,policy:null,objective:objective(s,null),artifact:{target:artifactTarget(s.name),investigated:[]}});
  }
  function dispatch(original,action){
    validateSession(original);demand(obj(action)&&typeof action.type==="string","Invalid action");
@@ -224,5 +230,5 @@ export function createSessionAPI(createEngine,createRecoveryEngine,lifecycleRequ
    validateSession(v);const s=v.state,c=s.config;
    return {policies:clone(o.policies[s.name]),routeDefaults:{target:9,property:"thermal",harvestAt:20,renewAt:13,retire:false,forge:false,renew:false,cultivate:false,reclaim:false,specialists:1},roles,qualification:s.workers.map(w=>({id:w.id,eligible:props.filter(p=>e.eligibility(s,w,p)),roles:roles.filter(r=>r!=="convert"||w.property==="thermal").filter(r=>r!=="reconstruct"||w.property==="binding")})),source:{remains:{amount:c.remainsRate,period:c.remainsInterval??1},mana:{amount:c.baselineMana,period:c.manaInterval??1}},recipes:{ambient:{output:{mana:c.ambient}},convert:{input:{remains:1},output:{mana:c.conversion},property:"thermal"},animate:{input:{remains:1,mana:c.bindMana}},conservative:{input:{remains:1,mana:s.recovery.conservativeMana}},lich:{input:{remains:1,mana:c.bindMana}},reclaim:{input:{remains:1},output:{material:c.reclaimYield}},reconstruct:{input:{material:c.rebuildMaterial,mana:c.bindMana},property:"binding"}},investigations:[...props.map(p=>"retire:"+p),...props.slice(1).map(p=>"forge:"+p),...props.flatMap(p=>props.flatMap(q=>retain.map(k=>"renew:"+p+":"+q+":"+k)))]};
  }
- return {start,dispatch,save,load,inspect,preview,describe,plan,plannedPolicy,catalog,validateSession,validateState};
+ return {start,foundOrigin,dispatch,save,load,inspect,preview,describe,plan,plannedPolicy,catalog,validateSession,validateState};
 }
