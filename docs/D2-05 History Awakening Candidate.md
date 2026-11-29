@@ -16,7 +16,7 @@ Only a **Binding proof-of-concept** is playable: 4 practical cycles, 2 binding k
 
 ## Test and calibration evidence
 
-15/15 direct and native scoped checks including two FCFS cases; earlier full native regression at 8d3d7d1 succeeded. First browser run at 8d3d7d1: 3/4 portrait runs passed; Chromium 360px failed because chooser rebuilt a donor button during a tap. Corrected with stable keyed donor controls and fixed-position inline timer; final workflow verifies donor node remains attached over refresh. Actual physical Android and owner comprehension not verified.
+15/15 direct and native scoped checks including two FCFS cases; earlier full native regression at 8d3d7d1 succeeded. First browser run at 8d3d7d1: 3/4 portrait runs passed; Chromium 360px failed because chooser rebuilt a donor button during a tap. Corrected with stable keyed donor controls and fixed-position inline timer; final workflow verifies donor node remains attached over refresh. Final exact-commit native regression and all four portrait browser runs passed. [Download verified standalone ZIP](https://github.com/Vazhi/Mortifacture/actions/runs/46315523117/artifacts/15332175763) (SHA-256 1ca8cd0f0fc291a2777fe58dedcaf60d53c8f3fe32779ea5c0ee5ec41441eca9); [browser evidence](https://github.com/Vazhi/Mortifacture/actions/runs/46315523117/artifacts/15332091542). Actual physical Android and owner comprehension not verified.
 
 Controlled matched 36s study vs production after 5 collection cycles: study retains 60 integrity, earns 3 knowledge and qualifies for imprint; continued collection produces 3 more remains, drops integrity to 36 and is not eligible. This is one real opportunity cost, not proof of overall balance.
 
