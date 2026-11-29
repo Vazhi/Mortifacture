@@ -19,6 +19,7 @@ node prototype/recovery-experiments.mjs
 node prototype/opportunity-experiments.mjs
 node prototype/lifecycle-experiments.mjs
 node prototype/objective-experiments.mjs
+node prototype/scarcity-experiments.mjs
 ```
 
 The initial assertions and reference sequence were executed as JavaScript in the tool runtime. The modules contain the same function bodies; the Node CLI wrappers have not been executed in Node itself.
@@ -234,3 +235,25 @@ All expansion policy/profile groups complete 12/12. Conservative reproduction en
 Preparation is legal with existing fixture supplies and forced successful stochastic demonstrations, not evidence of reliable discovery. This experiment uses the normal positive baseline mana supplies. All-failure evaluations fail the selected objectives while retaining protected civilization viability. Comparisons in Conservation and Continuity share the focused prepared checkpoint even for basic/alternative controls; comparisons are not independently cost-optimized reference paths. Equal commitments remain strong in every focused policy; no evidence of generally unviable indiscriminate mixing. Profiles are provisional fixed weights, not real architecture coupling. No UI, objective selection persistence, history rewards, Genesis milestone implementation, completed whole-game balancing, all-objective cross-fixture matrix or full deterministic comparison variant yet.
 
 Next gate: improve the economy, rather than make objective predicates harder to satisfy. In particular, constrain effective remains throughput and distinguish material recovery from direct animation enough to test whether reconstruction actually conserves a binding input, compare economic cost per completed objective including preparation and failure, and assess early/late renewal under limited supply. Then evaluate matched fixed-recipe/lifecycle/inheritance alternatives and minimum viable UI. See `results-objectives.json` for all raw results.
+
+
+## Constrained remains throughput and material recycling
+
+`scarcity.mjs` varies the remains extraction interval (one unit every 1, 3, 6 or 9 cycles in Conservation) without changing recipes, reliability probabilities or the previously defined objective predicate. Periodic source output is an opt-in experimental override, not a new accepted final rate. Source output arrives at the end of the cycle. The productive recovery witness now checks exact extraction phase; for a fresh form, the worst-case time to obtain remains and gather the necessary mana plus work wear must fit within its lifetime. Invalid cadence configurations are rejected at enable time. The argument is limited to the existing admitted productive-mode controller assumptions, not arbitrary imported states or a full game economy.
+
+Eight new assertions passed; all 72 prior assertions and the legal reference sequence passed again. 192 seeded runs (four intervals × four policies × 12 seeds), four forced-failure runs and one 600-cycle combined zero-passive-mana/delayed-remains stress run total 197 runs and 36,216 evaluation cycles, excluding the legal preparation sequence. All reconcile actual resource/population flows and retain protected recovery. The combined stress run retains one worker at the endpoint, with 21 conservative births and 41 ambient services. This is evidence for recovery under tested constrained supplies, not a general proof for all economic configurations.
+
+Matched policies branch from a seven-cycle legal binding demonstration/reconstruction setup with forced stochastic success; direct-independent control starts at the original fixture without setup. All end at tick 187, target ten workers. No arbitrary cap is reached. Mean population over the final 90 cycles:
+
+| Extraction interval | Direct (matched) | Direct (independent) | Recycling | Recycling + reclamation |
+| --- | ---: | ---: | ---: | ---: |
+| 1 | 9.67 | 9.67 | 9.57 | 9.61 |
+| 3 | 9.67 | 9.67 | 9.57 | 9.58 |
+| 6 | 4.83 | 4.83 | 7.89 | 7.98 |
+| 9 | 3.22 | 3.22 | 5.49 | 5.49 |
+
+At interval 1, direct matched spends 62 remains, 258 mana and six material including setup; recycling spends 41.33 remains, 275.33 mana and 63 material gross, including recovered material used again. The independent direct control spends 67 remains, 268 mana and zero material. At interval 6, matched direct spends 34 remains, 146 mana, six material versus recycling 33.75 remains, 232.75 mana, 56 material. At interval 9, both spend 23 remains, with recycling supporting a larger workforce at greater mana/material throughput. The result is real conditional advantage, not a blanket efficiency increase. Late stock drift remains near zero for remains at intervals 6 and 9, but some material drift is negative; finite late-window populations do not establish indefinite specialist sustainability.
+
+Conservation predicate is achieved by recycling plus reclamation in 12/12 trials at intervals 1 and 3; zero trials at intervals 6 and 9. Retirement-only recycling did not meet the full reconstruction-share predicate at any tested cadence, even though it reduced raw consumption or increased workforce. Mean preparation-inclusive gross costs conditional on objective completion for the combined policy: interval 1, 12.67 remains, 26.17 material, 56.25 mana; interval 3, 12.75 remains, 26.17 material, 63.25 mana. Failed runs are not included in these conditional completion means. Material units are not interchangeable with remains. The stronger constraint currently makes the advertised objective unreachable under the tested policies; do not adopt those rates as a final fixture or weaken the predicate to manufacture success. Objective reachability requires further policy or mechanic validation. No claim of all possible strategies failing.
+
+Limitations: only Conservation with binding-focused reliability, 12 seeds per group, provisional interval override and controller staffing target; stochastic setup is forced successful; no new evidence for Continuity under scarce material, Expansion under constrained energy, or general commitment diversity. Node CLI remains unverified. All 80 experimental assertions do not map one-to-one onto 51 GDD requirements. Next: examine bottlenecks in the reconstruction-heavy policy and compare Continuity early/late renewal under scarce material, with preparation-inclusive costs, before fixing scenario balance or starting the matched rule-variant comparison. Raw results in `results-scarcity.json`.
