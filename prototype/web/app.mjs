@@ -1,6 +1,6 @@
 import {session,comparison,apiFor,importWorkshop} from '../workshop-api.mjs';
 const $=id=>document.getElementById(id),show=(id,value)=>{$(id).textContent=value??""},pretty=v=>JSON.stringify(v,null,2),clone=v=>JSON.parse(JSON.stringify(v)),num=id=>Number($(id).value),val=id=>$(id).value,cmdText=c=>Object.entries(c).map(([k,v])=>k==="op"?v:k+"="+v).join(" ");
-let current=null,queue=[],timer=null,running=false,busy=false,initialSave=null,initialOptions=null,actions=[],activeMs=0,runStarted=null,wallOrigin=0,firstDecision=null,firstAutomation=null,firstObjective=null;
+let current=null,queue=[],timer=null,running=false,busy=false,initialSave=null,initialOptions=null,actions=[],activeMs=0,runStarted=null,wallOrigin=0,firstDecision=null,firstAutomation=null,firstObjective=null,visibleMs=0,visibleStarted=null;
 const isComparison=()=>current?.schema==="comparison-1",api=()=>apiFor(current);
 const modes=["thermal","binding","runic"];
 const normalOps=["ambient","convert","animate","reconstruct","reclaim","assign","retire","forge","reincarnate"];
@@ -12,10 +12,12 @@ function setOptions(id,items,fallback){const el=$(id),old=el.value;el.replaceChi
 function notice(text,error=false){show("notice",text);$("notice").classList.toggle("error",error);}
 function stop(){if(timer!==null)clearTimeout(timer);timer=null;if(runStarted!==null){activeMs+=performance.now()-runStarted;runStarted=null;}running=false;buttons();}
 function elapsed(){return Math.round(activeMs+(runStarted===null?0:performance.now()-runStarted));}
+function activeWall(){return Math.round(visibleMs+(visibleStarted===null?0:performance.now()-visibleStarted));}
+function updateVisibility(){if(document.hidden){if(visibleStarted!==null)visibleMs+=performance.now()-visibleStarted;visibleStarted=null;stop();}else if(current&&visibleStarted===null)visibleStarted=performance.now();}
 function record(action,before,result){
  const ticked=result.state.tick!==before.state.tick;
  const events=ticked?result.state.events:action.type==="abort"?result.state.events:[];
- const delta={tick:result.state.tick,action:clone(action),events:clone(events),flow:ticked?clone(result.state.recovery.flow??null):null,manual:result.state.stats.manual,guarded:result.state.recovery.guarded,objective:clone(isComparison()?result.completed:result.objective.completed),wallMs:Math.round(performance.now()-wallOrigin),activeMs:elapsed()};
+ const delta={tick:result.state.tick,action:clone(action),events:clone(events),flow:ticked?clone(result.state.recovery.flow??null):null,manual:result.state.stats.manual,guarded:result.state.recovery.guarded,objective:clone(isComparison()?result.completed:result.objective.completed),wallMs:Math.round(performance.now()-wallOrigin),activeMs:activeWall(),runningMs:elapsed()};
  actions.push(delta);
  if(firstDecision===null&&!["tick"].includes(action.type)||firstDecision===null&&action.commands?.length)firstDecision=delta.wallMs;
  if(firstAutomation===null&&action.type==="policy"&&action.name!==null)firstAutomation=delta.wallMs;
@@ -26,11 +28,11 @@ function apply(action,{keepRunning=false}={}){
  if(!keepRunning)stop();busy=true;
  const before=current;
  try{const next=api().dispatch(current,action);current=next;record(action,before,next);notice("Accepted "+action.type+" · cycle "+next.state.tick);return true;}
- catch(e){notice(e.message,true);actions.push({tick:before.state.tick,action:clone(action),rejected:e.message,wallMs:Math.round(performance.now()-wallOrigin),activeMs:elapsed()});return false;}
+ catch(e){notice(e.message,true);actions.push({tick:before.state.tick,action:clone(action),rejected:e.message,wallMs:Math.round(performance.now()-wallOrigin),activeMs:activeWall(),runningMs:elapsed()});return false;}
  finally{busy=false;render();}
 }
 function replaceSession(next,opts=null){
- stop();current=next;queue=[];actions=[];activeMs=0;wallOrigin=performance.now();firstDecision=firstAutomation=firstObjective=null;initialSave=api().save(current);initialOptions=opts;
+ stop();current=next;queue=[];actions=[];activeMs=0;wallOrigin=performance.now();visibleMs=0;visibleStarted=document.hidden?null:wallOrigin;firstDecision=firstAutomation=firstObjective=null;initialSave=api().save(current);initialOptions=opts;
  $("workshop").hidden=false;$("save-text").value="";show("preview-result","Preview an operation before committing.");refreshFoundation();render(true);
 }
 function startOptions(){
@@ -86,7 +88,7 @@ $("step").addEventListener("click",()=>advance());
 $("run").addEventListener("click",()=>{if(running||queue.length||!current||document.hidden)return;running=true;runStarted=performance.now();buttons();schedule();});
 $("pause").addEventListener("click",()=>stop());
 $("speed").addEventListener("change",()=>{if(running){if(timer!==null)clearTimeout(timer);schedule();}});
-document.addEventListener("visibilitychange",()=>{if(document.hidden)stop();});
+document.addEventListener("visibilitychange",updateVisibility);
 window.addEventListener("pagehide",stop);
 const namedKeys={expansion:["risky","thermal"],conservation:["target","specialists","harvestAt","preferRebuild","horizontal","binders","preferMaterial","reclaim"],continuity:["renew","renewAt","materialReserve","reclaimMinimum","allowSelfSupport"]};
 function policyEditor(catalog){
@@ -111,7 +113,7 @@ $("export").addEventListener("click",exportText);
 $("download-save").addEventListener("click",()=>download("mortifacture-save.json",exportText()));
 function importFrom(id){stop();try{const next=importWorkshop(val(id));if(current&&!confirm("Replace the current workshop and discard unsent requests?"))return;replaceSession(next);notice("Validated import. Unsent requests discarded; clock paused.");}catch(e){notice("Import rejected: "+e.message,true);}}
 $("import").addEventListener("click",()=>importFrom("save-text"));$("initial-import").addEventListener("click",()=>importFrom("initial-save"));
-$("download-log").addEventListener("click",()=>download("mortifacture-experiment.json",pretty({schema:1,initialOptions,initialSave,finalSave:api().save(current),actions,activeMs:elapsed(),firstDecision,firstAutomation,firstObjective})));
+$("download-log").addEventListener("click",()=>download("mortifacture-experiment.json",pretty({schema:1,initialOptions,initialSave,finalSave:api().save(current),actions,activeMs:activeWall(),runningMs:elapsed(),wallMs:Math.round(performance.now()-wallOrigin),blockedCycles:actions.filter(a=>a.events?.some(e=>["blocked","batch-guard","recovery-guard","comparison-rejected"].includes(e.type))).length,rejectedActions:actions.filter(a=>a.rejected).length,firstDecision,firstAutomation,firstObjective})));
 for(const b of document.querySelectorAll("[data-node]"))b.addEventListener("click",()=>{const op=nodeOps[b.dataset.node];if(Array.from($("op").options).some(o=>o.value===op))$("op").value=op;recipe();$("op").focus();});
 for(const id of ["op","operator","property","retain","target","animation","replacement","role"])$(id).addEventListener("change",recipe);
 function recipe(){if(!current)return;const c=api().catalog(current),op=val("op"),p=val("property");
@@ -158,6 +160,6 @@ function render(resetEditor=false){
  show("recovery-status",inspect.recoveryStatus+" · "+(inspect.recoveryStatus==="uncertified"?"No dependable certificate; conditional routes may remain.":inspect.recoveryStatus==="collapsed"?"No workers remain.":inspect.recoveryStatus==="exposed"?"Player-authorized risk.":"Dependable recovery certified."));
  show("recovery",pretty({certificate:inspect.recovery,reliability:inspect.reliability}));show("transition",pretty(t??null));show("history",pretty(s.recovery.history));show("last-events",pretty({events:s.events,flow:s.recovery.flow??null,guarded:s.recovery.guarded}));
  $("alternatives").replaceChildren(...(inspect.recoveryAssessment?.alternatives??[]).map((r,i)=>{const div=element("div"),b=element("button","Attempt conditional "+cmdText(r.command));b.id="alternative-"+i;b.addEventListener("click",()=>{stop();if(confirm("Attempt conditional recovery? Success is not guaranteed. Cost: "+JSON.stringify(r.cost)))apply({type:"attemptRecovery",command:r.command});});div.append(element("p","Probability "+(100*r.probability).toFixed(1)+"% · cost "+JSON.stringify(r.cost)+" · failure certified: "+r.failureCertified),b);return div;}));
- show("log-summary",actions.length+" actions · "+Math.round(elapsed()/1000)+" active running seconds");show("log",pretty(actions.slice(-8)));
+ show("log-summary",actions.length+" actions · "+Math.round(elapsed()/1000)+" running seconds · "+Math.round(activeWall()/1000)+" visible session seconds");show("log",pretty(actions.slice(-8)));
  renderQueue();recipe();buttons();
 }
