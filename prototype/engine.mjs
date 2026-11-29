@@ -26,6 +26,21 @@ export function createEngine(){
     if(s.variant==="A")return false;
     return p==="thermal"?w.thermal>=s.config.thermalNeed:p==="binding"?w.binding>=s.config.bindingNeed:p==="runic"?w.thermal>=s.config.thermalNeed&&w.binding>=s.config.bindingNeed:false;
   }
+  // Experimental fixed commitment budget; no new currency. Weights sum to one.
+  // Reliability is visible, capped, and shaped by working history and operator fit.
+  function reliability(s,op,w){
+    if(!s.reliability)return 1;
+    const domain=op==="convert"?"thermal":op==="reincarnate"?"runic":"binding";
+    const weights=s.reliability.weights;
+    const fit=domain==="thermal"?w?.property==="thermal":domain==="runic"?w?.property==="runic":w?.property==="binding";
+    const experience=domain==="thermal"?w?.thermal??0:domain==="runic"?Math.min(w?.thermal??0,w?.binding??0):w?.binding??0;
+    return Math.min(.98,.18+.70*weights[domain]+(fit?.06:0)+.08*Math.min(1,experience/5));
+  }
+  function enableReliability(original,seed,weights){
+    if(!Number.isInteger(seed)||seed<1||seed>4294967295||!["thermal","binding","runic"].every(k=>Number.isFinite(weights[k])&&weights[k]>=0)||Math.abs(weights.thermal+weights.binding+weights.runic-1)>1e-9)throw Error("Invalid reliability parameters");
+    if(original.reliability)throw Error("Commitment already configured");
+    const s=clone(original);s.reliability={rng:seed>>>0,weights:{...weights},attempts:{},failures:{}};return s;
+  }
   function step(original,commands=[],policy=null){
     const s=clone(original),c=s.config; s.events=[];s.tick++;
     const pending=Object.fromEntries(keys.map(k=>[k,0])), births=[],spent=new Set(),removed=new Set();
@@ -38,6 +53,18 @@ export function createEngine(){
     const give=(k,v)=>pending[k]+=v;
     const actor=(id)=>{const w=get(id);return w&&!spent.has(id)&&w.integrity>0?w:null;};
     const work=(w,kind)=>{spent.add(w.id);w[kind]++;w.integrity-=c.wear;s.stats.work++;};
+    // A valid automated attempt pays inputs first. Failure consumes the turn and wear,
+    // but earns no service experience. Blocked commands do not advance the PRNG.
+    const trial=(op,w,automatic)=>{
+      if(!automatic||!s.reliability)return true;
+      const q=s.reliability,p=reliability(s,op,w);
+      let x=q.rng;x^=x<<13;x^=x>>>17;x^=x<<5;q.rng=x>>>0;
+      q.attempts[op]=(q.attempts[op]??0)+1;
+      if(q.rng/4294967296<p)return true;
+      q.failures[op]=(q.failures[op]??0)+1;
+      if(w){spent.add(w.id);w.integrity-=c.wear;}
+      event("operation-failed",{op,operator:w?.id??null,probability:p});return false;
+    };
     const birth=(property="none",history=null,renewal=false)=>{const w=form(s,s.variant==="C"?property:"none",history);births.push(w);if(!renewal)s.stats.births++;return w;};
     const reject=(action,reason)=>{s.stats.blocked++;event("blocked",{action,reason});return false;};
     function process(cmd,automatic=false){
@@ -56,20 +83,20 @@ export function createEngine(){
         const manual=operator===undefined;
         if((manual&&(automatic||manualAnimation))||(!manual&&!act))return fail("animator unavailable");
         if(size()>=c.technicalCap||!available({remains:1,mana:c.bindMana}))return fail("animation inputs/capacity");
-        pay({remains:1,mana:c.bindMana});birth();s.stats.animated++;
+        pay({remains:1,mana:c.bindMana});if(!trial("animate",act,automatic))return false;birth();s.stats.animated++;
         if(manual)manualAnimation=true;else work(act,"binding");
         event("birth",{operator:operator??"lich"});return true;
       }
       if(op==="reconstruct"){
         if(!act||act.property!=="binding"||s.variant!=="C")return fail("binding property required");
         if(size()>=c.technicalCap||!available({material:c.rebuildMaterial,mana:c.bindMana}))return fail("reconstruction inputs/capacity");
-        pay({material:c.rebuildMaterial,mana:c.bindMana});birth();work(act,"binding");s.stats.reconstructed++;return true;
+        pay({material:c.rebuildMaterial,mana:c.bindMana});if(!trial("reconstruct",act,automatic))return false;birth();work(act,"binding");s.stats.reconstructed++;return true;
       }
       if(op==="forge"){
         if(!act||!properties.slice(1).includes(property)||act.binding<c.bindingNeed)return fail("qualified binder required");
         if(automatic&&!s.mastery.includes("forge:"+property))return fail("forge demonstration required");
         if(size()>=c.technicalCap||!available({material:c.forgeMaterial,mana:c.forgeMana,[property]:1}))return fail("forge inputs/capacity");
-        pay({material:c.forgeMaterial,mana:c.forgeMana,[property]:1});birth(property);work(act,"binding");s.stats.forged++;
+        pay({material:c.forgeMaterial,mana:c.forgeMana,[property]:1});if(!trial("forge",act,automatic))return false;birth(property);work(act,"binding");s.stats.forged++;
         if(!automatic&&s.mastery.includes("retire:"+property)&&!s.mastery.includes("forge:"+property))s.mastery.push("forge:"+property);
         event("forged",{id:births[births.length-1].id,operator:act.id,property,automatic});return true;
       }
@@ -93,6 +120,7 @@ export function createEngine(){
         if(property!=="none"&&property!==t.property)cost[property]=1;
         if(!available(cost))return fail("renewal inputs");
         pay(cost);
+        if(!trial("reincarnate",act,automatic)){removed.add(t.id);spent.add(t.id);s.stats.expired++;event("lineage-lost",{id:t.id,lineage:t.lineage});return false;}
         const h={id:t.id,lineage:t.lineage,thermal:retain==="thermal"||retain==="both"?t.thermal:0,binding:retain==="binding"||retain==="both"?t.binding:0};
         removed.add(t.id);spent.add(t.id);
         const n=birth(property,h,true);n.role=t.role;s.stats.renewed++;
@@ -172,7 +200,7 @@ export function createEngine(){
       if(w.role==="ambient"){give("mana",c.ambient);work(w,"thermal");s.stats.ambient++;}
       else if(w.role==="convert"){
         if(s.variant!=="C"||w.property!=="thermal"||!available({remains:1})){reject("convert","thermal property/remains");continue;}
-        pay({remains:1});give("mana",c.conversion);work(w,"thermal");s.stats.converted++;
+        pay({remains:1});if(!trial("convert",w,true))continue;give("mana",c.conversion);work(w,"thermal");s.stats.converted++;
       }else if(w.role==="animate"||w.role==="reconstruct"){
         if(policy?.target!==undefined&&size()>=policy.target)continue;
         process({op:w.role,operator:w.id},true);
@@ -190,5 +218,5 @@ export function createEngine(){
     for(let i=0;i<n;i++){s=step(s,commandsAt[i]??[],policy);trace.push({tick:s.tick,population:s.workers.length,...s.inventory,births:s.stats.births,losses:s.stats.expired+s.stats.retired,renewed:s.stats.renewed,manual:s.stats.manual});}
     return {state:s,trace};
   }
-  return {initial,step,run,eligibility,fixtures,defaults};
+  return {initial,step,run,eligibility,fixtures,defaults,enableReliability,reliability};
 }
