@@ -13,7 +13,7 @@ export function createRecoveryEngine(createEngine){
       // Sufficient conservative cycle: gather all mana with a single form,
       // then reproduce at its last usable cycle. Restrict the proof to a
       // large technical-cap margin, not a new economic limit.
-      if(!Number.isInteger(c.ambient)||c.ambient<1||c.integrity<=Math.ceil(cost/c.ambient)*(c.decay+c.wear)+c.decay||c.technicalCap<2*c.integrity+3)throw Error("Unsupported productive recovery configuration");
+      if(!Number.isInteger(c.ambient)||c.ambient<1||c.integrity<=Math.ceil(cost/c.ambient)*(c.decay+c.wear)+c.decay||c.technicalCap<2*c.integrity+3||s.workers.length>c.integrity+1||s.workers.some(w=>w.integrity>c.integrity))throw Error("Unsupported productive recovery configuration");
     }else{
       const wait=Math.max(Math.ceil(cost/c.baselineMana),Math.ceil(1/c.remainsRate));
       if(c.integrity<=wait*c.decay)throw Error("Fresh form cannot guarantee conservative reproduction");
@@ -41,9 +41,8 @@ export function createRecoveryEngine(createEngine){
   function productiveWitness(s,exclude=[]){
     const c=s.config,r=s.recovery,excluded=new Set(exclude);
     // Sufficient certificate: one actor can gather and animate before expiry.
-    // After that birth, at least integrity+1 capacity slots remain. With no
-    // other actions, all pre-existing forms expire within integrity cycles;
-    // a fresh worker can repeat the conservative cycle with room to spare.
+    // Productive controller admits at most one new birth per tick.
+    // Initial population <= integrity+1, natural decay >=1, cap >=2*integrity+3.
     const age=(w,t)=>w.integrity-c.decay*t-Array.from({length:Math.min(t,w.stress??0)},(_,i)=>Math.max(0,(w.stress??0)-i-1)).reduce((a,b)=>a+b,0);
     for(let t=0;t<c.integrity;t++){
       const g=Math.max(0,Math.ceil((r.conservativeMana-s.inventory.mana-t*c.baselineMana)/c.ambient));
@@ -52,10 +51,6 @@ export function createRecoveryEngine(createEngine){
       if(alive.length>=c.technicalCap)continue;
       for(const w of alive.filter(w=>!excluded.has(w.id)).sort((a,b)=>age(b,t)-age(a,t)||a.id-b.id)){
         if(age(w,t)-g*c.wear<=0)continue;
-        const post=s.workers.filter(v=>age(v,t+1)-(v.id===w.id?(g+1)*c.wear:0)>0).length+1;
-        // This bound is purely a certificate admission limit for near-cap
-        // states. It never constrains the tested economic population sizes.
-        if(post>c.technicalCap-c.integrity-1)continue;
         return {wait:t,operator:w.id,remainingIntegrity:age(w,t)-g*c.wear,cost:{remains:1,mana:r.conservativeMana},gather:g,command:{op:"animate",operator:w.id,mode:"conservative"},first:t===0?{op:"animate",operator:w.id,mode:"conservative"}:g>0?{op:"ambient",operator:w.id}:null};
       }
     }
@@ -102,13 +97,14 @@ export function createRecoveryEngine(createEngine){
     if(!witness(s))throw Error("Unverified recovery: routine operation not admitted");
     // Greedy priority admission. At most one risky attempt per tick; all
     // other operations are deterministic, so two branches exhaust outcomes.
-    let chosen=[],rejected=0,riskCount=0;
+    let chosen=[],rejected=0,riskCount=0,birthCount=0;
     for(const cmd of requests){
       const risk=risky.has(cmd.op)&&!(cmd.op==="animate"&&cmd.mode==="conservative");
-      if(!validRoutine(s,cmd)||(risk&&riskCount)){rejected++;continue;}
+      const birth=["animate","reconstruct","forge"].includes(cmd.op);
+      if(!validRoutine(s,cmd)||(risk&&riskCount)||(s.recovery.productive&&birth&&birthCount)){rejected++;continue;}
       const q=branches(s,[...chosen,cmd]);
       if(!q.safe||q.success.events.some(x=>x.type==="blocked")||q.failure.events.some(x=>x.type==="blocked")){rejected++;continue;}
-      chosen.push(cmd);if(risk)riskCount++;
+      chosen.push(cmd);if(risk)riskCount++;if(birth)birthCount++;
     }
     if(!chosen.length&&!branches(s,[]).safe)chosen=fallback(s);
     const n=raw(s,chosen,forcedOutcome);
