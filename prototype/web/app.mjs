@@ -9,7 +9,10 @@ const objectiveLabels={expansion:"Expansion: net gain of ≥3 workers over 12 au
 const nodeOps={source:"reclaim",thermal:"ambient",binding:"animate",retirement:"retire",successor:"forge"};
 function element(tag,text,cls){const x=document.createElement(tag);if(text!==undefined)x.textContent=text;if(cls)x.className=cls;return x;}
 function setOptions(id,items,fallback){const el=$(id),old=el.value;el.replaceChildren(...items.map(item=>{const [value,label]=typeof item==="string"?[item,item]:item;const o=element("option",label);o.value=value;return o;}));if(items.some(i=>String(Array.isArray(i)?i[0]:i)===old))el.value=old;else if(fallback!==undefined&&Array.from(el.options).some(o=>o.value===String(fallback)))el.value=String(fallback);}
-function notice(text,error=false){show("notice",text);$("notice").classList.toggle("error",error);}
+function notice(text,error=false){for(const id of ["notice","portrait-notice"]){show(id,text);$(id).classList.toggle("error",error);}}
+const portrait=()=>matchMedia("(max-width:700px)").matches;
+function setupVisible(open){$("foundation-content").hidden=!open;$("toggle-foundation").setAttribute("aria-expanded",String(open));show("toggle-foundation",open?"Hide setup":"Show setup");}
+$("toggle-foundation").addEventListener("click",()=>setupVisible($("foundation-content").hidden));
 function stop(){if(timer!==null)clearTimeout(timer);timer=null;if(runStarted!==null){activeMs+=performance.now()-runStarted;runStarted=null;}running=false;buttons();}
 function elapsed(){return Math.round(activeMs+(runStarted===null?0:performance.now()-runStarted));}
 function activeWall(){return Math.round(visibleMs+(visibleStarted===null?0:performance.now()-visibleStarted));}
@@ -33,7 +36,7 @@ function apply(action,{keepRunning=false}={}){
 }
 function replaceSession(next,opts=null){
  stop();current=next;queue=[];actions=[];activeMs=0;wallOrigin=performance.now();visibleMs=0;visibleStarted=document.hidden?null:wallOrigin;firstDecision=firstAutomation=firstObjective=null;initialSave=api().save(current);initialOptions=opts;
- $("workshop").hidden=false;$("save-text").value="";show("preview-result","Preview an operation before committing.");refreshFoundation();render(true);
+ $("workshop").hidden=false;$("toggle-foundation").hidden=false;setupVisible(!portrait());$("save-text").value="";show("preview-result","Preview an operation before committing.");refreshFoundation();render(true);if(portrait())$("simulation-controls").scrollIntoView({block:"start"});
 }
 function startOptions(){
  const variant=val("variant"),scenario=val("scenario"),seed=num("seed");
@@ -113,8 +116,9 @@ $("export").addEventListener("click",exportText);
 $("download-save").addEventListener("click",()=>download("mortifacture-save.json",exportText()));
 function importFrom(id){stop();try{const next=importWorkshop(val(id));if(current&&!confirm("Replace the current workshop and discard unsent requests?"))return;replaceSession(next);notice("Validated import. Unsent requests discarded; clock paused.");}catch(e){notice("Import rejected: "+e.message,true);}}
 $("import").addEventListener("click",()=>importFrom("save-text"));$("initial-import").addEventListener("click",()=>importFrom("initial-save"));
+for(const [id,target] of [["initial-file","initial-save"],["save-file","save-text"]])$(id).addEventListener("change",async()=>{const file=$(id).files[0];if(!file)return;stop();try{if(file.size>10000000)throw Error("Save file too large");$(target).value=await file.text();importFrom(target);}catch(e){notice("Import rejected: "+e.message,true);}finally{$(id).value="";}});
 $("download-log").addEventListener("click",()=>download("mortifacture-experiment.json",pretty({schema:1,initialOptions,initialSave,finalSave:api().save(current),actions,activeMs:activeWall(),runningMs:elapsed(),wallMs:Math.round(performance.now()-wallOrigin),blockedCycles:actions.filter(a=>a.events?.some(e=>["blocked","batch-guard","recovery-guard","comparison-rejected"].includes(e.type))).length,rejectedActions:actions.filter(a=>a.rejected).length,firstDecision,firstAutomation,firstObjective})));
-for(const b of document.querySelectorAll("[data-node]"))b.addEventListener("click",()=>{const op=nodeOps[b.dataset.node];if(Array.from($("op").options).some(o=>o.value===op))$("op").value=op;recipe();$("op").focus();});
+for(const b of document.querySelectorAll("[data-node]"))b.addEventListener("click",()=>{const op=nodeOps[b.dataset.node];if(Array.from($("op").options).some(o=>o.value===op))$("op").value=op;recipe();if(portrait())$("action-title").scrollIntoView({block:"start"});else $("op").focus();});
 for(const id of ["op","operator","property","retain","target","animation","replacement","role"])$(id).addEventListener("change",recipe);
 function recipe(){if(!current)return;const c=api().catalog(current),op=val("op"),p=val("property");
  const visible={operator:!["reclaim","craft"].includes(op),target:op==="reincarnate",replacement:op==="retire",property:["retire","forge","reincarnate","craft"].includes(op),retain:op==="reincarnate",animation:op==="animate",role:op==="assign"};for(const [id,on] of Object.entries(visible))$(id).closest("label").hidden=!on;let text=c.recipes[op==="animate"&&val("animation")==="conservative"&&!isComparison()?"conservative":op];if(!text&&["forge","retire","reincarnate"].includes(op)){const path=op==="reincarnate"?"renew:"+(current.state.workers.find(w=>w.id===num("target"))?.property??"none")+":"+p+":"+val("retain"):op+":"+p;const known=api().inspect(current).artifact.known;text=known[path]??(current.state.mastery.includes(path)?"Mastered. Preview for actual requirements.":"Investigate the pathway or preview a legal attempt.");}
