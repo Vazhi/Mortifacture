@@ -13,15 +13,16 @@ Review: [[Design Review v0.7]].
 
 ## Current evidence
 
-See [initial headless review](../prototype/README.md). 15 initial assertions and one legal Expansion reference sequence passed; 12 policy runs revealed ordinary reproduction can grow without sustained inheritance. The revised developmental-filter experiment adds 12 passing assertions (27 total initial/new assertions, not a one-to-one mapping to GDD tests). From one common Continuity checkpoint, waiting maintains basic operation but no reincarnation; legal intervention demonstrates renewal and horizontal succession, followed by 200 cycles of automated operation. The full GDD suite (now 43 requirements) is not implemented. Prioritize the next experimental gate in the review before UI or feature expansion.
+See [initial headless review](../prototype/README.md). 15 initial assertions and one legal Expansion reference sequence passed; 12 policy runs revealed ordinary reproduction can grow without sustained inheritance. The revised developmental-filter experiment adds 12 passing assertions (27 total initial/new assertions, not a one-to-one mapping to GDD tests). From one common Continuity checkpoint, waiting maintains basic operation but no reincarnation; legal intervention demonstrates renewal and horizontal succession, followed by 200 cycles of automated operation. The full GDD suite (now 45 requirements) is not implemented. Prioritize the next experimental gate in the review before UI or feature expansion.
 
 ## Immediate gate — protected recovery and developmental transitions
 
 - [ ] Define essential recovery paths using existing assets and operations; distinguish survival from immortal re-foundation.
 - [ ] Specify and prove autonomous recoverability invariant under natural decay and all permitted failure sequences. Do not use hidden resource floors.
 - [ ] Replace immediate fatal-roll renewal with bounded transient extra deterioration and explicit return to baseline.
-- [ ] Define one player-initiated developmental transition using existing workshop operations, including preparation choices, commitment, and advancement/stagnation/collapse predicates.
-- [ ] Implement and execute T37–T43 alongside prior regressions. Prior simulation results do not validate these new rules.
+- [ ] Define one player-initiated developmental transition using existing workshop operations: exclusive commitment of existing workers/lineages/functions, preview of displaced capacity and surviving recovery paths, preparation choices, and advancement/stagnation/collapse predicates.
+- [ ] Specify abort: release surviving reversible commitments; retain all incurred costs, wear and completed transformations; evaluate actual recovery.
+- [ ] Implement and execute T37–T45 alongside prior regressions. Prior simulation results do not validate these new rules.
 
 ## Phase 0 — simulation contract
 
@@ -37,7 +38,7 @@ See [initial headless review](../prototype/README.md). 15 initial assertions and
 - [ ] Implement deterministic state transition, five functional nodes, entity IDs, inventories and assignments.
 - [ ] Implement experience, qualifications, deterioration, selective retirement, inheritance and reincarnation.
 - [ ] Implement artifact discovery and reusable integrity-aware lifecycle policies.
-- [ ] Run GDD v0.6 T01–T17, T21 and T23–T33; add regression cases.
+- [ ] Run GDD v0.7 T01–T17, T21 and T23–T33; add regression cases.
 
 ## Phase B — reference scenarios and balance
 
@@ -73,4 +74,4 @@ Legal playable prototype across three configurations; selected objectives achiev
 
 ## Deferred campaign design
 
-GDD v0.6 §9 records the accepted narrative and contextual access direction. Historical qualification, biological life, civilization simulation, procedural runs and NG+ remain outside the PoC. The accepted Great Filter-inspired developmental principle is tested only through existing workshop mechanics; later filters and original collapse remain deferred.
+GDD v0.7 §9 records the accepted narrative and contextual access direction. Historical qualification, biological life, civilization simulation, procedural runs and NG+ remain outside the PoC. The accepted Great Filter-inspired developmental principle is tested only through existing workshop mechanics; later filters and original collapse remain deferred.
