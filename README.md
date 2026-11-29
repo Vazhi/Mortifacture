@@ -2,33 +2,23 @@
 
 *Nothing has a final form.*
 
-Mortifacture is a necromantic lifecycle-engineering game: design production networks in which productive service changes the properties of workers and machines, and retire them to manufacture their successors.
+A persistent-world lifecycle automation roguelite. Manufacture the future capabilities of productive entities through their working histories; retire them to build their successors. The world does not reset. Civilization does.
 
 ## Status
 
-Design-refined proof of concept. No playable implementation yet. The working title has preliminary screening only; formal trademark clearance is pending.
+Design direction accepted; focused proof of concept not implemented. Title clearance is preliminary. No license has been selected.
 
-## Project documentation
+## Documentation
 
-- [Game Design Document v0.2](docs/Mortifacture%20-%20Game%20Design%20Document%20v0.2.md) — canonical Obsidian-compatible specification.
-- [Development plan](docs/Development%20Plan.md) — phased execution and acceptance gates.
-- [Design review](docs/Design%20Review.md) — preimplementation findings and unresolved specification details.
-- [AGENTS.md](AGENTS.md) — project constraints for implementation agents.
+- [GDD v0.3](docs/Mortifacture%20-%20Game%20Design%20Document%20v0.3.md) — canonical Obsidian-compatible specification.
+- [Development plan](docs/Development%20Plan.md) — implementation and validation gates.
+- [Design review v0.3](docs/Design%20Review%20v0.3.md) — remaining design risks.
+- [AGENTS.md](AGENTS.md) — implementation constraints.
 
-## Prototype
+Historical references: [GDD v0.2](docs/Mortifacture%20-%20Game%20Design%20Document%20v0.2.md) and [v0.2 review](docs/Design%20Review.md). They are superseded, not an implementation backlog.
 
-Desktop browser, node-based incremental gameplay. Two base affinities (thermal and archival), one hybrid (runic), one artifact, two furnace generations, and demonstrated-mastery lifecycle policies.
+## Proof of concept
 
-Discover → experiment → transform → automate.
+Desktop browser; six functional lifecycle nodes, two base affinities, one hybrid, one starting artifact, three authored scenario configurations. Simplified shared inventory; entity routing, elective retirement, qualitative succession, manual discovery and repeatable automation. No civilization simulation, procedural generation or NG+ yet.
 
-The prototype succeeds when the player reconstructs the runic furnace from a retired predecessor and demonstrates repeatable automated worker succession. Numerical balance remains provisional.
-
-## Long-term direction
-
-The world does not reset. Civilization does. Each civilization becomes a historical layer; knowledge and history persist while active infrastructure is bounded by selective inheritance. Civilization succession and NG+ are not prototype features.
-
-## Development
-
-Start with the deterministic simulation engine and its tests, not the graph editor or additional content. The GDD suggests TypeScript but does not mandate a framework. There are no build or run commands yet.
-
-No license has been selected.
+First define distinct successor capabilities and legal deterministic scenario fixtures, then implement a headless engine and compare fixed-recipe, lifecycle and inheritance variants. No build or run commands yet.
