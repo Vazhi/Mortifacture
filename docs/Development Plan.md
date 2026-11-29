@@ -52,11 +52,12 @@ Launch with `node prototype/web/serve.mjs` and open http://127.0.0.1:4173/. No h
 - [ ] Compare under matched inputs and approximately comparable costs. Do not conflate completion rate with preference or originality with quality.
 - [ ] Reopen headless gates if actual use reveals a defect; revise only with evidence. No expansion to compensate for a weak core loop.
 
-## Phase D-R — core gameplay reconstruction (approved; implementation pending)
+## Phase D-R — core gameplay reconstruction (approved; temporal specification recorded)
 
 [Awakening Redesign](Awakening%20Redesign.md) controls DR1–DR8. Preserve lifecycle engineering and approved origin; replace cycle-bound interactions and prescribed disclosure with concurrent timed productive commitments, meaningful investments, valuable delegation and aggregate workforce management. DR1–DR7 are technical handoff; DR8 is actual owner retest. Prior verified evidence remains historical, not certification of revised timing.
 
-- [ ] DR1–DR2: authoritative temporal contract, reservations, accounting, recovery proof, persistence and affected headless regression.
+- [x] DR1 specification: [Temporal Simulation Contract v0.1](Temporal%20Simulation%20Contract.md), including initial numerical fixture and unexecuted reference trace.
+- [ ] DR1–DR2 implementation and verification: authoritative event-time kernel, concurrent traces, reservations, accounting, recovery proof, persistence and affected headless regression.
 - [ ] DR3–DR4: legal alternative opening routes, measured opportunity costs and mastery-based delegation.
 - [ ] DR5–DR6: grouped assignments, contextual lifecycle decisions and stable discovery order.
 - [ ] DR7: integrated native/browser verification, Android-ready artifact, guide and exportable event log.
