@@ -67,8 +67,11 @@ export function createEngine(){
       }
       if(op==="forge"){
         if(!act||!properties.slice(1).includes(property)||act.binding<c.bindingNeed)return fail("qualified binder required");
+        if(automatic&&!s.mastery.includes("forge:"+property))return fail("forge demonstration required");
         if(size()>=c.technicalCap||!available({material:c.forgeMaterial,mana:c.forgeMana,[property]:1}))return fail("forge inputs/capacity");
-        pay({material:c.forgeMaterial,mana:c.forgeMana,[property]:1});birth(property);work(act,"binding");s.stats.forged++;return true;
+        pay({material:c.forgeMaterial,mana:c.forgeMana,[property]:1});birth(property);work(act,"binding");s.stats.forged++;
+        if(!automatic&&s.mastery.includes("retire:"+property)&&!s.mastery.includes("forge:"+property))s.mastery.push("forge:"+property);
+        event("forged",{id:births[births.length-1].id,operator:act.id,property,automatic});return true;
       }
       if(op==="retire"){
         if(!w||spent.has(id)||!properties.includes(property)||!eligibility(s,w,property))return fail("ineligible retirement");
@@ -84,7 +87,8 @@ export function createEngine(){
       if(op==="reincarnate"){
         const t=get(target??id);
         if(s.variant!=="C"||!act||act.property!=="runic"||!t||spent.has(t.id)||!properties.includes(property)||!["thermal","binding","both","none"].includes(retain))return fail("runic operator/target required");
-        if(automatic&&!s.mastery.includes("reincarnate"))return fail("mastery required");
+        const path="renew:"+t.property+":"+property+":"+retain;
+        if(automatic&&!s.mastery.includes(path))return fail("renewal demonstration required");
         const cost={material:c.renewMaterial,mana:c.renewMana};
         if(property!=="none"&&property!==t.property)cost[property]=1;
         if(!available(cost))return fail("renewal inputs");
@@ -95,6 +99,7 @@ export function createEngine(){
         // External operator earns binding service. Self-renewal preserves existing history only.
         if(act.id!==t.id)work(act,"binding");
         if(!automatic&&!s.mastery.includes("reincarnate"))s.mastery.push("reincarnate");
+        if(!automatic&&!s.mastery.includes(path))s.mastery.push(path);
         event("reincarnation",{old:t.id,new:n.id,lineage:n.lineage,automatic});return true;
       }
       if(op==="craft"){
@@ -115,7 +120,7 @@ export function createEngine(){
         const candidates=s.workers.filter(w=>!removed.has(w.id)&&!spent.has(w.id)&&w.integrity<=policy.renewAt).sort((a,b)=>a.integrity-b.integrity||a.id-b.id);
         for(const t of candidates){
           const runic=s.workers.find(w=>actor(w.id)&&w.property==="runic"&&w.id!==t.id)??(t.property==="runic"?actor(t.id):null);
-          if(runic)process({op:"reincarnate",operator:runic.id,target:t.id,property:t.property,retain:"both"},true);
+          if(runic&&s.mastery.includes("renew:"+t.property+":"+t.property+":both"))process({op:"reincarnate",operator:runic.id,target:t.id,property:t.property,retain:"both"},true);
         }
       }
       if(policy.retireAt!==undefined){
@@ -126,14 +131,36 @@ export function createEngine(){
           if(reserve&&eligibility(s,w,p)&&s.mastery.includes("retire:"+p))process({op:"retire",id:w.id,property:p,replacement:reserve.id},true);
         }
       }
+      // Explicit, mastered succession paths, not an autonomous research planner.
+      for(const rule of policy.succession??[]){
+        const p=rule.property;
+        if(!s.mastery.includes("forge:"+p)||s.variant!=="C")continue;
+        const living=()=>s.workers.filter(w=>!removed.has(w.id)&&w.property===p).length+births.filter(w=>w.property===p).length;
+        const forgeCost={material:c.forgeMaterial,mana:c.forgeMana,[p]:1};
+        if(living()<rule.count&&size()<c.technicalCap&&available(forgeCost)){
+          const binder=s.workers.find(w=>actor(w.id)&&w.binding>=c.bindingNeed);
+          if(binder)process({op:"forge",operator:binder.id,property:p},true);
+        }
+        // Harvest from a cultivated blank only when one spare blank exists.
+        // An idle replacement is reserved atomically by the existing retirement contract.
+        if(living()<rule.count&&s.inventory[p]===0&&pending[p]===0){
+          const donor=s.workers.find(w=>actor(w.id)&&w.property==="none"&&w.integrity<=rule.harvestAt&&eligibility(s,w,p));
+          const spare=s.workers.find(w=>actor(w.id)&&w.property==="none"&&w.role==="idle"&&w.id!==donor?.id);
+          if(donor&&spare)process({op:"retire",id:donor.id,property:p,replacement:spare.id},true);
+        }
+      }
       // Deliberately simple declarative staffing ratio; no per-scenario hidden strategy.
       if(policy.bindingShare!==undefined){
         const active=s.workers.filter(w=>actor(w.id));
         const goal=Math.max(0,Math.min(c.technicalCap,policy.target??c.technicalCap));
-        const bindCount=Math.min(active.length,Math.max(0,Math.floor(active.length*policy.bindingShare)));
-        const ordered=[...active].sort((a,b)=>(b.property==="binding")-(a.property==="binding")||a.id-b.id);
+        const reserveCount=Math.min(policy.idleReserve??0,Math.max(0,active.length-2));
+        const reserves=new Set(active.filter(w=>w.property==="none").slice().sort((a,b)=>b.integrity-a.integrity||b.id-a.id).slice(0,reserveCount).map(w=>w.id));
+        const staffed=active.filter(w=>!reserves.has(w.id));
+        const bindCount=Math.min(staffed.length,Math.max(0,(policy.bindingShare>0&&active.length>0?Math.max(1,Math.floor(active.length*policy.bindingShare)):0)));
+        const ordered=[...staffed].sort((a,b)=>(b.property==="binding")-(a.property==="binding")||a.id-b.id);
         const bindIds=new Set(ordered.slice(0,bindCount).map(w=>w.id));
         for(const w of active){
+          if(reserves.has(w.id)){w.role="idle";continue;}
           if(policy.reserve&&w.role==="idle"&&active.length>goal)continue;
           w.role=bindIds.has(w.id)?(policy.preferRebuild&&w.property==="binding"&&s.inventory.material>=c.rebuildMaterial?"reconstruct":"animate"):(policy.convert&&w.property==="thermal"?"convert":"ambient");
         }
