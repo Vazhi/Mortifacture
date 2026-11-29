@@ -1,6 +1,6 @@
 # Mortifacture — implementation instructions
 
-Read [GDD v0.4](docs/Mortifacture%20-%20Game%20Design%20Document%20v0.4.md), [development plan](docs/Development%20Plan.md), and [design review v0.4](docs/Design%20Review%20v0.4.md). v0.2 and v0.3 are historical only.
+Read [GDD v0.5](docs/Mortifacture%20-%20Game%20Design%20Document%20v0.5.md), [development plan](docs/Development%20Plan.md), and [design review v0.5](docs/Design%20Review%20v0.5.md). Earlier GDD versions are historical only.
 
 ## Scope and accepted mechanics
 
@@ -22,3 +22,5 @@ Read [GDD v0.4](docs/Mortifacture%20-%20Game%20Design%20Document%20v0.4.md), [de
 - Build headless reference runs before UI; compare fixed recipe vs lifecycle vs inheritance at matched costs.
 - Report tests actually run and remaining blockers. Do not claim fun, originality, sustainability or market demand from technical tests.
 - No framework or license commitment without documented need.
+
+- The world is biologically dead at awakening; baseline recoverable raw resources never exhaust within the playable timescale. No free processed inputs. Civilization objectives, contextual system unlocks, life restoration and NG+ are long-term direction only. Do not implement a civilization-type checklist or new campaign systems in the PoC.
