@@ -105,10 +105,10 @@ export function createEngine(){
       }
       if(op==="forge"){
         if(!act||!properties.slice(1).includes(property)||act.binding<c.bindingNeed)return fail("qualified binder required");
-        if(automatic&&!s.mastery.includes("forge:"+property))return fail("forge demonstration required");
+        if(automatic&&!(s.recovery&&cmd.demonstration)&&!s.mastery.includes("forge:"+property))return fail("forge demonstration required");
         if(size()>=c.technicalCap||!available({material:c.forgeMaterial,mana:c.forgeMana,[property]:1}))return fail("forge inputs/capacity");
         pay({material:c.forgeMaterial,mana:c.forgeMana,[property]:1});if(!trial("forge",act,automatic))return false;birth(property);work(act,"binding");s.stats.forged++;
-        if(!automatic&&s.mastery.includes("retire:"+property)&&!s.mastery.includes("forge:"+property))s.mastery.push("forge:"+property);
+        if((!automatic||(s.recovery&&cmd.demonstration))&&s.mastery.includes("retire:"+property)&&!s.mastery.includes("forge:"+property))s.mastery.push("forge:"+property);
         event("forged",{id:births[births.length-1].id,operator:act.id,property,automatic});return true;
       }
       if(op==="retire"){
@@ -126,7 +126,7 @@ export function createEngine(){
         const t=get(target??id);
         if(s.variant!=="C"||!act||act.property!=="runic"||!t||spent.has(t.id)||!properties.includes(property)||!["thermal","binding","both","none"].includes(retain))return fail("runic operator/target required");
         const path="renew:"+t.property+":"+property+":"+retain;
-        if(automatic&&!s.mastery.includes(path))return fail("renewal demonstration required");
+        if(automatic&&!(s.recovery&&cmd.demonstration)&&!s.mastery.includes(path))return fail("renewal demonstration required");
         const cost={material:c.renewMaterial,mana:c.renewMana};
         if(property!=="none"&&property!==t.property)cost[property]=1;
         if(!available(cost))return fail("renewal inputs");
@@ -142,8 +142,8 @@ export function createEngine(){
         const n=birth(property,h,true);n.role=t.role;s.stats.renewed++;
         // External operator earns binding service. Self-renewal preserves existing history only.
         if(act.id!==t.id)work(act,"binding");
-        if(!automatic&&!s.mastery.includes("reincarnate"))s.mastery.push("reincarnate");
-        if(!automatic&&!s.mastery.includes(path))s.mastery.push(path);
+        if((!automatic||(s.recovery&&cmd.demonstration))&&!s.mastery.includes("reincarnate"))s.mastery.push("reincarnate");
+        if((!automatic||(s.recovery&&cmd.demonstration))&&!s.mastery.includes(path))s.mastery.push(path);
         event("reincarnation",{old:t.id,new:n.id,lineage:n.lineage,automatic});return true;
       }
       if(op==="craft"){
@@ -157,7 +157,7 @@ export function createEngine(){
     // Phase 1: source output, manual actions in listed order. Output is next-tick usable.
     give("remains",c.remainsRate);give("mana",c.baselineMana);
     for(const cmd of commands){
-      const automatic=!!s.recovery&&!!experimental.automatic&&!cmd.demonstration;
+      const automatic=!!s.recovery&&!!experimental.automatic;
       if(!automatic)s.stats.manual++;
       process(cmd,automatic);
     }
