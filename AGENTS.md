@@ -1,14 +1,16 @@
 # Mortifacture — implementation instructions
 
-Read [GDD v0.3](docs/Mortifacture%20-%20Game%20Design%20Document%20v0.3.md), [development plan](docs/Development%20Plan.md), and [design review v0.3](docs/Design%20Review%20v0.3.md). v0.2 is historical only.
+Read [GDD v0.4](docs/Mortifacture%20-%20Game%20Design%20Document%20v0.4.md), [development plan](docs/Development%20Plan.md), and [design review v0.4](docs/Design%20Review%20v0.4.md). v0.2 and v0.3 are historical only.
 
 ## Scope and accepted mechanics
 
 - Prioritize entity lifecycle routing and qualitative succession over throughput and material logistics.
-- Six functional node types, shared inventories, two base affinities and one hybrid. One starting artifact. No ash, separate bone/marrow, survey currency, expeditions, smiths, explicit store graph or fixed furnace maturation chain.
+- Five functional node types, shared inventories, thermal and binding affinities and one runic hybrid. One starting artifact. No ash, separate bone/marrow, survey currency, expeditions, smiths, explicit store graph or fixed furnace maturation chain.
 - Productive service only earns experience. Retirement is elective, exclusive, nonduplicative. One active inherited property; each capability must change what a successor can do.
 - Manual discovery once before pathway automation; basic processing automated immediately. Permanent transparent knowledge, deterministic results, no RNG crafting.
-- Three authored scenarios vary constraints without making the common objective unreachable. Do not introduce extra content or randomization to manufacture diversity.
+- Animation is productive service and replaces the standalone reanimation node; no archival service. Provide a viable starting workforce, and prevent free recursive replication.
+- Reincarnation consumes an old physical form, preserves selected history in one successor, yields no simultaneous retirement outputs, and must not duplicate properties. Limited self-succession is allowed subject to conservation.
+- Three authored scenarios vary inherited starting capabilities, structural constraints and selected legacy objectives without making the common objective unreachable. No procedural randomization in the PoC.
 - Civilization succession is future direction only: historical significance threshold, bounded operational complexity, player-directed foundations, no luck-gated objectives or prestige currency.
 - No combat, offline catch-up, procedural generation, NG+, multiplayer or expanded research in PoC.
 
