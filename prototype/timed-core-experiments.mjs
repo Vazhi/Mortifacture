@@ -1,0 +1,35 @@
+import {createTimedKernel} from './timed-core.mjs';
+function runTimedCoreTests(createTimedKernel){
+  const checks=[],eq=(a,b)=>{if(JSON.stringify(a)!==JSON.stringify(b))throw Error("Expected "+JSON.stringify(b)+", got "+JSON.stringify(a));},ok=(v,m="Assertion failed")=>{if(!v)throw Error(m);};
+  const test=(name,f)=>{try{f();checks.push({name,pass:true})}catch(e){checks.push({name,pass:false,error:e.message})}};
+  const k=createTimedKernel(),c=(op,actor="lich")=>({op,actor});
+  const begin=(s,op,actor="lich",a=k)=>a.submit(s,c(op,actor));
+  const finish=(s,a=k)=>a.advanceTo(s,s.jobs.at(-1).dueMs);
+  const work=(s,op,actor="lich",a=k)=>finish(begin(s,op,actor,a),a);
+  const origin=(a=k)=>{let s=a.start();for(const op of ["draw","recover","draw","embody","recover","draw","draw","animate"])s=work(s,op,"lich",a);return s;};
+  const two=(a=k)=>{let s=origin(a);s=begin(s,"ambient",1,a);s=work(s,"recover","lich",a);s=a.advanceTo(s,21000);return work(s,"animate","lich",a);};
+  test("zero stock and opening gates",()=>{const s=k.start();eq(s.inventory,{remains:0,material:0,mana:0,thermal:0,binding:0,runic:0});ok(!k.preview(s,c("recover")).accepted);ok(!k.preview(s,c("animate")).accepted);eq(k.advanceTo(s,20000).inventory,s.inventory)});
+  test("nonaligned immediate start and immutable input",()=>{const s=k.advanceTo(k.start(),137);const b=begin(s,"draw");eq(s.jobs,[]);eq(b.nowMs,137);eq(b.jobs[0].dueMs,2137);eq(k.advanceTo(b,2136).inventory.mana,0);eq(k.advanceTo(b,2137).inventory.mana,2)});
+  test("paid origin reference trace",()=>{const s=origin();eq(s.nowMs,19000);eq(s.stage,"founded");eq(s.inventory.mana,1);eq(s.inventory.remains,0);eq(s.workers.length,1);eq(s.workers[0].integrity,300000);eq(s.nextSourceMs,29000);eq(s.stats.spent.mana,7);eq(s.stats.produced.mana,8)});
+  test("immediate payment and no output before due",()=>{let s=work(k.start(),"draw");const b=begin(s,"recover");eq(b.inventory.mana,1);eq(b.inventory.remains,0);eq(s.inventory.mana,2);eq(finish(b).inventory.remains,1)});
+  test("busy and malformed requests atomic",()=>{const s=begin(k.start(),"draw");const before=JSON.stringify(s);ok(!k.preview(s,c("draw")).accepted);ok(!k.preview(s,{...c("draw"),duration:1}).accepted);let threw=false;try{begin(s,"draw")}catch{threw=true}ok(threw);eq(JSON.stringify(s),before)});
+  test("parallel independent lich and worker",()=>{let s=origin();s=begin(s,"ambient",1);s=begin(s,"recover");eq(s.nowMs,19000);eq(s.jobs.map(j=>j.dueMs),[21000,20500]);s=k.advanceTo(s,20500);eq(s.inventory.remains,1);eq(s.inventory.mana,1);s=k.advanceTo(s,21000);eq(s.inventory.mana,3);eq(s.workers[0].thermal,1);eq(s.workers[0].integrity,288000)});
+  test("different workers complete simultaneously in ID order",()=>{let s=two();s=begin(s,"ambient",2);s=begin(s,"ambient",1);const ids=s.jobs.map(j=>j.id);s=k.advanceTo(s,s.nowMs+2000);eq(s.events.filter(e=>e.type==="completed"&&e.at===s.nowMs).map(e=>e.jobId),ids);eq(s.workers.map(w=>w.thermal),[2,1])});
+  test("chunking does not alter canonical state",()=>{let s=two();s=begin(s,"ambient",1);s=begin(s,"recover");const a=k.advanceTo(s,50000);let b=s;for(const t of [24500,25500,26000,28999,29000,31901,40000,50000])b=k.advanceTo(b,t);eq(a,b)});
+  test("sources phased from actual first birth",()=>{const s=origin();eq(k.advanceTo(s,28999).inventory,s.inventory);const n=k.advanceTo(s,29000);eq(n.inventory.remains,3);eq(n.inventory.mana,2);eq(n.workers[0].integrity,290000)});
+  test("conservative worker animation costs and service",()=>{let s=two();s=k.advanceTo(s,39000);s=begin(s,"ambient",2);s=k.advanceTo(s,41000);const mana=s.inventory.mana,rem=s.inventory.remains;ok(mana>=4);const b=begin(s,"animate",1);eq(b.inventory.mana,mana-4);eq(b.inventory.remains,rem-1);eq(b.workers.length,2);const n=finish(b);eq(n.workers.length,3);eq(n.workers[0].binding,1);eq(n.workers[2].integrity,300000)});
+  test("birth reservation prevents cap overbooking",()=>{const a=createTimedKernel({technicalCap:2});let s=origin(a);s=a.advanceTo(s,39000);s=work(s,"ambient",1,a);s=work(s,"draw","lich",a);s=begin(s,"animate",1,a);ok(!a.preview(s,c("animate")).accepted);eq(s.workers.length,1);s=finish(s,a);eq(s.workers.length,2);ok(!a.preview(s,c("animate")).accepted)});
+  test("shared reclamation lock",()=>{let s=two();s=k.advanceTo(s,29000);s=begin(s,"reclaim");ok(!k.preview(s,c("reclaim",1)).accepted);const n=finish(s);eq(n.inventory.material,2);ok(k.preview(n,c("reclaim",1)).accepted)});
+  test("retirement reserves lich donor and replacement",()=>{let s=two();s=work(s,"ambient",1);s=work(s,"ambient",1);const cmd={op:"retire",actor:"lich",target:1,property:"thermal",replacement:2};const b=k.submit(s,cmd);eq(b.jobs.at(-1).participants,["lich",1,2]);ok(!k.preview(b,c("ambient",1)).accepted);ok(!k.preview(b,c("ambient",2)).accepted);eq(b.inventory.thermal,0);const n=finish(b);eq(n.workers.map(w=>w.id),[2]);eq(n.inventory.thermal,1);eq(n.inventory.material,1);eq(n.mastery,["retire:thermal"])});
+  test("unqualified or duplicate donor rejected",()=>{const s=two();ok(!k.preview(s,{op:"retire",actor:"lich",target:2,property:"thermal",replacement:null}).accepted);ok(!k.preview(s,{op:"retire",actor:"lich",target:1,property:"none",replacement:1}).accepted)});
+  test("natural expiry and exact completion survival boundary",()=>{const s=origin();const n=k.advanceTo(s,317000);eq(n.workers[0].integrity,2000);ok(!k.preview(n,c("ambient",1)).accepted);const end=k.advanceTo(n,319000);eq(end.workers.length,0);eq(end.stats.expired,1)});
+  test("last successful service can exhaust form after output",()=>{let s=k.advanceTo(origin(),310000);const b=begin(s,"ambient",1);const n=finish(b);eq(n.inventory.mana,b.inventory.mana+2);eq(n.stats.work,1);eq(n.workers.length,0);eq(n.stats.expired,1)});
+  test("time rejection and repeat same target no double completion",()=>{const s=work(k.start(),"draw");eq(k.advanceTo(s,s.nowMs),s);let threw=false;try{k.advanceTo(s,s.nowMs-1)}catch{threw=true}ok(threw);eq(s.stats.completed,1)});
+  test("same-time source before completion",()=>{let s=k.advanceTo(origin(),27000);s=begin(s,"ambient",1);const n=finish(s);eq(n.events.filter(e=>e.at===29000).map(e=>e.type),["source","completed"]);eq(n.inventory.mana,4)});
+  test("gross accounting reconciles stocks and population",()=>{let s=two();s=k.advanceTo(s,39000);s=work(s,"reclaim");for(const key of Object.keys(s.inventory))eq(s.inventory[key],s.stats.produced[key]-s.stats.spent[key]);eq(s.workers.length,s.stats.births-s.stats.retired-s.stats.expired)});
+  test("unsupported risk and automation commands fail closed",()=>{const s=two();for(const op of ["forge","reincarnate","convert","reconstruct","assign","policy"])ok(!k.preview(s,c(op,1)).accepted)});
+  return {passed:checks.filter(c=>c.pass).length,total:checks.length,checks};
+}
+const report=runTimedCoreTests(createTimedKernel);
+console.log(JSON.stringify(report,null,2));
+if(report.passed!==report.total)process.exitCode=1;
