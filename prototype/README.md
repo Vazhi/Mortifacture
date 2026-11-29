@@ -14,6 +14,7 @@ Dependency-free JavaScript ES modules. Execute locally with Node.js:
 node prototype/experiments.mjs
 node prototype/reference.mjs
 node prototype/filters.mjs
+node prototype/reliability.mjs
 ```
 
 The initial assertions and reference sequence were executed as JavaScript in the tool runtime. The modules contain the same function bodies; the Node CLI wrappers have not been executed in Node itself.
@@ -75,3 +76,24 @@ Do not add content, increase numerical multipliers, or implement the UI to conce
 ## Remaining validation
 
 The developmental-filter gate is partially supported in one fixture. The same policy waiting cannot perform a new operation, and adaptation changes actual legal operations. This is not evidence that all alternative strategies are meaningful or that the campaign cannot be fully automated. Mana remains abundant, the mixed strategy consumes more remains but has not been shown to face a consequential scarcity trade-off, and holding population near eight conceals expansion dynamics. Next compare constrained supply and costs across all scenarios, use meaningful objective predicates and complete mastery provenance, and test reachable capabilities under comparable costs and without a chosen low staffing target. Do not create arbitrary milestones or forced collapses to manufacture a filter.
+
+
+## Asymmetric reliability — first optional variant
+
+The accepted direction is choice-dependent operational reliability, not a universal percentage upgrade. The deterministic baseline remains unchanged. The optional variant assigns a normalized fixed commitment vector (thermal/binding/runic); the illustrative probability is 0.18 + 0.70 × domain commitment + 0.06 matching-property bonus + up to 0.08 relevant experience, capped at 0.98. This is a stand-in for civilizational architecture, not an accepted final interface or probability curve. A saved xorshift32 state provides reproducible trials.
+
+Automated animation, conversion, reconstruction, forging and reincarnation roll after paying inputs; failures use the operator's turn and wear, award no experience, and failed reincarnation destroys the target (permanent loss). Ambient collection, retirement, reclamation and direct manual commands remain deterministic in this first experiment. The latter may offer a manual bypass; do not adopt without addressing it. Blocked commands do not draw RNG.
+
+Re-ran all 27 prior assertions and legal reference sequence; passed. Six additional assertions passed, including PRNG replay, failed conversion cost, blocked command handling, normal-cost manual recovery, opposing probability changes, and population/inventory/ID invariants. 720 runs (5 commitment profiles × 3 lifecycle policies × 48 seeds), 200 cycles each, branched from the same tick-114 Continuity demonstration. See results-reliability.json. Node CLI itself remains unverified.
+
+| Mixed-policy commitment | Population survives | Thermal present | Runic present | Both original lineages retained |
+| --- | ---: | ---: | ---: | ---: |
+| Equal | 48/48 | 32/48 | 0/48 | 0/48 |
+| Thermal + binding | 47/48 | 33/48 | 0/48 | 0/48 |
+| Binding + runic | 48/48 | 34/48 | 0/48 | 0/48 |
+| Binding focus | 48/48 | 42/48 | 0/48 | 0/48 |
+| Runic focus | 48/48 | 22/48 | 8/48 | 1/48 |
+
+Negative finding: equal commitment fails continuity, but even focused runic renewal is fragile. All profiles generally preserve basic population, and mixed policies can still perform well on thermal capability. Thus this does not establish general statistical unviability of equal investment or strategic superiority of focused architectures. With repeated independent fatal renewals, even high single-attempt reliability compounds into eventual loss if no redundancy/recovery is available. The current controller does not replenish runic lineages automatically; this is a major confound. Abundant starting resources, chosen staffing target eight, and one fixture limit the experiment.
+
+Next gate: distinguish failed attempts that permit recovery/retry before exhaustion from terminal failures; test redundant runic capacity, reserve policies and architecture-derived compatibility under constrained supply. Compare viability of intended objectives rather than raw population, and demonstrate at least one statistically robust continuity strategy without making equal investment artificially forbidden. Do not simply tune probabilities to obtain the desired answer.
