@@ -81,5 +81,5 @@ export function createObjectiveExperiment(createEngine,createRecoveryEngine,life
    return {name,first,met:first!==null,evidence,valid,initialTick:initial.tick,initialPopulation:initial.workers.length,finalPopulation:s.workers.length,minPopulation:Math.min(...trace.map(t=>t.pop)),stats:Object.fromEntries(["births","retired","expired","renewed","reconstructed","converted","forged","reclaimed","ambient","work"].map(k=>[k,delta(initial,s,k)])),counts,flow,stockChange:Object.fromEntries(kinds.map(k=>[k,s.inventory[k]-initial.inventory[k]])),originalRetained:s.workers.some(v=>v.lineage===1),mastery:initial.mastery};
  }
  const policies={expansion:{conservative:{},thermal:{thermal:true},ambitious:{risky:true}},conservation:{reconstruction:{horizontal:true,kinds:["binding"],specialists:3,harvestAt:20,target:10,preferRebuild:true},direct:{horizontal:true,kinds:["binding"],specialists:3,harvestAt:20,target:10},basic:{target:10}},continuity:{renew:{renew:true,renewAt:23},late:{renew:true,renewAt:7},horizontal:{renew:false}}};
- return {run,prepare,policies,weights};
+ return {run,prepare,policies,weights,requests:(s,p)=>s.name==="expansion"?expansionRequests(s,p):s.name==="conservation"?lifecycleRequests(s,x.e,p):continuityRequests(s,p)};
 }
