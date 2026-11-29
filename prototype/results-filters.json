@@ -1,0 +1,730 @@
+{
+  "checks": [
+    {
+      "name": "basic policy sustains population for 314 ticks without manual intervention",
+      "pass": true
+    },
+    {
+      "name": "waiting accumulates inputs but no new specialist or mastery",
+      "pass": true
+    },
+    {
+      "name": "ample resources cannot substitute for a runic operator",
+      "pass": true
+    },
+    {
+      "name": "legal intervention crosses limit without injected resources",
+      "pass": true
+    },
+    {
+      "name": "mastered renewal maintains original lineages autonomously",
+      "pass": true
+    },
+    {
+      "name": "horizontal succession maintains thermal capability through repeated new lineages",
+      "pass": true
+    },
+    {
+      "name": "mixed strategy maintains two thermal lineages and runic continuity",
+      "pass": true
+    },
+    {
+      "name": "all tested autonomous branches sustain population and nondepleting end-window stocks",
+      "pass": true
+    },
+    {
+      "name": "runic operation executes and is population-neutral apart from unrelated births/losses",
+      "pass": true
+    },
+    {
+      "name": "renewed lineage retains binding qualification across forms",
+      "pass": true
+    },
+    {
+      "name": "unmastered automation does not grant discovery",
+      "pass": true
+    },
+    {
+      "name": "empty workforce and stock recover using normal source flow",
+      "pass": true
+    }
+  ],
+  "passed": 12,
+  "total": 12,
+  "checkpoint": {
+    "tick": 100,
+    "population": 8,
+    "inventory": {
+      "remains": 164,
+      "material": 12,
+      "mana": 673,
+      "thermal": 0,
+      "binding": 0,
+      "runic": 0
+    }
+  },
+  "intervention": [
+    {
+      "tick": 101,
+      "commands": [
+        {
+          "op": "animate",
+          "operator": 32
+        },
+        {
+          "op": "animate",
+          "operator": 33
+        }
+      ],
+      "events": [
+        {
+          "type": "birth",
+          "operator": 32
+        },
+        {
+          "type": "birth",
+          "operator": 33
+        }
+      ],
+      "inventory": {
+        "remains": 164,
+        "material": 12,
+        "mana": 673,
+        "thermal": 0,
+        "binding": 0,
+        "runic": 0
+      }
+    },
+    {
+      "tick": 102,
+      "commands": [
+        {
+          "op": "retire",
+          "id": 32,
+          "property": "runic"
+        },
+        {
+          "op": "animate",
+          "operator": 33
+        },
+        {
+          "op": "retire",
+          "id": 36,
+          "property": "thermal"
+        }
+      ],
+      "events": [
+        {
+          "type": "retirement",
+          "id": 32,
+          "property": "runic",
+          "replacement": null,
+          "automatic": false
+        },
+        {
+          "type": "birth",
+          "operator": 33
+        },
+        {
+          "type": "retirement",
+          "id": 36,
+          "property": "thermal",
+          "replacement": null,
+          "automatic": false
+        }
+      ],
+      "inventory": {
+        "remains": 165,
+        "material": 14,
+        "mana": 678,
+        "thermal": 1,
+        "binding": 0,
+        "runic": 1
+      }
+    },
+    {
+      "tick": 103,
+      "commands": [
+        {
+          "op": "forge",
+          "operator": 33,
+          "property": "runic"
+        }
+      ],
+      "events": [
+        {
+          "type": "forged",
+          "id": 43,
+          "operator": 33,
+          "property": "runic",
+          "automatic": false
+        }
+      ],
+      "inventory": {
+        "remains": 167,
+        "material": 12,
+        "mana": 682,
+        "thermal": 1,
+        "binding": 0,
+        "runic": 0
+      }
+    },
+    {
+      "tick": 104,
+      "commands": [
+        {
+          "op": "forge",
+          "operator": 33,
+          "property": "thermal"
+        }
+      ],
+      "events": [
+        {
+          "type": "forged",
+          "id": 44,
+          "operator": 33,
+          "property": "thermal",
+          "automatic": false
+        }
+      ],
+      "inventory": {
+        "remains": 168,
+        "material": 12,
+        "mana": 688,
+        "thermal": 0,
+        "binding": 0,
+        "runic": 0
+      }
+    },
+    {
+      "tick": 113,
+      "commands": [
+        {
+          "op": "reincarnate",
+          "operator": 43,
+          "target": 43,
+          "property": "runic",
+          "retain": "both"
+        }
+      ],
+      "events": [
+        {
+          "type": "reincarnation",
+          "old": 43,
+          "new": 45,
+          "lineage": 43,
+          "automatic": false
+        }
+      ],
+      "inventory": {
+        "remains": 176,
+        "material": 12,
+        "mana": 809,
+        "thermal": 0,
+        "binding": 0,
+        "runic": 0
+      }
+    },
+    {
+      "tick": 114,
+      "commands": [
+        {
+          "op": "reincarnate",
+          "operator": 45,
+          "target": 44,
+          "property": "thermal",
+          "retain": "both"
+        }
+      ],
+      "events": [
+        {
+          "type": "reincarnation",
+          "old": 44,
+          "new": 46,
+          "lineage": 44,
+          "automatic": false
+        }
+      ],
+      "inventory": {
+        "remains": 177,
+        "material": 12,
+        "mana": 812,
+        "thermal": 0,
+        "binding": 0,
+        "runic": 0
+      }
+    }
+  ],
+  "demonstrated": {
+    "tick": 114,
+    "stats": {
+      "manual": 9,
+      "births": 42,
+      "retired": 2,
+      "expired": 34,
+      "renewed": 2,
+      "work": 380,
+      "blocked": 0,
+      "harvested": {
+        "thermal": 1,
+        "binding": 0,
+        "runic": 1
+      },
+      "ambient": 328,
+      "converted": 9,
+      "animated": 40,
+      "reconstructed": 0,
+      "forged": 2,
+      "reclaimed": 6
+    },
+    "mastery": [
+      "retire:runic",
+      "retire:thermal",
+      "forge:runic",
+      "forge:thermal",
+      "reincarnate",
+      "renew:runic:runic:both",
+      "renew:thermal:thermal:both"
+    ],
+    "inventory": {
+      "remains": 177,
+      "material": 12,
+      "mana": 812,
+      "thermal": 0,
+      "binding": 0,
+      "runic": 0
+    }
+  },
+  "branches": {
+    "waiting": {
+      "from": 100,
+      "to": 314,
+      "population": 7,
+      "minLast100": 6,
+      "maxLast100": 8,
+      "last100StockChange": {
+        "remains": 165,
+        "material": 0,
+        "mana": 685
+      },
+      "stock": {
+        "remains": 515,
+        "material": 12,
+        "mana": 2126,
+        "thermal": 0,
+        "binding": 0,
+        "runic": 0
+      },
+      "delta": {
+        "births": 77,
+        "retired": 0,
+        "expired": 78,
+        "renewed": 0,
+        "manual": 0,
+        "forged": 0,
+        "converted": 0,
+        "blocked": 0,
+        "reclaimed": 0
+      },
+      "mastery": [],
+      "forms": [
+        {
+          "id": 110,
+          "lineage": 110,
+          "property": "none",
+          "thermal": 6,
+          "binding": 0,
+          "integrity": 4
+        },
+        {
+          "id": 111,
+          "lineage": 111,
+          "property": "none",
+          "thermal": 11,
+          "binding": 0,
+          "integrity": 3
+        },
+        {
+          "id": 112,
+          "lineage": 112,
+          "property": "none",
+          "thermal": 11,
+          "binding": 0,
+          "integrity": 7
+        },
+        {
+          "id": 113,
+          "lineage": 113,
+          "property": "none",
+          "thermal": 10,
+          "binding": 0,
+          "integrity": 9
+        },
+        {
+          "id": 114,
+          "lineage": 114,
+          "property": "none",
+          "thermal": 1,
+          "binding": 0,
+          "integrity": 19
+        },
+        {
+          "id": 115,
+          "lineage": 115,
+          "property": "none",
+          "thermal": 0,
+          "binding": 0,
+          "integrity": 29
+        },
+        {
+          "id": 116,
+          "lineage": 116,
+          "property": "none",
+          "thermal": 0,
+          "binding": 0,
+          "integrity": 30
+        }
+      ]
+    },
+    "renewal": {
+      "from": 114,
+      "to": 314,
+      "population": 8,
+      "minLast100": 6,
+      "maxLast100": 8,
+      "last100StockChange": {
+        "remains": 115,
+        "material": 0,
+        "mana": 836
+      },
+      "stock": {
+        "remains": 409,
+        "material": 12,
+        "mana": 2516,
+        "thermal": 0,
+        "binding": 0,
+        "runic": 0
+      },
+      "delta": {
+        "births": 54,
+        "retired": 0,
+        "expired": 54,
+        "renewed": 22,
+        "manual": 0,
+        "forged": 0,
+        "converted": 92,
+        "blocked": 0,
+        "reclaimed": 22
+      },
+      "mastery": [
+        "retire:runic",
+        "retire:thermal",
+        "forge:runic",
+        "forge:thermal",
+        "reincarnate",
+        "renew:runic:runic:both",
+        "renew:thermal:thermal:both"
+      ],
+      "forms": [
+        {
+          "id": 114,
+          "lineage": 114,
+          "property": "none",
+          "thermal": 2,
+          "binding": 1,
+          "integrity": 5
+        },
+        {
+          "id": 116,
+          "lineage": 116,
+          "property": "none",
+          "thermal": 3,
+          "binding": 0,
+          "integrity": 13
+        },
+        {
+          "id": 117,
+          "lineage": 117,
+          "property": "none",
+          "thermal": 6,
+          "binding": 0,
+          "integrity": 12
+        },
+        {
+          "id": 118,
+          "lineage": 118,
+          "property": "none",
+          "thermal": 7,
+          "binding": 0,
+          "integrity": 11
+        },
+        {
+          "id": 119,
+          "lineage": 43,
+          "property": "runic",
+          "thermal": 102,
+          "binding": 15,
+          "integrity": 12
+        },
+        {
+          "id": 120,
+          "lineage": 120,
+          "property": "none",
+          "thermal": 6,
+          "binding": 0,
+          "integrity": 15
+        },
+        {
+          "id": 121,
+          "lineage": 121,
+          "property": "none",
+          "thermal": 0,
+          "binding": 0,
+          "integrity": 24
+        },
+        {
+          "id": 122,
+          "lineage": 44,
+          "property": "thermal",
+          "thermal": 101,
+          "binding": 2,
+          "integrity": 26
+        }
+      ]
+    },
+    "horizontal": {
+      "from": 114,
+      "to": 314,
+      "population": 8,
+      "minLast100": 6,
+      "maxLast100": 9,
+      "last100StockChange": {
+        "remains": 93,
+        "material": 1,
+        "mana": 947
+      },
+      "stock": {
+        "remains": 374,
+        "material": 12,
+        "mana": 2668,
+        "thermal": 0,
+        "binding": 0,
+        "runic": 0
+      },
+      "delta": {
+        "births": 76,
+        "retired": 10,
+        "expired": 66,
+        "renewed": 0,
+        "manual": 0,
+        "forged": 10,
+        "converted": 132,
+        "blocked": 0,
+        "reclaimed": 5
+      },
+      "mastery": [
+        "retire:runic",
+        "retire:thermal",
+        "forge:runic",
+        "forge:thermal",
+        "reincarnate",
+        "renew:runic:runic:both",
+        "renew:thermal:thermal:both"
+      ],
+      "forms": [
+        {
+          "id": 112,
+          "lineage": 112,
+          "property": "none",
+          "thermal": 2,
+          "binding": 3,
+          "integrity": 4
+        },
+        {
+          "id": 113,
+          "lineage": 113,
+          "property": "none",
+          "thermal": 1,
+          "binding": 1,
+          "integrity": 8
+        },
+        {
+          "id": 114,
+          "lineage": 114,
+          "property": "none",
+          "thermal": 3,
+          "binding": 0,
+          "integrity": 7
+        },
+        {
+          "id": 118,
+          "lineage": 118,
+          "property": "none",
+          "thermal": 5,
+          "binding": 0,
+          "integrity": 9
+        },
+        {
+          "id": 119,
+          "lineage": 119,
+          "property": "none",
+          "thermal": 1,
+          "binding": 0,
+          "integrity": 22
+        },
+        {
+          "id": 120,
+          "lineage": 120,
+          "property": "none",
+          "thermal": 1,
+          "binding": 0,
+          "integrity": 28
+        },
+        {
+          "id": 121,
+          "lineage": 121,
+          "property": "none",
+          "thermal": 0,
+          "binding": 0,
+          "integrity": 29
+        },
+        {
+          "id": 122,
+          "lineage": 122,
+          "property": "thermal",
+          "thermal": 0,
+          "binding": 0,
+          "integrity": 30
+        }
+      ]
+    },
+    "mixed": {
+      "from": 114,
+      "to": 314,
+      "population": 8,
+      "minLast100": 6,
+      "maxLast100": 8,
+      "last100StockChange": {
+        "remains": 28,
+        "material": 2,
+        "mana": 1160
+      },
+      "stock": {
+        "remains": 261,
+        "material": 13,
+        "mana": 3070,
+        "thermal": 0,
+        "binding": 0,
+        "runic": 0
+      },
+      "delta": {
+        "births": 44,
+        "retired": 1,
+        "expired": 43,
+        "renewed": 35,
+        "manual": 0,
+        "forged": 1,
+        "converted": 237,
+        "blocked": 0,
+        "reclaimed": 36
+      },
+      "mastery": [
+        "retire:runic",
+        "retire:thermal",
+        "forge:runic",
+        "forge:thermal",
+        "reincarnate",
+        "renew:runic:runic:both",
+        "renew:thermal:thermal:both"
+      ],
+      "forms": [
+        {
+          "id": 115,
+          "lineage": 115,
+          "property": "none",
+          "thermal": 0,
+          "binding": 1,
+          "integrity": 8
+        },
+        {
+          "id": 119,
+          "lineage": 119,
+          "property": "none",
+          "thermal": 8,
+          "binding": 0,
+          "integrity": 9
+        },
+        {
+          "id": 120,
+          "lineage": 120,
+          "property": "none",
+          "thermal": 6,
+          "binding": 0,
+          "integrity": 13
+        },
+        {
+          "id": 121,
+          "lineage": 121,
+          "property": "none",
+          "thermal": 2,
+          "binding": 0,
+          "integrity": 20
+        },
+        {
+          "id": 122,
+          "lineage": 44,
+          "property": "thermal",
+          "thermal": 132,
+          "binding": 0,
+          "integrity": 24
+        },
+        {
+          "id": 123,
+          "lineage": 123,
+          "property": "none",
+          "thermal": 0,
+          "binding": 0,
+          "integrity": 27
+        },
+        {
+          "id": 124,
+          "lineage": 43,
+          "property": "runic",
+          "thermal": 108,
+          "binding": 27,
+          "integrity": 26
+        },
+        {
+          "id": 125,
+          "lineage": 55,
+          "property": "thermal",
+          "thermal": 114,
+          "binding": 0,
+          "integrity": 28
+        }
+      ]
+    }
+  },
+  "counterfactual": {
+    "waitingRenewalBlocked": 1,
+    "learnedRenewalSucceeded": 1,
+    "unrelatedBirths": 4,
+    "unrelatedLosses": 0,
+    "successor": {
+      "id": 123,
+      "lineage": 43,
+      "predecessor": 119,
+      "property": "runic",
+      "thermal": 102,
+      "binding": 15,
+      "integrity": 30,
+      "role": "ambient"
+    }
+  },
+  "notes": [
+    "Target 8 is chosen staffing policy, not technical cap 256.",
+    "All branches end at tick 314; advanced branches share tick 114 state.",
+    "Manual commands derived from observable deterministic fixture state; controller does not invent pathways.",
+    "End-window inventory drift and finite survival do not prove indefinite sustainability."
+  ]
+}
