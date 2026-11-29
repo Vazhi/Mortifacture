@@ -1,0 +1,7 @@
+
+.established #awakening svg{max-height:72px}.established .narrative{font-size:.83rem;margin:8px 0 3px}.established .form-label{margin:4px 0 10px;padding-top:6px}.established .form-label h2{font-size:1.12rem}
+.resources.material{grid-template-columns:repeat(3,minmax(0,1fr))}#actions button{min-height:50px;padding:7px 12px}#actions button small{font-size:.74rem}
+.job{padding:7px 9px;background:var(--surface);border:1px solid var(--line);border-radius:8px;margin:5px 0}.job-label{display:flex;justify-content:space-between;align-items:center;gap:6px;font-size:.8rem}.job-label strong{color:var(--accent);font-variant-numeric:tabular-nums}progress{display:block;width:100%;height:8px;margin:6px 0 0;accent-color:#a998dc}
+.group-heading{display:flex;align-items:center;justify-content:space-between;gap:12px}.available{text-align:right}.available strong{display:block;font-size:1.6rem;line-height:1.15;color:var(--accent);font-variant-numeric:tabular-nums}.available span{font-size:.76rem;color:var(--muted)}
+.allocation{display:grid;grid-template-columns:minmax(0,1fr) 44px 24px 44px;align-items:center;gap:6px;border-top:1px solid var(--line);margin-top:10px;padding-top:10px;font-size:.9rem}.allocation button{min-height:44px;margin:0;padding:4px;font-size:1.1rem}.allocation>strong{text-align:center}.allocation p{font-size:.72rem;line-height:1.35}.wear{margin-top:9px!important}
+#feedback{min-height:22px;margin:6px 0}.section-title{margin:9px 0 6px;padding-top:9px}#worker-help{font-size:.78rem;margin-bottom:8px}
