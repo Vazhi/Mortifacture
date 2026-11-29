@@ -1,7 +1,7 @@
 import { createEngine } from './engine.mjs';
 export function createRecoveryEngine(createEngine){
   const e=createEngine(),copy=x=>JSON.parse(JSON.stringify(x));
-  const ops=new Set(["assign","ambient","convert","animate","reconstruct","forge","reincarnate","reclaim"]);
+  const ops=new Set(["assign","ambient","convert","animate","reconstruct","forge","reincarnate","reclaim","retire"]);
   const risky=new Set(["convert","animate","reconstruct","forge","reincarnate"]);
   function enable(original,seed,weights,options={}){
     const s=e.enableReliability(original,seed,weights),c=s.config;
@@ -115,6 +115,22 @@ export function createRecoveryEngine(createEngine){
     if(!witness(n))throw Error("Recovery invariant violated");
     return n;
   }
+  // Explicit one-operation lifecycle demonstrations under the protected guard.
+  // Retirement is deterministic; forging still uses the same reliability trial.
+  // Unlike routine requests, these are direct player interventions.
+  function demonstrate(s,cmd,forcedOutcome){
+    if(s.recovery.transition||!witness(s))throw Error("Protected demonstration unavailable");
+    if(!["retire","forge"].includes(cmd.op)||!["thermal","binding","runic"].includes(cmd.property))throw Error("Unsupported demonstration");
+    const key=cmd.op+":"+cmd.property;
+    if(s.mastery.includes(key))throw Error("Already mastered");
+    if(cmd.op==="forge"&&!s.mastery.includes("retire:"+cmd.property))throw Error("Demonstrate corresponding retirement first");
+    const request={...cmd,demonstration:true},q=branches(s,[request]);
+    if(!q.safe||q.success.events.some(e=>e.type==="blocked")||q.failure.events.some(e=>e.type==="blocked"))throw Error("Invalid or unsafe demonstration");
+    const n=raw(s,[request],forcedOutcome);
+    n.stats.manual++;
+    if(!witness(n))throw Error("Demonstration lost witness");
+    return n;
+  }
   function preview(s,cmd){
     if(s.recovery.transition)throw Error("Active transition");
     // One minimal developmental transition: demonstrate a new runic renewal path.
@@ -197,5 +213,5 @@ export function createRecoveryEngine(createEngine){
     const n=copy(s);n.events=[];
     return resolve(n,n.workers.length?(witness(n)?"stagnation":"unverified"):"collapse","player aborted");
   }
-  return {e,enable,witness,routine,routineBatch,preview,authorize,transitionStep,abort};
+  return {e,enable,witness,routine,routineBatch,demonstrate,preview,authorize,transitionStep,abort};
 }
