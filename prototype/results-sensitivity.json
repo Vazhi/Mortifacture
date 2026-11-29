@@ -37,6 +37,11 @@
       "meanPopulation": 18.966666666666665,
       "meanTailFailures": 0,
       "meanTailGuards": 0,
+      "meanTailZero": {
+        "remains": 0,
+        "material": 0,
+        "mana": 0
+      },
       "meanTailWindows": 0,
       "meanTailLineageRenewals": 0,
       "meanTailLineageUses": 0,
@@ -275,6 +280,11 @@
       "meanPopulation": 17.71666666666667,
       "meanTailFailures": 12.25,
       "meanTailGuards": 0,
+      "meanTailZero": {
+        "remains": 0,
+        "material": 0,
+        "mana": 0
+      },
       "meanTailWindows": 21.5,
       "meanTailLineageRenewals": 0,
       "meanTailLineageUses": 0,
@@ -513,6 +523,11 @@
       "meanPopulation": 19.008333333333333,
       "meanTailFailures": 0,
       "meanTailGuards": 0,
+      "meanTailZero": {
+        "remains": 0,
+        "material": 0,
+        "mana": 0
+      },
       "meanTailWindows": 0,
       "meanTailLineageRenewals": 0,
       "meanTailLineageUses": 0,
@@ -751,6 +766,11 @@
       "meanPopulation": 17.81458333333333,
       "meanTailFailures": 11.5,
       "meanTailGuards": 0,
+      "meanTailZero": {
+        "remains": 0,
+        "material": 0,
+        "mana": 0
+      },
       "meanTailWindows": 18.25,
       "meanTailLineageRenewals": 0,
       "meanTailLineageUses": 0,
@@ -989,6 +1009,11 @@
       "meanPopulation": 18.983333333333334,
       "meanTailFailures": 0,
       "meanTailGuards": 0,
+      "meanTailZero": {
+        "remains": 0,
+        "material": 0,
+        "mana": 0
+      },
       "meanTailWindows": 0,
       "meanTailLineageRenewals": 0,
       "meanTailLineageUses": 0,
@@ -1227,6 +1252,11 @@
       "meanPopulation": 17.745833333333334,
       "meanTailFailures": 12,
       "meanTailGuards": 0,
+      "meanTailZero": {
+        "remains": 0,
+        "material": 0,
+        "mana": 0
+      },
       "meanTailWindows": 21.75,
       "meanTailLineageRenewals": 0,
       "meanTailLineageUses": 0,
@@ -1466,6 +1496,11 @@
       "meanPopulation": 19,
       "meanTailFailures": 0,
       "meanTailGuards": 0,
+      "meanTailZero": {
+        "remains": 0,
+        "material": 0,
+        "mana": 0
+      },
       "meanTailWindows": 0,
       "meanTailLineageRenewals": 0,
       "meanTailLineageUses": 0,
@@ -1705,6 +1740,11 @@
       "meanPopulation": 17.720833333333335,
       "meanTailFailures": 11.25,
       "meanTailGuards": 0,
+      "meanTailZero": {
+        "remains": 0,
+        "material": 0,
+        "mana": 0
+      },
       "meanTailWindows": 25.25,
       "meanTailLineageRenewals": 0,
       "meanTailLineageUses": 0,
@@ -1944,6 +1984,11 @@
       "meanPopulation": 18.941666666666666,
       "meanTailFailures": 0,
       "meanTailGuards": 0,
+      "meanTailZero": {
+        "remains": 0,
+        "material": 0,
+        "mana": 0
+      },
       "meanTailWindows": 0,
       "meanTailLineageRenewals": 0,
       "meanTailLineageUses": 0,
@@ -2183,6 +2228,11 @@
       "meanPopulation": 17.570833333333333,
       "meanTailFailures": 13.5,
       "meanTailGuards": 0,
+      "meanTailZero": {
+        "remains": 0,
+        "material": 0,
+        "mana": 0
+      },
       "meanTailWindows": 20,
       "meanTailLineageRenewals": 0,
       "meanTailLineageUses": 0,
@@ -2422,6 +2472,11 @@
       "meanPopulation": 12.758333333333333,
       "meanTailFailures": 0,
       "meanTailGuards": 0,
+      "meanTailZero": {
+        "remains": 0,
+        "material": 0,
+        "mana": 0
+      },
       "meanTailWindows": 0,
       "meanTailLineageRenewals": 0,
       "meanTailLineageUses": 0,
@@ -2661,6 +2716,11 @@
       "meanPopulation": 10.954166666666667,
       "meanTailFailures": 21.5,
       "meanTailGuards": 1,
+      "meanTailZero": {
+        "remains": 0,
+        "material": 0,
+        "mana": 0
+      },
       "meanTailWindows": 23.75,
       "meanTailLineageRenewals": 0,
       "meanTailLineageUses": 0,
@@ -2900,6 +2960,11 @@
       "meanPopulation": 19.35,
       "meanTailFailures": 0,
       "meanTailGuards": 0,
+      "meanTailZero": {
+        "remains": 0,
+        "material": 0,
+        "mana": 0
+      },
       "meanTailWindows": 0,
       "meanTailLineageRenewals": 0,
       "meanTailLineageUses": 0,
@@ -3139,6 +3204,11 @@
       "meanPopulation": 18.579166666666666,
       "meanTailFailures": 11.25,
       "meanTailGuards": 0,
+      "meanTailZero": {
+        "remains": 0,
+        "material": 0,
+        "mana": 0
+      },
       "meanTailWindows": 11,
       "meanTailLineageRenewals": 0,
       "meanTailLineageUses": 0,
@@ -3378,6 +3448,11 @@
       "meanPopulation": 18.616666666666667,
       "meanTailFailures": 0,
       "meanTailGuards": 0,
+      "meanTailZero": {
+        "remains": 0,
+        "material": 0,
+        "mana": 0
+      },
       "meanTailWindows": 0,
       "meanTailLineageRenewals": 0,
       "meanTailLineageUses": 0,
@@ -3617,6 +3692,11 @@
       "meanPopulation": 17.164583333333336,
       "meanTailFailures": 12,
       "meanTailGuards": 0,
+      "meanTailZero": {
+        "remains": 0,
+        "material": 0,
+        "mana": 0
+      },
       "meanTailWindows": 19,
       "meanTailLineageRenewals": 0,
       "meanTailLineageUses": 0,
@@ -3843,6 +3923,988 @@
       ]
     },
     {
+      "name": "expansion",
+      "condition": "combinedMild",
+      "config": {
+        "manaInterval": 8,
+        "ambient": 1,
+        "bindMana": 4,
+        "wear": 2
+      },
+      "policy": "basic",
+      "completed": 4,
+      "setupFailed": 0,
+      "meanPopulation": 18.258333333333333,
+      "meanTailFailures": 0,
+      "meanTailGuards": 0,
+      "meanTailZero": {
+        "remains": 0,
+        "material": 0,
+        "mana": 0
+      },
+      "meanTailWindows": 0,
+      "meanTailLineageRenewals": 0,
+      "meanTailLineageUses": 0,
+      "meanLineage": 0,
+      "meanPresence": {
+        "thermal": 0,
+        "binding": 0,
+        "runic": 0
+      },
+      "meanTailWork": {
+        "converted": 0,
+        "reconstructed": 0,
+        "renewed": 0,
+        "forged": 0,
+        "work": 712
+      },
+      "meanTailDrift": {
+        "remains": 240,
+        "material": 0,
+        "mana": 7
+      },
+      "meanSpent": {
+        "remains": 239,
+        "material": 2,
+        "mana": 1199
+      },
+      "results": [
+        {
+          "valid": true,
+          "first": 20,
+          "met": true,
+          "prepTick": 8,
+          "tailPopulation": 18.258333333333333,
+          "tailMin": 17,
+          "tailPresence": {
+            "thermal": 0,
+            "binding": 0,
+            "runic": 0
+          },
+          "tailQualifiedLineage": 0,
+          "tailObjectiveWindows": 0,
+          "tailLineageRenewals": 0,
+          "tailLineageUses": 0,
+          "tailZero": {
+            "remains": 0,
+            "mana": 0,
+            "material": 0
+          },
+          "tailStats": {
+            "births": 120,
+            "expired": 121,
+            "retired": 0,
+            "renewed": 0,
+            "converted": 0,
+            "reconstructed": 0,
+            "forged": 0,
+            "work": 712,
+            "ambient": 592,
+            "reclaimed": 0
+          },
+          "tailDrift": {
+            "remains": 240,
+            "material": 0,
+            "mana": 7
+          },
+          "tailFailures": 0,
+          "tailGuards": 0,
+          "spent": {
+            "remains": 239,
+            "material": 2,
+            "mana": 1199
+          },
+          "endPopulation": 18,
+          "renewals": 0,
+          "uses": 0
+        },
+        {
+          "valid": true,
+          "first": 20,
+          "met": true,
+          "prepTick": 8,
+          "tailPopulation": 18.258333333333333,
+          "tailMin": 17,
+          "tailPresence": {
+            "thermal": 0,
+            "binding": 0,
+            "runic": 0
+          },
+          "tailQualifiedLineage": 0,
+          "tailObjectiveWindows": 0,
+          "tailLineageRenewals": 0,
+          "tailLineageUses": 0,
+          "tailZero": {
+            "remains": 0,
+            "mana": 0,
+            "material": 0
+          },
+          "tailStats": {
+            "births": 120,
+            "expired": 121,
+            "retired": 0,
+            "renewed": 0,
+            "converted": 0,
+            "reconstructed": 0,
+            "forged": 0,
+            "work": 712,
+            "ambient": 592,
+            "reclaimed": 0
+          },
+          "tailDrift": {
+            "remains": 240,
+            "material": 0,
+            "mana": 7
+          },
+          "tailFailures": 0,
+          "tailGuards": 0,
+          "spent": {
+            "remains": 239,
+            "material": 2,
+            "mana": 1199
+          },
+          "endPopulation": 18,
+          "renewals": 0,
+          "uses": 0
+        },
+        {
+          "valid": true,
+          "first": 20,
+          "met": true,
+          "prepTick": 8,
+          "tailPopulation": 18.258333333333333,
+          "tailMin": 17,
+          "tailPresence": {
+            "thermal": 0,
+            "binding": 0,
+            "runic": 0
+          },
+          "tailQualifiedLineage": 0,
+          "tailObjectiveWindows": 0,
+          "tailLineageRenewals": 0,
+          "tailLineageUses": 0,
+          "tailZero": {
+            "remains": 0,
+            "mana": 0,
+            "material": 0
+          },
+          "tailStats": {
+            "births": 120,
+            "expired": 121,
+            "retired": 0,
+            "renewed": 0,
+            "converted": 0,
+            "reconstructed": 0,
+            "forged": 0,
+            "work": 712,
+            "ambient": 592,
+            "reclaimed": 0
+          },
+          "tailDrift": {
+            "remains": 240,
+            "material": 0,
+            "mana": 7
+          },
+          "tailFailures": 0,
+          "tailGuards": 0,
+          "spent": {
+            "remains": 239,
+            "material": 2,
+            "mana": 1199
+          },
+          "endPopulation": 18,
+          "renewals": 0,
+          "uses": 0
+        },
+        {
+          "valid": true,
+          "first": 20,
+          "met": true,
+          "prepTick": 8,
+          "tailPopulation": 18.258333333333333,
+          "tailMin": 17,
+          "tailPresence": {
+            "thermal": 0,
+            "binding": 0,
+            "runic": 0
+          },
+          "tailQualifiedLineage": 0,
+          "tailObjectiveWindows": 0,
+          "tailLineageRenewals": 0,
+          "tailLineageUses": 0,
+          "tailZero": {
+            "remains": 0,
+            "mana": 0,
+            "material": 0
+          },
+          "tailStats": {
+            "births": 120,
+            "expired": 121,
+            "retired": 0,
+            "renewed": 0,
+            "converted": 0,
+            "reconstructed": 0,
+            "forged": 0,
+            "work": 712,
+            "ambient": 592,
+            "reclaimed": 0
+          },
+          "tailDrift": {
+            "remains": 240,
+            "material": 0,
+            "mana": 7
+          },
+          "tailFailures": 0,
+          "tailGuards": 0,
+          "spent": {
+            "remains": 239,
+            "material": 2,
+            "mana": 1199
+          },
+          "endPopulation": 18,
+          "renewals": 0,
+          "uses": 0
+        }
+      ]
+    },
+    {
+      "name": "expansion",
+      "condition": "combinedMild",
+      "config": {
+        "manaInterval": 8,
+        "ambient": 1,
+        "bindMana": 4,
+        "wear": 2
+      },
+      "policy": "thermal",
+      "completed": 4,
+      "setupFailed": 0,
+      "meanPopulation": 16.602083333333333,
+      "meanTailFailures": 14,
+      "meanTailGuards": 0,
+      "meanTailZero": {
+        "remains": 0,
+        "material": 0,
+        "mana": 0
+      },
+      "meanTailWindows": 27.5,
+      "meanTailLineageRenewals": 0,
+      "meanTailLineageUses": 0,
+      "meanLineage": 0,
+      "meanPresence": {
+        "thermal": 0.8041666666666666,
+        "binding": 0,
+        "runic": 0
+      },
+      "meanTailWork": {
+        "converted": 20,
+        "reconstructed": 0,
+        "renewed": 0,
+        "forged": 4.75,
+        "work": 549
+      },
+      "meanTailDrift": {
+        "remains": 228.5,
+        "material": -0.75,
+        "mana": 2.25
+      },
+      "meanSpent": {
+        "remains": 276.5,
+        "material": 63.5,
+        "mana": 1132
+      },
+      "results": [
+        {
+          "valid": true,
+          "first": 20,
+          "met": true,
+          "prepTick": 8,
+          "tailPopulation": 15.766666666666667,
+          "tailMin": 7,
+          "tailPresence": {
+            "thermal": 0.75,
+            "binding": 0,
+            "runic": 0
+          },
+          "tailQualifiedLineage": 0,
+          "tailObjectiveWindows": 25,
+          "tailLineageRenewals": 0,
+          "tailLineageUses": 0,
+          "tailZero": {
+            "remains": 0,
+            "mana": 0,
+            "material": 0
+          },
+          "tailStats": {
+            "births": 102,
+            "expired": 84,
+            "retired": 18,
+            "renewed": 0,
+            "converted": 21,
+            "reconstructed": 0,
+            "forged": 5,
+            "work": 541,
+            "ambient": 418,
+            "reclaimed": 9
+          },
+          "tailDrift": {
+            "remains": 230,
+            "material": 0,
+            "mana": 2
+          },
+          "tailFailures": 16,
+          "tailGuards": 0,
+          "spent": {
+            "remains": 275,
+            "material": 74,
+            "mana": 1133
+          },
+          "endPopulation": 15,
+          "renewals": 0,
+          "uses": 0
+        },
+        {
+          "valid": true,
+          "first": 20,
+          "met": true,
+          "prepTick": 8,
+          "tailPopulation": 16.841666666666665,
+          "tailMin": 10,
+          "tailPresence": {
+            "thermal": 0.8166666666666667,
+            "binding": 0,
+            "runic": 0
+          },
+          "tailQualifiedLineage": 0,
+          "tailObjectiveWindows": 33,
+          "tailLineageRenewals": 0,
+          "tailLineageUses": 0,
+          "tailZero": {
+            "remains": 0,
+            "mana": 0,
+            "material": 0
+          },
+          "tailStats": {
+            "births": 104,
+            "expired": 89,
+            "retired": 12,
+            "renewed": 0,
+            "converted": 18,
+            "reconstructed": 0,
+            "forged": 4,
+            "work": 543,
+            "ambient": 421,
+            "reclaimed": 6
+          },
+          "tailDrift": {
+            "remains": 232,
+            "material": -2,
+            "mana": -8
+          },
+          "tailFailures": 13,
+          "tailGuards": 0,
+          "spent": {
+            "remains": 276,
+            "material": 58,
+            "mana": 1131
+          },
+          "endPopulation": 17,
+          "renewals": 0,
+          "uses": 0
+        },
+        {
+          "valid": true,
+          "first": 20,
+          "met": true,
+          "prepTick": 8,
+          "tailPopulation": 17.15,
+          "tailMin": 12,
+          "tailPresence": {
+            "thermal": 0.8583333333333333,
+            "binding": 0,
+            "runic": 0
+          },
+          "tailQualifiedLineage": 0,
+          "tailObjectiveWindows": 24,
+          "tailLineageRenewals": 0,
+          "tailLineageUses": 0,
+          "tailZero": {
+            "remains": 0,
+            "mana": 0,
+            "material": 0
+          },
+          "tailStats": {
+            "births": 107,
+            "expired": 94,
+            "retired": 10,
+            "renewed": 0,
+            "converted": 18,
+            "reconstructed": 0,
+            "forged": 5,
+            "work": 553,
+            "ambient": 428,
+            "reclaimed": 5
+          },
+          "tailDrift": {
+            "remains": 228,
+            "material": -2,
+            "mana": -3
+          },
+          "tailFailures": 13,
+          "tailGuards": 0,
+          "spent": {
+            "remains": 275,
+            "material": 60,
+            "mana": 1130
+          },
+          "endPopulation": 17,
+          "renewals": 0,
+          "uses": 0
+        },
+        {
+          "valid": true,
+          "first": 20,
+          "met": true,
+          "prepTick": 8,
+          "tailPopulation": 16.65,
+          "tailMin": 12,
+          "tailPresence": {
+            "thermal": 0.7916666666666666,
+            "binding": 0,
+            "runic": 0
+          },
+          "tailQualifiedLineage": 0,
+          "tailObjectiveWindows": 28,
+          "tailLineageRenewals": 0,
+          "tailLineageUses": 0,
+          "tailZero": {
+            "remains": 0,
+            "mana": 0,
+            "material": 0
+          },
+          "tailStats": {
+            "births": 106,
+            "expired": 85,
+            "retired": 15,
+            "renewed": 0,
+            "converted": 23,
+            "reconstructed": 0,
+            "forged": 5,
+            "work": 559,
+            "ambient": 430,
+            "reclaimed": 8
+          },
+          "tailDrift": {
+            "remains": 224,
+            "material": 1,
+            "mana": 18
+          },
+          "tailFailures": 14,
+          "tailGuards": 0,
+          "spent": {
+            "remains": 280,
+            "material": 62,
+            "mana": 1134
+          },
+          "endPopulation": 18,
+          "renewals": 0,
+          "uses": 0
+        }
+      ]
+    },
+    {
+      "name": "expansion",
+      "condition": "combinedHarsh",
+      "config": {
+        "manaInterval": 8,
+        "ambient": 1,
+        "bindMana": 4,
+        "decay": 2,
+        "wear": 2
+      },
+      "policy": "basic",
+      "completed": 4,
+      "setupFailed": 0,
+      "meanPopulation": 9.125,
+      "meanTailFailures": 0,
+      "meanTailGuards": 0,
+      "meanTailZero": {
+        "remains": 0,
+        "material": 0,
+        "mana": 0
+      },
+      "meanTailWindows": 0,
+      "meanTailLineageRenewals": 0,
+      "meanTailLineageUses": 0,
+      "meanLineage": 0,
+      "meanPresence": {
+        "thermal": 0,
+        "binding": 0,
+        "runic": 0
+      },
+      "meanTailWork": {
+        "converted": 0,
+        "reconstructed": 0,
+        "renewed": 0,
+        "forged": 0,
+        "work": 705
+      },
+      "meanTailDrift": {
+        "remains": 240,
+        "material": 0,
+        "mana": 0
+      },
+      "meanSpent": {
+        "remains": 233,
+        "material": 2,
+        "mana": 1169
+      },
+      "results": [
+        {
+          "valid": true,
+          "first": 26,
+          "met": true,
+          "prepTick": 8,
+          "tailPopulation": 9.125,
+          "tailMin": 9,
+          "tailPresence": {
+            "thermal": 0,
+            "binding": 0,
+            "runic": 0
+          },
+          "tailQualifiedLineage": 0,
+          "tailObjectiveWindows": 0,
+          "tailLineageRenewals": 0,
+          "tailLineageUses": 0,
+          "tailZero": {
+            "remains": 0,
+            "mana": 0,
+            "material": 0
+          },
+          "tailStats": {
+            "births": 120,
+            "expired": 120,
+            "retired": 0,
+            "renewed": 0,
+            "converted": 0,
+            "reconstructed": 0,
+            "forged": 0,
+            "work": 705,
+            "ambient": 585,
+            "reclaimed": 0
+          },
+          "tailDrift": {
+            "remains": 240,
+            "material": 0,
+            "mana": 0
+          },
+          "tailFailures": 0,
+          "tailGuards": 0,
+          "spent": {
+            "remains": 233,
+            "material": 2,
+            "mana": 1169
+          },
+          "endPopulation": 9,
+          "renewals": 0,
+          "uses": 0
+        },
+        {
+          "valid": true,
+          "first": 26,
+          "met": true,
+          "prepTick": 8,
+          "tailPopulation": 9.125,
+          "tailMin": 9,
+          "tailPresence": {
+            "thermal": 0,
+            "binding": 0,
+            "runic": 0
+          },
+          "tailQualifiedLineage": 0,
+          "tailObjectiveWindows": 0,
+          "tailLineageRenewals": 0,
+          "tailLineageUses": 0,
+          "tailZero": {
+            "remains": 0,
+            "mana": 0,
+            "material": 0
+          },
+          "tailStats": {
+            "births": 120,
+            "expired": 120,
+            "retired": 0,
+            "renewed": 0,
+            "converted": 0,
+            "reconstructed": 0,
+            "forged": 0,
+            "work": 705,
+            "ambient": 585,
+            "reclaimed": 0
+          },
+          "tailDrift": {
+            "remains": 240,
+            "material": 0,
+            "mana": 0
+          },
+          "tailFailures": 0,
+          "tailGuards": 0,
+          "spent": {
+            "remains": 233,
+            "material": 2,
+            "mana": 1169
+          },
+          "endPopulation": 9,
+          "renewals": 0,
+          "uses": 0
+        },
+        {
+          "valid": true,
+          "first": 26,
+          "met": true,
+          "prepTick": 8,
+          "tailPopulation": 9.125,
+          "tailMin": 9,
+          "tailPresence": {
+            "thermal": 0,
+            "binding": 0,
+            "runic": 0
+          },
+          "tailQualifiedLineage": 0,
+          "tailObjectiveWindows": 0,
+          "tailLineageRenewals": 0,
+          "tailLineageUses": 0,
+          "tailZero": {
+            "remains": 0,
+            "mana": 0,
+            "material": 0
+          },
+          "tailStats": {
+            "births": 120,
+            "expired": 120,
+            "retired": 0,
+            "renewed": 0,
+            "converted": 0,
+            "reconstructed": 0,
+            "forged": 0,
+            "work": 705,
+            "ambient": 585,
+            "reclaimed": 0
+          },
+          "tailDrift": {
+            "remains": 240,
+            "material": 0,
+            "mana": 0
+          },
+          "tailFailures": 0,
+          "tailGuards": 0,
+          "spent": {
+            "remains": 233,
+            "material": 2,
+            "mana": 1169
+          },
+          "endPopulation": 9,
+          "renewals": 0,
+          "uses": 0
+        },
+        {
+          "valid": true,
+          "first": 26,
+          "met": true,
+          "prepTick": 8,
+          "tailPopulation": 9.125,
+          "tailMin": 9,
+          "tailPresence": {
+            "thermal": 0,
+            "binding": 0,
+            "runic": 0
+          },
+          "tailQualifiedLineage": 0,
+          "tailObjectiveWindows": 0,
+          "tailLineageRenewals": 0,
+          "tailLineageUses": 0,
+          "tailZero": {
+            "remains": 0,
+            "mana": 0,
+            "material": 0
+          },
+          "tailStats": {
+            "births": 120,
+            "expired": 120,
+            "retired": 0,
+            "renewed": 0,
+            "converted": 0,
+            "reconstructed": 0,
+            "forged": 0,
+            "work": 705,
+            "ambient": 585,
+            "reclaimed": 0
+          },
+          "tailDrift": {
+            "remains": 240,
+            "material": 0,
+            "mana": 0
+          },
+          "tailFailures": 0,
+          "tailGuards": 0,
+          "spent": {
+            "remains": 233,
+            "material": 2,
+            "mana": 1169
+          },
+          "endPopulation": 9,
+          "renewals": 0,
+          "uses": 0
+        }
+      ]
+    },
+    {
+      "name": "expansion",
+      "condition": "combinedHarsh",
+      "config": {
+        "manaInterval": 8,
+        "ambient": 1,
+        "bindMana": 4,
+        "decay": 2,
+        "wear": 2
+      },
+      "policy": "thermal",
+      "completed": 4,
+      "setupFailed": 0,
+      "meanPopulation": 7.541666666666666,
+      "meanTailFailures": 28.75,
+      "meanTailGuards": 1,
+      "meanTailZero": {
+        "remains": 0,
+        "material": 0,
+        "mana": 0
+      },
+      "meanTailWindows": 23.5,
+      "meanTailLineageRenewals": 0,
+      "meanTailLineageUses": 0,
+      "meanLineage": 0,
+      "meanPresence": {
+        "thermal": 0.5458333333333333,
+        "binding": 0,
+        "runic": 0
+      },
+      "meanTailWork": {
+        "converted": 25,
+        "reconstructed": 0,
+        "renewed": 0,
+        "forged": 6.5,
+        "work": 525
+      },
+      "meanTailDrift": {
+        "remains": 222.5,
+        "material": 0,
+        "mana": -2
+      },
+      "meanSpent": {
+        "remains": 288.25,
+        "material": 104.5,
+        "mana": 1147.75
+      },
+      "results": [
+        {
+          "valid": true,
+          "first": 30,
+          "met": true,
+          "prepTick": 8,
+          "tailPopulation": 7.55,
+          "tailMin": 4,
+          "tailPresence": {
+            "thermal": 0.575,
+            "binding": 0,
+            "runic": 0
+          },
+          "tailQualifiedLineage": 0,
+          "tailObjectiveWindows": 30,
+          "tailLineageRenewals": 0,
+          "tailLineageUses": 0,
+          "tailZero": {
+            "remains": 0,
+            "mana": 0,
+            "material": 0
+          },
+          "tailStats": {
+            "births": 100,
+            "expired": 69,
+            "retired": 27,
+            "renewed": 0,
+            "converted": 30,
+            "reconstructed": 0,
+            "forged": 7,
+            "work": 517,
+            "ambient": 387,
+            "reclaimed": 14
+          },
+          "tailDrift": {
+            "remains": 218,
+            "material": 3,
+            "mana": 13
+          },
+          "tailFailures": 24,
+          "tailGuards": 1,
+          "spent": {
+            "remains": 285,
+            "material": 110,
+            "mana": 1140
+          },
+          "endPopulation": 8,
+          "renewals": 0,
+          "uses": 0
+        },
+        {
+          "valid": true,
+          "first": 20,
+          "met": true,
+          "prepTick": 8,
+          "tailPopulation": 7.858333333333333,
+          "tailMin": 4,
+          "tailPresence": {
+            "thermal": 0.575,
+            "binding": 0,
+            "runic": 0
+          },
+          "tailQualifiedLineage": 0,
+          "tailObjectiveWindows": 13,
+          "tailLineageRenewals": 0,
+          "tailLineageUses": 0,
+          "tailZero": {
+            "remains": 0,
+            "mana": 0,
+            "material": 0
+          },
+          "tailStats": {
+            "births": 99,
+            "expired": 78,
+            "retired": 26,
+            "renewed": 0,
+            "converted": 23,
+            "reconstructed": 0,
+            "forged": 6,
+            "work": 526,
+            "ambient": 404,
+            "reclaimed": 13
+          },
+          "tailDrift": {
+            "remains": 223,
+            "material": -2,
+            "mana": -16
+          },
+          "tailFailures": 29,
+          "tailGuards": 1,
+          "spent": {
+            "remains": 297,
+            "material": 90,
+            "mana": 1165
+          },
+          "endPopulation": 4,
+          "renewals": 0,
+          "uses": 0
+        },
+        {
+          "valid": true,
+          "first": 21,
+          "met": true,
+          "prepTick": 8,
+          "tailPopulation": 8.008333333333333,
+          "tailMin": 4,
+          "tailPresence": {
+            "thermal": 0.6166666666666667,
+            "binding": 0,
+            "runic": 0
+          },
+          "tailQualifiedLineage": 0,
+          "tailObjectiveWindows": 32,
+          "tailLineageRenewals": 0,
+          "tailLineageUses": 0,
+          "tailZero": {
+            "remains": 0,
+            "mana": 0,
+            "material": 0
+          },
+          "tailStats": {
+            "births": 101,
+            "expired": 80,
+            "retired": 24,
+            "renewed": 0,
+            "converted": 26,
+            "reconstructed": 0,
+            "forged": 7,
+            "work": 548,
+            "ambient": 421,
+            "reclaimed": 12
+          },
+          "tailDrift": {
+            "remains": 219,
+            "material": -2,
+            "mana": 22
+          },
+          "tailFailures": 27,
+          "tailGuards": 2,
+          "spent": {
+            "remains": 280,
+            "material": 116,
+            "mana": 1132
+          },
+          "endPopulation": 5,
+          "renewals": 0,
+          "uses": 0
+        },
+        {
+          "valid": true,
+          "first": 20,
+          "met": true,
+          "prepTick": 8,
+          "tailPopulation": 6.75,
+          "tailMin": 4,
+          "tailPresence": {
+            "thermal": 0.4166666666666667,
+            "binding": 0,
+            "runic": 0
+          },
+          "tailQualifiedLineage": 0,
+          "tailObjectiveWindows": 19,
+          "tailLineageRenewals": 0,
+          "tailLineageUses": 0,
+          "tailZero": {
+            "remains": 0,
+            "mana": 0,
+            "material": 0
+          },
+          "tailStats": {
+            "births": 91,
+            "expired": 62,
+            "retired": 35,
+            "renewed": 0,
+            "converted": 21,
+            "reconstructed": 0,
+            "forged": 6,
+            "work": 509,
+            "ambient": 397,
+            "reclaimed": 18
+          },
+          "tailDrift": {
+            "remains": 230,
+            "material": 1,
+            "mana": -27
+          },
+          "tailFailures": 35,
+          "tailGuards": 0,
+          "spent": {
+            "remains": 291,
+            "material": 102,
+            "mana": 1154
+          },
+          "endPopulation": 5,
+          "renewals": 0,
+          "uses": 0
+        }
+      ]
+    },
+    {
       "name": "conservation",
       "condition": "candidate",
       "config": {
@@ -3854,6 +4916,11 @@
       "meanPopulation": 4.833333333333333,
       "meanTailFailures": 0,
       "meanTailGuards": 0,
+      "meanTailZero": {
+        "remains": 100,
+        "material": 0,
+        "mana": 0
+      },
       "meanTailWindows": 0,
       "meanTailLineageRenewals": 0,
       "meanTailLineageUses": 0,
@@ -4091,6 +5158,11 @@
       "meanPopulation": 5.831250000000001,
       "meanTailFailures": 7.75,
       "meanTailGuards": 0,
+      "meanTailZero": {
+        "remains": 100,
+        "material": 20.25,
+        "mana": 0
+      },
       "meanTailWindows": 20.5,
       "meanTailLineageRenewals": 0,
       "meanTailLineageUses": 0,
@@ -4328,6 +5400,11 @@
       "meanPopulation": 7.25,
       "meanTailFailures": 0,
       "meanTailGuards": 0,
+      "meanTailZero": {
+        "remains": 90,
+        "material": 0,
+        "mana": 0
+      },
       "meanTailWindows": 0,
       "meanTailLineageRenewals": 0,
       "meanTailLineageUses": 0,
@@ -4565,6 +5642,11 @@
       "meanPopulation": 9.329166666666666,
       "meanTailFailures": 6.75,
       "meanTailGuards": 0,
+      "meanTailZero": {
+        "remains": 29.5,
+        "material": 2,
+        "mana": 0
+      },
       "meanTailWindows": 67,
       "meanTailLineageRenewals": 0,
       "meanTailLineageUses": 0,
@@ -4802,6 +5884,11 @@
       "meanPopulation": 3.625,
       "meanTailFailures": 0,
       "meanTailGuards": 0,
+      "meanTailZero": {
+        "remains": 105,
+        "material": 0,
+        "mana": 0
+      },
       "meanTailWindows": 0,
       "meanTailLineageRenewals": 0,
       "meanTailLineageUses": 0,
@@ -5039,6 +6126,11 @@
       "meanPopulation": 4.533333333333333,
       "meanTailFailures": 5.75,
       "meanTailGuards": 0,
+      "meanTailZero": {
+        "remains": 105,
+        "material": 44.25,
+        "mana": 0
+      },
       "meanTailWindows": 16.25,
       "meanTailLineageRenewals": 0,
       "meanTailLineageUses": 0,
@@ -5277,6 +6369,11 @@
       "meanPopulation": 4.833333333333333,
       "meanTailFailures": 0,
       "meanTailGuards": 0,
+      "meanTailZero": {
+        "remains": 100,
+        "material": 0,
+        "mana": 0
+      },
       "meanTailWindows": 0,
       "meanTailLineageRenewals": 0,
       "meanTailLineageUses": 0,
@@ -5515,6 +6612,11 @@
       "meanPopulation": 9.583333333333334,
       "meanTailFailures": 7,
       "meanTailGuards": 0,
+      "meanTailZero": {
+        "remains": 0,
+        "material": 0,
+        "mana": 0
+      },
       "meanTailWindows": 52.5,
       "meanTailLineageRenewals": 0,
       "meanTailLineageUses": 0,
@@ -5753,6 +6855,11 @@
       "meanPopulation": 4.833333333333333,
       "meanTailFailures": 0,
       "meanTailGuards": 0,
+      "meanTailZero": {
+        "remains": 100,
+        "material": 0,
+        "mana": 0
+      },
       "meanTailWindows": 0,
       "meanTailLineageRenewals": 0,
       "meanTailLineageUses": 0,
@@ -5991,6 +7098,11 @@
       "meanPopulation": 4.089583333333334,
       "meanTailFailures": 5.5,
       "meanTailGuards": 0,
+      "meanTailZero": {
+        "remains": 100,
+        "material": 33,
+        "mana": 0
+      },
       "meanTailWindows": 1.5,
       "meanTailLineageRenewals": 0,
       "meanTailLineageUses": 0,
@@ -6229,6 +7341,11 @@
       "meanPopulation": 2.5,
       "meanTailFailures": 0,
       "meanTailGuards": 0,
+      "meanTailZero": {
+        "remains": 100,
+        "material": 0,
+        "mana": 0
+      },
       "meanTailWindows": 0,
       "meanTailLineageRenewals": 0,
       "meanTailLineageUses": 0,
@@ -6467,6 +7584,11 @@
       "meanPopulation": 2.9854166666666666,
       "meanTailFailures": 5.25,
       "meanTailGuards": 0,
+      "meanTailZero": {
+        "remains": 100,
+        "material": 21,
+        "mana": 0
+      },
       "meanTailWindows": 1.5,
       "meanTailLineageRenewals": 0,
       "meanTailLineageUses": 0,
@@ -6705,6 +7827,11 @@
       "meanPopulation": 5,
       "meanTailFailures": 0,
       "meanTailGuards": 0,
+      "meanTailZero": {
+        "remains": 100,
+        "material": 0,
+        "mana": 0
+      },
       "meanTailWindows": 0,
       "meanTailLineageRenewals": 0,
       "meanTailLineageUses": 0,
@@ -6943,6 +8070,11 @@
       "meanPopulation": 6.247916666666667,
       "meanTailFailures": 6.25,
       "meanTailGuards": 0,
+      "meanTailZero": {
+        "remains": 99.75,
+        "material": 29.5,
+        "mana": 0
+      },
       "meanTailWindows": 29.5,
       "meanTailLineageRenewals": 0,
       "meanTailLineageUses": 0,
@@ -7181,6 +8313,11 @@
       "meanPopulation": 4.666666666666667,
       "meanTailFailures": 0,
       "meanTailGuards": 0,
+      "meanTailZero": {
+        "remains": 100,
+        "material": 0,
+        "mana": 0
+      },
       "meanTailWindows": 0,
       "meanTailLineageRenewals": 0,
       "meanTailLineageUses": 0,
@@ -7419,6 +8556,11 @@
       "meanPopulation": 5.802083333333334,
       "meanTailFailures": 6,
       "meanTailGuards": 0,
+      "meanTailZero": {
+        "remains": 100,
+        "material": 25.25,
+        "mana": 0
+      },
       "meanTailWindows": 23.75,
       "meanTailLineageRenewals": 0,
       "meanTailLineageUses": 0,
@@ -7645,6 +8787,984 @@
       ]
     },
     {
+      "name": "conservation",
+      "condition": "combinedMild",
+      "config": {
+        "remainsInterval": 4,
+        "rebuildMaterial": 3,
+        "wear": 2
+      },
+      "policy": "direct",
+      "completed": 0,
+      "setupFailed": 0,
+      "meanPopulation": 7,
+      "meanTailFailures": 0,
+      "meanTailGuards": 0,
+      "meanTailZero": {
+        "remains": 90,
+        "material": 0,
+        "mana": 0
+      },
+      "meanTailWindows": 0,
+      "meanTailLineageRenewals": 0,
+      "meanTailLineageUses": 0,
+      "meanLineage": 0,
+      "meanPresence": {
+        "thermal": 0,
+        "binding": 0,
+        "runic": 0
+      },
+      "meanTailWork": {
+        "converted": 0,
+        "reconstructed": 0,
+        "renewed": 0,
+        "forged": 0,
+        "work": 30
+      },
+      "meanTailDrift": {
+        "remains": 0,
+        "material": 0,
+        "mana": 240
+      },
+      "meanSpent": {
+        "remains": 64,
+        "material": 8,
+        "mana": 262
+      },
+      "results": [
+        {
+          "valid": true,
+          "first": null,
+          "met": false,
+          "prepTick": 8,
+          "tailPopulation": 7,
+          "tailMin": 7,
+          "tailPresence": {
+            "thermal": 0,
+            "binding": 0,
+            "runic": 0
+          },
+          "tailQualifiedLineage": 0,
+          "tailObjectiveWindows": 0,
+          "tailLineageRenewals": 0,
+          "tailLineageUses": 0,
+          "tailZero": {
+            "remains": 90,
+            "mana": 0,
+            "material": 0
+          },
+          "tailStats": {
+            "births": 30,
+            "expired": 30,
+            "retired": 0,
+            "renewed": 0,
+            "converted": 0,
+            "reconstructed": 0,
+            "forged": 0,
+            "work": 30,
+            "ambient": 0,
+            "reclaimed": 0
+          },
+          "tailDrift": {
+            "remains": 0,
+            "material": 0,
+            "mana": 240
+          },
+          "tailFailures": 0,
+          "tailGuards": 0,
+          "spent": {
+            "remains": 64,
+            "material": 8,
+            "mana": 262
+          },
+          "endPopulation": 7,
+          "renewals": 0,
+          "uses": 0
+        },
+        {
+          "valid": true,
+          "first": null,
+          "met": false,
+          "prepTick": 8,
+          "tailPopulation": 7,
+          "tailMin": 7,
+          "tailPresence": {
+            "thermal": 0,
+            "binding": 0,
+            "runic": 0
+          },
+          "tailQualifiedLineage": 0,
+          "tailObjectiveWindows": 0,
+          "tailLineageRenewals": 0,
+          "tailLineageUses": 0,
+          "tailZero": {
+            "remains": 90,
+            "mana": 0,
+            "material": 0
+          },
+          "tailStats": {
+            "births": 30,
+            "expired": 30,
+            "retired": 0,
+            "renewed": 0,
+            "converted": 0,
+            "reconstructed": 0,
+            "forged": 0,
+            "work": 30,
+            "ambient": 0,
+            "reclaimed": 0
+          },
+          "tailDrift": {
+            "remains": 0,
+            "material": 0,
+            "mana": 240
+          },
+          "tailFailures": 0,
+          "tailGuards": 0,
+          "spent": {
+            "remains": 64,
+            "material": 8,
+            "mana": 262
+          },
+          "endPopulation": 7,
+          "renewals": 0,
+          "uses": 0
+        },
+        {
+          "valid": true,
+          "first": null,
+          "met": false,
+          "prepTick": 8,
+          "tailPopulation": 7,
+          "tailMin": 7,
+          "tailPresence": {
+            "thermal": 0,
+            "binding": 0,
+            "runic": 0
+          },
+          "tailQualifiedLineage": 0,
+          "tailObjectiveWindows": 0,
+          "tailLineageRenewals": 0,
+          "tailLineageUses": 0,
+          "tailZero": {
+            "remains": 90,
+            "mana": 0,
+            "material": 0
+          },
+          "tailStats": {
+            "births": 30,
+            "expired": 30,
+            "retired": 0,
+            "renewed": 0,
+            "converted": 0,
+            "reconstructed": 0,
+            "forged": 0,
+            "work": 30,
+            "ambient": 0,
+            "reclaimed": 0
+          },
+          "tailDrift": {
+            "remains": 0,
+            "material": 0,
+            "mana": 240
+          },
+          "tailFailures": 0,
+          "tailGuards": 0,
+          "spent": {
+            "remains": 64,
+            "material": 8,
+            "mana": 262
+          },
+          "endPopulation": 7,
+          "renewals": 0,
+          "uses": 0
+        },
+        {
+          "valid": true,
+          "first": null,
+          "met": false,
+          "prepTick": 8,
+          "tailPopulation": 7,
+          "tailMin": 7,
+          "tailPresence": {
+            "thermal": 0,
+            "binding": 0,
+            "runic": 0
+          },
+          "tailQualifiedLineage": 0,
+          "tailObjectiveWindows": 0,
+          "tailLineageRenewals": 0,
+          "tailLineageUses": 0,
+          "tailZero": {
+            "remains": 90,
+            "mana": 0,
+            "material": 0
+          },
+          "tailStats": {
+            "births": 30,
+            "expired": 30,
+            "retired": 0,
+            "renewed": 0,
+            "converted": 0,
+            "reconstructed": 0,
+            "forged": 0,
+            "work": 30,
+            "ambient": 0,
+            "reclaimed": 0
+          },
+          "tailDrift": {
+            "remains": 0,
+            "material": 0,
+            "mana": 240
+          },
+          "tailFailures": 0,
+          "tailGuards": 0,
+          "spent": {
+            "remains": 64,
+            "material": 8,
+            "mana": 262
+          },
+          "endPopulation": 7,
+          "renewals": 0,
+          "uses": 0
+        }
+      ]
+    },
+    {
+      "name": "conservation",
+      "condition": "combinedMild",
+      "config": {
+        "remainsInterval": 4,
+        "rebuildMaterial": 3,
+        "wear": 2
+      },
+      "policy": "materialFirst",
+      "completed": 4,
+      "setupFailed": 0,
+      "meanPopulation": 5.870833333333334,
+      "meanTailFailures": 6,
+      "meanTailGuards": 0,
+      "meanTailZero": {
+        "remains": 89.75,
+        "material": 16.75,
+        "mana": 0
+      },
+      "meanTailWindows": 24.75,
+      "meanTailLineageRenewals": 0,
+      "meanTailLineageUses": 0,
+      "meanLineage": 0,
+      "meanPresence": {
+        "thermal": 0,
+        "binding": 0.76875,
+        "runic": 0
+      },
+      "meanTailWork": {
+        "converted": 0,
+        "reconstructed": 14,
+        "renewed": 0,
+        "forged": 6.5,
+        "work": 27.75
+      },
+      "meanTailDrift": {
+        "remains": 0,
+        "material": -0.75,
+        "mana": 243.25
+      },
+      "meanSpent": {
+        "remains": 64,
+        "material": 163.5,
+        "mana": 240.5
+      },
+      "results": [
+        {
+          "valid": true,
+          "first": 41,
+          "met": true,
+          "prepTick": 8,
+          "tailPopulation": 5.3,
+          "tailMin": 2,
+          "tailPresence": {
+            "thermal": 0,
+            "binding": 0.875,
+            "runic": 0
+          },
+          "tailQualifiedLineage": 0,
+          "tailObjectiveWindows": 27,
+          "tailLineageRenewals": 0,
+          "tailLineageUses": 0,
+          "tailZero": {
+            "remains": 90,
+            "mana": 0,
+            "material": 33
+          },
+          "tailStats": {
+            "births": 25,
+            "expired": 0,
+            "retired": 24,
+            "renewed": 0,
+            "converted": 0,
+            "reconstructed": 14,
+            "forged": 7,
+            "work": 25,
+            "ambient": 0,
+            "reclaimed": 26
+          },
+          "tailDrift": {
+            "remains": 0,
+            "material": 0,
+            "mana": 252
+          },
+          "tailFailures": 7,
+          "tailGuards": 0,
+          "spent": {
+            "remains": 64,
+            "material": 169,
+            "mana": 235
+          },
+          "endPopulation": 6,
+          "renewals": 0,
+          "uses": 0
+        },
+        {
+          "valid": true,
+          "first": 40,
+          "met": true,
+          "prepTick": 8,
+          "tailPopulation": 5.308333333333334,
+          "tailMin": 3,
+          "tailPresence": {
+            "thermal": 0,
+            "binding": 0.85,
+            "runic": 0
+          },
+          "tailQualifiedLineage": 0,
+          "tailObjectiveWindows": 19,
+          "tailLineageRenewals": 0,
+          "tailLineageUses": 0,
+          "tailZero": {
+            "remains": 90,
+            "mana": 0,
+            "material": 9
+          },
+          "tailStats": {
+            "births": 25,
+            "expired": 0,
+            "retired": 24,
+            "renewed": 0,
+            "converted": 0,
+            "reconstructed": 14,
+            "forged": 7,
+            "work": 25,
+            "ambient": 0,
+            "reclaimed": 26
+          },
+          "tailDrift": {
+            "remains": 0,
+            "material": 0,
+            "mana": 252
+          },
+          "tailFailures": 7,
+          "tailGuards": 0,
+          "spent": {
+            "remains": 64,
+            "material": 175,
+            "mana": 233
+          },
+          "endPopulation": 6,
+          "renewals": 0,
+          "uses": 0
+        },
+        {
+          "valid": true,
+          "first": 40,
+          "met": true,
+          "prepTick": 8,
+          "tailPopulation": 5.841666666666667,
+          "tailMin": 2,
+          "tailPresence": {
+            "thermal": 0,
+            "binding": 0.5833333333333334,
+            "runic": 0
+          },
+          "tailQualifiedLineage": 0,
+          "tailObjectiveWindows": 16,
+          "tailLineageRenewals": 0,
+          "tailLineageUses": 0,
+          "tailZero": {
+            "remains": 89,
+            "mana": 0,
+            "material": 14
+          },
+          "tailStats": {
+            "births": 29,
+            "expired": 0,
+            "retired": 23,
+            "renewed": 0,
+            "converted": 0,
+            "reconstructed": 11,
+            "forged": 5,
+            "work": 29,
+            "ambient": 0,
+            "reclaimed": 17
+          },
+          "tailDrift": {
+            "remains": 0,
+            "material": -3,
+            "mana": 230
+          },
+          "tailFailures": 7,
+          "tailGuards": 0,
+          "spent": {
+            "remains": 64,
+            "material": 146,
+            "mana": 250
+          },
+          "endPopulation": 8,
+          "renewals": 0,
+          "uses": 0
+        },
+        {
+          "valid": true,
+          "first": 41,
+          "met": true,
+          "prepTick": 8,
+          "tailPopulation": 7.033333333333333,
+          "tailMin": 3,
+          "tailPresence": {
+            "thermal": 0,
+            "binding": 0.7666666666666667,
+            "runic": 0
+          },
+          "tailQualifiedLineage": 0,
+          "tailObjectiveWindows": 37,
+          "tailLineageRenewals": 0,
+          "tailLineageUses": 0,
+          "tailZero": {
+            "remains": 90,
+            "mana": 0,
+            "material": 11
+          },
+          "tailStats": {
+            "births": 32,
+            "expired": 2,
+            "retired": 29,
+            "renewed": 0,
+            "converted": 0,
+            "reconstructed": 17,
+            "forged": 7,
+            "work": 32,
+            "ambient": 0,
+            "reclaimed": 22
+          },
+          "tailDrift": {
+            "remains": 0,
+            "material": 0,
+            "mana": 239
+          },
+          "tailFailures": 3,
+          "tailGuards": 0,
+          "spent": {
+            "remains": 64,
+            "material": 164,
+            "mana": 244
+          },
+          "endPopulation": 8,
+          "renewals": 0,
+          "uses": 0
+        }
+      ]
+    },
+    {
+      "name": "conservation",
+      "condition": "combinedHarsh",
+      "config": {
+        "remainsInterval": 8,
+        "rebuildMaterial": 3,
+        "decay": 2,
+        "wear": 2
+      },
+      "policy": "direct",
+      "completed": 0,
+      "setupFailed": 0,
+      "meanPopulation": 1.75,
+      "meanTailFailures": 0,
+      "meanTailGuards": 0,
+      "meanTailZero": {
+        "remains": 105,
+        "material": 0,
+        "mana": 0
+      },
+      "meanTailWindows": 0,
+      "meanTailLineageRenewals": 0,
+      "meanTailLineageUses": 0,
+      "meanLineage": 0,
+      "meanPresence": {
+        "thermal": 0,
+        "binding": 0,
+        "runic": 0
+      },
+      "meanTailWork": {
+        "converted": 0,
+        "reconstructed": 0,
+        "renewed": 0,
+        "forged": 0,
+        "work": 15
+      },
+      "meanTailDrift": {
+        "remains": 0,
+        "material": 0,
+        "mana": 300
+      },
+      "meanSpent": {
+        "remains": 33,
+        "material": 8,
+        "mana": 138
+      },
+      "results": [
+        {
+          "valid": true,
+          "first": null,
+          "met": false,
+          "prepTick": 8,
+          "tailPopulation": 1.75,
+          "tailMin": 1,
+          "tailPresence": {
+            "thermal": 0,
+            "binding": 0,
+            "runic": 0
+          },
+          "tailQualifiedLineage": 0,
+          "tailObjectiveWindows": 0,
+          "tailLineageRenewals": 0,
+          "tailLineageUses": 0,
+          "tailZero": {
+            "remains": 105,
+            "mana": 0,
+            "material": 0
+          },
+          "tailStats": {
+            "births": 15,
+            "expired": 15,
+            "retired": 0,
+            "renewed": 0,
+            "converted": 0,
+            "reconstructed": 0,
+            "forged": 0,
+            "work": 15,
+            "ambient": 0,
+            "reclaimed": 0
+          },
+          "tailDrift": {
+            "remains": 0,
+            "material": 0,
+            "mana": 300
+          },
+          "tailFailures": 0,
+          "tailGuards": 0,
+          "spent": {
+            "remains": 33,
+            "material": 8,
+            "mana": 138
+          },
+          "endPopulation": 1,
+          "renewals": 0,
+          "uses": 0
+        },
+        {
+          "valid": true,
+          "first": null,
+          "met": false,
+          "prepTick": 8,
+          "tailPopulation": 1.75,
+          "tailMin": 1,
+          "tailPresence": {
+            "thermal": 0,
+            "binding": 0,
+            "runic": 0
+          },
+          "tailQualifiedLineage": 0,
+          "tailObjectiveWindows": 0,
+          "tailLineageRenewals": 0,
+          "tailLineageUses": 0,
+          "tailZero": {
+            "remains": 105,
+            "mana": 0,
+            "material": 0
+          },
+          "tailStats": {
+            "births": 15,
+            "expired": 15,
+            "retired": 0,
+            "renewed": 0,
+            "converted": 0,
+            "reconstructed": 0,
+            "forged": 0,
+            "work": 15,
+            "ambient": 0,
+            "reclaimed": 0
+          },
+          "tailDrift": {
+            "remains": 0,
+            "material": 0,
+            "mana": 300
+          },
+          "tailFailures": 0,
+          "tailGuards": 0,
+          "spent": {
+            "remains": 33,
+            "material": 8,
+            "mana": 138
+          },
+          "endPopulation": 1,
+          "renewals": 0,
+          "uses": 0
+        },
+        {
+          "valid": true,
+          "first": null,
+          "met": false,
+          "prepTick": 8,
+          "tailPopulation": 1.75,
+          "tailMin": 1,
+          "tailPresence": {
+            "thermal": 0,
+            "binding": 0,
+            "runic": 0
+          },
+          "tailQualifiedLineage": 0,
+          "tailObjectiveWindows": 0,
+          "tailLineageRenewals": 0,
+          "tailLineageUses": 0,
+          "tailZero": {
+            "remains": 105,
+            "mana": 0,
+            "material": 0
+          },
+          "tailStats": {
+            "births": 15,
+            "expired": 15,
+            "retired": 0,
+            "renewed": 0,
+            "converted": 0,
+            "reconstructed": 0,
+            "forged": 0,
+            "work": 15,
+            "ambient": 0,
+            "reclaimed": 0
+          },
+          "tailDrift": {
+            "remains": 0,
+            "material": 0,
+            "mana": 300
+          },
+          "tailFailures": 0,
+          "tailGuards": 0,
+          "spent": {
+            "remains": 33,
+            "material": 8,
+            "mana": 138
+          },
+          "endPopulation": 1,
+          "renewals": 0,
+          "uses": 0
+        },
+        {
+          "valid": true,
+          "first": null,
+          "met": false,
+          "prepTick": 8,
+          "tailPopulation": 1.75,
+          "tailMin": 1,
+          "tailPresence": {
+            "thermal": 0,
+            "binding": 0,
+            "runic": 0
+          },
+          "tailQualifiedLineage": 0,
+          "tailObjectiveWindows": 0,
+          "tailLineageRenewals": 0,
+          "tailLineageUses": 0,
+          "tailZero": {
+            "remains": 105,
+            "mana": 0,
+            "material": 0
+          },
+          "tailStats": {
+            "births": 15,
+            "expired": 15,
+            "retired": 0,
+            "renewed": 0,
+            "converted": 0,
+            "reconstructed": 0,
+            "forged": 0,
+            "work": 15,
+            "ambient": 0,
+            "reclaimed": 0
+          },
+          "tailDrift": {
+            "remains": 0,
+            "material": 0,
+            "mana": 300
+          },
+          "tailFailures": 0,
+          "tailGuards": 0,
+          "spent": {
+            "remains": 33,
+            "material": 8,
+            "mana": 138
+          },
+          "endPopulation": 1,
+          "renewals": 0,
+          "uses": 0
+        }
+      ]
+    },
+    {
+      "name": "conservation",
+      "condition": "combinedHarsh",
+      "config": {
+        "remainsInterval": 8,
+        "rebuildMaterial": 3,
+        "decay": 2,
+        "wear": 2
+      },
+      "policy": "materialFirst",
+      "completed": 0,
+      "setupFailed": 0,
+      "meanPopulation": 1.75,
+      "meanTailFailures": 0,
+      "meanTailGuards": 0,
+      "meanTailZero": {
+        "remains": 105,
+        "material": 0,
+        "mana": 0
+      },
+      "meanTailWindows": 0,
+      "meanTailLineageRenewals": 0,
+      "meanTailLineageUses": 0,
+      "meanLineage": 0,
+      "meanPresence": {
+        "thermal": 0,
+        "binding": 0,
+        "runic": 0
+      },
+      "meanTailWork": {
+        "converted": 0,
+        "reconstructed": 0,
+        "renewed": 0,
+        "forged": 0,
+        "work": 15
+      },
+      "meanTailDrift": {
+        "remains": 0,
+        "material": 0,
+        "mana": 300
+      },
+      "meanSpent": {
+        "remains": 33,
+        "material": 16.5,
+        "mana": 136.5
+      },
+      "results": [
+        {
+          "valid": true,
+          "first": null,
+          "met": false,
+          "prepTick": 8,
+          "tailPopulation": 1.75,
+          "tailMin": 1,
+          "tailPresence": {
+            "thermal": 0,
+            "binding": 0,
+            "runic": 0
+          },
+          "tailQualifiedLineage": 0,
+          "tailObjectiveWindows": 0,
+          "tailLineageRenewals": 0,
+          "tailLineageUses": 0,
+          "tailZero": {
+            "remains": 105,
+            "mana": 0,
+            "material": 0
+          },
+          "tailStats": {
+            "births": 15,
+            "expired": 15,
+            "retired": 0,
+            "renewed": 0,
+            "converted": 0,
+            "reconstructed": 0,
+            "forged": 0,
+            "work": 15,
+            "ambient": 0,
+            "reclaimed": 0
+          },
+          "tailDrift": {
+            "remains": 0,
+            "material": 0,
+            "mana": 300
+          },
+          "tailFailures": 0,
+          "tailGuards": 0,
+          "spent": {
+            "remains": 33,
+            "material": 14,
+            "mana": 136
+          },
+          "endPopulation": 1,
+          "renewals": 0,
+          "uses": 0
+        },
+        {
+          "valid": true,
+          "first": null,
+          "met": false,
+          "prepTick": 8,
+          "tailPopulation": 1.75,
+          "tailMin": 1,
+          "tailPresence": {
+            "thermal": 0,
+            "binding": 0,
+            "runic": 0
+          },
+          "tailQualifiedLineage": 0,
+          "tailObjectiveWindows": 0,
+          "tailLineageRenewals": 0,
+          "tailLineageUses": 0,
+          "tailZero": {
+            "remains": 105,
+            "mana": 0,
+            "material": 0
+          },
+          "tailStats": {
+            "births": 15,
+            "expired": 15,
+            "retired": 0,
+            "renewed": 0,
+            "converted": 0,
+            "reconstructed": 0,
+            "forged": 0,
+            "work": 15,
+            "ambient": 0,
+            "reclaimed": 0
+          },
+          "tailDrift": {
+            "remains": 0,
+            "material": 0,
+            "mana": 300
+          },
+          "tailFailures": 0,
+          "tailGuards": 0,
+          "spent": {
+            "remains": 33,
+            "material": 19,
+            "mana": 135
+          },
+          "endPopulation": 1,
+          "renewals": 0,
+          "uses": 0
+        },
+        {
+          "valid": true,
+          "first": null,
+          "met": false,
+          "prepTick": 8,
+          "tailPopulation": 1.75,
+          "tailMin": 1,
+          "tailPresence": {
+            "thermal": 0,
+            "binding": 0,
+            "runic": 0
+          },
+          "tailQualifiedLineage": 0,
+          "tailObjectiveWindows": 0,
+          "tailLineageRenewals": 0,
+          "tailLineageUses": 0,
+          "tailZero": {
+            "remains": 105,
+            "mana": 0,
+            "material": 0
+          },
+          "tailStats": {
+            "births": 15,
+            "expired": 15,
+            "retired": 0,
+            "renewed": 0,
+            "converted": 0,
+            "reconstructed": 0,
+            "forged": 0,
+            "work": 15,
+            "ambient": 0,
+            "reclaimed": 0
+          },
+          "tailDrift": {
+            "remains": 0,
+            "material": 0,
+            "mana": 300
+          },
+          "tailFailures": 0,
+          "tailGuards": 0,
+          "spent": {
+            "remains": 33,
+            "material": 19,
+            "mana": 139
+          },
+          "endPopulation": 1,
+          "renewals": 0,
+          "uses": 0
+        },
+        {
+          "valid": true,
+          "first": null,
+          "met": false,
+          "prepTick": 8,
+          "tailPopulation": 1.75,
+          "tailMin": 1,
+          "tailPresence": {
+            "thermal": 0,
+            "binding": 0,
+            "runic": 0
+          },
+          "tailQualifiedLineage": 0,
+          "tailObjectiveWindows": 0,
+          "tailLineageRenewals": 0,
+          "tailLineageUses": 0,
+          "tailZero": {
+            "remains": 105,
+            "mana": 0,
+            "material": 0
+          },
+          "tailStats": {
+            "births": 15,
+            "expired": 15,
+            "retired": 0,
+            "renewed": 0,
+            "converted": 0,
+            "reconstructed": 0,
+            "forged": 0,
+            "work": 15,
+            "ambient": 0,
+            "reclaimed": 0
+          },
+          "tailDrift": {
+            "remains": 0,
+            "material": 0,
+            "mana": 300
+          },
+          "tailFailures": 0,
+          "tailGuards": 0,
+          "spent": {
+            "remains": 33,
+            "material": 14,
+            "mana": 136
+          },
+          "endPopulation": 1,
+          "renewals": 0,
+          "uses": 0
+        }
+      ]
+    },
+    {
       "name": "continuity",
       "condition": "candidate",
       "config": {
@@ -7657,6 +9777,11 @@
       "meanPopulation": 2.814583333333333,
       "meanTailFailures": 4.25,
       "meanTailGuards": 0,
+      "meanTailZero": {
+        "remains": 14.5,
+        "material": 0,
+        "mana": 0
+      },
       "meanTailWindows": null,
       "meanTailLineageRenewals": 7.75,
       "meanTailLineageUses": 1.5,
@@ -7895,6 +10020,11 @@
       "meanPopulation": 4.783333333333333,
       "meanTailFailures": 6.25,
       "meanTailGuards": 0,
+      "meanTailZero": {
+        "remains": 24.25,
+        "material": 0.5,
+        "mana": 0
+      },
       "meanTailWindows": null,
       "meanTailLineageRenewals": 6.75,
       "meanTailLineageUses": 2.75,
@@ -8133,6 +10263,11 @@
       "meanPopulation": 5.327083333333333,
       "meanTailFailures": 5,
       "meanTailGuards": 0,
+      "meanTailZero": {
+        "remains": 9.75,
+        "material": 0,
+        "mana": 0
+      },
       "meanTailWindows": null,
       "meanTailLineageRenewals": 4.5,
       "meanTailLineageUses": 3,
@@ -8371,6 +10506,11 @@
       "meanPopulation": 6.641666666666667,
       "meanTailFailures": 6.5,
       "meanTailGuards": 0,
+      "meanTailZero": {
+        "remains": 0.25,
+        "material": 0,
+        "mana": 0
+      },
       "meanTailWindows": null,
       "meanTailLineageRenewals": 6.75,
       "meanTailLineageUses": 2,
@@ -8609,6 +10749,11 @@
       "meanPopulation": 6.641666666666667,
       "meanTailFailures": 6.5,
       "meanTailGuards": 0,
+      "meanTailZero": {
+        "remains": 0.25,
+        "material": 0,
+        "mana": 0
+      },
       "meanTailWindows": null,
       "meanTailLineageRenewals": 6.75,
       "meanTailLineageUses": 2,
@@ -8847,6 +10992,11 @@
       "meanPopulation": 6.675000000000001,
       "meanTailFailures": 5.75,
       "meanTailGuards": 0,
+      "meanTailZero": {
+        "remains": 0,
+        "material": 0,
+        "mana": 0
+      },
       "meanTailWindows": null,
       "meanTailLineageRenewals": 3.75,
       "meanTailLineageUses": 2.5,
@@ -9085,6 +11235,11 @@
       "meanPopulation": 1.5520833333333335,
       "meanTailFailures": 2.5,
       "meanTailGuards": 0,
+      "meanTailZero": {
+        "remains": 8,
+        "material": 0,
+        "mana": 0
+      },
       "meanTailWindows": null,
       "meanTailLineageRenewals": 7.25,
       "meanTailLineageUses": 0.25,
@@ -9323,6 +11478,11 @@
       "meanPopulation": 3.06875,
       "meanTailFailures": 4,
       "meanTailGuards": 0,
+      "meanTailZero": {
+        "remains": 32.5,
+        "material": 0,
+        "mana": 0
+      },
       "meanTailWindows": null,
       "meanTailLineageRenewals": 7.5,
       "meanTailLineageUses": 1.5,
@@ -9561,6 +11721,11 @@
       "meanPopulation": 1.8937499999999998,
       "meanTailFailures": 2.25,
       "meanTailGuards": 0,
+      "meanTailZero": {
+        "remains": 4,
+        "material": 0,
+        "mana": 0
+      },
       "meanTailWindows": null,
       "meanTailLineageRenewals": 3.5,
       "meanTailLineageUses": 0.25,
@@ -9800,6 +11965,11 @@
       "meanPopulation": 6.002083333333333,
       "meanTailFailures": 6.5,
       "meanTailGuards": 0,
+      "meanTailZero": {
+        "remains": 4.5,
+        "material": 0,
+        "mana": 0
+      },
       "meanTailWindows": null,
       "meanTailLineageRenewals": 6.75,
       "meanTailLineageUses": 2.5,
@@ -10039,6 +12209,11 @@
       "meanPopulation": 6.002083333333333,
       "meanTailFailures": 6.5,
       "meanTailGuards": 0,
+      "meanTailZero": {
+        "remains": 4.5,
+        "material": 0,
+        "mana": 0
+      },
       "meanTailWindows": null,
       "meanTailLineageRenewals": 6.75,
       "meanTailLineageUses": 2.5,
@@ -10278,6 +12453,11 @@
       "meanPopulation": 5.99375,
       "meanTailFailures": 5.25,
       "meanTailGuards": 0,
+      "meanTailZero": {
+        "remains": 5.75,
+        "material": 0,
+        "mana": 0
+      },
       "meanTailWindows": null,
       "meanTailLineageRenewals": 3.75,
       "meanTailLineageUses": 2.5,
@@ -10517,6 +12697,11 @@
       "meanPopulation": 1.8354166666666667,
       "meanTailFailures": 3,
       "meanTailGuards": 0,
+      "meanTailZero": {
+        "remains": 13.25,
+        "material": 2.25,
+        "mana": 0
+      },
       "meanTailWindows": null,
       "meanTailLineageRenewals": 6.75,
       "meanTailLineageUses": 0.5,
@@ -10756,6 +12941,11 @@
       "meanPopulation": 3.916666666666667,
       "meanTailFailures": 4.75,
       "meanTailGuards": 0,
+      "meanTailZero": {
+        "remains": 36.25,
+        "material": 3,
+        "mana": 0
+      },
       "meanTailWindows": null,
       "meanTailLineageRenewals": 6.75,
       "meanTailLineageUses": 2.25,
@@ -10995,6 +13185,11 @@
       "meanPopulation": 4.554166666666666,
       "meanTailFailures": 3.25,
       "meanTailGuards": 0,
+      "meanTailZero": {
+        "remains": 15.25,
+        "material": 1,
+        "mana": 0
+      },
       "meanTailWindows": null,
       "meanTailLineageRenewals": 3.75,
       "meanTailLineageUses": 2,
@@ -11234,6 +13429,11 @@
       "meanPopulation": 1.9520833333333334,
       "meanTailFailures": 4.25,
       "meanTailGuards": 0.25,
+      "meanTailZero": {
+        "remains": 6,
+        "material": 0,
+        "mana": 0
+      },
       "meanTailWindows": null,
       "meanTailLineageRenewals": 10.75,
       "meanTailLineageUses": 0,
@@ -11473,6 +13673,11 @@
       "meanPopulation": 2.595833333333333,
       "meanTailFailures": 4.5,
       "meanTailGuards": 0,
+      "meanTailZero": {
+        "remains": 30.25,
+        "material": 0,
+        "mana": 0
+      },
       "meanTailWindows": null,
       "meanTailLineageRenewals": 10.25,
       "meanTailLineageUses": 1.25,
@@ -11712,6 +13917,11 @@
       "meanPopulation": 3.8479166666666664,
       "meanTailFailures": 0.25,
       "meanTailGuards": 0,
+      "meanTailZero": {
+        "remains": 0,
+        "material": 0,
+        "mana": 0
+      },
       "meanTailWindows": null,
       "meanTailLineageRenewals": 0.25,
       "meanTailLineageUses": 0,
@@ -11951,6 +14161,11 @@
       "meanPopulation": 4.083333333333333,
       "meanTailFailures": 5.25,
       "meanTailGuards": 0,
+      "meanTailZero": {
+        "remains": 15,
+        "material": 0,
+        "mana": 0
+      },
       "meanTailWindows": null,
       "meanTailLineageRenewals": 6.5,
       "meanTailLineageUses": 1.5,
@@ -12190,6 +14405,11 @@
       "meanPopulation": 5.1499999999999995,
       "meanTailFailures": 5.5,
       "meanTailGuards": 0,
+      "meanTailZero": {
+        "remains": 20,
+        "material": 0,
+        "mana": 0
+      },
       "meanTailWindows": null,
       "meanTailLineageRenewals": 6.5,
       "meanTailLineageUses": 2.25,
@@ -12429,6 +14649,11 @@
       "meanPopulation": 5.729166666666667,
       "meanTailFailures": 5,
       "meanTailGuards": 0,
+      "meanTailZero": {
+        "remains": 8,
+        "material": 0,
+        "mana": 0
+      },
       "meanTailWindows": null,
       "meanTailLineageRenewals": 3.5,
       "meanTailLineageUses": 2,
@@ -12668,6 +14893,11 @@
       "meanPopulation": 2.747916666666667,
       "meanTailFailures": 4,
       "meanTailGuards": 0,
+      "meanTailZero": {
+        "remains": 9.25,
+        "material": 1,
+        "mana": 0
+      },
       "meanTailWindows": null,
       "meanTailLineageRenewals": 6.5,
       "meanTailLineageUses": 1,
@@ -12907,6 +15137,11 @@
       "meanPopulation": 4.329166666666667,
       "meanTailFailures": 7,
       "meanTailGuards": 0,
+      "meanTailZero": {
+        "remains": 23,
+        "material": 1,
+        "mana": 0
+      },
       "meanTailWindows": null,
       "meanTailLineageRenewals": 6.25,
       "meanTailLineageUses": 2.25,
@@ -13146,6 +15381,11 @@
       "meanPopulation": 5.208333333333333,
       "meanTailFailures": 5.5,
       "meanTailGuards": 0,
+      "meanTailZero": {
+        "remains": 9,
+        "material": 0,
+        "mana": 0
+      },
       "meanTailWindows": null,
       "meanTailLineageRenewals": 4.75,
       "meanTailLineageUses": 3,
@@ -13370,6 +15610,1479 @@
           "uses": 5
         }
       ]
+    },
+    {
+      "name": "continuity",
+      "condition": "combinedMild",
+      "config": {
+        "remainsRate": 1,
+        "remainsInterval": 3,
+        "renewMaterial": 3,
+        "wear": 2
+      },
+      "policy": "middle",
+      "completed": 4,
+      "setupFailed": 0,
+      "meanPopulation": 5.785416666666666,
+      "meanTailFailures": 6.25,
+      "meanTailGuards": 0,
+      "meanTailZero": {
+        "remains": 15.75,
+        "material": 1,
+        "mana": 0
+      },
+      "meanTailWindows": null,
+      "meanTailLineageRenewals": 6.25,
+      "meanTailLineageUses": 2.75,
+      "meanLineage": 0.8729166666666667,
+      "meanPresence": {
+        "thermal": 0.6833333333333333,
+        "binding": 0,
+        "runic": 0.8729166666666667
+      },
+      "meanTailWork": {
+        "converted": 0,
+        "reconstructed": 0,
+        "renewed": 6.25,
+        "forged": 2.75,
+        "work": 43.5
+      },
+      "meanTailDrift": {
+        "remains": 1.25,
+        "material": 0,
+        "mana": 137.5
+      },
+      "meanSpent": {
+        "remains": 84.25,
+        "material": 88.5,
+        "mana": 318
+      },
+      "results": [
+        {
+          "valid": true,
+          "first": 43,
+          "met": true,
+          "prepTick": 8,
+          "tailPopulation": 5.408333333333333,
+          "tailMin": 3,
+          "tailPresence": {
+            "thermal": 0.775,
+            "binding": 0,
+            "runic": 1
+          },
+          "tailQualifiedLineage": 1,
+          "tailObjectiveWindows": null,
+          "tailLineageRenewals": 7,
+          "tailLineageUses": 3,
+          "tailZero": {
+            "remains": 19,
+            "mana": 0,
+            "material": 0
+          },
+          "tailStats": {
+            "births": 23,
+            "expired": 17,
+            "retired": 8,
+            "renewed": 7,
+            "converted": 0,
+            "reconstructed": 0,
+            "forged": 3,
+            "work": 47,
+            "ambient": 24,
+            "reclaimed": 19
+          },
+          "tailDrift": {
+            "remains": 1,
+            "material": 2,
+            "mana": 150
+          },
+          "tailFailures": 7,
+          "tailGuards": 0,
+          "spent": {
+            "remains": 85,
+            "material": 94,
+            "mana": 320
+          },
+          "endPopulation": 3,
+          "renewals": 15,
+          "uses": 6
+        },
+        {
+          "valid": true,
+          "first": 54,
+          "met": true,
+          "prepTick": 8,
+          "tailPopulation": 6.091666666666667,
+          "tailMin": 3,
+          "tailPresence": {
+            "thermal": 0.6166666666666667,
+            "binding": 0,
+            "runic": 1
+          },
+          "tailQualifiedLineage": 1,
+          "tailObjectiveWindows": null,
+          "tailLineageRenewals": 8,
+          "tailLineageUses": 3,
+          "tailZero": {
+            "remains": 13,
+            "mana": 0,
+            "material": 2
+          },
+          "tailStats": {
+            "births": 26,
+            "expired": 19,
+            "retired": 10,
+            "renewed": 8,
+            "converted": 0,
+            "reconstructed": 0,
+            "forged": 3,
+            "work": 58,
+            "ambient": 32,
+            "reclaimed": 18
+          },
+          "tailDrift": {
+            "remains": -1,
+            "material": -3,
+            "mana": 141
+          },
+          "tailFailures": 9,
+          "tailGuards": 0,
+          "spent": {
+            "remains": 86,
+            "material": 92,
+            "mana": 338
+          },
+          "endPopulation": 4,
+          "renewals": 16,
+          "uses": 6
+        },
+        {
+          "valid": true,
+          "first": 80,
+          "met": true,
+          "prepTick": 8,
+          "tailPopulation": 5.575,
+          "tailMin": 3,
+          "tailPresence": {
+            "thermal": 0.4083333333333333,
+            "binding": 0,
+            "runic": 0.49166666666666664
+          },
+          "tailQualifiedLineage": 0.49166666666666664,
+          "tailObjectiveWindows": null,
+          "tailLineageRenewals": 3,
+          "tailLineageUses": 1,
+          "tailZero": {
+            "remains": 15,
+            "mana": 0,
+            "material": 2
+          },
+          "tailStats": {
+            "births": 25,
+            "expired": 20,
+            "retired": 2,
+            "renewed": 3,
+            "converted": 0,
+            "reconstructed": 0,
+            "forged": 1,
+            "work": 31,
+            "ambient": 6,
+            "reclaimed": 11
+          },
+          "tailDrift": {
+            "remains": 5,
+            "material": -1,
+            "mana": 127
+          },
+          "tailFailures": 5,
+          "tailGuards": 0,
+          "spent": {
+            "remains": 81,
+            "material": 80,
+            "mana": 302
+          },
+          "endPopulation": 7,
+          "renewals": 10,
+          "uses": 3
+        },
+        {
+          "valid": true,
+          "first": 43,
+          "met": true,
+          "prepTick": 8,
+          "tailPopulation": 6.066666666666666,
+          "tailMin": 3,
+          "tailPresence": {
+            "thermal": 0.9333333333333333,
+            "binding": 0,
+            "runic": 1
+          },
+          "tailQualifiedLineage": 1,
+          "tailObjectiveWindows": null,
+          "tailLineageRenewals": 7,
+          "tailLineageUses": 4,
+          "tailZero": {
+            "remains": 16,
+            "mana": 0,
+            "material": 0
+          },
+          "tailStats": {
+            "births": 25,
+            "expired": 19,
+            "retired": 4,
+            "renewed": 7,
+            "converted": 0,
+            "reconstructed": 0,
+            "forged": 4,
+            "work": 38,
+            "ambient": 13,
+            "reclaimed": 19
+          },
+          "tailDrift": {
+            "remains": 0,
+            "material": 2,
+            "mana": 132
+          },
+          "tailFailures": 4,
+          "tailGuards": 0,
+          "spent": {
+            "remains": 85,
+            "material": 88,
+            "mana": 312
+          },
+          "endPopulation": 6,
+          "renewals": 15,
+          "uses": 6
+        }
+      ]
+    },
+    {
+      "name": "continuity",
+      "condition": "combinedMild",
+      "config": {
+        "remainsRate": 1,
+        "remainsInterval": 3,
+        "renewMaterial": 3,
+        "wear": 2
+      },
+      "policy": "middleSupport",
+      "completed": 4,
+      "setupFailed": 0,
+      "meanPopulation": 5.785416666666666,
+      "meanTailFailures": 6.25,
+      "meanTailGuards": 0,
+      "meanTailZero": {
+        "remains": 15.75,
+        "material": 1,
+        "mana": 0
+      },
+      "meanTailWindows": null,
+      "meanTailLineageRenewals": 6.25,
+      "meanTailLineageUses": 2.75,
+      "meanLineage": 0.8729166666666667,
+      "meanPresence": {
+        "thermal": 0.6833333333333333,
+        "binding": 0,
+        "runic": 0.8729166666666667
+      },
+      "meanTailWork": {
+        "converted": 0,
+        "reconstructed": 0,
+        "renewed": 6.25,
+        "forged": 2.75,
+        "work": 43.5
+      },
+      "meanTailDrift": {
+        "remains": 1.25,
+        "material": 0,
+        "mana": 137.5
+      },
+      "meanSpent": {
+        "remains": 84.25,
+        "material": 88.5,
+        "mana": 318
+      },
+      "results": [
+        {
+          "valid": true,
+          "first": 43,
+          "met": true,
+          "prepTick": 8,
+          "tailPopulation": 5.408333333333333,
+          "tailMin": 3,
+          "tailPresence": {
+            "thermal": 0.775,
+            "binding": 0,
+            "runic": 1
+          },
+          "tailQualifiedLineage": 1,
+          "tailObjectiveWindows": null,
+          "tailLineageRenewals": 7,
+          "tailLineageUses": 3,
+          "tailZero": {
+            "remains": 19,
+            "mana": 0,
+            "material": 0
+          },
+          "tailStats": {
+            "births": 23,
+            "expired": 17,
+            "retired": 8,
+            "renewed": 7,
+            "converted": 0,
+            "reconstructed": 0,
+            "forged": 3,
+            "work": 47,
+            "ambient": 24,
+            "reclaimed": 19
+          },
+          "tailDrift": {
+            "remains": 1,
+            "material": 2,
+            "mana": 150
+          },
+          "tailFailures": 7,
+          "tailGuards": 0,
+          "spent": {
+            "remains": 85,
+            "material": 94,
+            "mana": 320
+          },
+          "endPopulation": 3,
+          "renewals": 15,
+          "uses": 6
+        },
+        {
+          "valid": true,
+          "first": 54,
+          "met": true,
+          "prepTick": 8,
+          "tailPopulation": 6.091666666666667,
+          "tailMin": 3,
+          "tailPresence": {
+            "thermal": 0.6166666666666667,
+            "binding": 0,
+            "runic": 1
+          },
+          "tailQualifiedLineage": 1,
+          "tailObjectiveWindows": null,
+          "tailLineageRenewals": 8,
+          "tailLineageUses": 3,
+          "tailZero": {
+            "remains": 13,
+            "mana": 0,
+            "material": 2
+          },
+          "tailStats": {
+            "births": 26,
+            "expired": 19,
+            "retired": 10,
+            "renewed": 8,
+            "converted": 0,
+            "reconstructed": 0,
+            "forged": 3,
+            "work": 58,
+            "ambient": 32,
+            "reclaimed": 18
+          },
+          "tailDrift": {
+            "remains": -1,
+            "material": -3,
+            "mana": 141
+          },
+          "tailFailures": 9,
+          "tailGuards": 0,
+          "spent": {
+            "remains": 86,
+            "material": 92,
+            "mana": 338
+          },
+          "endPopulation": 4,
+          "renewals": 16,
+          "uses": 6
+        },
+        {
+          "valid": true,
+          "first": 80,
+          "met": true,
+          "prepTick": 8,
+          "tailPopulation": 5.575,
+          "tailMin": 3,
+          "tailPresence": {
+            "thermal": 0.4083333333333333,
+            "binding": 0,
+            "runic": 0.49166666666666664
+          },
+          "tailQualifiedLineage": 0.49166666666666664,
+          "tailObjectiveWindows": null,
+          "tailLineageRenewals": 3,
+          "tailLineageUses": 1,
+          "tailZero": {
+            "remains": 15,
+            "mana": 0,
+            "material": 2
+          },
+          "tailStats": {
+            "births": 25,
+            "expired": 20,
+            "retired": 2,
+            "renewed": 3,
+            "converted": 0,
+            "reconstructed": 0,
+            "forged": 1,
+            "work": 31,
+            "ambient": 6,
+            "reclaimed": 11
+          },
+          "tailDrift": {
+            "remains": 5,
+            "material": -1,
+            "mana": 127
+          },
+          "tailFailures": 5,
+          "tailGuards": 0,
+          "spent": {
+            "remains": 81,
+            "material": 80,
+            "mana": 302
+          },
+          "endPopulation": 7,
+          "renewals": 10,
+          "uses": 3
+        },
+        {
+          "valid": true,
+          "first": 43,
+          "met": true,
+          "prepTick": 8,
+          "tailPopulation": 6.066666666666666,
+          "tailMin": 3,
+          "tailPresence": {
+            "thermal": 0.9333333333333333,
+            "binding": 0,
+            "runic": 1
+          },
+          "tailQualifiedLineage": 1,
+          "tailObjectiveWindows": null,
+          "tailLineageRenewals": 7,
+          "tailLineageUses": 4,
+          "tailZero": {
+            "remains": 16,
+            "mana": 0,
+            "material": 0
+          },
+          "tailStats": {
+            "births": 25,
+            "expired": 19,
+            "retired": 4,
+            "renewed": 7,
+            "converted": 0,
+            "reconstructed": 0,
+            "forged": 4,
+            "work": 38,
+            "ambient": 13,
+            "reclaimed": 19
+          },
+          "tailDrift": {
+            "remains": 0,
+            "material": 2,
+            "mana": 132
+          },
+          "tailFailures": 4,
+          "tailGuards": 0,
+          "spent": {
+            "remains": 85,
+            "material": 88,
+            "mana": 312
+          },
+          "endPopulation": 6,
+          "renewals": 15,
+          "uses": 6
+        }
+      ]
+    },
+    {
+      "name": "continuity",
+      "condition": "combinedMild",
+      "config": {
+        "remainsRate": 1,
+        "remainsInterval": 3,
+        "renewMaterial": 3,
+        "wear": 2
+      },
+      "policy": "late",
+      "completed": 4,
+      "setupFailed": 0,
+      "meanPopulation": 6.46875,
+      "meanTailFailures": 6.25,
+      "meanTailGuards": 0,
+      "meanTailZero": {
+        "remains": 2,
+        "material": 0,
+        "mana": 0
+      },
+      "meanTailWindows": null,
+      "meanTailLineageRenewals": 3.75,
+      "meanTailLineageUses": 2.5,
+      "meanLineage": 0.8125,
+      "meanPresence": {
+        "thermal": 0.5791666666666667,
+        "binding": 0,
+        "runic": 0.8125
+      },
+      "meanTailWork": {
+        "converted": 0,
+        "reconstructed": 0,
+        "renewed": 3.75,
+        "forged": 2.5,
+        "work": 50.75
+      },
+      "meanTailDrift": {
+        "remains": 3,
+        "material": -0.25,
+        "mana": 137
+      },
+      "meanSpent": {
+        "remains": 81.5,
+        "material": 69.25,
+        "mana": 329.25
+      },
+      "results": [
+        {
+          "valid": true,
+          "first": 83,
+          "met": true,
+          "prepTick": 8,
+          "tailPopulation": 6.591666666666667,
+          "tailMin": 4,
+          "tailPresence": {
+            "thermal": 0.6,
+            "binding": 0,
+            "runic": 1
+          },
+          "tailQualifiedLineage": 1,
+          "tailObjectiveWindows": null,
+          "tailLineageRenewals": 5,
+          "tailLineageUses": 2,
+          "tailZero": {
+            "remains": 2,
+            "mana": 0,
+            "material": 0
+          },
+          "tailStats": {
+            "births": 30,
+            "expired": 19,
+            "retired": 10,
+            "renewed": 5,
+            "converted": 0,
+            "reconstructed": 0,
+            "forged": 2,
+            "work": 63,
+            "ambient": 33,
+            "reclaimed": 13
+          },
+          "tailDrift": {
+            "remains": -1,
+            "material": -1,
+            "mana": 135
+          },
+          "tailFailures": 9,
+          "tailGuards": 0,
+          "spent": {
+            "remains": 83,
+            "material": 71,
+            "mana": 341
+          },
+          "endPopulation": 7,
+          "renewals": 10,
+          "uses": 4
+        },
+        {
+          "valid": true,
+          "first": 59,
+          "met": true,
+          "prepTick": 8,
+          "tailPopulation": 6.575,
+          "tailMin": 5,
+          "tailPresence": {
+            "thermal": 0.7833333333333333,
+            "binding": 0,
+            "runic": 1
+          },
+          "tailQualifiedLineage": 1,
+          "tailObjectiveWindows": null,
+          "tailLineageRenewals": 5,
+          "tailLineageUses": 4,
+          "tailZero": {
+            "remains": 0,
+            "mana": 0,
+            "material": 0
+          },
+          "tailStats": {
+            "births": 28,
+            "expired": 21,
+            "retired": 7,
+            "renewed": 5,
+            "converted": 0,
+            "reconstructed": 0,
+            "forged": 4,
+            "work": 50,
+            "ambient": 22,
+            "reclaimed": 14
+          },
+          "tailDrift": {
+            "remains": 2,
+            "material": 1,
+            "mana": 138
+          },
+          "tailFailures": 5,
+          "tailGuards": 0,
+          "spent": {
+            "remains": 83,
+            "material": 74,
+            "mana": 336
+          },
+          "endPopulation": 7,
+          "renewals": 10,
+          "uses": 6
+        },
+        {
+          "valid": true,
+          "first": 100,
+          "met": true,
+          "prepTick": 8,
+          "tailPopulation": 6.075,
+          "tailMin": 3,
+          "tailPresence": {
+            "thermal": 0.4666666666666667,
+            "binding": 0,
+            "runic": 0.7083333333333334
+          },
+          "tailQualifiedLineage": 0.7083333333333334,
+          "tailObjectiveWindows": null,
+          "tailLineageRenewals": 3,
+          "tailLineageUses": 2,
+          "tailZero": {
+            "remains": 6,
+            "mana": 0,
+            "material": 0
+          },
+          "tailStats": {
+            "births": 28,
+            "expired": 21,
+            "retired": 7,
+            "renewed": 3,
+            "converted": 0,
+            "reconstructed": 0,
+            "forged": 2,
+            "work": 50,
+            "ambient": 22,
+            "reclaimed": 11
+          },
+          "tailDrift": {
+            "remains": 3,
+            "material": 0,
+            "mana": 137
+          },
+          "tailFailures": 7,
+          "tailGuards": 0,
+          "spent": {
+            "remains": 82,
+            "material": 71,
+            "mana": 327
+          },
+          "endPopulation": 6,
+          "renewals": 8,
+          "uses": 3
+        },
+        {
+          "valid": true,
+          "first": 87,
+          "met": true,
+          "prepTick": 8,
+          "tailPopulation": 6.633333333333334,
+          "tailMin": 5,
+          "tailPresence": {
+            "thermal": 0.4666666666666667,
+            "binding": 0,
+            "runic": 0.5416666666666666
+          },
+          "tailQualifiedLineage": 0.5416666666666666,
+          "tailObjectiveWindows": null,
+          "tailLineageRenewals": 2,
+          "tailLineageUses": 2,
+          "tailZero": {
+            "remains": 0,
+            "mana": 0,
+            "material": 0
+          },
+          "tailStats": {
+            "births": 27,
+            "expired": 21,
+            "retired": 5,
+            "renewed": 2,
+            "converted": 0,
+            "reconstructed": 0,
+            "forged": 2,
+            "work": 40,
+            "ambient": 13,
+            "reclaimed": 7
+          },
+          "tailDrift": {
+            "remains": 8,
+            "material": -1,
+            "mana": 138
+          },
+          "tailFailures": 4,
+          "tailGuards": 0,
+          "spent": {
+            "remains": 78,
+            "material": 61,
+            "mana": 313
+          },
+          "endPopulation": 7,
+          "renewals": 7,
+          "uses": 3
+        }
+      ]
+    },
+    {
+      "name": "continuity",
+      "condition": "combinedHarsh",
+      "config": {
+        "remainsRate": 1,
+        "remainsInterval": 6,
+        "renewMaterial": 3,
+        "decay": 2,
+        "wear": 2
+      },
+      "policy": "middle",
+      "completed": 0,
+      "setupFailed": 0,
+      "meanPopulation": 2.0833333333333335,
+      "meanTailFailures": 0,
+      "meanTailGuards": 0,
+      "meanTailZero": {
+        "remains": 0,
+        "material": 0,
+        "mana": 0
+      },
+      "meanTailWindows": null,
+      "meanTailLineageRenewals": 0,
+      "meanTailLineageUses": 0,
+      "meanLineage": 0,
+      "meanPresence": {
+        "thermal": 0,
+        "binding": 0,
+        "runic": 0
+      },
+      "meanTailWork": {
+        "converted": 0,
+        "reconstructed": 0,
+        "renewed": 0,
+        "forged": 0,
+        "work": 50
+      },
+      "meanTailDrift": {
+        "remains": 0,
+        "material": 0,
+        "mana": 220
+      },
+      "meanSpent": {
+        "remains": 44,
+        "material": 24.25,
+        "mana": 162.25
+      },
+      "results": [
+        {
+          "valid": true,
+          "first": null,
+          "met": false,
+          "prepTick": 8,
+          "tailPopulation": 2.0833333333333335,
+          "tailMin": 1,
+          "tailPresence": {
+            "thermal": 0,
+            "binding": 0,
+            "runic": 0
+          },
+          "tailQualifiedLineage": 0,
+          "tailObjectiveWindows": null,
+          "tailLineageRenewals": 0,
+          "tailLineageUses": 0,
+          "tailZero": {
+            "remains": 0,
+            "mana": 0,
+            "material": 0
+          },
+          "tailStats": {
+            "births": 20,
+            "expired": 20,
+            "retired": 0,
+            "renewed": 0,
+            "converted": 0,
+            "reconstructed": 0,
+            "forged": 0,
+            "work": 50,
+            "ambient": 30,
+            "reclaimed": 0
+          },
+          "tailDrift": {
+            "remains": 0,
+            "material": 0,
+            "mana": 220
+          },
+          "tailFailures": 0,
+          "tailGuards": 0,
+          "spent": {
+            "remains": 44,
+            "material": 25,
+            "mana": 161
+          },
+          "endPopulation": 2,
+          "renewals": 5,
+          "uses": 0
+        },
+        {
+          "valid": true,
+          "first": null,
+          "met": false,
+          "prepTick": 8,
+          "tailPopulation": 2.0833333333333335,
+          "tailMin": 1,
+          "tailPresence": {
+            "thermal": 0,
+            "binding": 0,
+            "runic": 0
+          },
+          "tailQualifiedLineage": 0,
+          "tailObjectiveWindows": null,
+          "tailLineageRenewals": 0,
+          "tailLineageUses": 0,
+          "tailZero": {
+            "remains": 0,
+            "mana": 0,
+            "material": 0
+          },
+          "tailStats": {
+            "births": 20,
+            "expired": 20,
+            "retired": 0,
+            "renewed": 0,
+            "converted": 0,
+            "reconstructed": 0,
+            "forged": 0,
+            "work": 50,
+            "ambient": 30,
+            "reclaimed": 0
+          },
+          "tailDrift": {
+            "remains": 0,
+            "material": 0,
+            "mana": 220
+          },
+          "tailFailures": 0,
+          "tailGuards": 0,
+          "spent": {
+            "remains": 44,
+            "material": 34,
+            "mana": 154
+          },
+          "endPopulation": 2,
+          "renewals": 8,
+          "uses": 0
+        },
+        {
+          "valid": true,
+          "first": null,
+          "met": false,
+          "prepTick": 8,
+          "tailPopulation": 2.0833333333333335,
+          "tailMin": 1,
+          "tailPresence": {
+            "thermal": 0,
+            "binding": 0,
+            "runic": 0
+          },
+          "tailQualifiedLineage": 0,
+          "tailObjectiveWindows": null,
+          "tailLineageRenewals": 0,
+          "tailLineageUses": 0,
+          "tailZero": {
+            "remains": 0,
+            "mana": 0,
+            "material": 0
+          },
+          "tailStats": {
+            "births": 20,
+            "expired": 20,
+            "retired": 0,
+            "renewed": 0,
+            "converted": 0,
+            "reconstructed": 0,
+            "forged": 0,
+            "work": 50,
+            "ambient": 30,
+            "reclaimed": 0
+          },
+          "tailDrift": {
+            "remains": 0,
+            "material": 0,
+            "mana": 220
+          },
+          "tailFailures": 0,
+          "tailGuards": 0,
+          "spent": {
+            "remains": 44,
+            "material": 19,
+            "mana": 167
+          },
+          "endPopulation": 3,
+          "renewals": 3,
+          "uses": 0
+        },
+        {
+          "valid": true,
+          "first": null,
+          "met": false,
+          "prepTick": 8,
+          "tailPopulation": 2.0833333333333335,
+          "tailMin": 1,
+          "tailPresence": {
+            "thermal": 0,
+            "binding": 0,
+            "runic": 0
+          },
+          "tailQualifiedLineage": 0,
+          "tailObjectiveWindows": null,
+          "tailLineageRenewals": 0,
+          "tailLineageUses": 0,
+          "tailZero": {
+            "remains": 0,
+            "mana": 0,
+            "material": 0
+          },
+          "tailStats": {
+            "births": 20,
+            "expired": 20,
+            "retired": 0,
+            "renewed": 0,
+            "converted": 0,
+            "reconstructed": 0,
+            "forged": 0,
+            "work": 50,
+            "ambient": 30,
+            "reclaimed": 0
+          },
+          "tailDrift": {
+            "remains": 0,
+            "material": 0,
+            "mana": 220
+          },
+          "tailFailures": 0,
+          "tailGuards": 0,
+          "spent": {
+            "remains": 44,
+            "material": 19,
+            "mana": 167
+          },
+          "endPopulation": 3,
+          "renewals": 3,
+          "uses": 0
+        }
+      ]
+    },
+    {
+      "name": "continuity",
+      "condition": "combinedHarsh",
+      "config": {
+        "remainsRate": 1,
+        "remainsInterval": 6,
+        "renewMaterial": 3,
+        "decay": 2,
+        "wear": 2
+      },
+      "policy": "middleSupport",
+      "completed": 0,
+      "setupFailed": 0,
+      "meanPopulation": 2.0833333333333335,
+      "meanTailFailures": 0,
+      "meanTailGuards": 0,
+      "meanTailZero": {
+        "remains": 0,
+        "material": 0,
+        "mana": 0
+      },
+      "meanTailWindows": null,
+      "meanTailLineageRenewals": 0,
+      "meanTailLineageUses": 0,
+      "meanLineage": 0,
+      "meanPresence": {
+        "thermal": 0,
+        "binding": 0,
+        "runic": 0
+      },
+      "meanTailWork": {
+        "converted": 0,
+        "reconstructed": 0,
+        "renewed": 0,
+        "forged": 0,
+        "work": 50
+      },
+      "meanTailDrift": {
+        "remains": 0,
+        "material": 0,
+        "mana": 220
+      },
+      "meanSpent": {
+        "remains": 44,
+        "material": 24.25,
+        "mana": 162.25
+      },
+      "results": [
+        {
+          "valid": true,
+          "first": null,
+          "met": false,
+          "prepTick": 8,
+          "tailPopulation": 2.0833333333333335,
+          "tailMin": 1,
+          "tailPresence": {
+            "thermal": 0,
+            "binding": 0,
+            "runic": 0
+          },
+          "tailQualifiedLineage": 0,
+          "tailObjectiveWindows": null,
+          "tailLineageRenewals": 0,
+          "tailLineageUses": 0,
+          "tailZero": {
+            "remains": 0,
+            "mana": 0,
+            "material": 0
+          },
+          "tailStats": {
+            "births": 20,
+            "expired": 20,
+            "retired": 0,
+            "renewed": 0,
+            "converted": 0,
+            "reconstructed": 0,
+            "forged": 0,
+            "work": 50,
+            "ambient": 30,
+            "reclaimed": 0
+          },
+          "tailDrift": {
+            "remains": 0,
+            "material": 0,
+            "mana": 220
+          },
+          "tailFailures": 0,
+          "tailGuards": 0,
+          "spent": {
+            "remains": 44,
+            "material": 25,
+            "mana": 161
+          },
+          "endPopulation": 2,
+          "renewals": 5,
+          "uses": 0
+        },
+        {
+          "valid": true,
+          "first": null,
+          "met": false,
+          "prepTick": 8,
+          "tailPopulation": 2.0833333333333335,
+          "tailMin": 1,
+          "tailPresence": {
+            "thermal": 0,
+            "binding": 0,
+            "runic": 0
+          },
+          "tailQualifiedLineage": 0,
+          "tailObjectiveWindows": null,
+          "tailLineageRenewals": 0,
+          "tailLineageUses": 0,
+          "tailZero": {
+            "remains": 0,
+            "mana": 0,
+            "material": 0
+          },
+          "tailStats": {
+            "births": 20,
+            "expired": 20,
+            "retired": 0,
+            "renewed": 0,
+            "converted": 0,
+            "reconstructed": 0,
+            "forged": 0,
+            "work": 50,
+            "ambient": 30,
+            "reclaimed": 0
+          },
+          "tailDrift": {
+            "remains": 0,
+            "material": 0,
+            "mana": 220
+          },
+          "tailFailures": 0,
+          "tailGuards": 0,
+          "spent": {
+            "remains": 44,
+            "material": 34,
+            "mana": 154
+          },
+          "endPopulation": 2,
+          "renewals": 8,
+          "uses": 0
+        },
+        {
+          "valid": true,
+          "first": null,
+          "met": false,
+          "prepTick": 8,
+          "tailPopulation": 2.0833333333333335,
+          "tailMin": 1,
+          "tailPresence": {
+            "thermal": 0,
+            "binding": 0,
+            "runic": 0
+          },
+          "tailQualifiedLineage": 0,
+          "tailObjectiveWindows": null,
+          "tailLineageRenewals": 0,
+          "tailLineageUses": 0,
+          "tailZero": {
+            "remains": 0,
+            "mana": 0,
+            "material": 0
+          },
+          "tailStats": {
+            "births": 20,
+            "expired": 20,
+            "retired": 0,
+            "renewed": 0,
+            "converted": 0,
+            "reconstructed": 0,
+            "forged": 0,
+            "work": 50,
+            "ambient": 30,
+            "reclaimed": 0
+          },
+          "tailDrift": {
+            "remains": 0,
+            "material": 0,
+            "mana": 220
+          },
+          "tailFailures": 0,
+          "tailGuards": 0,
+          "spent": {
+            "remains": 44,
+            "material": 19,
+            "mana": 167
+          },
+          "endPopulation": 3,
+          "renewals": 3,
+          "uses": 0
+        },
+        {
+          "valid": true,
+          "first": null,
+          "met": false,
+          "prepTick": 8,
+          "tailPopulation": 2.0833333333333335,
+          "tailMin": 1,
+          "tailPresence": {
+            "thermal": 0,
+            "binding": 0,
+            "runic": 0
+          },
+          "tailQualifiedLineage": 0,
+          "tailObjectiveWindows": null,
+          "tailLineageRenewals": 0,
+          "tailLineageUses": 0,
+          "tailZero": {
+            "remains": 0,
+            "mana": 0,
+            "material": 0
+          },
+          "tailStats": {
+            "births": 20,
+            "expired": 20,
+            "retired": 0,
+            "renewed": 0,
+            "converted": 0,
+            "reconstructed": 0,
+            "forged": 0,
+            "work": 50,
+            "ambient": 30,
+            "reclaimed": 0
+          },
+          "tailDrift": {
+            "remains": 0,
+            "material": 0,
+            "mana": 220
+          },
+          "tailFailures": 0,
+          "tailGuards": 0,
+          "spent": {
+            "remains": 44,
+            "material": 19,
+            "mana": 167
+          },
+          "endPopulation": 3,
+          "renewals": 3,
+          "uses": 0
+        }
+      ]
+    },
+    {
+      "name": "continuity",
+      "condition": "combinedHarsh",
+      "config": {
+        "remainsRate": 1,
+        "remainsInterval": 6,
+        "renewMaterial": 3,
+        "decay": 2,
+        "wear": 2
+      },
+      "policy": "late",
+      "completed": 0,
+      "setupFailed": 0,
+      "meanPopulation": 2.19375,
+      "meanTailFailures": 0,
+      "meanTailGuards": 0,
+      "meanTailZero": {
+        "remains": 0,
+        "material": 0,
+        "mana": 0
+      },
+      "meanTailWindows": null,
+      "meanTailLineageRenewals": 0,
+      "meanTailLineageUses": 0,
+      "meanLineage": 0,
+      "meanPresence": {
+        "thermal": 0,
+        "binding": 0,
+        "runic": 0
+      },
+      "meanTailWork": {
+        "converted": 0,
+        "reconstructed": 0,
+        "renewed": 0,
+        "forged": 0,
+        "work": 43.25
+      },
+      "meanTailDrift": {
+        "remains": -0.25,
+        "material": 0.25,
+        "mana": 205
+      },
+      "meanSpent": {
+        "remains": 44,
+        "material": 24.25,
+        "mana": 162.25
+      },
+      "results": [
+        {
+          "valid": true,
+          "first": null,
+          "met": false,
+          "prepTick": 8,
+          "tailPopulation": 2.0833333333333335,
+          "tailMin": 1,
+          "tailPresence": {
+            "thermal": 0,
+            "binding": 0,
+            "runic": 0
+          },
+          "tailQualifiedLineage": 0,
+          "tailObjectiveWindows": null,
+          "tailLineageRenewals": 0,
+          "tailLineageUses": 0,
+          "tailZero": {
+            "remains": 0,
+            "mana": 0,
+            "material": 0
+          },
+          "tailStats": {
+            "births": 20,
+            "expired": 20,
+            "retired": 0,
+            "renewed": 0,
+            "converted": 0,
+            "reconstructed": 0,
+            "forged": 0,
+            "work": 50,
+            "ambient": 30,
+            "reclaimed": 0
+          },
+          "tailDrift": {
+            "remains": 0,
+            "material": 0,
+            "mana": 220
+          },
+          "tailFailures": 0,
+          "tailGuards": 0,
+          "spent": {
+            "remains": 44,
+            "material": 25,
+            "mana": 161
+          },
+          "endPopulation": 3,
+          "renewals": 5,
+          "uses": 0
+        },
+        {
+          "valid": true,
+          "first": null,
+          "met": false,
+          "prepTick": 8,
+          "tailPopulation": 2.525,
+          "tailMin": 2,
+          "tailPresence": {
+            "thermal": 0,
+            "binding": 0,
+            "runic": 0
+          },
+          "tailQualifiedLineage": 0,
+          "tailObjectiveWindows": null,
+          "tailLineageRenewals": 0,
+          "tailLineageUses": 0,
+          "tailZero": {
+            "remains": 0,
+            "mana": 0,
+            "material": 0
+          },
+          "tailStats": {
+            "births": 21,
+            "expired": 20,
+            "retired": 1,
+            "renewed": 0,
+            "converted": 0,
+            "reconstructed": 0,
+            "forged": 0,
+            "work": 23,
+            "ambient": 2,
+            "reclaimed": 0
+          },
+          "tailDrift": {
+            "remains": -1,
+            "material": 1,
+            "mana": 160
+          },
+          "tailFailures": 0,
+          "tailGuards": 0,
+          "spent": {
+            "remains": 44,
+            "material": 34,
+            "mana": 154
+          },
+          "endPopulation": 3,
+          "renewals": 8,
+          "uses": 0
+        },
+        {
+          "valid": true,
+          "first": null,
+          "met": false,
+          "prepTick": 8,
+          "tailPopulation": 2.0833333333333335,
+          "tailMin": 1,
+          "tailPresence": {
+            "thermal": 0,
+            "binding": 0,
+            "runic": 0
+          },
+          "tailQualifiedLineage": 0,
+          "tailObjectiveWindows": null,
+          "tailLineageRenewals": 0,
+          "tailLineageUses": 0,
+          "tailZero": {
+            "remains": 0,
+            "mana": 0,
+            "material": 0
+          },
+          "tailStats": {
+            "births": 20,
+            "expired": 20,
+            "retired": 0,
+            "renewed": 0,
+            "converted": 0,
+            "reconstructed": 0,
+            "forged": 0,
+            "work": 50,
+            "ambient": 30,
+            "reclaimed": 0
+          },
+          "tailDrift": {
+            "remains": 0,
+            "material": 0,
+            "mana": 220
+          },
+          "tailFailures": 0,
+          "tailGuards": 0,
+          "spent": {
+            "remains": 44,
+            "material": 19,
+            "mana": 167
+          },
+          "endPopulation": 3,
+          "renewals": 3,
+          "uses": 0
+        },
+        {
+          "valid": true,
+          "first": null,
+          "met": false,
+          "prepTick": 8,
+          "tailPopulation": 2.0833333333333335,
+          "tailMin": 1,
+          "tailPresence": {
+            "thermal": 0,
+            "binding": 0,
+            "runic": 0
+          },
+          "tailQualifiedLineage": 0,
+          "tailObjectiveWindows": null,
+          "tailLineageRenewals": 0,
+          "tailLineageUses": 0,
+          "tailZero": {
+            "remains": 0,
+            "mana": 0,
+            "material": 0
+          },
+          "tailStats": {
+            "births": 20,
+            "expired": 20,
+            "retired": 0,
+            "renewed": 0,
+            "converted": 0,
+            "reconstructed": 0,
+            "forged": 0,
+            "work": 50,
+            "ambient": 30,
+            "reclaimed": 0
+          },
+          "tailDrift": {
+            "remains": 0,
+            "material": 0,
+            "mana": 220
+          },
+          "tailFailures": 0,
+          "tailGuards": 0,
+          "spent": {
+            "remains": 44,
+            "material": 19,
+            "mana": 167
+          },
+          "endPopulation": 3,
+          "renewals": 3,
+          "uses": 0
+        }
+      ]
     }
   ],
   "long": [
@@ -13386,6 +17099,11 @@
       "meanPopulation": 18.986666666666668,
       "meanTailFailures": 0,
       "meanTailGuards": 0,
+      "meanTailZero": {
+        "remains": 0,
+        "material": 0,
+        "mana": 0
+      },
       "meanTailWindows": 0,
       "meanTailLineageRenewals": 0,
       "meanTailLineageUses": 0,
@@ -13624,6 +17342,11 @@
       "meanPopulation": 17.81,
       "meanTailFailures": 26.5,
       "meanTailGuards": 0,
+      "meanTailZero": {
+        "remains": 0,
+        "material": 0,
+        "mana": 0
+      },
       "meanTailWindows": 57.75,
       "meanTailLineageRenewals": 0,
       "meanTailLineageUses": 0,
@@ -13861,6 +17584,11 @@
       "meanPopulation": 4.833333333333333,
       "meanTailFailures": 0,
       "meanTailGuards": 0,
+      "meanTailZero": {
+        "remains": 250,
+        "material": 0,
+        "mana": 0
+      },
       "meanTailWindows": 0,
       "meanTailLineageRenewals": 0,
       "meanTailLineageUses": 0,
@@ -14098,6 +17826,11 @@
       "meanPopulation": 6.895833333333333,
       "meanTailFailures": 12.5,
       "meanTailGuards": 0,
+      "meanTailZero": {
+        "remains": 250,
+        "material": 65.25,
+        "mana": 0
+      },
       "meanTailWindows": 79.25,
       "meanTailLineageRenewals": 0,
       "meanTailLineageUses": 0,
@@ -14336,6 +18069,11 @@
       "meanPopulation": 1,
       "meanTailFailures": 3.25,
       "meanTailGuards": 0,
+      "meanTailZero": {
+        "remains": 0,
+        "material": 0,
+        "mana": 0
+      },
       "meanTailWindows": null,
       "meanTailLineageRenewals": 18.75,
       "meanTailLineageUses": 0,
@@ -14574,6 +18312,11 @@
       "meanPopulation": 4.916666666666666,
       "meanTailFailures": 14,
       "meanTailGuards": 0,
+      "meanTailZero": {
+        "remains": 57.25,
+        "material": 1,
+        "mana": 0
+      },
       "meanTailWindows": null,
       "meanTailLineageRenewals": 19.25,
       "meanTailLineageUses": 7,
@@ -14812,6 +18555,11 @@
       "meanPopulation": 5.050833333333333,
       "meanTailFailures": 3.75,
       "meanTailGuards": 0,
+      "meanTailZero": {
+        "remains": 6,
+        "material": 0,
+        "mana": 0
+      },
       "meanTailWindows": null,
       "meanTailLineageRenewals": 6.5,
       "meanTailLineageUses": 2,
@@ -15199,7 +18947,9 @@
       "higherCost",
       "fasterDecay",
       "lowWear",
-      "highWear"
+      "highWear",
+      "combinedMild",
+      "combinedHarsh"
     ],
     "conservation": [
       "candidate",
@@ -15209,7 +18959,8 @@
       "higherCost",
       "fasterDecay",
       "lowWear",
-      "highWear"
+      "highWear",
+      "combinedMild"
     ],
     "continuity": [
       "candidate",
@@ -15219,14 +18970,15 @@
       "higherCost",
       "fasterDecay",
       "lowWear",
-      "highWear"
+      "highWear",
+      "combinedMild"
     ]
   },
-  "runs": 255,
-  "admitted": 255,
-  "cycles": 90960,
+  "runs": 311,
+  "admitted": 311,
+  "cycles": 104400,
   "notes": [
-    "One-factor perturbations from constrained candidates; four held-out seeds per group. Fixed legal preparation schedule may fail under changed parameters: reported as preparation failure, not proof of global impossibility. Setup outcomes forced successful to isolate evaluation policies. Candidate range is sampled, not a continuous multidimensional feasible region.",
+    "One-factor perturbations and two interaction stress cases per scenario from constrained candidates; four held-out seeds per group. Fixed legal preparation schedule may fail under changed parameters: reported as preparation failure, not proof of global impossibility. Setup outcomes forced successful to isolate evaluation policies. Candidate range is sampled, not a continuous multidimensional feasible region.",
     "Matched branches share legal preparation; Expansion target twenty, Conservation ten and Continuity seven are policy targets not global caps. Expansion compares maintained thermal against basic production with no specialist conversion. All evaluation costs include preparation; tail statistics distinguish first-passage objectives from recurring use.",
     "Long runs use 1200 evaluation cycles, final 300 measured; sensitivity runs 240, final 120 measured. Nonnegative drift and finite availability are evidence, not an infinite stochastic survival guarantee."
   ]
