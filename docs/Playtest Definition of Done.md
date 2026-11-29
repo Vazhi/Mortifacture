@@ -1,6 +1,6 @@
 # Phase D — Human playtesting and core-loop validation — Definition of Done
 
-Status: active; initial owner feedback identifies onboarding and clock-control blockers.
+Status: active; D2-02 owner survey establishes new pacing, agency and representation blockers.
 Prerequisite: Phase C verified at 9a202876d4988500bf269659c418dd2eb5b4b218.
 Purpose: determine whether the validated lifecycle mechanics produce understandable, consequential, engaging decisions during real play, rather than assume mechanical correctness establishes enjoyment.
 
@@ -30,7 +30,11 @@ Next matched comparison: Expansion baseline, thermal imprint, default seed, same
 
 ## D2 revision — mandatory onboarding and time gate
 
-Before resuming the owner session, satisfy [Awakening Definition of Done](Awakening%20Definition%20of%20Done.md), including a real zero-stock phylactery start and paid embodiment. Provide a compact default first-play experience with one initial actionable mechanic, clear actual costs and feedback, and event-based progressive disclosure. Normal gameplay runs automatically while active; editing or inspecting does not suspend the clock, and manual requests are applied at cycle boundaries. Preserve mandatory recovery; no free grants, invented training currency or tutorial-driven mastery. Keep technical test harness controls separate. Background/closed-app progress is deferred. Verify uninterrupted protected operation, disclosure gates, no double ticks and save/resume behavior. Actual owner retest is required to close the blocker.
+Before resuming the owner session, satisfy [Awakening Definition of Done](Awakening%20Definition%20of%20Done.md), including a real zero-stock phylactery start and paid embodiment. Provide a compact default first-play experience with one initial actionable mechanic, clear actual costs and feedback, and event-based progressive disclosure. Normal gameplay runs automatically while active; editing or inspecting does not suspend the clock, and manual requests were applied at cycle boundaries in the first Awakening build (superseded by the D2-02 timing requirement below). Preserve mandatory recovery; no free grants, invented training currency or tutorial-driven mastery. Keep technical test harness controls separate. Background/closed-app progress is deferred. Verify uninterrupted protected operation, disclosure gates, no double ticks and save/resume behavior. Actual owner retest is required to close the blocker.
+
+## D2-02 revision — core interaction blockers
+
+[D2-02 survey and analysis](Playtest%20D2-02%20-%20Awakening%20Survey.md) records actual owner feedback. Preserve the approved opening aesthetics, phylactery premise, obvious starting action, continuous active time and paid embodiment/first worker. Before the next owner test, replace preset tick-boundary interaction with immediate action start and individual timers; present automated worker categories and task allocations instead of individual cards by default; retain stable unlock order. Address reported repetition, absence of meaningful early decisions, unnecessary automation and later confusion with genuine useful alternatives and contextual explanation. The detailed T1–T7 proposal in the survey is a candidate technical gate, not a completed phase or a settled scheduler specification. Any new timing contract must revalidate exclusive actor commitment, paid inputs/outputs, protected recovery, persistence and exposed transitions. Defer comparative human A/B/C until common interaction blockers are addressed; actual retest remains required.
 
 ## Evidence and stopping rule
 
