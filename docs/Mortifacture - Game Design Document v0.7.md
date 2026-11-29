@@ -497,3 +497,7 @@ Civilization qualification, system-access metaprogression, the Genesis Threshold
 Resolve these first in the headless simulation. No new features until the focused PoC establishes meaningful decisions and enjoyable automation.
 
 See [[Development Plan]] and [[Design Review v0.7]]. The v0.2 review is retained for historical context; old recipe-specific findings and test IDs are not current requirements.
+
+## Accepted opening direction — owner playtest revision
+
+The lich's essence initially awakens anchored within a phylactery. The player is the initial productive entity, not an inherited worker. Personal gathering of ambient mana and manipulation of nearby remains precede the paid manufacture of a physical vessel and animation of the first other entity. The pre-civilization zero-worker state is not collapse. Immortality belongs to essence; the exact durability of its vessel remains undecided (the opening prototype uses a non-deteriorating lich vessel). Normal active play runs continuously, without player pause or manual stepping. Introduce mechanics progressively through successful actions, before their recurring automation; avoid the experimental scenario dashboard as the default opening. The original authored fixtures remain comparative laboratory starts. Concrete opening costs, source handoff cadence, reliability parameters and pacing are provisional and documented in [Awakening Definition of Done](Awakening%20Definition%20of%20Done.md).
