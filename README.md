@@ -21,4 +21,4 @@ Historical references: [GDD v0.3](docs/Mortifacture%20-%20Game%20Design%20Docume
 
 Desktop browser; five functional lifecycle nodes, thermal and binding affinities, runic reincarnation, one starting artifact, three authored scenarios (Expansion, Conservation, Continuity). Simplified shared inventory; entity routing, elective retirement, qualitative succession, manual discovery and repeatable automation. No civilization simulation, procedural generation or NG+ yet.
 
-First define animation bootstrap, distinct thermal capability, reincarnation conservation rules and legal deterministic scenario fixtures, then implement a headless engine and compare fixed-recipe, lifecycle and inheritance variants. No build or run commands yet.
+The protagonist is always available as the baseline manual animator. First define normal-cost animation, distinct thermal capability, reincarnation conservation rules and legal deterministic scenario fixtures, then implement a headless engine and compare fixed-recipe, lifecycle and inheritance variants. No build or run commands yet.
