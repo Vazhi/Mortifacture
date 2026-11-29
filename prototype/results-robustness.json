@@ -1,0 +1,61 @@
+{
+  "checks": [
+    {
+      "name": "Constructive certificates match independent exhaustive basic recovery oracle on bounded states",
+      "pass": true
+    },
+    {
+      "name": "Every oracle-certified schedule replays through real kernel with actual costs",
+      "pass": true
+    },
+    {
+      "name": "Uncertified and collapsed imports without current exposure provenance are rejected",
+      "pass": true
+    },
+    {
+      "name": "Certified legacy save migrates but uncertified legacy save does not",
+      "pass": true
+    },
+    {
+      "name": "Every protected public action in legal sequence preserves certification through import",
+      "pass": true
+    },
+    {
+      "name": "Legal exposed failure and refoundation have distinct states and clear exposure after recovery",
+      "pass": true
+    },
+    {
+      "name": "Old exposure history cannot authorize a new uncertified import after recovery",
+      "pass": true
+    },
+    {
+      "name": "Uncertified surviving forms are not reported as collapsed; ordinary automation and new exposure are rejected",
+      "pass": true
+    },
+    {
+      "name": "Explicit recovery from uncertified state uses actual supplies and clears episode",
+      "pass": true
+    }
+  ],
+  "passed": 9,
+  "total": 9,
+  "oracle": {
+    "cases": 5184,
+    "certified": 3002,
+    "cooperative": 374,
+    "mismatches": 0,
+    "replayFailures": 0,
+    "examples": []
+  },
+  "protectedCount": 10,
+  "states": [
+    "exposed",
+    "exposed",
+    "collapsed",
+    "protected"
+  ],
+  "notes": [
+    "Oracle enumerates all dependable idle/gather/birth schedules in bounded two-worker abstraction, not every risky advanced path. Constructed boundary states are distinct from legal exposure traces.",
+    "Schema 2 tracks exposure episode; only certified schema-1 saves migrate. Import validates structural provenance, not cryptographic authenticity."
+  ]
+}
