@@ -10,6 +10,7 @@ export function createSessionAPI(createEngine,createRecoveryEngine,lifecycleRequ
  const x=createRecoveryEngine(createEngine),e=x.e,o=createObjectiveExperiment(createEngine,createRecoveryEngine,lifecycleRequests),scarcity=scarcityFactory(createEngine,createRecoveryEngine);
  o.policies.conservation.materialFirst={recycle:true,reclaim:true,preferMaterial:true,target:10,binders:2};
  o.policies.continuity.renew.allowSelfSupport=true;o.policies.continuity.late.allowSelfSupport=true;
+ for(const p of [o.policies.continuity.renew,o.policies.continuity.late]){p.materialReserve=6;p.reclaimMinimum=2;}
  const candidate={expansion:{manaInterval:6,ambient:1},conservation:{remainsInterval:6},continuity:{remainsRate:1,remainsInterval:4}};
  const keys=["remains","material","mana","thermal","binding","runic"],props=["none","thermal","binding","runic"],roles=["idle","ambient","convert","animate","reconstruct"],names=["expansion","conservation","continuity"],retain=["none","thermal","binding","both"],clone=v=>JSON.parse(JSON.stringify(v));
  const demand=(v,msg)=>{if(!v)throw Error(msg);},obj=v=>v!==null&&typeof v==="object"&&!Array.isArray(v),nat=v=>Number.isSafeInteger(v)&&v>=0,id=v=>nat(v)&&v>0;
