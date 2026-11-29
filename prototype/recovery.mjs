@@ -165,7 +165,8 @@ export function createRecoveryEngine(createEngine){
       if(cmd.op==="forge"&&!s.mastery.includes("retire:"+cmd.property))return {accepted:false,reason:"Demonstrate corresponding retirement first"};
     }else throw Error("Unknown preview kind");
     const request=kind==="demonstrate"?{...cmd,demonstration:true}:cmd;
-    const q=branches(s,[...prefix,request]),blocked=[...q.success.events,...q.failure.events].find(v=>v.type==="blocked");
+    const admitted=kind==="routine"?planBatch(s,[...prefix,cmd]).chosen:[request];
+    const q=branches(s,admitted),blocked=[...q.success.events,...q.failure.events].find(v=>v.type==="blocked");
     if(blocked||!q.safe)return {accepted:false,reason:blocked?.reason??"Recovery certificate would be lost"};
     const paid=q.success.recovery.flow.spent,produced=q.success.recovery.flow.produced;
     const actor=s.workers.find(w=>w.id===cmd.operator);
