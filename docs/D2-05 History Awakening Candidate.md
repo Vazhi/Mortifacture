@@ -1,0 +1,27 @@
+# D2-05 — history Awakening candidate
+
+Candidate commit: 7735058b3b0732c349a9ea371e0ec8fcaa2eb0d9. [Standalone](https://github.com/Vazhi/Mortifacture/blob/7735058b3b0732c349a9ea371e0ec8fcaa2eb0d9/prototype/web/mortifacture-D2-05.html). [Browser run](https://github.com/Vazhi/Mortifacture/actions/runs/46315523117). [Native full regression](https://github.com/Vazhi/Mortifacture/actions/runs/46315523132). Scoped owner retest, not full D-R exit.
+
+## Semantics and deviations from D2-04
+
+Separate versioned event-time session, preserving the pinned older artifact. Selection repeats, queued choice waits for the current commitment, Stop cancels lich job and selection with no input consumption or successful credit. Inputs are reserved at start, spent only on successful completion. No risk trials in this scope. First successful reservation wins; blocked selections reserve nothing, even if another eligible worker can take the remaining stock. Exact ties lich then worker ID. Worker jobs are unaffected by Stop. Single operations (embodiment and targeted lifecycle actions) clear their selection upon completion. In-flight jobs, reservations, selected action, roles and history replay from journal.
+
+First servants automatically collect; study and mentor roles are optional, progressively disclosed. No passive decay or income. Integrity changes on completed physical work only; terminal wear archives the form. No independent worker mana or animation. A worn living mentor can teach, terminal forms cannot. At the technical cap, a lich dismantling operation makes a slot without passive expiration. Lich remains the deterministic paid recovery root, not autonomous civilization. Full recovery/exposure, probabilistic failure accounting and campaign contracts remain open.
+
+## Experimental balance and history qualification
+
+Lich durations unchanged. Basic animation costs 2 remains + 3 mana. Collection produces 1 remains in 12s and costs 8 of 100 integrity. Study 12s earns 1 binding knowledge up to 4, with no wear, no ordinary output and no practical competence. Mentor needs 4 completed practical collection/refinement cycles; an 8s lesson occupies mentor and studying learner and earns learner 2 knowledge (bounded at 4), without transferring practical credit or form. Current affine update uses fixed basis points, per-effort steps with 90% previous / 10% action vector, integer rounding. Successful work updates practical counts, history and affinity; theoretical work updates knowledge/affinity, distinct from practical counts. No affinity/competence from waiting, canceled attempts or UI clicks.
+
+Only a **Binding proof-of-concept** is playable: 4 practical cycles, 2 binding knowledge, >=59% binding orientation qualify a living donor. Lich retirement consumes donor, extracts 1 binding imprint, then demonstrated refinement (2 remains -> 1 material /4s) permits forging a refiner (3 remains + 5 mana + 1 material + 1 imprint /6s). The refiner is a genuinely distinct functional form, begins refining, and can gather instead. Durable construction uses 2 remains + 1 material + 3 mana, 5s, 160 starting integrity; still grouped as an ordinary servant. No duplicate donor practice on newborn. Exact thresholds, costs, rates, quality and fixed-point update are unapproved calibration choices under accepted direction, not final design. Thermal/Runic specializations, hybrid breakpoints, lineage renewal, actual affinity-derived lich capabilities and broader momentum comparison are deferred.
+
+## Test and calibration evidence
+
+15/15 direct and native scoped checks including two FCFS cases; earlier full native regression at 8d3d7d1 succeeded. First browser run at 8d3d7d1: 3/4 portrait runs passed; Chromium 360px failed because chooser rebuilt a donor button during a tap. Corrected with stable keyed donor controls and fixed-position inline timer; final workflow verifies donor node remains attached over refresh. Actual physical Android and owner comprehension not verified.
+
+Controlled matched 36s study vs production after 5 collection cycles: study retains 60 integrity, earns 3 knowledge and qualifies for imprint; continued collection produces 3 more remains, drops integrity to 36 and is not eligible. This is one real opportunity cost, not proof of overall balance.
+
+Scripted 300s stress traces, not representative human sessions or optimized strategies: founding at 20.5s in both; a greedy growth-only controller (draw if mana low, animate if inputs available, recover if no collectors, otherwise draw) yields 47 births, 20 expiries, 27 live workers, 336 unused remains, no material. A deliberate two-worker development path builds first refiner at 137.5s; then applying the same greedy growth controller yields 4 births, 1 expiry, 1 retirement, 2 live forms, 1 unused remains, 10 material and 156 unused mana. The latter has a refiner competing with collectors for remains and does not adapt its assignments or invest in durable production. Thus the extreme remains imbalance is **not fully resolved** by halving collection and doubling birth cost. The next test must examine the choices and the need for complementary resource sinks, not assert that balance is solved. No claim that scripted paths demonstrate preference or overall subversion.
+
+## Owner test
+
+Start a fresh D2-05 session, play naturally around five minutes or stop sooner. Export session record. Do not supply a prescribed route; assess actual comprehension, meaningful decisions, input burden, resource balance, and voluntary continuation.
