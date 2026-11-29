@@ -42,8 +42,8 @@ export function createTimedPlaytest(createTimedKernel,{mode="architecture",seed=
     if(s.stage!=="phylactery"||s.inventory.remains>0)add(v.discovered,"embody");
     if(s.stage!=="phylactery")add(v.discovered,"animate");
     if(s.stage==="founded"){
-      add(v.discovered,"ambient");add(v.discovered,"worker-animate");add(v.discovered,"reclaim");
-      if(s.workers.some(w=>w.thermal>=cfg.thermalNeed||w.binding>=cfg.bindingNeed))add(v.discovered,"retire");
+      add(v.discovered,"ambient");add(v.discovered,"worker-animate");
+      if(s.workers.some(w=>w.thermal>=cfg.thermalNeed||w.binding>=cfg.bindingNeed)){add(v.discovered,"reclaim");add(v.discovered,"retire");}
       if(props.slice(1).some(p=>s.mastery.includes("retire:"+p)))add(v.discovered,"forge");
       if(s.workers.some(w=>w.property==="thermal"))add(v.discovered,"convert");
       if(s.workers.some(w=>w.property==="binding"))add(v.discovered,"reconstruct");
@@ -73,7 +73,7 @@ export function createTimedPlaytest(createTimedKernel,{mode="architecture",seed=
   }
   function begin(v,c,kind){
     const p=canStart(v,c);if(!p.accepted)return p;
-    v.core=p.next;v.provenance[p.job.id]={kind,command:copy(c)};
+    v.core=p.next;v.core.events.at(-1).origin=kind;v.provenance[p.job.id]={kind,command:copy(c)};
     if(kind==="manual"){v.manualStarts++;v.notice={at:v.core.nowMs,text:"Started "+c.op};}
     else if(kind==="guard"){v.guardStarts++;v.notice={at:v.core.nowMs,text:"Recovery safeguard: "+c.op+" preserves the workforce."};}
     else v.autoStarts++;
@@ -173,6 +173,6 @@ export function createTimedPlaytest(createTimedKernel,{mode="architecture",seed=
     }
     return advanceMutable(v,d.at);
   }
-  return Object.freeze({start,advanceTo,submit,preview,save,load,certificate,config:cfg,durations:k.durations,busy,taskCapable,select});
+  return Object.freeze({start,advanceTo,submit,preview,save,load,certificate,config:cfg,durations:k.durations,busy,taskCapable,select,nextEvent:v=>Math.min(k.nextEvent(v.core),guardWake(v))});
 }
 export const timedPlaytest=createTimedPlaytest(createTimedKernel);
