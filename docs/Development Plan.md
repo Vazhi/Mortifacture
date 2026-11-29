@@ -19,7 +19,8 @@ See [initial headless review](../prototype/README.md). 15 initial assertions and
 
 - [x] Select the campaign milestone: Genesis Threshold (working name), deliberate adoption of demonstrated self-reproducing biological life as the civilization's foundation; access to further biological development.
 - [x] Select expiry boundary: explicit adoption after successful demonstration, not initiation or successful demonstration alone.
-- [ ] Define self-reproduction criteria, prerequisites and the mechanically meaningful adoption contract; neither waiting nor accumulation can trigger expiration.
+- [x] Select the primary biological reward: population-level adaptive inheritance supported by natural reproduction; indirect control through environmental and population conditions.
+- [ ] Define self-reproduction criteria, prerequisites and the mechanically meaningful adoption contract; neither waiting nor accumulation can trigger expiration. Specify a minimal qualitative inheritance/adaptation example and how adoption enables it without arbitrary lockouts. Biology remains deferred from the PoC.
 - [ ] Specify irreversible civilization-scoped protection state, persistence, transition ordering, and legal successor foundation.
 - [ ] After the mechanical adoption contract is resolved, compare protected versus unprotected policies in a clearly labeled headless proxy using existing workshop mechanics. Preserve conservative operations and mastery. Show both survival and emergent collapse without forced catastrophe; do not claim the proxy validates biological progression.
 - [ ] Complete T48–T50. Existing recovery experiments cover protected development only; no milestone implementation or post-milestone evidence yet.
