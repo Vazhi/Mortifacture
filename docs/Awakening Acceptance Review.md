@@ -1,6 +1,6 @@
 # Awakening pre-playtest acceptance review
 
-Status: native acceptance and first browser suite passed; final visual-fix browser rerun required before exit.
+Status: technical pre-playtest exit verified; actual owner retest pending.
 
 ## Evidence already established
 
@@ -16,3 +16,9 @@ Status: native acceptance and first browser suite passed; final visual-fix brows
 ## Provisional decisions and limits
 
 Ten-second cycles, mana draw +2, unembodied recovery 1 mana per remains, embodiment and personal animation 1 remains/3 mana, no separate currency, non-deteriorating lich vessel, architecture-derived seeded advanced risk with reproducible seed 123456789. The body-durability question is not settled; neither is final production balance. The first owner retest should assess comprehension and pacing, not follow the scripted trace. No new campaign mechanics, no actual Android device validation or human preference inference. See [Awakening User Guide](Awakening%20User%20Guide.md).
+
+## Final verified exit
+
+Native [Node regression](https://github.com/Vazhi/Mortifacture/actions/runs/46268314337) passed (197/197, 22 suites, 47/47 evidence links). Final [browser run](https://github.com/Vazhi/Mortifacture/actions/runs/46268314262) passed: 26/26 desktop checks per browser, four laboratory portrait runs and four Awakening portrait runs (360/412 px, Chromium 141 and Firefox 142), including the corrected SVG form visibility. Verified commit `9e5be833e14b383468b7b0e21fcbd716fa2c0403`. [Standalone HTML artifact](https://github.com/Vazhi/Mortifacture/actions/runs/46268314262/artifacts/15313530229), SHA-256 `3e1685d391d9f23e32975984a07766be16a9a33b2e39ffd8a760d4433fd85304`.
+
+P1–P7 met in the tested contract. Visual form switch now verified in both browsers at both widths. Exact artifact inspected and extracted for owner. Normal origin deeper lifecycle path verified in native tests; mobile touch checks through material discovery and old laboratory advanced controls, not exhaustive UI paths. Actual Android device behavior and human progression/pacing remain Phase D. No known blocking defect in the tested scope.
