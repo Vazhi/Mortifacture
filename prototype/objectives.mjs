@@ -59,7 +59,7 @@ export function createObjectiveExperiment(createEngine,createRecoveryEngine,life
  }
  function run(name,policy,seed,w=weights,forced){
    let s=prepare(name,seed,w);const initial=s,trace=[],counts={renewals:0,qualifiedUses:0},flow=Object.fromEntries(kinds.map(k=>[k,{spent:0,produced:0}]));
-   let valid=true,first=null;
+   let valid=true,first=null,evidence=null;
    const cycles=name==="expansion"?24:90;
    const delta=(a,b,k)=>b.stats[k]-a.stats[k];
    for(let i=0;i<cycles;i++){
@@ -73,13 +73,13 @@ export function createObjectiveExperiment(createEngine,createRecoveryEngine,life
      valid&&=!!x.witness(s)&&s.stats.manual===initial.stats.manual&&s.recovery.authorizations===initial.recovery.authorizations&&JSON.stringify(s.mastery)===JSON.stringify(initial.mastery)&&s.workers.length===initial.workers.length+delta(initial,s,"births")-delta(initial,s,"retired")-delta(initial,s,"expired")&&kinds.every(k=>s.inventory[k]===initial.inventory[k]+flow[k].produced-flow[k].spent&&s.inventory[k]>=0);
      trace.push({pop:s.workers.length,stats:{...s.stats},inv:{...s.inventory}});
      let met=false;
-     if(name==="expansion"&&trace.length>=12){const base=trace.length===12?initial:trace[trace.length-13];const pop=base.workers?.length??base.pop;met=s.workers.length-pop>=3&&s.stats.births-base.stats.births>=3;}
-     if(name==="conservation"&&trace.length>=30){const base=trace.length===30?initial:trace[trace.length-31],pop=base.workers?.length??base.pop,recon=s.stats.reconstructed-base.stats.reconstructed,births=s.stats.births-base.stats.births;met=Math.min(...trace.slice(-30).map(t=>t.pop))>=3&&s.workers.length>=pop&&recon>=4&&recon*2>=births&&s.stats.retired>base.stats.retired&&s.inventory.material>=(base.inventory??base.inv).material;}
+     if(name==="expansion"&&trace.length>=12){const base=trace.length===12?initial:trace[trace.length-13];const pop=base.workers?.length??base.pop;met=s.workers.length-pop>=3&&s.stats.births-base.stats.births>=3;if(met&&first===null)evidence={window:12,startPopulation:pop,endPopulation:s.workers.length,births:s.stats.births-base.stats.births,retired:s.stats.retired-base.stats.retired,expired:s.stats.expired-base.stats.expired};}
+     if(name==="conservation"&&trace.length>=30){const base=trace.length===30?initial:trace[trace.length-31],pop=base.workers?.length??base.pop,recon=s.stats.reconstructed-base.stats.reconstructed,births=s.stats.births-base.stats.births;met=Math.min(...trace.slice(-30).map(t=>t.pop))>=3&&s.workers.length>=pop&&recon>=4&&recon*2>=births&&s.stats.retired>base.stats.retired&&s.inventory.material>=(base.inventory??base.inv).material;if(met&&first===null)evidence={window:30,startPopulation:pop,endPopulation:s.workers.length,minPopulation:Math.min(...trace.slice(-30).map(t=>t.pop)),reconstructed:recon,births,retired:s.stats.retired-base.stats.retired,materialChange:s.inventory.material-(base.inventory??base.inv).material,reclaimed:s.stats.reclaimed-base.stats.reclaimed};}
      if(name==="continuity")met=counts.renewals>=2&&counts.qualifiedUses>=1&&s.workers.some(v=>v.lineage===1&&v.binding>=s.config.bindingNeed);
-     if(met&&first===null)first=s.tick;
+     if(met&&first===null){first=s.tick;if(name==="continuity")evidence={...counts,lineage:1,currentForm:s.workers.find(v=>v.lineage===1).id};}
    }
-   return {name,first,met:first!==null,valid,initialTick:initial.tick,initialPopulation:initial.workers.length,finalPopulation:s.workers.length,minPopulation:Math.min(...trace.map(t=>t.pop)),stats:Object.fromEntries(["births","retired","expired","renewed","reconstructed","converted","forged","reclaimed","ambient","work"].map(k=>[k,delta(initial,s,k)])),counts,flow,stockChange:Object.fromEntries(kinds.map(k=>[k,s.inventory[k]-initial.inventory[k]])),originalRetained:s.workers.some(v=>v.lineage===1),mastery:initial.mastery};
+   return {name,first,met:first!==null,evidence,valid,initialTick:initial.tick,initialPopulation:initial.workers.length,finalPopulation:s.workers.length,minPopulation:Math.min(...trace.map(t=>t.pop)),stats:Object.fromEntries(["births","retired","expired","renewed","reconstructed","converted","forged","reclaimed","ambient","work"].map(k=>[k,delta(initial,s,k)])),counts,flow,stockChange:Object.fromEntries(kinds.map(k=>[k,s.inventory[k]-initial.inventory[k]])),originalRetained:s.workers.some(v=>v.lineage===1),mastery:initial.mastery};
  }
- const policies={expansion:{conservative:{},thermal:{thermal:true},ambitious:{risky:true}},conservation:{reconstruction:{horizontal:true,kinds:["binding"],specialists:2,harvestAt:20,target:6,preferRebuild:true},direct:{horizontal:true,kinds:["binding"],specialists:2,harvestAt:20,target:6},basic:{target:6}},continuity:{renew:{renew:true,renewAt:16},late:{renew:true,renewAt:7},horizontal:{renew:false}}};
+ const policies={expansion:{conservative:{},thermal:{thermal:true},ambitious:{risky:true}},conservation:{reconstruction:{horizontal:true,kinds:["binding"],specialists:3,harvestAt:20,target:10,preferRebuild:true},direct:{horizontal:true,kinds:["binding"],specialists:3,harvestAt:20,target:10},basic:{target:10}},continuity:{renew:{renew:true,renewAt:23},late:{renew:true,renewAt:7},horizontal:{renew:false}}};
  return {run,prepare,policies,weights};
 }
