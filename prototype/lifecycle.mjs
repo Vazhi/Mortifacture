@@ -34,9 +34,9 @@ export function lifecycleRequests(s,e,p){
  const count=k=>ws.filter(w=>w.property===k).length;
  const target=p.target??8;
  let risky=false,birth=false;
- if(inv.material<8&&inv.remains>1)add({op:"reclaim"});
+ if(inv.material<(p.materialReserve??8)&&inv.remains>=(p.reclaimMinimum??2))add({op:"reclaim"});
  if(p.renew&&inv.material>=c.renewMaterial&&inv.mana>=c.renewMana){
-   const ts=ws.filter(w=>w.property!=="none"&&w.integrity<=p.renewAt&&stable(w)&&s.mastery.includes("renew:"+w.property+":"+w.property+":both")).sort((a,b)=>(b.property==="runic")-(a.property==="runic")||a.integrity-b.integrity);
+   const ts=ws.filter(w=>w.property!=="none"&&(!p.renewKinds||p.renewKinds.includes(w.property))&&w.integrity<=p.renewAt&&stable(w)&&s.mastery.includes("renew:"+w.property+":"+w.property+":both")).sort((a,b)=>(b.property==="runic")-(a.property==="runic")||a.integrity-b.integrity);
    for(const t of ts){const r=sorted.find(w=>w.property==="runic"&&stable(w)&&w.id!==t.id&&w.integrity>4)??(t.property==="runic"?t:null);
      if(r){add({op:"reincarnate",operator:r.id,target:t.id,property:t.property,retain:"both"},r.id,t.id);risky=true;break;}
    }
