@@ -18,7 +18,7 @@ export function createRecoveryEngine(createEngine){
     const excluded=new Set(exclude);
     // Waiting is a real idle cycle: source outputs become available next cycle;
     // decay and temporary stress continue on every existing form.
-    const age=(w,t)=>w.integrity-c.decay*t-Array.from({length:Math.min(t,w.stress??0)},(_,i)=>(w.stress??0)-i).reduce((a,b)=>a+b,0);
+    const age=(w,t)=>w.integrity-c.decay*t-Array.from({length:Math.min(t,w.stress??0)},(_,i)=>Math.max(0,(w.stress??0)-i-1)).reduce((a,b)=>a+b,0);
     const limit=Math.ceil(Math.max(0,...s.workers.map(w=>w.integrity))/c.decay);
     for(let wait=0;wait<limit;wait++){
       const living=s.workers.filter(w=>age(w,wait)>0);
@@ -69,13 +69,16 @@ export function createRecoveryEngine(createEngine){
     if(cmd.op!=="reincarnate")throw Error("Unsupported transition");
     const actor=s.workers.find(w=>w.id===cmd.operator),target=s.workers.find(w=>w.id===cmd.target);
     if(!actor||!target||actor.property!=="runic"||!["none","thermal","binding","runic"].includes(cmd.property)||!["none","thermal","binding","both"].includes(cmd.retain))throw Error("Invalid participants or path");
+    const ready=w=>(w.stress??0)===0&&w.integrity>s.config.decay+Math.max(0,s.recovery.failureStress-1);
+    if(!ready(actor)||!ready(target))throw Error("Unstable or insufficient participant integrity");
     const path="renew:"+target.property+":"+cmd.property+":"+cmd.retain;
     if(s.mastery.includes(path))throw Error("Already mastered; use routine execution");
     const ids=[...new Set([actor.id,target.id])];
     const cost={material:s.config.renewMaterial,mana:s.config.renewMana};
     if(cmd.property!=="none"&&cmd.property!==target.property)cost[cmd.property]=1;
     if(!Object.entries(cost).every(([k,v])=>s.inventory[k]>=v))throw Error("Insufficient transition inputs");
-    return {ids,path,cost,probability:e.reliability(s,"reincarnate",actor),displaced:s.workers.filter(w=>ids.includes(w.id)).map(w=>({id:w.id,role:w.role,property:w.property,integrity:w.integrity})),recovery:witness(s,ids)};
+    const first=branches(s,[{...cmd,demonstration:true}],ids);
+    return {ids,path,cost,probability:e.reliability(s,"reincarnate",actor),protectedFirstAttempt:first.safe,displaced:s.workers.filter(w=>ids.includes(w.id)).map(w=>({id:w.id,role:w.role,property:w.property,integrity:w.integrity})),recovery:witness(s,ids)};
   }
   function authorize(s,cmd,expose=false){
     const p=preview(s,cmd);
@@ -92,12 +95,31 @@ export function createRecoveryEngine(createEngine){
     s.events.push({type:"transition-resolved",outcome,reason});
     return s;
   }
-  function transitionStep(s,forcedOutcome){
+  function transitionStep(s,forcedOutcome,production=null){
     const t=s.recovery.transition;if(!t)throw Error("No active transition");
     const remaining=t.ids.filter(id=>s.workers.some(w=>w.id===id));
-    if(remaining.length!==t.ids.length)return resolve(copy(s),s.workers.length?"stagnation":"collapse","participant lost");
+    if(remaining.length!==t.ids.length)return resolve(copy(s),s.workers.length?(witness(s)?"stagnation":"unverified"):"collapse","participant lost");
     const guard=!t.expose;
-    const background=fallback(s,t.ids);
+    let background=fallback(s,t.ids);
+    // Uncommitted workers can keep producing while the experiment is active.
+    if(production){
+      const actor=production.operator??production.id;
+      const valid=(production.op==="ambient"||production.op==="animate"&&production.mode==="conservative")&&!t.ids.includes(actor)&&s.workers.some(w=>w.id===actor);
+      if(!valid)throw Error("Background work must be dependable and uncommitted");
+      const candidate=raw(s,[production],false);
+      if(!candidate.events.some(x=>x.type==="blocked")&&(!guard||witness(candidate,t.ids)))background=[production];
+    }
+    const participants=s.workers.filter(w=>t.ids.includes(w.id));
+    // A failed transformation must stabilize before another attempt. This is
+    // the actual transient stress state, not an independent challenge timer.
+    if(participants.some(w=>(w.stress??0)>0)){
+      const n=raw(s,background,forcedOutcome);
+      if(guard&&!witness(n,t.ids))throw Error("Protected cooldown lost witness");
+      if(!n.workers.length)return resolve(n,"collapse","no autonomous operators remain after stabilization");
+      if(!t.ids.every(id=>n.workers.some(w=>w.id===id)))return resolve(n,witness(n)?"stagnation":"unverified","participant expired during stabilization");
+      if(n.workers.filter(w=>t.ids.includes(w.id)).every(w=>(w.stress??0)===0)&&n.workers.some(w=>t.ids.includes(w.id)&&w.integrity<=n.config.decay+Math.max(0,n.recovery.failureStress-1)))return resolve(n,witness(n)?"stagnation":"unverified","insufficient integrity for another attempt");
+      return n;
+    }
     // Recovery and experiment use different operators; inputs compete in actual command order.
     const cmd=t.command,commands=[...background,cmd];
     const test=branches(s,commands,t.ids);
@@ -114,14 +136,14 @@ export function createRecoveryEngine(createEngine){
     if(success||failed)n.recovery.transition.attempts++;
     if(!n.workers.length)return resolve(n,"collapse","no autonomous operators remain");
     if(success)return resolve(n,witness(n)?"advancement":"unverified","renewal demonstrated");
-    if(!t.ids.every(id=>n.workers.some(w=>w.id===id)))return resolve(n,"stagnation","participant lost");
-    if(n.events.some(x=>x.type==="blocked"&&x.action==="reincarnate"))return resolve(n,"stagnation","inputs or participant unavailable");
+    if(!t.ids.every(id=>n.workers.some(w=>w.id===id)))return resolve(n,witness(n)?"stagnation":"unverified","participant lost");
+    if(n.events.some(x=>x.type==="blocked"&&x.action==="reincarnate"))return resolve(n,witness(n)?"stagnation":"unverified","inputs or participant unavailable");
     return n;
   }
   function abort(s){
     if(!s.recovery.transition)throw Error("No active transition");
     const n=copy(s);n.events=[];
-    return resolve(n,n.workers.length?"stagnation":"collapse","player aborted");
+    return resolve(n,n.workers.length?(witness(n)?"stagnation":"unverified"):"collapse","player aborted");
   }
   return {e,enable,witness,routine,preview,authorize,transitionStep,abort};
 }
