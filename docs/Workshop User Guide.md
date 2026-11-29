@@ -12,6 +12,21 @@ node prototype/web/serve.mjs
 
 Open http://127.0.0.1:4173/ in a desktop browser. Set the `PORT` environment variable if needed. The game runs locally; it does not need an account, server-side simulation, internet access, or additional game dependencies. The browser test dependency is separate. Stop the server with Ctrl+C.
 
+## Android portrait playtest
+
+On a trusted private Wi-Fi network, run from the repository on a computer:
+
+```sh
+git pull
+HOST=0.0.0.0 node prototype/web/serve.mjs
+```
+
+The server prints the local IPv4 addresses. Open the Wi-Fi address in Chrome or Samsung Internet on the Android phone connected to the same network. The default remains localhost-only; the explicit HOST opt-in serves only the application runtime files to the local network. Do not forward the port to the internet. Stop the server when finished.
+
+Alternatively build a standalone HTML file with `node prototype/web/build-offline.mjs` and transfer `prototype/web/test-output/mortifacture-android.html` to the phone. The Interface acceptance workflow also produces an android-playtest ZIP containing this file. Extract it and open the HTML in a browser that permits local HTML scripts. Some Android file managers use a preview viewer or content URI that does not execute scripts; if that happens, use the local-network method. No internet-dependent assets or modules are required in the offline build.
+
+Use portrait orientation. The narrow layout provides worker cards, bottom section navigation, a compact sticky clock, collapsible setup and touch-sized controls. Save exports are JSON; use the file picker to import a downloaded save from the initial setup or Save section. Export the experiment log separately before restarting or importing. Browser-emulated touch is not proof of actual Android operation; owner feedback is part of D1.
+
 ## Start a workshop
 
 Normal C is the five-node inherited-capability workshop. Select Expansion, Conservation or Continuity and the baseline or constrained fixture. Deterministic mode is the default reference experience. Seeded mode uses the chosen weights (total 100); architecture-linked mode derives support from current eligible capacity. Both use the chosen seed. Continuity lets you choose an initial lineage; choosing the blank lineage may require converting that lineage to a runic form before automatic qualified succession becomes useful.
