@@ -41,7 +41,7 @@ export function createEngine(){
     if(original.reliability)throw Error("Commitment already configured");
     const s=clone(original);s.reliability={rng:seed>>>0,weights:{...weights},attempts:{},failures:{}};return s;
   }
-  function step(original,commands=[],policy=null){
+  function step(original,commands=[],policy=null,experimental={}){
     const s=clone(original),c=s.config; s.events=[];s.tick++;
     const pending=Object.fromEntries(keys.map(k=>[k,0])), births=[],spent=new Set(),removed=new Set();
     let manualAnimation=false,manualReclaim=false;
@@ -55,25 +55,33 @@ export function createEngine(){
     const work=(w,kind)=>{spent.add(w.id);w[kind]++;w.integrity-=c.wear;s.stats.work++;};
     // A valid automated attempt pays inputs first. Failure consumes the turn and wear,
     // but earns no service experience. Blocked commands do not advance the PRNG.
-    const trial=(op,w,automatic)=>{
-      if(!automatic||!s.reliability)return true;
+    const trial=(op,w,automatic,conservative=false)=>{
+      if(!s.reliability||conservative||(!automatic&&!s.recovery)||(!w&&s.recovery))return true;
       const q=s.reliability,p=reliability(s,op,w);
       let x=q.rng;x^=x<<13;x^=x>>>17;x^=x<<5;q.rng=x>>>0;
       q.attempts[op]=(q.attempts[op]??0)+1;
-      if(q.rng/4294967296<p)return true;
+      if(s.recovery&&experimental.outcome!==undefined?experimental.outcome:q.rng/4294967296<p)return true;
       q.failures[op]=(q.failures[op]??0)+1;
-      if(w){spent.add(w.id);w.integrity-=c.wear;}
+      if(w){spent.add(w.id);if(s.recovery)w.stress=Math.min(s.recovery.maxStress,(w.stress??0)+s.recovery.failureStress);else w.integrity-=c.wear;}
       event("operation-failed",{op,operator:w?.id??null,probability:p});return false;
     };
     const birth=(property="none",history=null,renewal=false)=>{const w=form(s,s.variant==="C"?property:"none",history);births.push(w);if(!renewal)s.stats.births++;return w;};
     const reject=(action,reason)=>{s.stats.blocked++;event("blocked",{action,reason});return false;};
     function process(cmd,automatic=false){
-      const {op,id,role,property="none",target,operator,retain="both",replacement}=cmd;
+      const {op,id,role,property="none",target,operator,retain="both",replacement,mode}=cmd;
       const w=get(id),act=actor(operator??id);
       const fail=reason=>reject(op,reason);
       if(op==="assign"){
         if(!w||!roles.includes(role)||spent.has(id))return fail("invalid assignment");
         w.role=role;event("assigned",{id,role});return true;
+      }
+      if(s.recovery&&op==="ambient"){
+        if(!act)return fail("ambient operator unavailable");
+        give("mana",c.ambient);work(act,"thermal");s.stats.ambient++;return true;
+      }
+      if(s.recovery&&op==="convert"){
+        if(!act||act.property!=="thermal"||!available({remains:1}))return fail("conversion inputs/operator");
+        pay({remains:1});if(!trial("convert",act,automatic))return false;give("mana",c.conversion);work(act,"thermal");s.stats.converted++;return true;
       }
       if(op==="reclaim"){
         if(manualReclaim||!available({remains:1}))return fail("reclamation input/throughput");
@@ -82,8 +90,11 @@ export function createEngine(){
       if(op==="animate"){
         const manual=operator===undefined;
         if((manual&&(automatic||manualAnimation))||(!manual&&!act))return fail("animator unavailable");
-        if(size()>=c.technicalCap||!available({remains:1,mana:c.bindMana}))return fail("animation inputs/capacity");
-        pay({remains:1,mana:c.bindMana});if(!trial("animate",act,automatic))return false;birth();s.stats.animated++;
+        const conservative=!!s.recovery&&mode==="conservative"&&!manual;
+        const cost={remains:1,mana:conservative?s.recovery.conservativeMana:c.bindMana};
+        if(size()>=c.technicalCap||!available(cost))return fail("animation inputs/capacity");
+        pay(cost);if(!trial("animate",act,automatic,conservative))return false;birth();s.stats.animated++;
+        if(conservative)s.recovery.conservativeBirths++;
         if(manual)manualAnimation=true;else work(act,"binding");
         event("birth",{operator:operator??"lich"});return true;
       }
@@ -120,7 +131,12 @@ export function createEngine(){
         if(property!=="none"&&property!==t.property)cost[property]=1;
         if(!available(cost))return fail("renewal inputs");
         pay(cost);
-        if(!trial("reincarnate",act,automatic)){removed.add(t.id);spent.add(t.id);s.stats.expired++;event("lineage-lost",{id:t.id,lineage:t.lineage});return false;}
+        if(!trial("reincarnate",act,automatic)){
+          spent.add(t.id);
+          if(s.recovery){if(t.id!==act.id)t.stress=Math.min(s.recovery.maxStress,(t.stress??0)+s.recovery.failureStress);}
+          else{removed.add(t.id);s.stats.expired++;event("lineage-lost",{id:t.id,lineage:t.lineage});}
+          return false;
+        }
         const h={id:t.id,lineage:t.lineage,thermal:retain==="thermal"||retain==="both"?t.thermal:0,binding:retain==="binding"||retain==="both"?t.binding:0};
         removed.add(t.id);spent.add(t.id);
         const n=birth(property,h,true);n.role=t.role;s.stats.renewed++;
@@ -140,7 +156,11 @@ export function createEngine(){
     }
     // Phase 1: source output, manual actions in listed order. Output is next-tick usable.
     give("remains",c.remainsRate);give("mana",c.baselineMana);
-    for(const cmd of commands){s.stats.manual++;process(cmd);}
+    for(const cmd of commands){
+      const automatic=!!s.recovery&&!!experimental.automatic&&!cmd.demonstration;
+      if(!automatic)s.stats.manual++;
+      process(cmd,automatic);
+    }
     // Phase 2: bounded policy. A simple guard uses a pre-existing idle reserve; no hidden grants.
     if(policy){
       if(policy.reclaimBelow!==undefined&&s.inventory.material<policy.reclaimBelow)process({op:"reclaim"},true);
@@ -196,6 +216,7 @@ export function createEngine(){
     }
     // Phase 3: assigned work, stable ID order. Outputs cannot fund same-tick work.
     for(const w of s.workers){
+      if(s.recovery&&experimental.explicitOnly)break;
       if(!actor(w.id)||w.role==="idle")continue;
       if(w.role==="ambient"){give("mana",c.ambient);work(w,"thermal");s.stats.ambient++;}
       else if(w.role==="convert"){
@@ -208,7 +229,9 @@ export function createEngine(){
     }
     // Phase 4: predictable natural decay. Exhausted forms are removed without harvest.
     // Births are not aged until their first full tick.
-    for(const w of s.workers){if(removed.has(w.id))continue;w.integrity-=c.decay;if(w.integrity<=0){removed.add(w.id);s.stats.expired++;event("expired",{id:w.id});}}
+    for(const w of s.workers){if(removed.has(w.id))continue;w.integrity-=c.decay+(s.recovery?(w.stress??0):0);
+      if(s.recovery)w.stress=Math.max(0,(w.stress??0)-1);
+      if(w.integrity<=0){removed.add(w.id);s.stats.expired++;event("expired",{id:w.id});}}
     s.workers=s.workers.filter(w=>!removed.has(w.id)).concat(births);
     for(const k of keys)s.inventory[k]+=pending[k];
     return s;
