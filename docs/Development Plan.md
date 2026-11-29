@@ -36,9 +36,13 @@ The [Interface Definition of Done](Interface%20Definition%20of%20Done.md) C1–C
 
 Launch with `node prototype/web/serve.mjs` and open http://127.0.0.1:4173/. No human playtest, final pacing calibration or campaign implementation. Desktop Chromium and Firefox verified; mobile/Safari not tested.
 
-## Phase D — comparative human playtest (active)
+## Phase C′ — Awakening and Android pre-playtest readiness (active)
 
-[Playtest Definition of Done](Playtest%20Definition%20of%20Done.md) controls D1–D7. Begin with owner Android portrait readiness and uncoached first play; no human findings yet.
+[Awakening Definition of Done](Awakening%20Definition%20of%20Done.md) P1–P7 controls the revised default game. First owner feedback rejected the overloaded workshop opening and player-controlled pausing. The phylactery origin replaces the default start; the verified workshop remains a separate lab. No later campaign content.
+
+## Phase D — comparative human playtest (temporarily reopened for onboarding iteration)
+
+[Playtest Definition of Done](Playtest%20Definition%20of%20Done.md) controls D1–D7. Resume owner Android portrait play after C′ exit. First owner feedback is recorded; further human evidence pending.
 
 - [x] Matched mechanical comparison of A fixed recipes, B lifecycle extraction, C qualitative inheritance in one simulation.
 - [ ] Use the matched A/B/C controls and local experiment logs delivered by Phase C; design and execute human comparisons without claiming the experimental controls are campaign configurations.
