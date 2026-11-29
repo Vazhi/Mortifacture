@@ -6,7 +6,7 @@ A persistent-world lifecycle automation roguelite. Manufacture future capabiliti
 
 ## Status
 
-Design direction accepted; revised headless and minimal playable interface gates completed within the five-node workshop scope. First owner feedback prompted an Awakening onboarding iteration; comparative playtesting remains pending. Title clearance is preliminary. No license has been selected.
+Design direction accepted; revised headless and minimal playable interface gates completed within the five-node workshop scope. First owner feedback prompted an Awakening onboarding iteration, now technically verified. Owner Android retest and comparative playtesting remain pending. Title clearance is preliminary. No license has been selected.
 
 ## Documentation
 
@@ -37,3 +37,7 @@ Awaken as a lich after the first civilization collapses in a biologically dead w
 ## Core loop (v0.7)
 
 Preparation → production → player-initiated developmental transition → advancement, stagnation or collapse. Protect recoverability during foundation and protected development; temporary failure effects dissipate. Consequential player decisions can expose recovery paths to loss. The Genesis Threshold (working name)—deliberately adopting demonstrated biological reproduction as the civilization's foundation—irreversibly ends mandatory recovery protection within the civilization and opens population-level adaptive inheritance supported by natural reproduction. The player shifts from directed manufacture toward shaping the conditions of population development. Conservative operations and undead infrastructure remain available where viable. Living and undead systems can complement one another conditionally while competing for scarce productive resources; no fixed composition is prescribed. Existing headless experiments cover protected development and explicitly exposed transitions. Discovery and successful demonstration alone retain protection. Mechanical adoption conditions, biological mechanics and the post-milestone economy are not yet specified or implemented; campaign biology remains outside the PoC.
+
+### Awakening playtest
+
+[Download CI artifact](https://github.com/Vazhi/Mortifacture/actions/runs/46268314262/artifacts/15313530229) · [Awakening User Guide](docs/Awakening%20User%20Guide.md) · [Acceptance review](docs/Awakening%20Acceptance%20Review.md). Native [Node regression](https://github.com/Vazhi/Mortifacture/actions/runs/46268314337) passed (197/197, 22 suites, 47/47 evidence links). Final [browser run](https://github.com/Vazhi/Mortifacture/actions/runs/46268314262) passed: 26/26 desktop checks per browser, four laboratory portrait runs and four Awakening portrait runs (360/412 px, Chromium 141 and Firefox 142), including the corrected SVG form visibility. Verified commit `9e5be833e14b383468b7b0e21fcbd716fa2c0403`. [Standalone HTML artifact](https://github.com/Vazhi/Mortifacture/actions/runs/46268314262/artifacts/15313530229), SHA-256 `3e1685d391d9f23e32975984a07766be16a9a33b2e39ffd8a760d4433fd85304`.
