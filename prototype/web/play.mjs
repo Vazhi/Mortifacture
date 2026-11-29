@@ -85,7 +85,7 @@ function render(){
    for(const x of [...available,...v.actions.filter(x=>x.enabled===false)].sort((x,y)=>(y.id===preferred)-(x.id===preferred)))a.append(button(x.label,x.detail,()=>queue(x.id),{primary:x.id===preferred,disabled:pending!==null||!origin.preview(game,x.id).accepted,id:"action-"+x.id}));
  }else{
    const ready=v.recovery==="protected"&&!v.transition;
-   text("lesson",v.transition?"A committed transformation is underway. Other forms continue to age and work.":!ready?"The dependable recovery path was lost. Your immortal essence can still act.":!has("gather")?"Your worker can gather mana. Try directing its first productive action.":!has("birth")?"Work wears a physical form down. Teach a worker to animate another before it expires.":!has("delegate")?"You have demonstrated gathering and animation. Delegate recurring production when ready.":!has("repeated")?"Your demonstrated work can now repeat. Observe the next production cycle.":"Choose how to cultivate, preserve or replace productive forms.");
+   text("lesson",v.transition?"A committed transformation is underway. Other forms continue to age and work.":!ready?"The dependable recovery path was lost. Your immortal essence can still act.":!has("gather")?"Your worker can gather mana. Try directing its first productive action.":!has("birth")?"Work wears a physical form down. Teach a worker to animate another before it expires.":!has("delegate")?"You have demonstrated gathering and animation. Delegate recurring production when ready.":!has("repeated")?"Your demonstrated work can now repeat. Observe the next production cycle.":!has("material")?"Production is recurring. Recover structural material from unused remains.":!has("retirement")?"A form remembers its work. Explore what can be recovered before it expires.":!has("forging")?"An extracted imprint can shape a new physical form.":"Choose how to cultivate, preserve or replace productive forms.");
    if(!ready&&!v.transition){
      a.append(makeAction("Recover through the lich","Normal-cost animation using available sources.",{kind:"recover"},true,"action-recover-lich"));
      for(const [i,r] of v.alternatives.entries())a.append(button("Attempt "+r.command.op,cost(r.cost)+" · "+Math.round(r.probability*100)+"% success",()=>{if(confirm("Risk the listed recovery attempt?"))queue({kind:"conditional",command:r.command});},{disabled:pending!==null,id:"conditional-"+i}));
@@ -95,7 +95,7 @@ function render(){
      }else if(!has("birth")){
        a.append(button("Teach animation","Choose a worker to create a replacement.",()=>formsFor("birth",v),{primary:true,disabled:pending!==null,id:"action-birth"}));
        a.append(button("Gather mana","Continue gathering.",()=>formsFor("gather",v),{disabled:pending!==null,id:"action-gather"}));
-     }else if(!has("delegate"))a.append(makeAction("Delegate production","Repeat the demonstrated work: gather mana and animate dependably.",{kind:"delegate"},true,"action-delegate"));
+     }else if(!has("delegate")){a.append(makeAction("Delegate production","Repeat the demonstrated work: gather mana and animate dependably.",{kind:"delegate"},true,"action-delegate"));a.append(button("Gather mana","Choose a form.",()=>formsFor("gather",v),{disabled:pending!==null,id:"action-gather"}));a.append(button("Animate with a worker","Choose a form.",()=>formsFor("birth",v),{disabled:pending!==null,id:"action-birth"}));}
      else if(!has("repeated"))a.append(node("p","Production is running."));
      else{
        a.append(button("Gather mana","Choose a form.",()=>formsFor("gather",v),{disabled:pending!==null,id:"action-gather"}));
@@ -115,13 +115,14 @@ function render(){
      const wa=$("workshop-actions");wa.replaceChildren();
      if(ready){
        wa.append(makeAction("Reclaim material","1 remains → "+v.config.reclaimYield+" material",{kind:"reclaim"},false,"action-reclaim"));
-       wa.append(button("Explore selective retirement","Preserve a qualified form's imprint.",()=>retireChoices(v),{disabled:pending!==null,id:"action-retire"}));
+       if(has("material"))wa.append(button("Explore selective retirement","Preserve a qualified form's imprint.",()=>retireChoices(v),{disabled:pending!==null,id:"action-retire"}));
        if(has("retirement"))wa.append(button("Forge a successor","Use an extracted imprint.",()=>forgeChoices(v),{disabled:pending!==null,id:"action-forge"}));
        if(has("forging")){
          for(const w of v.workers.filter(w=>["thermal","binding"].includes(w.property)))wa.append(makeAction(w.property==="thermal"?"Convert remains · form "+w.id:"Reconstruct · form "+w.id,"Use inherited capability",{kind:"service",operator:w.id,op:w.property==="thermal"?"convert":"reconstruct"}));
          if(v.canRenew)wa.append(button("Reincarnate a form","Preserve a lineage.",()=>renewChoices(v),{disabled:pending!==null,id:"action-renew"}));
        }
-       wa.append(button("Adjust recurring work","Change the active policy or a worker's route.",()=>choose("Recurring work","Policies request real guarded work.",[
+       wa.append(makeAction(v.policy?"Stop recurring requests":"Resume basic production","The world clock continues.",{kind:"policy",name:v.policy?null:"conservative",overrides:{}},false,"action-toggle-production"));
+       if(has("forging"))wa.append(button("Adjust recurring work","Change the active policy or a worker's route.",()=>choose("Recurring work","Policies request real guarded work.",[
          makeAction("Basic production","Gather and reproduce dependably.",{kind:"policy",name:"conservative",overrides:{}}),
          makeAction("Stop recurring requests","Time and dependable recovery continue.",{kind:"policy",name:null,overrides:{}}),
          ...v.workers.flatMap(w=>["ambient","animate","idle"].map(role=>makeAction("Form "+w.id+" → "+role,"Set role, then enable assigned routes.",{kind:"route",id:w.id,role}))),
