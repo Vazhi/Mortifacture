@@ -17,10 +17,11 @@ See [initial headless review](../prototype/README.md). 15 initial assertions and
 
 ## Immediate design gate — protection-ending milestone
 
-- [x] Select the campaign milestone: Genesis Threshold (working name), establishment of the first self-reproducing living lineage; access to biological development.
-- [ ] Define self-reproduction criteria, prerequisites, explicit authorization, and the exact expiry boundary relative to successful establishment. Neither waiting nor accumulation can trigger expiration.
+- [x] Select the campaign milestone: Genesis Threshold (working name), deliberate adoption of demonstrated self-reproducing biological life as the civilization's foundation; access to further biological development.
+- [x] Select expiry boundary: explicit adoption after successful demonstration, not initiation or successful demonstration alone.
+- [ ] Define self-reproduction criteria, prerequisites and the mechanically meaningful adoption contract; neither waiting nor accumulation can trigger expiration.
 - [ ] Specify irreversible civilization-scoped protection state, persistence, transition ordering, and legal successor foundation.
-- [ ] After the expiry contract is resolved, compare protected versus unprotected policies in a clearly labeled headless proxy using existing workshop mechanics. Preserve conservative operations and mastery. Show both survival and emergent collapse without forced catastrophe; do not claim the proxy validates biological progression.
+- [ ] After the mechanical adoption contract is resolved, compare protected versus unprotected policies in a clearly labeled headless proxy using existing workshop mechanics. Preserve conservative operations and mastery. Show both survival and emergent collapse without forced catastrophe; do not claim the proxy validates biological progression.
 - [ ] Complete T48–T50. Existing recovery experiments cover protected development only; no milestone implementation or post-milestone evidence yet.
 
 ## Protected recovery and developmental transitions
