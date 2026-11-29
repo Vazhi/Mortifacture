@@ -29,7 +29,7 @@ export function createSessionAPI(createEngine,createRecoveryEngine,lifecycleRequ
  function validateState(s){
    demand(exact(s,["version","name","variant","config","tick","nextId","inventory","workers","mastery","stats","events","reliability","recovery"])&&s.version===1&&names.includes(s.name)&&s.variant==="C"&&nat(s.tick)&&id(s.nextId),"Invalid engine state");
    const c=s.config,base=Object.keys(e.defaults);demand(subset(c,[...base,"remainsInterval"])&&base.every(k=>nat(c[k]))&&(!Object.hasOwn(c,"remainsInterval")||id(c.remainsInterval)),"Invalid configuration");
-   demand(c.integrity>=1&&c.integrity<=1000&&c.decay>=1&&c.ambient>=1&&c.bindMana>=1&&c.remainsRate>=1&&c.technicalCap>=3*c.integrity+3&&c.technicalCap<=10000&&c.integrity>Math.max(c.remainsInterval??1,Math.ceil((c.bindMana+1)/c.ambient))*c.decay+Math.ceil((c.bindMana+1)/c.ambient)*c.wear+c.decay&&["thermalNeed","bindingNeed","conversion","rebuildMaterial","forgeMaterial","forgeMana","renewMaterial","renewMana","reclaimYield","retireYield"].every(k=>id(c[k])),"Unsupported protected configuration");
+   demand(c.baselineMana>=1&&c.integrity>=1&&c.integrity<=1000&&c.decay>=1&&c.ambient>=1&&c.bindMana>=1&&c.remainsRate>=1&&c.technicalCap>=3*c.integrity+3&&c.technicalCap<=10000&&c.integrity>Math.max(c.remainsInterval??1,Math.ceil((c.bindMana+1)/c.ambient))*c.decay+Math.ceil((c.bindMana+1)/c.ambient)*c.wear+c.decay&&["thermalNeed","bindingNeed","conversion","rebuildMaterial","forgeMaterial","forgeMana","renewMaterial","renewMana","reclaimYield","retireYield"].every(k=>id(c[k])),"Unsupported protected configuration");
    demand(stocks(s.inventory)&&Array.isArray(s.workers)&&s.workers.length<=Math.min(c.technicalCap,3*c.integrity+1),"Invalid inventory or workforce");
    const ids=new Set(),lineages=new Set();
    for(const w of s.workers){
@@ -97,14 +97,19 @@ export function createSessionAPI(createEngine,createRecoveryEngine,lifecycleRequ
      case "policy":demand(exact(action,["type","name"]),"Malformed policy");v.policy=policy(s,action.name);break;
      case "tick":{
        demand(exact(action,["type"])||exact(action,["type","commands"]),"Malformed tick");
-       const cmds=Object.hasOwn(action,"commands")?action.commands:v.policy===null?[]:o.requests(s,o.policies[s.name][v.policy]);
+       const cmds=Object.hasOwn(action,"commands")?action.commands:v.policy===null?[]:o.requests(s,{...o.policies[s.name][v.policy],lineage:v.objective.lineage});
        demand(Array.isArray(cmds)&&cmds.length<=s.config.technicalCap*2,"Invalid command batch");cmds.forEach(command);
-       next=x.routineBatch(s,cmds);routine=true;break;
+       next=x.routineBatch(s,cmds);routine=!Object.hasOwn(action,"commands");if(!routine)next.stats.manual++;break;
      }
      case "demonstrate":demand(exact(action,["type","command"]),"Malformed demonstration");command(action.command);next=x.demonstrate(s,action.command);break;
      case "authorize":demand(exact(action,["type","command","expose"])&&typeof action.expose==="boolean","Malformed authorization");command(action.command);next=x.authorize(s,action.command,action.expose);break;
      case "resolve":demand(exact(action,["type"])||exact(action,["type","production"]),"Malformed resolution");if(action.production!==undefined)command(action.production);next=x.transitionStep(s,undefined,action.production??null);break;
      case "abort":demand(exact(action,["type"]),"Malformed abort");next=x.abort(s);break;
+     case "selectLineage":demand(exact(action,["type","lineage"])&&s.name==="continuity"&&!s.recovery.transition&&!v.objective.completed,"Cannot change completed or active objective");v.objective=objective(s,action.lineage);break;
+     case "manualAnimate":{
+       demand(exact(action,["type"])&&!s.recovery.transition&&s.inventory.remains>=1&&s.inventory.mana>=s.config.bindMana&&s.workers.length<s.config.technicalCap,"Manual animation unavailable");
+       next=e.step(s,[{op:"animate"}],null,{explicitOnly:true});demand(next.stats.animated===s.stats.animated+1&&(!x.witness(s)||!!x.witness(next)),"Manual animation would violate protection");break;
+     }
      case "founder":{
        demand(exact(action,["type"])&&!s.recovery.transition&&!s.workers.length&&s.config.baselineMana>0,"Founder action requires an empty workforce and supported source supply");
        // The lich waits for actual source income, or pays normal animation cost.
