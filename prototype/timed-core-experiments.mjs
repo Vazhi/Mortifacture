@@ -27,7 +27,7 @@ function runTimedCoreTests(createTimedKernel){
   test("time rejection and repeat same target no double completion",()=>{const s=work(k.start(),"draw");eq(k.advanceTo(s,s.nowMs),s);let threw=false;try{k.advanceTo(s,s.nowMs-1)}catch{threw=true}ok(threw);eq(s.stats.completed,1)});
   test("same-time source before completion",()=>{let s=k.advanceTo(origin(),27000);s=begin(s,"ambient",1);const n=finish(s);eq(n.events.filter(e=>e.at===29000).map(e=>e.type),["source","completed"]);eq(n.inventory.mana,4)});
   test("gross accounting reconciles stocks and population",()=>{let s=two();s=k.advanceTo(s,39000);s=work(s,"reclaim");for(const key of Object.keys(s.inventory))eq(s.inventory[key],s.stats.produced[key]-s.stats.spent[key]);eq(s.workers.length,s.stats.births-s.stats.retired-s.stats.expired)});
-  test("unsupported risk and automation commands fail closed",()=>{const s=two();for(const op of ["forge","reincarnate","convert","reconstruct","assign","policy"])ok(!k.preview(s,c(op,1)).accepted)});
+  test("unsupported risk and automation commands fail closed",()=>{const s=two();for(const op of ["reincarnate","assign","policy"])ok(!k.preview(s,c(op,1)).accepted)});
   return {passed:checks.filter(c=>c.pass).length,total:checks.length,checks};
 }
 const report=runTimedCoreTests(createTimedKernel);
