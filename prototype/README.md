@@ -16,6 +16,7 @@ node prototype/reference.mjs
 node prototype/filters.mjs
 node prototype/reliability.mjs
 node prototype/recovery-experiments.mjs
+node prototype/opportunity-experiments.mjs
 ```
 
 The initial assertions and reference sequence were executed as JavaScript in the tool runtime. The modules contain the same function bodies; the Node CLI wrappers have not been executed in Node itself.
@@ -150,3 +151,30 @@ In the exposed checkpoint both workers have integrity three. A failed renewal le
 The witness only guarantees basic reproduction in the current passive-supply model; it does not guarantee preservation of specialist lineages, net growth, meaningful economic self-sufficiency, or general recoverability in a depleted/dependent economy. The controller uses explicit single-action routine commands, not a complete persistent policy scheduler. Transition support is limited to runic renewal, with at most one dependable background operation. There is no full save validation, full discovery provenance, objective resolution, new-era founding flow, or integrated UI. A state without a witness but with surviving workers can be unverified rather than classified as collapse. The technical cap is not a balance mechanism. Risk comparison uses fixed experimental commitment weights, and a single inexpensive extra worker neutralizes collapse risk in the sampled prepared case. This is evidence of preparation changing failure consequences, not evidence of a compelling risk/reward frontier or generally unviable equal investment.
 
 Next: integrate protected recovery with actual autonomous lifecycle policies; compare preparation portfolios at matched stocks, time and available capability; establish meaningful commitment opportunity cost and constrained recovery through existing productive functions, rather than passive resource abundance; then validate scenario-specific objectives. Do not add artificial catastrophe triggers, resource floors, or extra systems to compensate for weak trade-offs.
+
+
+## Productive recovery and preparation opportunity cost
+
+The opt-in productive mode of recovery.mjs supports a zero-passive-mana stress fixture, with positive remains inflow. Conservative animation remains one remains plus four mana. Dependable ambient work now forms part of the executable recovery witness. The witness selects one surviving actor and a finite sequence of ambient gathering and idle steps followed by a conservative birth. It explicitly accounts for next-tick output, natural decay, work wear and residual stress. When idle is unsafe, the fallback executes the first step of the witness rather than granting resources.
+
+The productive batch guard greedily admits prioritized compatible actions only if both possible stochastic outcomes retain a witness and all commands are legal in both branches. At most one stochastic attempt and one population birth per routine tick; a renewal may also create a new physical form. A transition supports one renewal and one dependable background birth. Under the admitted initial population <= initial integrity+1, maximum lifespan <= initial integrity ticks, and technical capacity >= 3*initial integrity+3, even two new physical forms per tick cannot bind capacity on a reachable protected path. A fresh worker can produce all conservative mana from scratch before expiry by the enable-time inequality. A witness's remaining suffix is feasible after executing its first deterministic step, and a completed birth supplies a fresh witness. Combined with branch admission this establishes the conditional invariant for reachable productive-mode states through the controller, not arbitrary imported states or direct kernel calls. The per-tick action limit is a provisional controller restriction, not an accepted economic cap.
+
+Executed seven new assertions and reran all 48 earlier assertions and the legal reference sequence; passed. Eighteen 360-cycle runs (3 fixtures × 3 persistent request policies × seeded/all-fail mode) preserve a recovery witness, nonnegative inventories, and population accounting without manual intervention. In all-fail ambitious policies, population generally regresses to one; conservative fallback actually gathers mana and replaces workers. Cautious target-four policies sustain about 3.85–3.86 average workers. The seeded ambitious target-four policies achieve about 3.08–3.12; the seeded expansion target-eight policies achieve about 5.61–5.73. The different targets confound any comparison of inherent policy superiority. The scheduler covers basic animation and ambient/conversion requests, not full specialist succession or all graph actions. Only one seed per policy in this long-run comparison; no broad statistical claim.
+
+### Time-matched preparation comparison
+
+All branches begin with the same legal Continuity fixture, zero passive mana, and reach tick 24. The last available target-worker action can create a conservative reserve or complete thermal retirement eligibility before renewal. Preparing earlier on another worker eliminates the late forced choice while changing operator experience. Resource stocks differ as a consequence of the intervention; this is not a stock-matched or exactly probability-matched three-way comparison.
+
+| Preparation | Mana before | Model first-attempt success | Advancement | Stagnation | Collapse | Qualified successor |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Late reserve | 14 | 76.5% | 81/96 | 15/96 | 0/96 | 0/96 |
+| Qualification, exposed | 20 | 76.5% | 81/96 | 0/96 | 15/96 | 81/96 |
+| Early reserve | 14 | 78.1% | 81/96 | 15/96 | 0/96 | 81/96 |
+
+Qualification is actual thermal retirement eligibility of the renewed target, not a harvested imprint or civilization objective. The paired seed runs show a local late-stage risk/reward difference, but the early reserve counterexample prevents claiming that existential risk is necessary for the same reward. Exposed preparation retains six extra mana and one extra remains relative to reserve preparation; no meaningful advantage of this surplus has been demonstrated. Early reserve consumes the same mana/remains and total work as late reserve but the reserve is three ticks older; neither branch is strictly identical. No probability tuning to force risk.
+
+### Limitations and next gate
+
+Zero passive mana is a stress-test override, not a new scenario rule. If the workforce collapses with no mana in this override, the existing protagonist bootstrap cannot replenish mana from passive sources. The normal positive-supply fixtures remain unchanged. A depleted post-collapse founding contract is unresolved for zero passive supply. Do not adopt this override as a final economy without resolving that incompatibility.
+
+The result supports local opportunity cost and protected productive recovery but not a robust strategic risk/reward frontier. Next compare legal alternative routes with actual competing uses of scarce qualified capacity and realized qualitative rewards (not only eligibility), using matched starting states and time/stock opportunity costs; test whether conservative planning remains a viable route rather than artificially requiring danger. Integrate persistent specialist cultivation, retirement and renewal policies, and test objective predicates. Full GDD coverage, UI, and Node CLI execution remain unverified. See opportunity-experiments.mjs and results-opportunity.json.
