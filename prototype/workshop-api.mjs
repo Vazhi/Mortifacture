@@ -51,7 +51,7 @@ function execute(v,action){
 }
 export const comparison={
  start:foundation,
- dispatch(v,action){demand(v.schema==="comparison-1"&&v.journal.length<10000,"Comparison log limit");return execute(clone(v),action);},
+ dispatch(v,action){demand(v.schema==="comparison-1"&&v.journal.length<10000,"Comparison log limit");return execute(comparison.load(comparison.save(v)),action);},
  save(v){return JSON.stringify({schema:v.schema,scenario:v.scenario,variant:v.variant,seed:v.seed,property:v.property,journal:v.journal});},
  load(input){demand(typeof input==="string"&&input.length<=10000000,"Invalid comparison payload");const v=JSON.parse(input);demand(exact(v,["schema","scenario","variant","seed","property","journal"])&&v.schema==="comparison-1"&&Array.isArray(v.journal)&&v.journal.length<=10000,"Invalid comparison journal");let n=foundation(v.scenario,v.variant,v.seed,v.property);for(const a of v.journal)n=execute(n,a);return n;},
  inspect(v){return {recoveryStatus:"protected",recovery:x.witness(v.state),reliability:{mode:"deterministic"},objective:{name:"comparison",completed:v.completed},artifact:{target:v.property,clue:v.variant==="A"?"Craft the selected imprint from materials and mana.":"Cultivate service histories, then retire a qualified donor.",known:{}}};},
