@@ -229,6 +229,14 @@ Biological progression must preserve preparation, production, deliberate transit
 
 Natural reproduction, generational inheritance and adaptive inheritance are priorities. Metabolic dependencies, growth/aging, regenerative production and ecological cooperation are candidate supporting directions, not yet specified systems. No full genetics or ecosystem simulation is accepted. The exact criterion for self-reproduction, demonstration requirements, mechanical conditions for adoption, mixed-system dependencies, and subsequent protagonist restoration remain open. This milestone is campaign scope, not a requirement to add biological simulation to the five-node PoC. A future headless proxy may isolate the protection-state contract but cannot validate biological advancement itself.
 
+### Living and undead systems: conditional complementarity and economic competition (accepted campaign direction)
+
+Living and undead systems retain distinct productive and developmental advantages. Neither is required to replace the other on a fixed progression schedule, nor must every civilization maintain both in a prescribed proportion. Their complementarity depends on actual capabilities, inputs, outputs, conditions and available productive capacity. Where one system supplies something the other needs or cannot efficiently produce, integration may expand viable developmental opportunities. Where they draw on the same scarce resources, labor or infrastructure, investment in one has an opportunity cost for the other.
+
+Undead precision, directed construction and dependable operations remain useful after Genesis; biological reproduction and population-level adaptive inheritance provide distinct opportunities. A mixed architecture can benefit from complementary functions or independent recovery routes, but integration may also create dependencies, bottlenecks and exposure to correlated failure. Do not assume that redundancy follows merely from having both systems. A recovery route must remain executable under its actual conditions.
+
+Support focused and deliberately complementary approaches where their dependencies permit. Do not force universal replacement, mandatory mutual dependence, a fixed living/undead ratio, an artificial hybrid bonus or a blanket mixing penalty. Comparative viability and strategic diversity are hypotheses to test, not guaranteed outcomes. Exact exchanges, shared inputs, incompatibilities and developmental examples remain unspecified. Campaign biology stays outside the five-node PoC.
+
 ### Recoverability through conservative operation (accepted)
 
 A viable civilization-level recovery path is a repeatable, legally executable route that retains or regenerates access to usable raw inputs, energy and workforce reproduction before remaining capacity expires. These functions are evaluated jointly through the actual resource and entity dependencies, not as separate arbitrary minimum statistics. Losing a specialist or advanced capability may cause regression without collapse. The immortal protagonist's ability to start over does not count as autonomous preservation of the existing civilization.
@@ -366,6 +374,7 @@ Before implementing affected mechanics, specify:
 | T48 | After demonstrated self-reproducing biological life, explicit informed adoption as the civilization's foundation crosses the Genesis Threshold and expires protection; discovery, failed attempts, successful demonstration alone, waiting, accumulation and ordinary automation cannot trigger expiration; adoption grants meaningful developmental access to population-level adaptive inheritance |
 | T49 | Expiration persists through regression, abort and save/load within the civilization; conservative operations and mastery remain available; no direct damage or forced collapse occurs on expiration |
 | T50 | After expiration, ordinary operation can cause collapse through actual loss of recovery paths without further player authorization; demonstrate also a sustainable advanced policy, not inevitable extinction; legal new foundation may regain protection |
+| T51 | Campaign living/undead comparison demonstrates conditional complementarity and real economic competition through actual dependencies and opportunity costs; evaluate focused and complementary architectures without arbitrary composition bonuses, penalties or mandatory ratios; distinguish independent recovery paths from shared bottlenecks |
 
 Strategic diversity is a playtest/design gate, not something guaranteed by passing deterministic unit tests.
 
