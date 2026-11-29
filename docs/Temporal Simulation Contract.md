@@ -2,6 +2,10 @@
 
 Status: initial experimental deterministic transaction core implemented; full DR1/DR2 contract not yet verified. Owner-approved direction: [Awakening Redesign](Awakening%20Redesign.md). This specifies candidate mechanics for DR1–DR2; numerical calibration and technical choices may change with recorded evidence. Old cycle-based evidence remains historical.
 
+## Approved history amendment
+
+[Dynamic Productive History](Dynamic%20Productive%20History.md) supersedes conflicting binary-service-only qualifications, the absence of lich history, and the absence of affinity credit for successful substantive recipes. Failed attempts must be recorded without successful competence credit. Existing timings and raw core tests remain historical evidence. Before advanced lifecycle/policy work, specify deterministic weighted adaptation, actor attribution, depth/competence, physical reachability, inheritance and recovery implications; do not apply the old qualification thresholds as final timed rules.
+
 ## 1. Boundary and architectural migration
 
 Current source inspection: prototype/web/play.mjs uses CYCLE=10000, a single pending intent, and a visibility-paused deadline; origin.mjs advance always consumes one cycle; engine.mjs step stages sources, operations, births and wear together; session.mjs schema 2 and recovery.mjs rely on a cycle certificate, a single routine birth/risky attempt per batch, and cycle-based stress and objectives. No wrapper may call step once per independent completion: that would multiply world time, output and aging. Extract pure recipe/eligibility/transaction functions and implement one authoritative event-time kernel shared by timed origin and timed established session. No second authoritative browser state. Keep the old workshop as labeled historical lab until matched timed variants pass; no mixed-model human comparison. Do not silently mutate old schemas or invalidate their historical regression suite.
