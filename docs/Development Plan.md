@@ -13,7 +13,7 @@ Review: [[Design Review v0.7]].
 
 ## Current evidence
 
-See [initial headless review](../prototype/README.md). 15 initial assertions and one legal Expansion reference sequence passed; 12 policy runs revealed ordinary reproduction can grow without sustained inheritance. The revised developmental-filter experiment adds 12 passing assertions (27 total initial/new assertions, not a one-to-one mapping to GDD tests). From one common Continuity checkpoint, waiting maintains basic operation but no reincarnation; legal intervention demonstrates renewal and horizontal succession, followed by 200 cycles of automated operation. The v0.7 recovery experiment adds 15 passing assertions, 3,600 conservative/forced-failure cycles and 576 seeded transition trials. The subsequent productive recovery/opportunity-cost experiment adds seven passing assertions, 6,480 production cycles and 288 transition trials; all 48 prior assertions and the reference sequence passed again. These 55 assertions are not the complete 51-requirement GDD suite. Prioritize the next experimental gate in the review before UI or feature expansion.
+See [initial headless review](../prototype/README.md). 15 initial assertions and one legal Expansion reference sequence passed; 12 policy runs revealed ordinary reproduction can grow without sustained inheritance. The revised developmental-filter experiment adds 12 passing assertions (27 total initial/new assertions, not a one-to-one mapping to GDD tests). From one common Continuity checkpoint, waiting maintains basic operation but no reincarnation; legal intervention demonstrates renewal and horizontal succession, followed by 200 cycles of automated operation. The v0.7 recovery experiment adds 15 passing assertions, 3,600 conservative/forced-failure cycles and 576 seeded transition trials. The subsequent productive recovery/opportunity-cost experiment adds seven passing assertions, 6,480 production cycles and 288 transition trials; all 48 prior assertions and the reference sequence passed again. The protected specialist lifecycle experiment adds eight passing assertions, 111 runs and 26,640 cycles; all 55 earlier assertions and the reference sequence passed again. These 63 assertions are not the complete 51-requirement GDD suite. Prioritize the next experimental gate in the review before UI or feature expansion.
 
 ## Immediate design gate — protection-ending milestone
 
@@ -31,7 +31,7 @@ See [initial headless review](../prototype/README.md). 15 initial assertions and
 
 - [x] Implement and test a restricted conservative recovery witness and guard, temporary failure stress, one explicit runic-renewal transition, background work, abort, and subsequent mastered execution. See [results](../prototype/results-recovery.json) and [scope-limited invariant](../prototype/README.md#constructive-invariant-scope-limited).
 - [x] Extend the restricted witness and batch guard to a zero-passive-mana stress fixture; test persistent basic production policies under forced failure and seeded outcomes.
-- [ ] Integrate complete specialist lifecycle policies and resolve depleted post-collapse protagonist bootstrap under zero passive mana before adopting that override. Generalize protection beyond the current controller.
+- [ ] Extend specialist lifecycle policies beyond the tested Continuity fixture, integrate reconstruction and actual objective predicates; resolve depleted post-collapse protagonist bootstrap under zero passive mana before adopting that override. Generalize protection beyond the current controller.
 - [x] Compare time-matched preparation alternatives in a legal renewal path. Earlier reserve preparation preserves recovery and the qualification, disproving necessity of the sampled late-stage trade-off.
 - [ ] Compare realized qualitative rewards under genuinely competing uses of qualified capacity; test more than one developmental path and objective, without forcing existential exposure.
 
@@ -59,6 +59,9 @@ See [initial headless review](../prototype/README.md). 15 initial assertions and
 - [ ] Run GDD v0.7 T01–T17, T21 and T23–T33; add regression cases.
 
 ## Phase B — reference scenarios and balance
+
+- [x] Integrate guarded specialist cultivation, retirement, forging and reincarnation; compare horizontal, renewal and mixed policies in Continuity. Mixed policies retain capability more often in sampled conditions; original lineage retention is separate. See [lifecycle results](../prototype/results-lifecycle.json).
+- [ ] Compare objective-specific utilization, actual costs and alternate staffing across all fixtures. Do not infer statistical unviability of equal mixing from current results.
 
 - [ ] Verify legal reference paths and reachable player-selected objectives across fixtures (T18, T27, T36).
 - [ ] Demonstrate repeatable guarded automated transitions (T19), separate inventory drift and sustainability (T20).
