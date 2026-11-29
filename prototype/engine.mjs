@@ -14,11 +14,11 @@ export function createEngine(){
     const id=s.nextId++;
     return {id,lineage:history?.lineage??id,predecessor:history?.id??null,property,thermal:history?.thermal??0,binding:history?.binding??0,integrity:s.config.integrity,role:"idle"};
   }
-  function initial(name="expansion",overrides={},variant="C"){
+  function initial(name="expansion",overrides={},variant="C",{matchedStart=false}={}){
     if(!fixtures[name]||!["A","B","C"].includes(variant))throw Error("Unknown scenario/variant");
     const f=fixtures[name],config={...defaults,remainsRate:f.remainsRate,baselineMana:f.baselineMana,...overrides};
     const s={version:1,name,variant,config,tick:0,nextId:1,inventory:Object.fromEntries(keys.map(k=>[k,f.initial[k]??0])),workers:[],mastery:[],stats:{manual:0,births:0,retired:0,expired:0,renewed:0,work:0,blocked:0,harvested:{thermal:0,binding:0,runic:0},ambient:0,converted:0,animated:0,reconstructed:0,forged:0,reclaimed:0},events:[]};
-    for(const p of f.start)s.workers.push(form(s,variant==="C"?p:"none"));
+    for(const p of f.start)s.workers.push(form(s,variant==="C"&&!matchedStart?p:"none"));
     return s;
   }
   function eligibility(s,w,p){
