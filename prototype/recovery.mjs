@@ -5,8 +5,8 @@ export function createRecoveryEngine(createEngine){
   const risky=new Set(["convert","animate","reconstruct","forge","reincarnate"]);
   function enable(original,seed,weights,options={}){
     const s=e.enableReliability(original,seed,weights),c=s.config;
-    const productive=options.productive===true,interval=c.remainsInterval??1;
-    if(!Number.isInteger(interval)||interval<1||(!productive&&interval!==1))throw Error("Unsupported remains extraction interval");
+    const productive=options.productive===true,interval=c.remainsInterval??1,manaInterval=c.manaInterval??1;
+    if(!Number.isInteger(interval)||interval<1||!Number.isInteger(manaInterval)||manaInterval<1||(!productive&&(interval!==1||manaInterval!==1)))throw Error("Unsupported remains extraction interval");
     // Proof is deliberately restricted to positive baseline inflows and these integer contracts.
     if(![c.integrity,c.decay,c.wear,c.technicalCap,c.baselineMana,c.remainsRate,c.bindMana].every(Number.isInteger)||c.decay<1||c.wear<0||c.baselineMana<(productive?0:1)||c.remainsRate<1||c.bindMana<1||c.technicalCap<2)throw Error("Unsupported recovery configuration");
     const cost=c.bindMana+1;
@@ -49,7 +49,7 @@ export function createRecoveryEngine(createEngine){
     // natural decay >=1, technical cap >=3*integrity+3.
     const age=(w,t)=>w.integrity-c.decay*t-Array.from({length:Math.min(t,w.stress??0)},(_,i)=>Math.max(0,(w.stress??0)-i-1)).reduce((a,b)=>a+b,0);
     for(let t=0;t<c.integrity;t++){
-      const g=Math.max(0,Math.ceil((r.conservativeMana-s.inventory.mana-t*c.baselineMana)/c.ambient));
+      const g=Math.max(0,Math.ceil((r.conservativeMana-s.inventory.mana-(Math.floor((s.tick+t)/(c.manaInterval??1))-Math.floor(s.tick/(c.manaInterval??1)))*c.baselineMana)/c.ambient));
       if(g>t||s.inventory.remains+(Math.floor((s.tick+t)/(c.remainsInterval??1))-Math.floor(s.tick/(c.remainsInterval??1)))*c.remainsRate<1)continue;
       const alive=s.workers.filter(w=>age(w,t)>0);
       if(alive.length>=c.technicalCap)continue;
