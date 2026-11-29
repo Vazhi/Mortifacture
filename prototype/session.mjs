@@ -2,11 +2,14 @@ import { createEngine } from './engine.mjs';
 import { createRecoveryEngine } from './recovery.mjs';
 import { lifecycleRequests } from './lifecycle.mjs';
 import { createObjectiveExperiment } from './objectives.mjs';
+import { createScarcityExperiment } from './scarcity.mjs';
 
 // Supported public headless sessions are protected productive-mode variant C.
 // The historical raw kernel and experimental forced outcomes are not public commands.
-export function createSessionAPI(createEngine,createRecoveryEngine,lifecycleRequests,createObjectiveExperiment){
- const x=createRecoveryEngine(createEngine),e=x.e,o=createObjectiveExperiment(createEngine,createRecoveryEngine,lifecycleRequests);
+export function createSessionAPI(createEngine,createRecoveryEngine,lifecycleRequests,createObjectiveExperiment,scarcityFactory=createScarcityExperiment){
+ const x=createRecoveryEngine(createEngine),e=x.e,o=createObjectiveExperiment(createEngine,createRecoveryEngine,lifecycleRequests),scarcity=scarcityFactory(createEngine,createRecoveryEngine);
+ o.policies.conservation.materialFirst={recycle:true,reclaim:true,preferMaterial:true,target:10,binders:2};
+ const candidate={expansion:{manaInterval:6,ambient:1},conservation:{remainsInterval:6},continuity:{remainsRate:1,remainsInterval:4}};
  const keys=["remains","material","mana","thermal","binding","runic"],props=["none","thermal","binding","runic"],roles=["idle","ambient","convert","animate","reconstruct"],names=["expansion","conservation","continuity"],retain=["none","thermal","binding","both"],clone=v=>JSON.parse(JSON.stringify(v));
  const demand=(v,msg)=>{if(!v)throw Error(msg);},obj=v=>v!==null&&typeof v==="object"&&!Array.isArray(v),nat=v=>Number.isSafeInteger(v)&&v>=0,id=v=>nat(v)&&v>0;
  const exact=(v,fields)=>obj(v)&&Object.keys(v).length===fields.length&&fields.every(k=>Object.hasOwn(v,k));
@@ -28,7 +31,7 @@ export function createSessionAPI(createEngine,createRecoveryEngine,lifecycleRequ
  const statKeys=["manual","births","retired","expired","renewed","work","blocked","harvested","ambient","converted","animated","reconstructed","forged","reclaimed"];
  function validateState(s){
    demand(exact(s,["version","name","variant","config","tick","nextId","inventory","workers","mastery","stats","events","reliability","recovery"])&&s.version===1&&names.includes(s.name)&&s.variant==="C"&&nat(s.tick)&&id(s.nextId),"Invalid engine state");
-   const c=s.config,base=Object.keys(e.defaults);demand(subset(c,[...base,"remainsInterval"])&&base.every(k=>nat(c[k]))&&(!Object.hasOwn(c,"remainsInterval")||id(c.remainsInterval)),"Invalid configuration");
+   const c=s.config,base=Object.keys(e.defaults);demand(subset(c,[...base,"remainsInterval","manaInterval"])&&base.every(k=>nat(c[k]))&&(!Object.hasOwn(c,"remainsInterval")||id(c.remainsInterval))&&(!Object.hasOwn(c,"manaInterval")||id(c.manaInterval)),"Invalid configuration");
    demand(c.baselineMana>=1&&c.integrity>=1&&c.integrity<=1000&&c.decay>=1&&c.ambient>=1&&c.bindMana>=1&&c.remainsRate>=1&&c.technicalCap>=3*c.integrity+3&&c.technicalCap<=10000&&c.integrity>Math.max(c.remainsInterval??1,Math.ceil((c.bindMana+1)/c.ambient))*c.decay+Math.ceil((c.bindMana+1)/c.ambient)*c.wear+c.decay&&["thermalNeed","bindingNeed","conversion","rebuildMaterial","forgeMaterial","forgeMana","renewMaterial","renewMana","reclaimYield","retireYield"].every(k=>id(c[k])),"Unsupported protected configuration");
    demand(stocks(s.inventory)&&Array.isArray(s.workers)&&s.workers.length<=Math.min(c.technicalCap,3*c.integrity+1),"Invalid inventory or workforce");
    const ids=new Set(),lineages=new Set();
@@ -58,23 +61,24 @@ export function createSessionAPI(createEngine,createRecoveryEngine,lifecycleRequ
    if(p===null)return p;
    if(typeof p==="string"){demand(Object.hasOwn(o.policies[s.name],p),"Unknown policy");return p;}
    demand(exact(p,["name","overrides"])&&Object.hasOwn(o.policies[s.name],p.name),"Unknown policy");
-   const permitted={expansion:["risky","thermal"],conservation:["target","specialists","harvestAt","preferRebuild","horizontal"],continuity:["renew","renewAt"]}[s.name];
+   const permitted={expansion:["risky","thermal"],conservation:p.name==="materialFirst"?["target","binders","preferMaterial","reclaim"]:["target","specialists","harvestAt","preferRebuild","horizontal"],continuity:["renew","renewAt","materialReserve","reclaimMinimum"]}[s.name];
    demand(subset(p.overrides,permitted),"Unknown policy option");
    for(const [k,v] of Object.entries(p.overrides)){
-     if(["target","specialists","harvestAt","renewAt"].includes(k))demand(id(v)&&v<=(k==="target"?s.config.technicalCap:k==="specialists"?s.config.technicalCap:s.config.integrity),"Invalid policy threshold");
+     if(["target","specialists","binders","harvestAt","renewAt","materialReserve","reclaimMinimum"].includes(k))demand(id(v)&&v<=(k==="target"?s.config.technicalCap:["specialists","binders","materialReserve","reclaimMinimum"].includes(k)?s.config.technicalCap:s.config.integrity),"Invalid policy threshold");
      else demand(typeof v==="boolean","Invalid policy flag");
    }
    return clone(p);
  }
- function policyRequests(v){const p=v.policy;if(p===null)return [];const name=typeof p==="string"?p:p.name;return o.requests(v.state,{...o.policies[v.state.name][name],...(typeof p==="object"?p.overrides:{}),lineage:v.objective.lineage});}
+ function policyRequests(v){const p=v.policy;if(p===null)return [];const name=typeof p==="string"?p:p.name;const opts={...o.policies[v.state.name][name],...(typeof p==="object"?p.overrides:{}),lineage:v.objective.lineage};return name==="materialFirst"&&v.state.name==="conservation"?scarcity.requests(v.state,opts):o.requests(v.state,opts);}
  const sample=s=>({tick:s.tick,pop:s.workers.length,births:s.stats.births,reconstructed:s.stats.reconstructed,retired:s.stats.retired,material:s.inventory.material});
  function objective(s,lineage){
    demand(s.name!=="continuity"?lineage===null:id(lineage)&&s.workers.some(w=>w.lineage===lineage),"Select an existing lineage for Continuity");
    return {name:s.name,lineage,trace:[sample(s)],renewals:0,qualifiedUses:0,completed:null};
  }
  function validateSession(v){
-   demand(exact(v,["schema","state","policy","objective","artifact"])&&v.schema===1,"Unknown session schema");
+   demand(exact(v,["schema","fixture","state","policy","objective","artifact"])&&v.schema===1,"Unknown session schema");
    const s=validateState(v.state),j=v.objective;policy(s,v.policy);
+   demand(["baseline","constrained"].includes(v.fixture),"Unknown fixture");const expected=e.initial(s.name,v.fixture==="constrained"?candidate[s.name]:{}).config;demand(exact(s.config,Object.keys(expected))&&Object.keys(expected).every(k=>s.config[k]===expected[k]),"Unadvertised fixture configuration");
    demand(exact(v.artifact,["target","investigated"])&&v.artifact.target===artifactTarget(s.name)&&Array.isArray(v.artifact.investigated)&&v.artifact.investigated.every(k=>masteryKey(k)&&k!=="reincarnate")&&new Set(v.artifact.investigated).size===v.artifact.investigated.length,"Invalid artifact knowledge");
    demand(exact(j,["name","lineage","trace","renewals","qualifiedUses","completed"])&&j.name===s.name&&(s.name==="continuity"?id(j.lineage)&&j.lineage<s.nextId:j.lineage===null)&&Array.isArray(j.trace)&&j.trace.length>=1&&j.trace.length<=31&&nat(j.renewals)&&j.renewals<=s.stats.renewed&&nat(j.qualifiedUses)&&j.qualifiedUses<=s.stats.forged,"Invalid selected objective");
    for(let i=0;i<j.trace.length;i++){const t=j.trace[i];demand(exact(t,["tick","pop","births","reconstructed","retired","material"])&&Object.values(t).every(nat)&&t.tick<=s.tick&&t.births<=s.stats.births&&t.reconstructed<=s.stats.reconstructed&&t.retired<=s.stats.retired&&(!i||t.tick===j.trace[i-1].tick+1&&["births","reconstructed","retired"].every(k=>t[k]>=j.trace[i-1][k])),"Invalid objective history");}
@@ -109,11 +113,11 @@ export function createSessionAPI(createEngine,createRecoveryEngine,lifecycleRequ
    return {operation:"reincarnate",from:p,to,retain:keep,operator:"runic",cost:{material:c.renewMaterial,mana:c.renewMana,...(to!=="none"&&to!==p?{[to]:1}:{})},consumesForm:true};
  }
  function inspect(v){validateSession(v);const s=v.state;return {artifact:{target:v.artifact.target,clue:{thermal:"Gather mana through successful thermal service.",binding:"Create forms through successful binding service.",runic:"Cultivate both service histories on the same form."}[v.artifact.target],known:Object.fromEntries(v.artifact.investigated.map(k=>[k,requirements(s,k)]))},objective:clone(v.objective),policy:v.policy,recovery:x.witness(s,s.recovery.transition?.ids??[]),activeTransition:clone(s.recovery.transition)};}
- function start(name,seed,w,{lineage=null,policy:p=null,config={},mode="deterministic"}={}){
+ function start(name,seed,w,{lineage=null,policy:p=null,config={},mode="deterministic",fixture="baseline"}={}){
    // Baseline mana zero is a stress fixture, not an advertised depleted-founder start.
-   demand(names.includes(name)&&["deterministic","seeded"].includes(mode)&&weights(w)&&subset(config,["remainsInterval","baselineMana"])&&(config.baselineMana===undefined||id(config.baselineMana)),"Unsupported public foundation");
-   const s=x.enable(e.initial(name,config),seed,w,{productive:true,deterministic:mode==="deterministic"});
-   return validateSession({schema:1,state:s,policy:policy(s,p),objective:objective(s,lineage),artifact:{target:artifactTarget(name),investigated:[]}});
+   demand(names.includes(name)&&["deterministic","seeded"].includes(mode)&&weights(w)&&exact(config,[])&&["baseline","constrained"].includes(fixture),"Unsupported public foundation");
+   const s=x.enable(e.initial(name,fixture==="constrained"?candidate[name]:{}),seed,w,{productive:true,deterministic:mode==="deterministic"});
+   return validateSession({schema:1,fixture,state:s,policy:policy(s,p),objective:objective(s,lineage),artifact:{target:artifactTarget(name),investigated:[]}});
  }
  function dispatch(original,action){
    validateSession(original);demand(obj(action)&&typeof action.type==="string","Invalid action");
@@ -141,6 +145,7 @@ export function createSessionAPI(createEngine,createRecoveryEngine,lifecycleRequ
        // The lich waits for actual source income, or pays normal animation cost.
        const can=s.inventory.remains>=1&&s.inventory.mana>=s.config.bindMana;
        next=e.step(s,can?[{op:"animate"}]:[],null,{explicitOnly:true});
+       if(next.workers.length)v.objective=objective(next,next.name==="continuity"?next.workers[0].lineage:null);
        break;
      }
      default:throw Error("Unknown action");
