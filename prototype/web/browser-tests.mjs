@@ -9,7 +9,7 @@ const output=fileURLToPath(new URL('./test-output/',import.meta.url));
 await mkdir(output,{recursive:true});
 const server=spawn(process.execPath,[fileURLToPath(new URL('./serve.mjs',import.meta.url))],{env:{...process.env,PORT:"4173"},stdio:["ignore","pipe","pipe"]});
 let serverLog="";server.stdout.on("data",b=>serverLog+=b);server.stderr.on("data",b=>serverLog+=b);
-const url="http://127.0.0.1:4173/";
+const url="http://127.0.0.1:4173/web/index.html";
 const weights={thermal:.1,binding:.15,runic:.75},seed=123456789;
 const amb=operator=>({op:"ambient",operator}),birth=operator=>({op:"animate",operator,mode:"conservative"}),retire=(id,property,replacement)=>({op:"retire",id,property,replacement}),forge=(operator,property)=>({op:"forge",operator,property}),renew=(operator,target,property="runic")=>({op:"reincarnate",operator,target,property,retain:"both"});
 const reports=[];
