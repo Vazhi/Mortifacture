@@ -6,12 +6,14 @@ A persistent-world lifecycle automation roguelite. Manufacture future capabiliti
 
 ## Status
 
-Design direction accepted; experimental headless kernel implemented, playable proof of concept not implemented. Title clearance is preliminary. No license has been selected.
+Design direction accepted; headless prototype exit gate completed within the five-node workshop scope. Graphical proof of concept and human playtesting not implemented. Title clearance is preliminary. No license has been selected.
 
 ## Documentation
 
 - [GDD v0.7](docs/Mortifacture%20-%20Game%20Design%20Document%20v0.7.md) — canonical Obsidian-compatible specification.
-- [Development plan](docs/Development%20Plan.md) — implementation and validation gates.
+- [Development plan](docs/Development%20Plan.md) — current implementation and validation gates.
+- [Headless Definition of Done](docs/Headless%20Definition%20of%20Done.md) — completed H1–H7 ledger.
+- [Simulation contract](docs/Headless%20Simulation%20Contract.md) — verified public session and economic contracts.
 - [Design review v0.7](docs/Design%20Review%20v0.7.md) — remaining simulation risks.
 - [AGENTS.md](AGENTS.md) — implementation constraints.
 
@@ -21,7 +23,9 @@ Historical GDD versions v0.2–v0.6 and their reviews remain in docs, superseded
 
 Desktop browser; five functional lifecycle nodes, thermal and binding services, runic reincarnation, one starting artifact, three authored scenarios (Expansion, Conservation, Continuity). Shared inventory, entity routing, predictable natural and work-accelerated deterioration, elective retirement, qualitative succession, manual discovery and repeatable automation. Player-selected objectives; autonomous net growth emerges from interacting systems under finite recovery throughput.
 
-The immortal protagonist can always manually animate using ordinary inputs. First define operation costs, qualifications, integrity rules and legal scenario fixtures, then implement the headless simulation and compare fixed-recipe, lifecycle and inheritance rule variants. Initial experiments are available in [prototype/README.md](prototype/README.md). Run `node prototype/experiments.mjs` `node prototype/reference.mjs` `node prototype/filters.mjs` and `node prototype/reliability.mjs` (dependency-free JavaScript). 33 initial/new assertions and one legal reference sequence passed in the JavaScript tool runtime. The revised filter test distinguishes stable basic operation from demonstrated new operations in one fixture; an optional seeded reliability sweep explores commitment-dependent failure. Balance and full GDD coverage remain unvalidated.
+The immortal protagonist can always manually animate using ordinary inputs. The headless workshop supports validated sessions, persistent objectives, policy templates, deterministic investigation, optional seeded and architecture-derived risk, protected recovery and explicit developmental transitions. All three baseline and constrained scenario configurations have deterministic legal objective paths; all 18 capability access paths are tested. A/B/C matched mechanical controls are implemented.
+
+Run `node prototype/run-tests.mjs` using Node 22. [Verified CI](https://github.com/Vazhi/Mortifacture/actions/runs/46254768801): 16 suites, 133/133 assertions, legal reference PASS, 47/47 headless requirement evidence links. T39/T42/T47 retain explicit scope limits; campaign T48–T51 and human preference remain untested. See [prototype review](prototype/README.md). Next: minimal interface.
 
 ## Campaign direction
 
