@@ -118,12 +118,12 @@ export function createEngine(){
       }
       if(op==="retire"){
         if(!w||spent.has(id)||!properties.includes(property)||!eligibility(s,w,property))return fail("ineligible retirement");
-        if(automatic&&(!s.mastery.includes("retire:"+property)||!replacement))return fail("mastery/replacement required");
+        if(automatic&&(!(s.recovery&&cmd.demonstration)&&!s.mastery.includes("retire:"+property)||!replacement))return fail("mastery/replacement required");
         const r=replacement?actor(replacement):null;
         if(replacement&&(!r||r.id===id||r.role!=="idle"))return fail("replacement unavailable");
         removed.add(id);spent.add(id);give("material",c.retireYield);s.stats.retired++;
         if(property!=="none"){give(property,1);s.stats.harvested[property]++;}
-        if(!automatic&&!s.mastery.includes("retire:"+property))s.mastery.push("retire:"+property);
+        if((!automatic||(s.recovery&&cmd.demonstration))&&!s.mastery.includes("retire:"+property))s.mastery.push("retire:"+property);
         if(r){r.role=w.role;spent.add(r.id);}
         event("retirement",{id,property,replacement:replacement??null,automatic});return true;
       }
