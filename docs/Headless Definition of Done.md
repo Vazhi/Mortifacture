@@ -1,6 +1,6 @@
 # Headless prototype — Definition of Done
 
-Status: reopened — final mechanical robustness and strategy validation (2026-11-29). Scope: Phases 0, A and B, plus headless matched-rule preparation from Phase D. The user authorized autonomous iteration through the whole headless phase, not just economic validation.
+Status: complete — revision 2 headless exit verified (2026-11-29). Scope: Phases 0, A and B, plus headless matched-rule preparation from Phase D. The user authorized autonomous iteration through the whole headless phase, not just economic validation.
 
 ## Exit contract
 
@@ -63,3 +63,17 @@ The first exit was premature. Retain H1–H7 and add the following mechanical re
 | R7 — verified exit | Rerun native Node suite, trace T39/T42/T47 to strengthened evidence, record exact limits, and close only gates actually met. Human enjoyment, final tuning, UI and campaign biology are not mechanical exit requirements. |
 
 Priority: R1/R2 first, R3/R4 next, then R5/R6 and final audit. A failed or untested gate remains open; do not force a passing outcome.
+
+## Revision 2 final ledger — 2026-11-29
+
+| Gate | Decision | Evidence |
+| --- | --- | --- |
+| R1 | Met | Cooperative constructive proof plus mandatory public pre/post validation, current exposure provenance, certified legacy migration, and 2,160 mixed public ticks across all six fixtures and three modes. |
+| R2 | Met | Independent bounded oracle 5,184 cases, 3,002 actual certificate replays, 374 cooperative cases, zero mismatches. Distinguishes certified recovery, exposed state, surviving uncertified state and no-worker collapse; actual seeded conditional recovery success/failure and normal-cost refoundation. |
+| R3 | Met | Matched legal three-cycle choices realize distinct rewards; 11-cycle additional preparation realizes both at paid cost; equal idle time fails to cultivate donor. |
+| R4 | Met | 65 x 900-cycle architecture runs. Deliberate focus/pair outperform unselective early all-affinity maintenance on requested availability and continuity under real supply constraints. Late-all control shows better timing can improve access at lineage cost; no general impossibility claim. |
+| R5 | Met | 311 sensitivity/extended runs, 104,400 cycles; all six advertised candidates retain legal reference paths, sampled costs/cadence/decay/wear and interaction points; stress-only failures documented, no unjustified parameter adoption. |
+| R6 | Met | 900/1,200-cycle tests measure actual late productive work, depletion, guard/failure costs and first-passage versus continuity. Fixed self-support starvation and price-dependent preparation defects; no infinite specialist-survival claim. |
+| R7 | Met | [Native Node 22 CI](https://github.com/Vazhi/Mortifacture/actions/runs/46257485089): 20 suites, 158/158 assertions, legal reference PASS, all 47 headless evidence links and all six revised mechanical gate evidence checks pass; no remaining scope-limited headless requirement status. T48–T51 campaign-deferred. |
+
+**Exit decision:** H1–H7 remain met and R1–R7 are met within the revised supported workshop contract. T39/T42/T47 have strengthened executable evidence and a constructive proof where applicable; no unresolved known mechanical blocker within scope. [Robustness review](Headless%20Robustness%20Review.md) records the full evidence, negative findings, candidate ranges and exact limits. Remaining uncertainties are human playtest questions, final numeric calibration, non-advertised stress configurations and deferred campaign systems. The headless phase ends here; next is minimal interface. No UI or campaign work was started under this authorization.
