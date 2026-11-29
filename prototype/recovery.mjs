@@ -4,7 +4,7 @@ export function createRecoveryEngine(createEngine){
   const ops=new Set(["assign","ambient","convert","animate","reconstruct","forge","reincarnate","reclaim","retire"]);
   const risky=new Set(["convert","animate","reconstruct","forge","reincarnate"]);
   function enable(original,seed,weights,options={}){
-    const s=e.enableReliability(original,seed,weights),c=s.config;
+    const s=e.enableReliability(original,seed,weights,{architecture:options.architecture===true}),c=s.config;
     const productive=options.productive===true,interval=c.remainsInterval??1,manaInterval=c.manaInterval??1;
     if(!Number.isInteger(interval)||interval<1||!Number.isInteger(manaInterval)||manaInterval<1||(!productive&&(interval!==1||manaInterval!==1)))throw Error("Unsupported remains extraction interval");
     // Proof is deliberately restricted to positive baseline inflows and these integer contracts.
