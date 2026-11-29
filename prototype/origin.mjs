@@ -23,7 +23,7 @@ export function createOriginGame(session,createEngine){
  const add=(v,k)=>{if(!v.discovered.includes(k))v.discovered.push(k);};
  function coreAction(v,intent){
    const w=v.workshop,has=k=>v.discovered.includes(k),s=w.state;
-   if(intent===null){if(s.recovery.transition)return {type:"resolve"};const status=session.inspect(w).recoveryStatus;return {type:status==="collapsed"?"founder":status==="uncertified"?"recover":"tick"};}
+   if(intent===null){if(s.recovery.transition)return {type:"resolve"};const status=session.inspect(w).recoveryStatus;return {type:["collapsed","uncertified"].includes(status)?"exposureWait":"tick"};}
    demand(intent&&typeof intent.kind==="string","Invalid intent");
    switch(intent.kind){
      case "gather":demand(exact(intent,["kind","operator"]),"Invalid gathering");return {type:"tick",commands:[{op:"ambient",operator:intent.operator}]};
@@ -46,6 +46,7 @@ export function createOriginGame(session,createEngine){
        const target=s.workers.find(w=>w.id===intent.target);
        return target&&s.mastery.includes("renew:"+target.property+":"+intent.property+":"+intent.retain)?{type:"tick",commands:[cmd]}:{type:"authorize",command:cmd,expose:intent.expose};
      }
+     case "recover":demand(exact(intent,["kind"]),"Invalid lich recovery");return {type:s.workers.length?"recover":"founder"};
      case "abort":demand(exact(intent,["kind"]),"Invalid abort");return {type:"abort"};
      case "conditional":demand(exact(intent,["kind","command"]),"Invalid recovery");return {type:"attemptRecovery",command:intent.command};
      default:throw Error("Unknown intent");
@@ -65,7 +66,7 @@ export function createOriginGame(session,createEngine){
      let actual=intent;try{v.opening=e.awakeningStep(v.opening,intent);}catch(err){actual=null;v.opening=e.awakeningStep(v.opening,null);v.last={intent,accepted:false,message:err.message,tick:v.opening.tick};}
      v.journal.push(actual);
      if(actual==="animate")v.workshop=session.foundOrigin(v.journal,seed,"architecture");
-     if(intent===actual)v.last={intent,accepted:true,message:actual==="animate"?"Your first worker awakens.":actual==="embody"?"Your essence inhabits a body.":null,tick:v.opening.tick};
+     if(intent!==null&&intent===actual)v.last={intent,accepted:true,message:actual==="animate"?"Your first worker awakens.":actual==="embody"?"Your essence inhabits a body.":null,tick:v.opening.tick};
      return v;
    }
    const before=v.workshop.state;let action=null,success=false,message=null;
@@ -92,7 +93,7 @@ export function createOriginGame(session,createEngine){
      v.workshop=original.workshop;v.workshop=session.dispatch(v.workshop,coreAction(v,null));message=err.message;
    }
    demand(v.workshop.state.tick===before.tick+1,"Origin cycle must advance exactly once");
-   v.last={intent,accepted:success,message,tick:v.workshop.state.tick};return v;
+   if(intent!==null||message)v.last={intent,accepted:success,message,tick:v.workshop.state.tick};return v;
  }
  function save(v){return JSON.stringify({schema:v.schema,journal:v.journal,workshop:v.workshop?session.save(v.workshop):null,discovered:v.discovered,last:v.last});}
  function load(text){
