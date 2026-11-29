@@ -25,7 +25,9 @@ The [Headless Definition of Done](Headless%20Definition%20of%20Done.md) controls
 
 [CI evidence](https://github.com/Vazhi/Mortifacture/actions/runs/46257485089); [robustness review](Headless%20Robustness%20Review.md). Run `node prototype/run-tests.mjs`. Exact costs, pacing, objective thresholds, scenario supply constraints and risk balance remain provisional; no playtest preference claim.
 
-## Phase C — minimal interface (next)
+## Phase C — minimal playable interface (defined; not started)
+
+The [Interface Definition of Done](Interface%20Definition%20of%20Done.md) controls C1–C9: launch, workshop legibility, functional routing/automation, progression, recovery, persistence/time, comparative readiness, usability and browser integration. The checklist below is a summary; use the full gate ledger for acceptance.
 
 - [ ] Build a minimal desktop-browser interface consuming the validated session API, not bypassing the recovery/command boundary.
 - [ ] Represent the existing five functional nodes, shared inventories, entity routes, integrity, service qualifications, lineage and mastery.
@@ -33,12 +35,13 @@ The [Headless Definition of Done](Headless%20Definition%20of%20Done.md) controls
 - [ ] Provide deterministic artifact clues/investigation, blocked-operation feedback, actual input/output costs, transition preview, exclusive commitment, explicit exposure authorization, resolution and abort.
 - [ ] Provide save/export/import, local event log, reset/foundation, and inspectable reproducible session state. No offline progression.
 - [ ] Run relevant deterministic and seeded checks through the interface; ensure it cannot access internal forced outcomes or raw-kernel bypass.
-- [ ] Confirm the 10–20 minute initial-playable target through real use; do not impose a timer to force advancement.
+- [ ] Prepare shared A/B/C comparative interface, validated experiment controls, matched tasks and local exportable action logs; no raw-engine bypass.
+- [ ] Verify keyboard interaction, browser integration and scripted walkthrough; record human smoke pacing if available. Actual human pacing calibration and preference testing are Phase D. Do not impose a timer to force advancement.
 
 ## Phase D — comparative human playtest
 
 - [x] Matched mechanical comparison of A fixed recipes, B lifecycle extraction, C qualitative inheritance in one simulation.
-- [ ] Expose appropriate comparable controls through the same minimal interface, without claiming the internal A/B controls are campaign configurations.
+- [ ] Use the matched A/B/C controls and local experiment logs delivered by Phase C; design and execute human comparisons without claiming the experimental controls are campaign configurations.
 - [ ] Observe voluntary experimentation, timing and lifecycle decisions, explanations, blocked time, manual effort, automation adoption, replay interest and enjoyment.
 - [ ] Compare under matched inputs and approximately comparable costs. Do not conflate completion rate with preference or originality with quality.
 - [ ] Reopen headless gates if actual use reveals a defect; revise only with evidence. No expansion to compensate for a weak core loop.
