@@ -1,0 +1,2506 @@
+{
+  "checks": [
+    {
+      "name": "All authored and constrained fixtures legally demonstrate all three successor capabilities without debug grants",
+      "pass": true
+    },
+    {
+      "name": "Matched donor retirement versus renewal realizes distinct productive capabilities over the same horizon",
+      "pass": true
+    },
+    {
+      "name": "Specialization-changing renewal consumes legitimate imprint, retains only selected history, and does not retire",
+      "pass": true
+    },
+    {
+      "name": "A worker cannot execute two conflicting service commands in one cycle",
+      "pass": true
+    },
+    {
+      "name": "Depleted-workforce boundary recovers using actual source income and normal-cost lich animation in all advertised fixtures",
+      "pass": true
+    }
+  ],
+  "passed": 5,
+  "total": 5,
+  "rows": [
+    {
+      "scenario": "expansion",
+      "fixture": "baseline",
+      "property": "thermal",
+      "tick": 9,
+      "used": true,
+      "mastery": [
+        "retire:thermal",
+        "forge:thermal"
+      ],
+      "valid": true,
+      "log": [
+        {
+          "tick": 1,
+          "commands": [
+            {
+              "op": "animate",
+              "operator": 1,
+              "mode": "conservative"
+            }
+          ],
+          "events": [
+            {
+              "type": "birth",
+              "operator": 1
+            }
+          ]
+        },
+        {
+          "tick": 2,
+          "commands": [
+            {
+              "op": "ambient",
+              "operator": 3
+            }
+          ],
+          "events": []
+        },
+        {
+          "tick": 3,
+          "commands": [
+            {
+              "op": "animate",
+              "operator": 1,
+              "mode": "conservative"
+            }
+          ],
+          "events": [
+            {
+              "type": "birth",
+              "operator": 1
+            }
+          ]
+        },
+        {
+          "tick": 4,
+          "commands": [
+            {
+              "op": "ambient",
+              "operator": 2
+            }
+          ],
+          "events": []
+        },
+        {
+          "tick": 5,
+          "commands": [
+            {
+              "op": "ambient",
+              "operator": 2
+            }
+          ],
+          "events": []
+        },
+        {
+          "tick": 6,
+          "commands": [
+            {
+              "op": "ambient",
+              "operator": 2
+            }
+          ],
+          "events": []
+        },
+        {
+          "tick": 9,
+          "commands": [
+            {
+              "op": "convert",
+              "operator": 5
+            }
+          ],
+          "events": []
+        }
+      ]
+    },
+    {
+      "scenario": "expansion",
+      "fixture": "baseline",
+      "property": "binding",
+      "tick": 12,
+      "used": true,
+      "mastery": [
+        "retire:binding",
+        "forge:binding"
+      ],
+      "valid": true,
+      "log": [
+        {
+          "tick": 1,
+          "commands": [
+            {
+              "op": "animate",
+              "operator": 1,
+              "mode": "conservative"
+            }
+          ],
+          "events": [
+            {
+              "type": "birth",
+              "operator": 1
+            }
+          ]
+        },
+        {
+          "tick": 2,
+          "commands": [
+            {
+              "op": "ambient",
+              "operator": 3
+            }
+          ],
+          "events": []
+        },
+        {
+          "tick": 3,
+          "commands": [
+            {
+              "op": "animate",
+              "operator": 1,
+              "mode": "conservative"
+            }
+          ],
+          "events": [
+            {
+              "type": "birth",
+              "operator": 1
+            }
+          ]
+        },
+        {
+          "tick": 4,
+          "commands": [
+            {
+              "op": "ambient",
+              "operator": 4
+            }
+          ],
+          "events": []
+        },
+        {
+          "tick": 5,
+          "commands": [
+            {
+              "op": "animate",
+              "operator": 2,
+              "mode": "conservative"
+            }
+          ],
+          "events": [
+            {
+              "type": "birth",
+              "operator": 2
+            }
+          ]
+        },
+        {
+          "tick": 6,
+          "commands": [
+            {
+              "op": "ambient",
+              "operator": 5
+            }
+          ],
+          "events": []
+        },
+        {
+          "tick": 7,
+          "commands": [
+            {
+              "op": "animate",
+              "operator": 2,
+              "mode": "conservative"
+            }
+          ],
+          "events": [
+            {
+              "type": "birth",
+              "operator": 2
+            }
+          ]
+        },
+        {
+          "tick": 9,
+          "commands": [
+            {
+              "op": "ambient",
+              "operator": 6
+            }
+          ],
+          "events": []
+        },
+        {
+          "tick": 11,
+          "commands": [
+            {
+              "op": "reclaim"
+            }
+          ],
+          "events": []
+        },
+        {
+          "tick": 12,
+          "commands": [
+            {
+              "op": "reconstruct",
+              "operator": 7
+            }
+          ],
+          "events": [
+            {
+              "type": "reconstructed",
+              "operator": 7
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "scenario": "expansion",
+      "fixture": "baseline",
+      "property": "runic",
+      "tick": 12,
+      "used": true,
+      "mastery": [
+        "retire:runic",
+        "forge:runic",
+        "reincarnate",
+        "renew:thermal:thermal:both"
+      ],
+      "valid": true,
+      "log": [
+        {
+          "tick": 1,
+          "commands": [
+            {
+              "op": "animate",
+              "operator": 1,
+              "mode": "conservative"
+            }
+          ],
+          "events": [
+            {
+              "type": "birth",
+              "operator": 1
+            }
+          ]
+        },
+        {
+          "tick": 2,
+          "commands": [
+            {
+              "op": "ambient",
+              "operator": 3
+            }
+          ],
+          "events": []
+        },
+        {
+          "tick": 3,
+          "commands": [
+            {
+              "op": "animate",
+              "operator": 1,
+              "mode": "conservative"
+            }
+          ],
+          "events": [
+            {
+              "type": "birth",
+              "operator": 1
+            }
+          ]
+        },
+        {
+          "tick": 4,
+          "commands": [
+            {
+              "op": "ambient",
+              "operator": 2
+            }
+          ],
+          "events": []
+        },
+        {
+          "tick": 5,
+          "commands": [
+            {
+              "op": "ambient",
+              "operator": 2
+            }
+          ],
+          "events": []
+        },
+        {
+          "tick": 6,
+          "commands": [
+            {
+              "op": "ambient",
+              "operator": 2
+            }
+          ],
+          "events": []
+        },
+        {
+          "tick": 7,
+          "commands": [
+            {
+              "op": "animate",
+              "operator": 2,
+              "mode": "conservative"
+            }
+          ],
+          "events": [
+            {
+              "type": "birth",
+              "operator": 2
+            }
+          ]
+        },
+        {
+          "tick": 8,
+          "commands": [
+            {
+              "op": "animate",
+              "operator": 2,
+              "mode": "conservative"
+            }
+          ],
+          "events": [
+            {
+              "type": "birth",
+              "operator": 2
+            }
+          ]
+        },
+        {
+          "tick": 11,
+          "commands": [
+            {
+              "op": "reclaim"
+            }
+          ],
+          "events": []
+        }
+      ]
+    },
+    {
+      "scenario": "expansion",
+      "fixture": "constrained",
+      "property": "thermal",
+      "tick": 12,
+      "used": true,
+      "mastery": [
+        "retire:thermal",
+        "forge:thermal"
+      ],
+      "valid": true,
+      "log": [
+        {
+          "tick": 1,
+          "commands": [
+            {
+              "op": "animate",
+              "operator": 1,
+              "mode": "conservative"
+            }
+          ],
+          "events": [
+            {
+              "type": "birth",
+              "operator": 1
+            }
+          ]
+        },
+        {
+          "tick": 2,
+          "commands": [
+            {
+              "op": "ambient",
+              "operator": 3
+            }
+          ],
+          "events": []
+        },
+        {
+          "tick": 3,
+          "commands": [
+            {
+              "op": "ambient",
+              "operator": 2
+            }
+          ],
+          "events": []
+        },
+        {
+          "tick": 4,
+          "commands": [
+            {
+              "op": "ambient",
+              "operator": 3
+            }
+          ],
+          "events": []
+        },
+        {
+          "tick": 5,
+          "commands": [
+            {
+              "op": "ambient",
+              "operator": 1
+            }
+          ],
+          "events": []
+        },
+        {
+          "tick": 6,
+          "commands": [
+            {
+              "op": "animate",
+              "operator": 1,
+              "mode": "conservative"
+            }
+          ],
+          "events": [
+            {
+              "type": "birth",
+              "operator": 1
+            }
+          ]
+        },
+        {
+          "tick": 7,
+          "commands": [
+            {
+              "op": "ambient",
+              "operator": 2
+            }
+          ],
+          "events": []
+        },
+        {
+          "tick": 8,
+          "commands": [
+            {
+              "op": "ambient",
+              "operator": 2
+            }
+          ],
+          "events": []
+        },
+        {
+          "tick": 10,
+          "commands": [
+            {
+              "op": "ambient",
+              "operator": 4
+            }
+          ],
+          "events": []
+        },
+        {
+          "tick": 12,
+          "commands": [
+            {
+              "op": "convert",
+              "operator": 5
+            }
+          ],
+          "events": []
+        }
+      ]
+    },
+    {
+      "scenario": "expansion",
+      "fixture": "constrained",
+      "property": "binding",
+      "tick": 24,
+      "used": true,
+      "mastery": [
+        "retire:binding",
+        "forge:binding"
+      ],
+      "valid": true,
+      "log": [
+        {
+          "tick": 1,
+          "commands": [
+            {
+              "op": "animate",
+              "operator": 1,
+              "mode": "conservative"
+            }
+          ],
+          "events": [
+            {
+              "type": "birth",
+              "operator": 1
+            }
+          ]
+        },
+        {
+          "tick": 2,
+          "commands": [
+            {
+              "op": "ambient",
+              "operator": 3
+            }
+          ],
+          "events": []
+        },
+        {
+          "tick": 3,
+          "commands": [
+            {
+              "op": "ambient",
+              "operator": 2
+            }
+          ],
+          "events": []
+        },
+        {
+          "tick": 4,
+          "commands": [
+            {
+              "op": "ambient",
+              "operator": 3
+            }
+          ],
+          "events": []
+        },
+        {
+          "tick": 5,
+          "commands": [
+            {
+              "op": "ambient",
+              "operator": 1
+            }
+          ],
+          "events": []
+        },
+        {
+          "tick": 6,
+          "commands": [
+            {
+              "op": "animate",
+              "operator": 1,
+              "mode": "conservative"
+            }
+          ],
+          "events": [
+            {
+              "type": "birth",
+              "operator": 1
+            }
+          ]
+        },
+        {
+          "tick": 7,
+          "commands": [
+            {
+              "op": "ambient",
+              "operator": 4
+            }
+          ],
+          "events": []
+        },
+        {
+          "tick": 8,
+          "commands": [
+            {
+              "op": "ambient",
+              "operator": 4
+            }
+          ],
+          "events": []
+        },
+        {
+          "tick": 9,
+          "commands": [
+            {
+              "op": "ambient",
+              "operator": 4
+            }
+          ],
+          "events": []
+        },
+        {
+          "tick": 10,
+          "commands": [
+            {
+              "op": "animate",
+              "operator": 2,
+              "mode": "conservative"
+            }
+          ],
+          "events": [
+            {
+              "type": "birth",
+              "operator": 2
+            }
+          ]
+        },
+        {
+          "tick": 11,
+          "commands": [
+            {
+              "op": "ambient",
+              "operator": 5
+            }
+          ],
+          "events": []
+        },
+        {
+          "tick": 12,
+          "commands": [
+            {
+              "op": "ambient",
+              "operator": 5
+            }
+          ],
+          "events": []
+        },
+        {
+          "tick": 13,
+          "commands": [
+            {
+              "op": "ambient",
+              "operator": 5
+            }
+          ],
+          "events": []
+        },
+        {
+          "tick": 14,
+          "commands": [
+            {
+              "op": "animate",
+              "operator": 2,
+              "mode": "conservative"
+            }
+          ],
+          "events": [
+            {
+              "type": "birth",
+              "operator": 2
+            }
+          ]
+        },
+        {
+          "tick": 16,
+          "commands": [
+            {
+              "op": "ambient",
+              "operator": 6
+            }
+          ],
+          "events": []
+        },
+        {
+          "tick": 17,
+          "commands": [
+            {
+              "op": "ambient",
+              "operator": 6
+            }
+          ],
+          "events": []
+        },
+        {
+          "tick": 18,
+          "commands": [
+            {
+              "op": "ambient",
+              "operator": 6
+            }
+          ],
+          "events": []
+        },
+        {
+          "tick": 20,
+          "commands": [
+            {
+              "op": "reclaim"
+            }
+          ],
+          "events": []
+        },
+        {
+          "tick": 21,
+          "commands": [
+            {
+              "op": "ambient",
+              "operator": 7
+            }
+          ],
+          "events": []
+        },
+        {
+          "tick": 22,
+          "commands": [
+            {
+              "op": "ambient",
+              "operator": 7
+            }
+          ],
+          "events": []
+        },
+        {
+          "tick": 23,
+          "commands": [
+            {
+              "op": "ambient",
+              "operator": 7
+            }
+          ],
+          "events": []
+        },
+        {
+          "tick": 24,
+          "commands": [
+            {
+              "op": "reconstruct",
+              "operator": 7
+            }
+          ],
+          "events": [
+            {
+              "type": "reconstructed",
+              "operator": 7
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "scenario": "expansion",
+      "fixture": "constrained",
+      "property": "runic",
+      "tick": 24,
+      "used": true,
+      "mastery": [
+        "retire:runic",
+        "forge:runic",
+        "reincarnate",
+        "renew:thermal:thermal:both"
+      ],
+      "valid": true,
+      "log": [
+        {
+          "tick": 1,
+          "commands": [
+            {
+              "op": "animate",
+              "operator": 1,
+              "mode": "conservative"
+            }
+          ],
+          "events": [
+            {
+              "type": "birth",
+              "operator": 1
+            }
+          ]
+        },
+        {
+          "tick": 2,
+          "commands": [
+            {
+              "op": "ambient",
+              "operator": 3
+            }
+          ],
+          "events": []
+        },
+        {
+          "tick": 3,
+          "commands": [
+            {
+              "op": "ambient",
+              "operator": 2
+            }
+          ],
+          "events": []
+        },
+        {
+          "tick": 4,
+          "commands": [
+            {
+              "op": "ambient",
+              "operator": 3
+            }
+          ],
+          "events": []
+        },
+        {
+          "tick": 5,
+          "commands": [
+            {
+              "op": "ambient",
+              "operator": 1
+            }
+          ],
+          "events": []
+        },
+        {
+          "tick": 6,
+          "commands": [
+            {
+              "op": "animate",
+              "operator": 1,
+              "mode": "conservative"
+            }
+          ],
+          "events": [
+            {
+              "type": "birth",
+              "operator": 1
+            }
+          ]
+        },
+        {
+          "tick": 7,
+          "commands": [
+            {
+              "op": "ambient",
+              "operator": 2
+            }
+          ],
+          "events": []
+        },
+        {
+          "tick": 8,
+          "commands": [
+            {
+              "op": "ambient",
+              "operator": 2
+            }
+          ],
+          "events": []
+        },
+        {
+          "tick": 9,
+          "commands": [
+            {
+              "op": "ambient",
+              "operator": 4
+            }
+          ],
+          "events": []
+        },
+        {
+          "tick": 10,
+          "commands": [
+            {
+              "op": "animate",
+              "operator": 2,
+              "mode": "conservative"
+            }
+          ],
+          "events": [
+            {
+              "type": "birth",
+              "operator": 2
+            }
+          ]
+        },
+        {
+          "tick": 11,
+          "commands": [
+            {
+              "op": "ambient",
+              "operator": 5
+            }
+          ],
+          "events": []
+        },
+        {
+          "tick": 12,
+          "commands": [
+            {
+              "op": "ambient",
+              "operator": 5
+            }
+          ],
+          "events": []
+        },
+        {
+          "tick": 13,
+          "commands": [
+            {
+              "op": "ambient",
+              "operator": 5
+            }
+          ],
+          "events": []
+        },
+        {
+          "tick": 14,
+          "commands": [
+            {
+              "op": "animate",
+              "operator": 2,
+              "mode": "conservative"
+            }
+          ],
+          "events": [
+            {
+              "type": "birth",
+              "operator": 2
+            }
+          ]
+        },
+        {
+          "tick": 16,
+          "commands": [
+            {
+              "op": "ambient",
+              "operator": 6
+            }
+          ],
+          "events": []
+        },
+        {
+          "tick": 17,
+          "commands": [
+            {
+              "op": "ambient",
+              "operator": 6
+            }
+          ],
+          "events": []
+        },
+        {
+          "tick": 18,
+          "commands": [
+            {
+              "op": "ambient",
+              "operator": 6
+            }
+          ],
+          "events": []
+        },
+        {
+          "tick": 20,
+          "commands": [
+            {
+              "op": "reclaim"
+            }
+          ],
+          "events": []
+        },
+        {
+          "tick": 21,
+          "commands": [
+            {
+              "op": "ambient",
+              "operator": 7
+            }
+          ],
+          "events": []
+        },
+        {
+          "tick": 22,
+          "commands": [
+            {
+              "op": "ambient",
+              "operator": 7
+            }
+          ],
+          "events": []
+        },
+        {
+          "tick": 23,
+          "commands": [
+            {
+              "op": "ambient",
+              "operator": 7
+            }
+          ],
+          "events": []
+        }
+      ]
+    },
+    {
+      "scenario": "conservation",
+      "fixture": "baseline",
+      "property": "thermal",
+      "tick": 8,
+      "used": true,
+      "mastery": [
+        "retire:thermal",
+        "forge:thermal"
+      ],
+      "valid": true,
+      "log": [
+        {
+          "tick": 1,
+          "commands": [
+            {
+              "op": "animate",
+              "operator": 1,
+              "mode": "conservative"
+            }
+          ],
+          "events": [
+            {
+              "type": "birth",
+              "operator": 1
+            }
+          ]
+        },
+        {
+          "tick": 2,
+          "commands": [
+            {
+              "op": "animate",
+              "operator": 1,
+              "mode": "conservative"
+            }
+          ],
+          "events": [
+            {
+              "type": "birth",
+              "operator": 1
+            }
+          ]
+        },
+        {
+          "tick": 3,
+          "commands": [
+            {
+              "op": "ambient",
+              "operator": 2
+            }
+          ],
+          "events": []
+        },
+        {
+          "tick": 4,
+          "commands": [
+            {
+              "op": "ambient",
+              "operator": 2
+            }
+          ],
+          "events": []
+        },
+        {
+          "tick": 5,
+          "commands": [
+            {
+              "op": "ambient",
+              "operator": 2
+            }
+          ],
+          "events": []
+        },
+        {
+          "tick": 8,
+          "commands": [
+            {
+              "op": "convert",
+              "operator": 5
+            }
+          ],
+          "events": []
+        }
+      ]
+    },
+    {
+      "scenario": "conservation",
+      "fixture": "baseline",
+      "property": "binding",
+      "tick": 7,
+      "used": true,
+      "mastery": [
+        "retire:binding",
+        "forge:binding"
+      ],
+      "valid": true,
+      "log": [
+        {
+          "tick": 1,
+          "commands": [
+            {
+              "op": "animate",
+              "operator": 1,
+              "mode": "conservative"
+            }
+          ],
+          "events": [
+            {
+              "type": "birth",
+              "operator": 1
+            }
+          ]
+        },
+        {
+          "tick": 2,
+          "commands": [
+            {
+              "op": "animate",
+              "operator": 1,
+              "mode": "conservative"
+            }
+          ],
+          "events": [
+            {
+              "type": "birth",
+              "operator": 1
+            }
+          ]
+        },
+        {
+          "tick": 3,
+          "commands": [
+            {
+              "op": "animate",
+              "operator": 2,
+              "mode": "conservative"
+            }
+          ],
+          "events": [
+            {
+              "type": "birth",
+              "operator": 2
+            }
+          ]
+        },
+        {
+          "tick": 4,
+          "commands": [
+            {
+              "op": "animate",
+              "operator": 2,
+              "mode": "conservative"
+            }
+          ],
+          "events": [
+            {
+              "type": "birth",
+              "operator": 2
+            }
+          ]
+        },
+        {
+          "tick": 7,
+          "commands": [
+            {
+              "op": "reconstruct",
+              "operator": 7
+            }
+          ],
+          "events": [
+            {
+              "type": "reconstructed",
+              "operator": 7
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "scenario": "conservation",
+      "fixture": "baseline",
+      "property": "runic",
+      "tick": 10,
+      "used": true,
+      "mastery": [
+        "retire:runic",
+        "forge:runic",
+        "reincarnate",
+        "renew:binding:binding:both"
+      ],
+      "valid": true,
+      "log": [
+        {
+          "tick": 1,
+          "commands": [
+            {
+              "op": "animate",
+              "operator": 1,
+              "mode": "conservative"
+            }
+          ],
+          "events": [
+            {
+              "type": "birth",
+              "operator": 1
+            }
+          ]
+        },
+        {
+          "tick": 2,
+          "commands": [
+            {
+              "op": "animate",
+              "operator": 1,
+              "mode": "conservative"
+            }
+          ],
+          "events": [
+            {
+              "type": "birth",
+              "operator": 1
+            }
+          ]
+        },
+        {
+          "tick": 3,
+          "commands": [
+            {
+              "op": "ambient",
+              "operator": 2
+            }
+          ],
+          "events": []
+        },
+        {
+          "tick": 4,
+          "commands": [
+            {
+              "op": "ambient",
+              "operator": 2
+            }
+          ],
+          "events": []
+        },
+        {
+          "tick": 5,
+          "commands": [
+            {
+              "op": "ambient",
+              "operator": 2
+            }
+          ],
+          "events": []
+        },
+        {
+          "tick": 6,
+          "commands": [
+            {
+              "op": "animate",
+              "operator": 2,
+              "mode": "conservative"
+            }
+          ],
+          "events": [
+            {
+              "type": "birth",
+              "operator": 2
+            }
+          ]
+        },
+        {
+          "tick": 7,
+          "commands": [
+            {
+              "op": "animate",
+              "operator": 2,
+              "mode": "conservative"
+            }
+          ],
+          "events": [
+            {
+              "type": "birth",
+              "operator": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "scenario": "conservation",
+      "fixture": "constrained",
+      "property": "thermal",
+      "tick": 8,
+      "used": true,
+      "mastery": [
+        "retire:thermal",
+        "forge:thermal"
+      ],
+      "valid": true,
+      "log": [
+        {
+          "tick": 1,
+          "commands": [
+            {
+              "op": "animate",
+              "operator": 1,
+              "mode": "conservative"
+            }
+          ],
+          "events": [
+            {
+              "type": "birth",
+              "operator": 1
+            }
+          ]
+        },
+        {
+          "tick": 2,
+          "commands": [
+            {
+              "op": "animate",
+              "operator": 1,
+              "mode": "conservative"
+            }
+          ],
+          "events": [
+            {
+              "type": "birth",
+              "operator": 1
+            }
+          ]
+        },
+        {
+          "tick": 3,
+          "commands": [
+            {
+              "op": "ambient",
+              "operator": 2
+            }
+          ],
+          "events": []
+        },
+        {
+          "tick": 4,
+          "commands": [
+            {
+              "op": "ambient",
+              "operator": 2
+            }
+          ],
+          "events": []
+        },
+        {
+          "tick": 5,
+          "commands": [
+            {
+              "op": "ambient",
+              "operator": 2
+            }
+          ],
+          "events": []
+        },
+        {
+          "tick": 8,
+          "commands": [
+            {
+              "op": "convert",
+              "operator": 5
+            }
+          ],
+          "events": []
+        }
+      ]
+    },
+    {
+      "scenario": "conservation",
+      "fixture": "constrained",
+      "property": "binding",
+      "tick": 10,
+      "used": true,
+      "mastery": [
+        "retire:binding",
+        "forge:binding"
+      ],
+      "valid": true,
+      "log": [
+        {
+          "tick": 1,
+          "commands": [
+            {
+              "op": "animate",
+              "operator": 1,
+              "mode": "conservative"
+            }
+          ],
+          "events": [
+            {
+              "type": "birth",
+              "operator": 1
+            }
+          ]
+        },
+        {
+          "tick": 2,
+          "commands": [
+            {
+              "op": "animate",
+              "operator": 1,
+              "mode": "conservative"
+            }
+          ],
+          "events": [
+            {
+              "type": "birth",
+              "operator": 1
+            }
+          ]
+        },
+        {
+          "tick": 3,
+          "commands": [
+            {
+              "op": "animate",
+              "operator": 2,
+              "mode": "conservative"
+            }
+          ],
+          "events": [
+            {
+              "type": "birth",
+              "operator": 2
+            }
+          ]
+        },
+        {
+          "tick": 4,
+          "commands": [],
+          "events": []
+        },
+        {
+          "tick": 5,
+          "commands": [],
+          "events": []
+        },
+        {
+          "tick": 6,
+          "commands": [],
+          "events": []
+        },
+        {
+          "tick": 7,
+          "commands": [
+            {
+              "op": "animate",
+              "operator": 2,
+              "mode": "conservative"
+            }
+          ],
+          "events": [
+            {
+              "type": "birth",
+              "operator": 2
+            }
+          ]
+        },
+        {
+          "tick": 10,
+          "commands": [
+            {
+              "op": "reconstruct",
+              "operator": 7
+            }
+          ],
+          "events": [
+            {
+              "type": "reconstructed",
+              "operator": 7
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "scenario": "conservation",
+      "fixture": "constrained",
+      "property": "runic",
+      "tick": 10,
+      "used": true,
+      "mastery": [
+        "retire:runic",
+        "forge:runic",
+        "reincarnate",
+        "renew:binding:binding:both"
+      ],
+      "valid": true,
+      "log": [
+        {
+          "tick": 1,
+          "commands": [
+            {
+              "op": "animate",
+              "operator": 1,
+              "mode": "conservative"
+            }
+          ],
+          "events": [
+            {
+              "type": "birth",
+              "operator": 1
+            }
+          ]
+        },
+        {
+          "tick": 2,
+          "commands": [
+            {
+              "op": "animate",
+              "operator": 1,
+              "mode": "conservative"
+            }
+          ],
+          "events": [
+            {
+              "type": "birth",
+              "operator": 1
+            }
+          ]
+        },
+        {
+          "tick": 3,
+          "commands": [
+            {
+              "op": "ambient",
+              "operator": 2
+            }
+          ],
+          "events": []
+        },
+        {
+          "tick": 4,
+          "commands": [
+            {
+              "op": "ambient",
+              "operator": 2
+            }
+          ],
+          "events": []
+        },
+        {
+          "tick": 5,
+          "commands": [
+            {
+              "op": "ambient",
+              "operator": 2
+            }
+          ],
+          "events": []
+        },
+        {
+          "tick": 6,
+          "commands": [
+            {
+              "op": "animate",
+              "operator": 2,
+              "mode": "conservative"
+            }
+          ],
+          "events": [
+            {
+              "type": "birth",
+              "operator": 2
+            }
+          ]
+        },
+        {
+          "tick": 7,
+          "commands": [
+            {
+              "op": "animate",
+              "operator": 2,
+              "mode": "conservative"
+            }
+          ],
+          "events": [
+            {
+              "type": "birth",
+              "operator": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "scenario": "continuity",
+      "fixture": "baseline",
+      "property": "thermal",
+      "tick": 8,
+      "used": true,
+      "mastery": [
+        "retire:thermal",
+        "forge:thermal"
+      ],
+      "valid": true,
+      "log": [
+        {
+          "tick": 1,
+          "commands": [
+            {
+              "op": "animate",
+              "operator": 1,
+              "mode": "conservative"
+            }
+          ],
+          "events": [
+            {
+              "type": "birth",
+              "operator": 1
+            }
+          ]
+        },
+        {
+          "tick": 2,
+          "commands": [
+            {
+              "op": "animate",
+              "operator": 1,
+              "mode": "conservative"
+            }
+          ],
+          "events": [
+            {
+              "type": "birth",
+              "operator": 1
+            }
+          ]
+        },
+        {
+          "tick": 3,
+          "commands": [
+            {
+              "op": "ambient",
+              "operator": 2
+            }
+          ],
+          "events": []
+        },
+        {
+          "tick": 4,
+          "commands": [
+            {
+              "op": "ambient",
+              "operator": 2
+            }
+          ],
+          "events": []
+        },
+        {
+          "tick": 5,
+          "commands": [
+            {
+              "op": "ambient",
+              "operator": 2
+            }
+          ],
+          "events": []
+        },
+        {
+          "tick": 8,
+          "commands": [
+            {
+              "op": "convert",
+              "operator": 5
+            }
+          ],
+          "events": []
+        }
+      ]
+    },
+    {
+      "scenario": "continuity",
+      "fixture": "baseline",
+      "property": "binding",
+      "tick": 8,
+      "used": true,
+      "mastery": [
+        "retire:binding",
+        "forge:binding"
+      ],
+      "valid": true,
+      "log": [
+        {
+          "tick": 1,
+          "commands": [
+            {
+              "op": "animate",
+              "operator": 1,
+              "mode": "conservative"
+            }
+          ],
+          "events": [
+            {
+              "type": "birth",
+              "operator": 1
+            }
+          ]
+        },
+        {
+          "tick": 2,
+          "commands": [
+            {
+              "op": "animate",
+              "operator": 1,
+              "mode": "conservative"
+            }
+          ],
+          "events": [
+            {
+              "type": "birth",
+              "operator": 1
+            }
+          ]
+        },
+        {
+          "tick": 3,
+          "commands": [
+            {
+              "op": "animate",
+              "operator": 2,
+              "mode": "conservative"
+            }
+          ],
+          "events": [
+            {
+              "type": "birth",
+              "operator": 2
+            }
+          ]
+        },
+        {
+          "tick": 4,
+          "commands": [
+            {
+              "op": "ambient",
+              "operator": 5
+            }
+          ],
+          "events": []
+        },
+        {
+          "tick": 5,
+          "commands": [
+            {
+              "op": "animate",
+              "operator": 2,
+              "mode": "conservative"
+            }
+          ],
+          "events": [
+            {
+              "type": "birth",
+              "operator": 2
+            }
+          ]
+        },
+        {
+          "tick": 8,
+          "commands": [
+            {
+              "op": "reconstruct",
+              "operator": 7
+            }
+          ],
+          "events": [
+            {
+              "type": "reconstructed",
+              "operator": 7
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "scenario": "continuity",
+      "fixture": "baseline",
+      "property": "runic",
+      "tick": 10,
+      "used": true,
+      "mastery": [
+        "retire:runic",
+        "forge:runic",
+        "reincarnate",
+        "renew:runic:runic:both"
+      ],
+      "valid": true,
+      "log": [
+        {
+          "tick": 1,
+          "commands": [
+            {
+              "op": "animate",
+              "operator": 1,
+              "mode": "conservative"
+            }
+          ],
+          "events": [
+            {
+              "type": "birth",
+              "operator": 1
+            }
+          ]
+        },
+        {
+          "tick": 2,
+          "commands": [
+            {
+              "op": "animate",
+              "operator": 1,
+              "mode": "conservative"
+            }
+          ],
+          "events": [
+            {
+              "type": "birth",
+              "operator": 1
+            }
+          ]
+        },
+        {
+          "tick": 3,
+          "commands": [
+            {
+              "op": "ambient",
+              "operator": 2
+            }
+          ],
+          "events": []
+        },
+        {
+          "tick": 4,
+          "commands": [
+            {
+              "op": "ambient",
+              "operator": 2
+            }
+          ],
+          "events": []
+        },
+        {
+          "tick": 5,
+          "commands": [
+            {
+              "op": "ambient",
+              "operator": 2
+            }
+          ],
+          "events": []
+        },
+        {
+          "tick": 6,
+          "commands": [
+            {
+              "op": "animate",
+              "operator": 2,
+              "mode": "conservative"
+            }
+          ],
+          "events": [
+            {
+              "type": "birth",
+              "operator": 2
+            }
+          ]
+        },
+        {
+          "tick": 7,
+          "commands": [
+            {
+              "op": "animate",
+              "operator": 2,
+              "mode": "conservative"
+            }
+          ],
+          "events": [
+            {
+              "type": "birth",
+              "operator": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "scenario": "continuity",
+      "fixture": "constrained",
+      "property": "thermal",
+      "tick": 8,
+      "used": true,
+      "mastery": [
+        "retire:thermal",
+        "forge:thermal"
+      ],
+      "valid": true,
+      "log": [
+        {
+          "tick": 1,
+          "commands": [
+            {
+              "op": "animate",
+              "operator": 1,
+              "mode": "conservative"
+            }
+          ],
+          "events": [
+            {
+              "type": "birth",
+              "operator": 1
+            }
+          ]
+        },
+        {
+          "tick": 2,
+          "commands": [
+            {
+              "op": "animate",
+              "operator": 1,
+              "mode": "conservative"
+            }
+          ],
+          "events": [
+            {
+              "type": "birth",
+              "operator": 1
+            }
+          ]
+        },
+        {
+          "tick": 3,
+          "commands": [
+            {
+              "op": "ambient",
+              "operator": 2
+            }
+          ],
+          "events": []
+        },
+        {
+          "tick": 4,
+          "commands": [
+            {
+              "op": "ambient",
+              "operator": 2
+            }
+          ],
+          "events": []
+        },
+        {
+          "tick": 5,
+          "commands": [
+            {
+              "op": "ambient",
+              "operator": 2
+            }
+          ],
+          "events": []
+        },
+        {
+          "tick": 8,
+          "commands": [
+            {
+              "op": "convert",
+              "operator": 5
+            }
+          ],
+          "events": []
+        }
+      ]
+    },
+    {
+      "scenario": "continuity",
+      "fixture": "constrained",
+      "property": "binding",
+      "tick": 8,
+      "used": true,
+      "mastery": [
+        "retire:binding",
+        "forge:binding"
+      ],
+      "valid": true,
+      "log": [
+        {
+          "tick": 1,
+          "commands": [
+            {
+              "op": "animate",
+              "operator": 1,
+              "mode": "conservative"
+            }
+          ],
+          "events": [
+            {
+              "type": "birth",
+              "operator": 1
+            }
+          ]
+        },
+        {
+          "tick": 2,
+          "commands": [
+            {
+              "op": "animate",
+              "operator": 1,
+              "mode": "conservative"
+            }
+          ],
+          "events": [
+            {
+              "type": "birth",
+              "operator": 1
+            }
+          ]
+        },
+        {
+          "tick": 3,
+          "commands": [
+            {
+              "op": "animate",
+              "operator": 2,
+              "mode": "conservative"
+            }
+          ],
+          "events": [
+            {
+              "type": "birth",
+              "operator": 2
+            }
+          ]
+        },
+        {
+          "tick": 4,
+          "commands": [
+            {
+              "op": "ambient",
+              "operator": 5
+            }
+          ],
+          "events": []
+        },
+        {
+          "tick": 5,
+          "commands": [
+            {
+              "op": "animate",
+              "operator": 2,
+              "mode": "conservative"
+            }
+          ],
+          "events": [
+            {
+              "type": "birth",
+              "operator": 2
+            }
+          ]
+        },
+        {
+          "tick": 8,
+          "commands": [
+            {
+              "op": "reconstruct",
+              "operator": 7
+            }
+          ],
+          "events": [
+            {
+              "type": "reconstructed",
+              "operator": 7
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "scenario": "continuity",
+      "fixture": "constrained",
+      "property": "runic",
+      "tick": 10,
+      "used": true,
+      "mastery": [
+        "retire:runic",
+        "forge:runic",
+        "reincarnate",
+        "renew:runic:runic:both"
+      ],
+      "valid": true,
+      "log": [
+        {
+          "tick": 1,
+          "commands": [
+            {
+              "op": "animate",
+              "operator": 1,
+              "mode": "conservative"
+            }
+          ],
+          "events": [
+            {
+              "type": "birth",
+              "operator": 1
+            }
+          ]
+        },
+        {
+          "tick": 2,
+          "commands": [
+            {
+              "op": "animate",
+              "operator": 1,
+              "mode": "conservative"
+            }
+          ],
+          "events": [
+            {
+              "type": "birth",
+              "operator": 1
+            }
+          ]
+        },
+        {
+          "tick": 3,
+          "commands": [
+            {
+              "op": "ambient",
+              "operator": 2
+            }
+          ],
+          "events": []
+        },
+        {
+          "tick": 4,
+          "commands": [
+            {
+              "op": "ambient",
+              "operator": 2
+            }
+          ],
+          "events": []
+        },
+        {
+          "tick": 5,
+          "commands": [
+            {
+              "op": "ambient",
+              "operator": 2
+            }
+          ],
+          "events": []
+        },
+        {
+          "tick": 6,
+          "commands": [
+            {
+              "op": "animate",
+              "operator": 2,
+              "mode": "conservative"
+            }
+          ],
+          "events": [
+            {
+              "type": "birth",
+              "operator": 2
+            }
+          ]
+        },
+        {
+          "tick": 7,
+          "commands": [
+            {
+              "op": "animate",
+              "operator": 2,
+              "mode": "conservative"
+            }
+          ],
+          "events": [
+            {
+              "type": "birth",
+              "operator": 2
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "founder": [
+    {
+      "scenario": "expansion",
+      "fixture": "baseline",
+      "cycles": 4,
+      "pop": 1,
+      "valid": true,
+      "paid": true
+    },
+    {
+      "scenario": "expansion",
+      "fixture": "constrained",
+      "cycles": 19,
+      "pop": 1,
+      "valid": true,
+      "paid": true
+    },
+    {
+      "scenario": "conservation",
+      "fixture": "baseline",
+      "cycles": 2,
+      "pop": 1,
+      "valid": true,
+      "paid": true
+    },
+    {
+      "scenario": "conservation",
+      "fixture": "constrained",
+      "cycles": 7,
+      "pop": 1,
+      "valid": true,
+      "paid": true
+    },
+    {
+      "scenario": "continuity",
+      "fixture": "baseline",
+      "cycles": 3,
+      "pop": 1,
+      "valid": true,
+      "paid": true
+    },
+    {
+      "scenario": "continuity",
+      "fixture": "constrained",
+      "cycles": 5,
+      "pop": 1,
+      "valid": true,
+      "paid": true
+    }
+  ],
+  "portfolio": {
+    "checkpoint": {
+      "tick": 9,
+      "workers": [
+        {
+          "id": 1,
+          "lineage": 1,
+          "predecessor": null,
+          "property": "runic",
+          "thermal": 3,
+          "binding": 2,
+          "integrity": 16,
+          "role": "idle",
+          "stress": 0
+        },
+        {
+          "id": 2,
+          "lineage": 2,
+          "predecessor": null,
+          "property": "none",
+          "thermal": 3,
+          "binding": 2,
+          "integrity": 16,
+          "role": "idle",
+          "stress": 0
+        },
+        {
+          "id": 4,
+          "lineage": 4,
+          "predecessor": null,
+          "property": "none",
+          "thermal": 0,
+          "binding": 0,
+          "integrity": 26,
+          "role": "idle",
+          "stress": 0
+        },
+        {
+          "id": 5,
+          "lineage": 5,
+          "predecessor": null,
+          "property": "none",
+          "thermal": 0,
+          "binding": 0,
+          "integrity": 27,
+          "role": "idle",
+          "stress": 0
+        },
+        {
+          "id": 6,
+          "lineage": 6,
+          "predecessor": null,
+          "property": "none",
+          "thermal": 0,
+          "binding": 0,
+          "integrity": 28,
+          "role": "idle",
+          "stress": 0
+        }
+      ],
+      "inventory": {
+        "remains": 17,
+        "material": 9,
+        "mana": 28,
+        "thermal": 1,
+        "binding": 0,
+        "runic": 0
+      }
+    },
+    "retirement": {
+      "tick": 12,
+      "workers": [
+        {
+          "id": 4,
+          "lineage": 4,
+          "predecessor": null,
+          "property": "none",
+          "thermal": 0,
+          "binding": 0,
+          "integrity": 23,
+          "role": "idle",
+          "stress": 0
+        },
+        {
+          "id": 5,
+          "lineage": 5,
+          "predecessor": null,
+          "property": "none",
+          "thermal": 0,
+          "binding": 0,
+          "integrity": 24,
+          "role": "idle",
+          "stress": 0
+        },
+        {
+          "id": 6,
+          "lineage": 6,
+          "predecessor": null,
+          "property": "none",
+          "thermal": 0,
+          "binding": 0,
+          "integrity": 25,
+          "role": "idle",
+          "stress": 0
+        },
+        {
+          "id": 7,
+          "lineage": 7,
+          "predecessor": null,
+          "property": "runic",
+          "thermal": 0,
+          "binding": 1,
+          "integrity": 28,
+          "role": "idle",
+          "stress": 0
+        },
+        {
+          "id": 8,
+          "lineage": 1,
+          "predecessor": 1,
+          "property": "runic",
+          "thermal": 3,
+          "binding": 3,
+          "integrity": 30,
+          "role": "idle"
+        }
+      ],
+      "inventory": {
+        "remains": 23,
+        "material": 6,
+        "mana": 27,
+        "thermal": 1,
+        "binding": 0,
+        "runic": 0
+      },
+      "mastery": [
+        "retire:thermal",
+        "retire:runic",
+        "forge:runic",
+        "reincarnate",
+        "renew:runic:runic:both"
+      ]
+    },
+    "renewal": {
+      "tick": 12,
+      "workers": [
+        {
+          "id": 1,
+          "lineage": 1,
+          "predecessor": null,
+          "property": "runic",
+          "thermal": 3,
+          "binding": 3,
+          "integrity": 12,
+          "role": "idle",
+          "stress": 0
+        },
+        {
+          "id": 4,
+          "lineage": 4,
+          "predecessor": null,
+          "property": "none",
+          "thermal": 0,
+          "binding": 0,
+          "integrity": 23,
+          "role": "idle",
+          "stress": 0
+        },
+        {
+          "id": 5,
+          "lineage": 5,
+          "predecessor": null,
+          "property": "none",
+          "thermal": 0,
+          "binding": 0,
+          "integrity": 24,
+          "role": "idle",
+          "stress": 0
+        },
+        {
+          "id": 6,
+          "lineage": 6,
+          "predecessor": null,
+          "property": "none",
+          "thermal": 0,
+          "binding": 0,
+          "integrity": 25,
+          "role": "idle",
+          "stress": 0
+        },
+        {
+          "id": 7,
+          "lineage": 2,
+          "predecessor": 2,
+          "property": "none",
+          "thermal": 3,
+          "binding": 3,
+          "integrity": 27,
+          "role": "idle",
+          "stress": 0
+        },
+        {
+          "id": 8,
+          "lineage": 8,
+          "predecessor": null,
+          "property": "thermal",
+          "thermal": 1,
+          "binding": 0,
+          "integrity": 28,
+          "role": "idle",
+          "stress": 0
+        }
+      ],
+      "inventory": {
+        "remains": 22,
+        "material": 5,
+        "mana": 33,
+        "thermal": 0,
+        "binding": 0,
+        "runic": 0
+      },
+      "mastery": [
+        "retire:thermal",
+        "reincarnate",
+        "renew:none:none:both",
+        "forge:thermal"
+      ]
+    }
+  },
+  "notes": [
+    "All access and portfolio paths use validated deterministic session commands; founder depletion is a labeled constructed boundary test. A legal exposed collapse and foundation is tested separately.",
+    "Portfolio branches differ in real outcomes and costs, not unavoidable lifetime trade-offs: later preparation may attain both. No artificial deadline or mandatory sacrifice."
+  ]
+}
