@@ -74,6 +74,10 @@ Launch with `node prototype/web/serve.mjs` and open http://127.0.0.1:4173/. No h
 
 [Candidate handoff](D2-03%20Timed%20Awakening%20Candidate.md) records the implemented event-time core, scoped protected session, seeded specialist trials, grouped assignments, standalone portrait candidate, replay and tests. Owner requested first-five-minute handoff before the full D-R exit; DR1–DR7 remain open where later scenario/transition/oracle/comparison coverage is missing. Actual human results pending. No change to legacy default or lab.
 
+### D2-05 — history-driven opening (approved direction)
+
+[D2-05 development contract](D2-05%20Development%20Contract.md) consolidates sticky actions, completion-time consumption with reservations and immediate Stop, automatic basic assignments, work-only wear, study and apprenticeship, and a first consequential history-driven choice. Implement and verify before another owner handoff; D-R remains open. D2-04 is a historical control.
+
 ## Deferred campaign design
 
 Genesis Threshold: deliberate adoption of demonstrated self-reproducing biological life irreversibly ends mandatory protection within the civilization, unlocking population-level adaptive inheritance. Living/undead conditional complementarity and economic competition are accepted directions; exact adoption dependencies and biological mechanics remain open. T48–T51 are campaign-level requirements, outside the five-node headless scope. A proxy would not validate biological development. Full historical qualification, legacy access, campaign ending, civilization generation, archaeology, biological simulation and NG+ remain deferred. See GDD v0.7 and review for accepted contracts.
