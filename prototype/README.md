@@ -17,6 +17,7 @@ node prototype/filters.mjs
 node prototype/reliability.mjs
 node prototype/recovery-experiments.mjs
 node prototype/opportunity-experiments.mjs
+node prototype/lifecycle-experiments.mjs
 ```
 
 The initial assertions and reference sequence were executed as JavaScript in the tool runtime. The modules contain the same function bodies; the Node CLI wrappers have not been executed in Node itself.
@@ -186,3 +187,26 @@ The controller currently models protected development, with explicitly exposed e
 ### Accepted campaign relationship (not implemented)
 
 Living and undead systems have conditional complementarity and economic competition. Test concrete exchanges, shared resource bottlenecks and recovery-path independence before claiming mixed or focused superiority. No mandatory replacement or fixed population ratio, automatic synergy bonus, or arbitrary mixing penalty. Campaign T51 is deferred with biology; the existing 55 assertions do not validate it. No new simulation runs.
+
+
+## Protected autonomous specialist lifecycle
+
+The new `lifecycle.mjs` request generator integrates ordinary conservative births, ambient collection, thermal conversion, material reclamation, cultivation of thermal/binding service histories, retirement, forging and mastered reincarnation with `routineBatch`. Retirement and forging demonstrations now use an explicit guarded interface; ordinary commands cannot use a demonstration flag to bypass mastery. Retirement consumes a qualified donor and requires an idle replacement; forging consumes the imprint and inputs even on failure, without granting experience or mastery. The common Continuity setup reaches tick 21 with three retirement and three forging demonstrations, three authorized renewal demonstrations, zero blocked operations, and no injected resources. Successful stochastic outcomes are forced during this setup to isolate subsequent policy performance; this does not establish stochastic discovery reliability. All comparisons use zero passive mana and a chosen population target of nine.
+
+Eight new assertions pass, and all 55 preceding assertions plus the legal reference sequence passed regression testing. 108 seeded 240-cycle runs (three reliability profiles × three policies × twelve seeds) and three forced-failure runs total 26,640 cycles. No collapse, negative inventory, ID/population accounting error, additional player intervention or spontaneous mastery in these runs. See `results-lifecycle.json` for per-run metrics.
+
+| Reliability | Policy | All properties at end /12 | All original lineages retained /12 | All properties continuously present /12 | Mean autonomous forges | Mean autonomous renewals | Mean imprints harvested |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Equal | Renewal | 0 | 0 | 0 | 0 | 18.75 | 0 |
+| Equal | Horizontal | 6 | 0 | 0 | 18.83 | 0 | 45 |
+| Equal | Mixed | 10 | 1 | 1 | 3.08 | 35.5 | 9.5 |
+| Binding/runic | Renewal | 1 | 1 | 1 | 0 | 23.83 | 0 |
+| Binding/runic | Horizontal | 5 | 0 | 0 | 19.92 | 0 | 38.92 |
+| Binding/runic | Mixed | 12 | 4 | 4 | 1.75 | 38.75 | 6 |
+| Runic focus | Renewal | 11 | 11 | 11 | 0 | 41.5 | 0 |
+| Runic focus | Horizontal | 3 | 0 | 0 | 16.5 | 0 | 51.42 |
+| Runic focus | Mixed | 12 | 12 | 12 | 0 | 42.67 | 3 |
+
+Initial horizontal controller spread binding work across apprentices and eventually lacked qualified binders even with imprints in inventory. Prioritizing near-complete apprenticeships improved the single-seed horizontal comparison from 2 to 22 successful forges over 240 cycles. This was a scheduling flaw, not a fundamental economic bottleneck. Mixed policy restores lost runic capability in sampled runs. All-failure runs lose advanced capabilities despite retaining basic recovery (minimum population 6–7). The mixed/runic group performs no autonomous forging: its contingency policy exists but was not needed in those trials. Possession is distinct from productive use; the policy does not yet exercise reconstruction, full lineage cultivation alternatives, or explicit civilization objectives. The horizontal and mixed controllers may expend imprints and retire many donors on unsuccessful replacement attempts; opportunity cost and wear are real, but no fully matched economic comparison or statistical dominance claim follows. Equal commitment remains viable in the mixed sample (10/12 endpoint all-property presence); no support here for universally unviable equal mixing. Fixed weights, low target, one scenario, forced-success demonstration and small sample limit interpretation. Local Node CLI execution and full 51-requirement coverage remain unverified.
+
+Next: add objective predicates and actual capability utilization, integrate binding reconstruction and alternate cultivation policies, and compare costs of keeping continuity versus restoring capability across the three fixtures. Do not expand campaign biology or introduce artificial mixing penalties.
