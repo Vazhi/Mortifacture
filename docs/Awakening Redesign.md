@@ -37,6 +37,10 @@ Actions initiate immediately upon acceptance; independent visible durations; int
 
 Illustrative trial durations in seconds: gather mana 1–2, recover remains 1–2, reclaim 2, animate 3, embodiment 5, retire 3, forge 5–8, reincarnate 5–10. These are experimental ranges, not approved exact constants. Re-derive lifetimes, natural/source rates, successful wear, risk snapshots and objective windows in real simulation time; don't mechanically rescale all old tick rates or permit free throughput. Specify actor eligibility, deterministic simultaneous event order, output availability, reservations/refunds, terminal threshold order, risk sampling and migration before implementation. Reopen affected T01–T47 and P1–P7; maintain accounting, legal lineage succession, mastery and protection proofs.
 
+## D2-03 owner-approved UX amendment
+
+[Owner feedback](Playtest%20D2-03%20-%20UX%20Feedback.md) supersedes the prior routine manual-worker demonstration/interface and early repeat population target. Pace disclosure independently of operation duration; show simple category total/available and +/- assignments, permit corresponding basic delegation after successful lich demonstration, and omit routine individual worker controls. Preserve existing paid operations and recovery; coordinate specialist access and history attribution with the dynamic-history amendment. Exact contextual disclosure gates and their validation remain pending.
+
 ## Workforce and retirement
 
 Default display scales with capability categories and task assignments, not individual entities. Show category count, assigned/available counts, actual throughput and blocked reasons; represent multiple jobs per category, distinguish inherited capability from history qualification; allocation cannot double-count or interrupt commitments silently. Select concrete workers internally by a documented deterministic policy; show individual identities/history/integrity/lineage where donor, target or replacement choice matters. Advanced capability is qualitative, not a universal level ladder.
