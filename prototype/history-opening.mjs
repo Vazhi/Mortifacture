@@ -73,19 +73,21 @@ export function createHistoryOpening({technicalCap=256}={}){
  }
  function settle(v){
    discover(v);
+   if(v.selected?.target!=null&&!worker(v,v.selected.target)){evt(v,"selectionLost",{op:v.selected.op,target:v.selected.target});v.selected=null;}
+   // First successful admission reserves inputs; a blocked selection has no claim. Exact ties: lich, then stable worker ID. Existing reservations always win.
    if(!lichJob(v)&&v.selected){if(v.selected.op==="embody"&&v.stage!=="phylactery")v.selected=null;else begin(v,v.selected.op,"lich",v.selected.target)}
    // Teaching has priority over independent study. Already committed work is not interrupted.
    for(const w of v.workers.filter(w=>w.role==="mentor").sort((a,b)=>a.id-b.id)){
      if(busy(v,w.id)||!mentor(w))continue;
      const a=v.workers.filter(x=>x.id!==w.id&&x.role==="study"&&!busy(v,x.id)&&x.history.knowledge<cfg.studyCap).sort((a,b)=>a.history.knowledge-b.history.knowledge||a.id-b.id)[0];if(a)begin(v,"teach",w.id,a.id);
    }
-   for(const w of v.workers.slice().sort((a,b)=>a.id-b.id)){if(busy(v,w.id))continue;if(w.role==="study"&&v.workers.some(m=>m.role==="mentor"&&mentor(m)&&!busy(v,m.id))){continue;}if(["collect","study","refine"].includes(w.role))begin(v,w.role,w.id)}
+   for(const w of v.workers.slice().sort((a,b)=>a.id-b.id)){if(busy(v,w.id))continue;if(["collect","study","refine"].includes(w.role))begin(v,w.role,w.id)}
    return v;
  }
  function nextEvent(v){return Math.min(Infinity,...v.jobs.map(j=>j.due))}
  function advanceMutable(v,t){demand(nat(t)&&t>=v.now&&t<=1e12,"Invalid time");let n=0;while(v.now<t){demand(++n<=100000,"Event limit");const e=nextEvent(v);v.now=Math.min(t,e);if(e===v.now){for(const j of v.jobs.filter(j=>j.due===e).sort((a,b)=>a.id-b.id))resolve(v,j);settle(v)}}return v}
  function canRole(v,w,role){return role==="collect"||role==="refine"&&w.kind==="refiner"||role==="study"&&v.studyOpen&&w.history.knowledge<cfg.studyCap||role==="mentor"&&v.mentorOpen&&mentor(w)}
- function pick(v,kind,role,delta){const ws=v.workers.filter(w=>group(w)===kind);if(delta<0)return ws.filter(w=>w.role===role).sort((a,b)=>a.integrity-b.integrity||a.id-b.id)[0];return ws.filter(w=>w.role==="idle"&&!busy(v,w.id)&&canRole(v,w,role)).sort((a,b)=>role==="study"?practice(b)-practice(a)||a.integrity-b.integrity||a.id-b.id:role==="mentor"?practice(b)-practice(a)||a.id-b.id:b.integrity-a.integrity||a.id-b.id)[0]}
+ function pick(v,kind,role,delta){const ws=v.workers.filter(w=>group(w)===kind);if(delta<0)return ws.filter(w=>w.role===role).sort((a,b)=>a.integrity-b.integrity||a.id-b.id)[0];return ws.filter(w=>w.role==="idle"&&!busy(v,w.id)&&v.selected?.target!==w.id&&canRole(v,w,role)).sort((a,b)=>role==="study"?practice(b)-practice(a)||a.integrity-b.integrity||a.id-b.id:role==="mentor"?practice(b)-practice(a)||a.id-b.id:b.integrity-a.integrity||a.id-b.id)[0]}
  function dispatch(v,r){
    demand(r&&typeof r.type==="string","Invalid request");
    if(r.type==="select"){demand(exact(r,["type","op","target"])&&v.discovered.includes(r.op),"Operation not discovered");if(["retire","release"].includes(r.op)){const w=worker(v,r.target);demand(w&&(r.op==="retire"?donor(w):v.workers.length>=technicalCap),"Ineligible target");demand(w.role==="idle","Remove target assignment first");}else demand(r.target===null,"Unexpected target");demand(r.op!=="embody"||v.stage==="phylactery","Already embodied");v.selected={op:r.op,target:r.target};v.stats.manualSelections++;evt(v,"selected",{op:r.op,target:r.target,current:lichJob(v)?.op??null});}
