@@ -1,23 +1,22 @@
 # Mortifacture — implementation instructions
 
-Read [the canonical GDD](docs/Mortifacture%20-%20Game%20Design%20Document%20v0.2.md), [development plan](docs/Development%20Plan.md), and [design review](docs/Design%20Review.md) before changing behavior.
+Read [GDD v0.3](docs/Mortifacture%20-%20Game%20Design%20Document%20v0.3.md), [development plan](docs/Development%20Plan.md), and [design review v0.3](docs/Design%20Review%20v0.3.md). v0.2 is historical only.
 
-## Accepted design constraints
+## Scope and accepted mechanics
 
-- Lifecycle engineering is the core gameplay; generational improvement is its reward.
-- Productive service, not age or time idle, determines qualitative property eligibility.
-- Two base affinities and one hybrid only. One active inherited property per constructed asset. Consumed entities and imprints cannot be duplicated.
-- Manual discovery before pathway automation; basic logistics available immediately. No repeated manual demonstrations or unrelated unlock costs.
-- Deterministic, guided artifact discovery; exact recipes visible after discovery; permanent knowledge.
-- Historical persistence is not perpetual operational simulation. Civilization succession is deferred.
-- No combat, prestige, offline catch-up, multiplayer, procedural worlds, extra affinities or expanded research trees in this prototype.
+- Prioritize entity lifecycle routing and qualitative succession over throughput and material logistics.
+- Six functional node types, shared inventories, two base affinities and one hybrid. One starting artifact. No ash, separate bone/marrow, survey currency, expeditions, smiths, explicit store graph or fixed furnace maturation chain.
+- Productive service only earns experience. Retirement is elective, exclusive, nonduplicative. One active inherited property; each capability must change what a successor can do.
+- Manual discovery once before pathway automation; basic processing automated immediately. Permanent transparent knowledge, deterministic results, no RNG crafting.
+- Three authored scenarios vary constraints without making the common objective unreachable. Do not introduce extra content or randomization to manufacture diversity.
+- Civilization succession is future direction only: historical significance threshold, bounded operational complexity, player-directed foundations, no luck-gated objectives or prestige currency.
+- No combat, offline catch-up, procedural generation, NG+, multiplayer or expanded research in PoC.
 
 ## Implementation discipline
 
-- Keep simulation independent of rendering. Treat the graph as functional, with typed connections, atomic transactions, explicit storage capacities and next-cycle delivery.
-- Preserve deterministic scheduling, unique IDs and capacity reservations across save/load. Never silently discard resources.
-- Start with an executable headless reference scenario and deterministic tests before UI. Keep tuning values separate from mechanics.
-- The GDD's numerical values are provisional. Record changes and their evidence; do not silently redefine accepted mechanics.
-- Resolve ambiguities identified in the review explicitly, document the chosen rule and add a regression test.
-- Do not claim tests pass without running them. Report remaining blockers and untested behavior.
-- No network dependency, external analytics, asset purchases, new licenses or major framework commitments without a documented need.
+- Resolve capability contracts and deterministic scheduling first; keep simulation separate from presentation.
+- Define versioned fixtures, atomic reservations, unique IDs, next-cycle availability, save/load and explicit failure feedback.
+- Values and proposed exact capability operations are provisional. Document decisions and evidence; do not silently add systems.
+- Build headless reference runs before UI; compare fixed recipe vs lifecycle vs inheritance at matched costs.
+- Report tests actually run and remaining blockers. Do not claim fun, originality, sustainability or market demand from technical tests.
+- No framework or license commitment without documented need.
