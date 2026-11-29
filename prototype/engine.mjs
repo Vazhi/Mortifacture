@@ -1,0 +1,167 @@
+/* Mortifacture — provisional headless experimental kernel. */
+export function createEngine(){
+  const clone=x=>JSON.parse(JSON.stringify(x));
+  const keys=["remains","material","mana","thermal","binding","runic"];
+  const properties=["none","thermal","binding","runic"];
+  const roles=["idle","ambient","convert","animate","reconstruct"];
+  const defaults={integrity:30,decay:1,wear:1,thermalNeed:3,bindingNeed:2,ambient:2,conversion:6,bindMana:3,rebuildMaterial:2,forgeMaterial:2,forgeMana:4,renewMaterial:2,renewMana:3,reclaimYield:2,retireYield:1,technicalCap:256,remainsRate:2,baselineMana:1};
+  const fixtures={
+    expansion:{remainsRate:3,baselineMana:1,initial:{remains:4,mana:4,material:2},start:["thermal","none"],objective:"expansion"},
+    conservation:{remainsRate:1,baselineMana:3,initial:{remains:3,mana:8,material:6},start:["binding","none"],objective:"conservation"},
+    continuity:{remainsRate:2,baselineMana:2,initial:{remains:4,mana:8,material:6},start:["runic","none"],objective:"continuity"}
+  };
+  function form(s,property="none",history=null){
+    const id=s.nextId++;
+    return {id,lineage:history?.lineage??id,predecessor:history?.id??null,property,thermal:history?.thermal??0,binding:history?.binding??0,integrity:s.config.integrity,role:"idle"};
+  }
+  function initial(name="expansion",overrides={},variant="C"){
+    if(!fixtures[name]||!["A","B","C"].includes(variant))throw Error("Unknown scenario/variant");
+    const f=fixtures[name],config={...defaults,remainsRate:f.remainsRate,baselineMana:f.baselineMana,...overrides};
+    const s={version:1,name,variant,config,tick:0,nextId:1,inventory:Object.fromEntries(keys.map(k=>[k,f.initial[k]??0])),workers:[],mastery:[],stats:{manual:0,births:0,retired:0,expired:0,renewed:0,work:0,blocked:0,harvested:{thermal:0,binding:0,runic:0},ambient:0,converted:0,animated:0,reconstructed:0,forged:0,reclaimed:0},events:[]};
+    for(const p of f.start)s.workers.push(form(s,variant==="C"?p:"none"));
+    return s;
+  }
+  function eligibility(s,w,p){
+    if(p==="none")return true;
+    if(s.variant==="A")return false;
+    return p==="thermal"?w.thermal>=s.config.thermalNeed:p==="binding"?w.binding>=s.config.bindingNeed:p==="runic"?w.thermal>=s.config.thermalNeed&&w.binding>=s.config.bindingNeed:false;
+  }
+  function step(original,commands=[],policy=null){
+    const s=clone(original),c=s.config; s.events=[];s.tick++;
+    const pending=Object.fromEntries(keys.map(k=>[k,0])), births=[],spent=new Set(),removed=new Set();
+    let manualAnimation=false,manualReclaim=false;
+    const event=(type,detail={})=>s.events.push({type,...detail});
+    const get=id=>s.workers.find(w=>w.id===id&&!removed.has(id));
+    const size=()=>s.workers.length-removed.size+births.length;
+    const available=cost=>Object.entries(cost).every(([k,v])=>s.inventory[k]>=v);
+    const pay=cost=>{for(const [k,v] of Object.entries(cost))s.inventory[k]-=v;};
+    const give=(k,v)=>pending[k]+=v;
+    const actor=(id)=>{const w=get(id);return w&&!spent.has(id)&&w.integrity>0?w:null;};
+    const work=(w,kind)=>{spent.add(w.id);w[kind]++;w.integrity-=c.wear;s.stats.work++;};
+    const birth=(property="none",history=null,renewal=false)=>{const w=form(s,s.variant==="C"?property:"none",history);births.push(w);if(!renewal)s.stats.births++;return w;};
+    const reject=(action,reason)=>{s.stats.blocked++;event("blocked",{action,reason});return false;};
+    function process(cmd,automatic=false){
+      const {op,id,role,property="none",target,operator,retain="both",replacement}=cmd;
+      const w=get(id),act=actor(operator??id);
+      const fail=reason=>reject(op,reason);
+      if(op==="assign"){
+        if(!w||!roles.includes(role)||spent.has(id))return fail("invalid assignment");
+        w.role=role;event("assigned",{id,role});return true;
+      }
+      if(op==="reclaim"){
+        if(manualReclaim||!available({remains:1}))return fail("reclamation input/throughput");
+        manualReclaim=true;pay({remains:1});give("material",c.reclaimYield);s.stats.reclaimed++;return true;
+      }
+      if(op==="animate"){
+        const manual=operator===undefined;
+        if((manual&&(automatic||manualAnimation))||(!manual&&!act))return fail("animator unavailable");
+        if(size()>=c.technicalCap||!available({remains:1,mana:c.bindMana}))return fail("animation inputs/capacity");
+        pay({remains:1,mana:c.bindMana});birth();s.stats.animated++;
+        if(manual)manualAnimation=true;else work(act,"binding");
+        event("birth",{operator:operator??"lich"});return true;
+      }
+      if(op==="reconstruct"){
+        if(!act||act.property!=="binding"||s.variant!=="C")return fail("binding property required");
+        if(size()>=c.technicalCap||!available({material:c.rebuildMaterial,mana:c.bindMana}))return fail("reconstruction inputs/capacity");
+        pay({material:c.rebuildMaterial,mana:c.bindMana});birth();work(act,"binding");s.stats.reconstructed++;return true;
+      }
+      if(op==="forge"){
+        if(!act||!properties.slice(1).includes(property)||act.binding<c.bindingNeed)return fail("qualified binder required");
+        if(size()>=c.technicalCap||!available({material:c.forgeMaterial,mana:c.forgeMana,[property]:1}))return fail("forge inputs/capacity");
+        pay({material:c.forgeMaterial,mana:c.forgeMana,[property]:1});birth(property);work(act,"binding");s.stats.forged++;return true;
+      }
+      if(op==="retire"){
+        if(!w||spent.has(id)||!properties.includes(property)||!eligibility(s,w,property))return fail("ineligible retirement");
+        if(automatic&&(!s.mastery.includes("retire:"+property)||!replacement))return fail("mastery/replacement required");
+        const r=replacement?actor(replacement):null;
+        if(replacement&&(!r||r.id===id||r.role!=="idle"))return fail("replacement unavailable");
+        removed.add(id);spent.add(id);give("material",c.retireYield);s.stats.retired++;
+        if(property!=="none"){give(property,1);s.stats.harvested[property]++;}
+        if(!automatic&&!s.mastery.includes("retire:"+property))s.mastery.push("retire:"+property);
+        if(r){r.role=w.role;spent.add(r.id);}
+        event("retirement",{id,property,replacement:replacement??null,automatic});return true;
+      }
+      if(op==="reincarnate"){
+        const t=get(target??id);
+        if(s.variant!=="C"||!act||act.property!=="runic"||!t||spent.has(t.id)||!properties.includes(property)||!["thermal","binding","both","none"].includes(retain))return fail("runic operator/target required");
+        if(automatic&&!s.mastery.includes("reincarnate"))return fail("mastery required");
+        const cost={material:c.renewMaterial,mana:c.renewMana};
+        if(property!=="none"&&property!==t.property)cost[property]=1;
+        if(!available(cost))return fail("renewal inputs");
+        pay(cost);
+        const h={id:t.id,lineage:t.lineage,thermal:retain==="thermal"||retain==="both"?t.thermal:0,binding:retain==="binding"||retain==="both"?t.binding:0};
+        removed.add(t.id);spent.add(t.id);
+        const n=birth(property,h,true);n.role=t.role;s.stats.renewed++;
+        // External operator earns binding service. Self-renewal preserves existing history only.
+        if(act.id!==t.id)work(act,"binding");
+        if(!automatic&&!s.mastery.includes("reincarnate"))s.mastery.push("reincarnate");
+        event("reincarnation",{old:t.id,new:n.id,lineage:n.lineage,automatic});return true;
+      }
+      if(op==="craft"){
+        if(s.variant!=="A"||!properties.slice(1).includes(property))return fail("fixed recipe variant only");
+        const cost={material:2,mana:4};
+        if(!available(cost))return fail("craft inputs");
+        pay(cost);give(property,1);s.stats.harvested[property]++;return true;
+      }
+      return fail("unknown command");
+    }
+    // Phase 1: source output, manual actions in listed order. Output is next-tick usable.
+    give("remains",c.remainsRate);give("mana",c.baselineMana);
+    for(const cmd of commands){s.stats.manual++;process(cmd);}
+    // Phase 2: bounded policy. A simple guard uses a pre-existing idle reserve; no hidden grants.
+    if(policy){
+      if(policy.reclaimBelow!==undefined&&s.inventory.material<policy.reclaimBelow)process({op:"reclaim"},true);
+      if(policy.renewAt!==undefined&&s.mastery.includes("reincarnate")){
+        const candidates=s.workers.filter(w=>!removed.has(w.id)&&!spent.has(w.id)&&w.integrity<=policy.renewAt).sort((a,b)=>a.integrity-b.integrity||a.id-b.id);
+        for(const t of candidates){
+          const runic=s.workers.find(w=>actor(w.id)&&w.property==="runic"&&w.id!==t.id)??(t.property==="runic"?actor(t.id):null);
+          if(runic)process({op:"reincarnate",operator:runic.id,target:t.id,property:t.property,retain:"both"},true);
+        }
+      }
+      if(policy.retireAt!==undefined){
+        for(const w of s.workers){
+          if(!actor(w.id)||w.role==="idle"||w.integrity>policy.retireAt)continue;
+          const p=policy.harvest??"none";
+          const reserve=s.workers.find(x=>x.id!==w.id&&actor(x.id)&&x.role==="idle"&&x.property===w.property);
+          if(reserve&&eligibility(s,w,p)&&s.mastery.includes("retire:"+p))process({op:"retire",id:w.id,property:p,replacement:reserve.id},true);
+        }
+      }
+      // Deliberately simple declarative staffing ratio; no per-scenario hidden strategy.
+      if(policy.bindingShare!==undefined){
+        const active=s.workers.filter(w=>actor(w.id));
+        const goal=Math.max(0,Math.min(c.technicalCap,policy.target??c.technicalCap));
+        const bindCount=Math.min(active.length,Math.max(0,Math.floor(active.length*policy.bindingShare)));
+        const ordered=[...active].sort((a,b)=>(b.property==="binding")-(a.property==="binding")||a.id-b.id);
+        const bindIds=new Set(ordered.slice(0,bindCount).map(w=>w.id));
+        for(const w of active){
+          if(policy.reserve&&w.role==="idle"&&active.length>goal)continue;
+          w.role=bindIds.has(w.id)?(policy.preferRebuild&&w.property==="binding"&&s.inventory.material>=c.rebuildMaterial?"reconstruct":"animate"):(policy.convert&&w.property==="thermal"?"convert":"ambient");
+        }
+      }
+    }
+    // Phase 3: assigned work, stable ID order. Outputs cannot fund same-tick work.
+    for(const w of s.workers){
+      if(!actor(w.id)||w.role==="idle")continue;
+      if(w.role==="ambient"){give("mana",c.ambient);work(w,"thermal");s.stats.ambient++;}
+      else if(w.role==="convert"){
+        if(s.variant!=="C"||w.property!=="thermal"||!available({remains:1})){reject("convert","thermal property/remains");continue;}
+        pay({remains:1});give("mana",c.conversion);work(w,"thermal");s.stats.converted++;
+      }else if(w.role==="animate"||w.role==="reconstruct"){
+        if(policy?.target!==undefined&&size()>=policy.target)continue;
+        process({op:w.role,operator:w.id},true);
+      }
+    }
+    // Phase 4: predictable natural decay. Exhausted forms are removed without harvest.
+    // Births are not aged until their first full tick.
+    for(const w of s.workers){if(removed.has(w.id))continue;w.integrity-=c.decay;if(w.integrity<=0){removed.add(w.id);s.stats.expired++;event("expired",{id:w.id});}}
+    s.workers=s.workers.filter(w=>!removed.has(w.id)).concat(births);
+    for(const k of keys)s.inventory[k]+=pending[k];
+    return s;
+  }
+  function run(s,n,policy=null,commandsAt={}){
+    const trace=[];
+    for(let i=0;i<n;i++){s=step(s,commandsAt[i]??[],policy);trace.push({tick:s.tick,population:s.workers.length,...s.inventory,births:s.stats.births,losses:s.stats.expired+s.stats.retired,renewed:s.stats.renewed,manual:s.stats.manual});}
+    return {state:s,trace};
+  }
+  return {initial,step,run,eligibility,fixtures,defaults};
+}
