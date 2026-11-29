@@ -1,0 +1,603 @@
+{
+  "checks": [
+    {
+      "name": "All productive batch runs preserve recovery and accounting without passive mana",
+      "pass": true
+    },
+    {
+      "name": "Adversarial ambitious runs actually encounter failures",
+      "pass": true
+    },
+    {
+      "name": "Recovery really manufactures missing mana after initial stock is insufficient",
+      "pass": true
+    },
+    {
+      "name": "Matched late choice trades reserve for transferable qualification",
+      "pass": true
+    },
+    {
+      "name": "Earlier preparation removes the late binary tradeoff without new mechanics",
+      "pass": true
+    },
+    {
+      "name": "Paired trials preserve protected routes",
+      "pass": true
+    },
+    {
+      "name": "Zero passive supply has real operating energy dependence",
+      "pass": true
+    }
+  ],
+  "passed": 7,
+  "total": 7,
+  "runs": [
+    {
+      "name": "expansion",
+      "policy": "cautious",
+      "mode": "all-fail",
+      "cycles": 360,
+      "min": 2,
+      "max": 4,
+      "meanPopulation": 3.852777777777778,
+      "finalPopulation": 4,
+      "zeroManaCycles": 0,
+      "mana": 14,
+      "ambient": 105,
+      "births": 50,
+      "conservative": 50,
+      "failed": 0,
+      "guarded": 0,
+      "manual": 0,
+      "valid": true
+    },
+    {
+      "name": "expansion",
+      "policy": "cautious",
+      "mode": "seeded",
+      "cycles": 360,
+      "min": 2,
+      "max": 4,
+      "meanPopulation": 3.852777777777778,
+      "finalPopulation": 4,
+      "zeroManaCycles": 0,
+      "mana": 14,
+      "ambient": 105,
+      "births": 50,
+      "conservative": 50,
+      "failed": 0,
+      "guarded": 0,
+      "manual": 0,
+      "valid": true
+    },
+    {
+      "name": "expansion",
+      "policy": "ambitious",
+      "mode": "all-fail",
+      "cycles": 360,
+      "min": 1,
+      "max": 2,
+      "meanPopulation": 1.038888888888889,
+      "finalPopulation": 1,
+      "zeroManaCycles": 58,
+      "mana": 0,
+      "ambient": 173,
+      "births": 20,
+      "conservative": 20,
+      "failed": 92,
+      "guarded": 91,
+      "manual": 0,
+      "valid": true
+    },
+    {
+      "name": "expansion",
+      "policy": "ambitious",
+      "mode": "seeded",
+      "cycles": 360,
+      "min": 1,
+      "max": 4,
+      "meanPopulation": 3.075,
+      "finalPopulation": 4,
+      "zeroManaCycles": 4,
+      "mana": 15,
+      "ambient": 257,
+      "births": 51,
+      "conservative": 2,
+      "failed": 121,
+      "guarded": 2,
+      "manual": 0,
+      "valid": true
+    },
+    {
+      "name": "expansion",
+      "policy": "expansion",
+      "mode": "all-fail",
+      "cycles": 360,
+      "min": 1,
+      "max": 2,
+      "meanPopulation": 1.038888888888889,
+      "finalPopulation": 1,
+      "zeroManaCycles": 58,
+      "mana": 0,
+      "ambient": 173,
+      "births": 20,
+      "conservative": 20,
+      "failed": 92,
+      "guarded": 91,
+      "manual": 0,
+      "valid": true
+    },
+    {
+      "name": "expansion",
+      "policy": "expansion",
+      "mode": "seeded",
+      "cycles": 360,
+      "min": 2,
+      "max": 8,
+      "meanPopulation": 5.669444444444444,
+      "finalPopulation": 5,
+      "zeroManaCycles": 0,
+      "mana": 19,
+      "ambient": 456,
+      "births": 94,
+      "conservative": 0,
+      "failed": 209,
+      "guarded": 0,
+      "manual": 0,
+      "valid": true
+    },
+    {
+      "name": "conservation",
+      "policy": "cautious",
+      "mode": "all-fail",
+      "cycles": 360,
+      "min": 2,
+      "max": 4,
+      "meanPopulation": 3.861111111111111,
+      "finalPopulation": 4,
+      "zeroManaCycles": 0,
+      "mana": 8,
+      "ambient": 100,
+      "births": 50,
+      "conservative": 50,
+      "failed": 0,
+      "guarded": 0,
+      "manual": 0,
+      "valid": true
+    },
+    {
+      "name": "conservation",
+      "policy": "cautious",
+      "mode": "seeded",
+      "cycles": 360,
+      "min": 2,
+      "max": 4,
+      "meanPopulation": 3.861111111111111,
+      "finalPopulation": 4,
+      "zeroManaCycles": 0,
+      "mana": 8,
+      "ambient": 100,
+      "births": 50,
+      "conservative": 50,
+      "failed": 0,
+      "guarded": 0,
+      "manual": 0,
+      "valid": true
+    },
+    {
+      "name": "conservation",
+      "policy": "ambitious",
+      "mode": "all-fail",
+      "cycles": 360,
+      "min": 1,
+      "max": 2,
+      "meanPopulation": 1.0416666666666667,
+      "finalPopulation": 1,
+      "zeroManaCycles": 58,
+      "mana": 4,
+      "ambient": 170,
+      "births": 20,
+      "conservative": 20,
+      "failed": 88,
+      "guarded": 96,
+      "manual": 0,
+      "valid": true
+    },
+    {
+      "name": "conservation",
+      "policy": "ambitious",
+      "mode": "seeded",
+      "cycles": 360,
+      "min": 1,
+      "max": 4,
+      "meanPopulation": 3.1222222222222222,
+      "finalPopulation": 3,
+      "zeroManaCycles": 3,
+      "mana": 5,
+      "ambient": 256,
+      "births": 52,
+      "conservative": 2,
+      "failed": 119,
+      "guarded": 1,
+      "manual": 0,
+      "valid": true
+    },
+    {
+      "name": "conservation",
+      "policy": "expansion",
+      "mode": "all-fail",
+      "cycles": 360,
+      "min": 1,
+      "max": 2,
+      "meanPopulation": 1.038888888888889,
+      "finalPopulation": 1,
+      "zeroManaCycles": 58,
+      "mana": 2,
+      "ambient": 175,
+      "births": 20,
+      "conservative": 20,
+      "failed": 92,
+      "guarded": 89,
+      "manual": 0,
+      "valid": true
+    },
+    {
+      "name": "conservation",
+      "policy": "expansion",
+      "mode": "seeded",
+      "cycles": 360,
+      "min": 2,
+      "max": 8,
+      "meanPopulation": 5.733333333333333,
+      "finalPopulation": 5,
+      "zeroManaCycles": 0,
+      "mana": 19,
+      "ambient": 463,
+      "births": 95,
+      "conservative": 0,
+      "failed": 210,
+      "guarded": 0,
+      "manual": 0,
+      "valid": true
+    },
+    {
+      "name": "continuity",
+      "policy": "cautious",
+      "mode": "all-fail",
+      "cycles": 360,
+      "min": 2,
+      "max": 4,
+      "meanPopulation": 3.861111111111111,
+      "finalPopulation": 4,
+      "zeroManaCycles": 0,
+      "mana": 8,
+      "ambient": 100,
+      "births": 50,
+      "conservative": 50,
+      "failed": 0,
+      "guarded": 0,
+      "manual": 0,
+      "valid": true
+    },
+    {
+      "name": "continuity",
+      "policy": "cautious",
+      "mode": "seeded",
+      "cycles": 360,
+      "min": 2,
+      "max": 4,
+      "meanPopulation": 3.861111111111111,
+      "finalPopulation": 4,
+      "zeroManaCycles": 0,
+      "mana": 8,
+      "ambient": 100,
+      "births": 50,
+      "conservative": 50,
+      "failed": 0,
+      "guarded": 0,
+      "manual": 0,
+      "valid": true
+    },
+    {
+      "name": "continuity",
+      "policy": "ambitious",
+      "mode": "all-fail",
+      "cycles": 360,
+      "min": 1,
+      "max": 2,
+      "meanPopulation": 1.0416666666666667,
+      "finalPopulation": 1,
+      "zeroManaCycles": 58,
+      "mana": 4,
+      "ambient": 170,
+      "births": 20,
+      "conservative": 20,
+      "failed": 88,
+      "guarded": 96,
+      "manual": 0,
+      "valid": true
+    },
+    {
+      "name": "continuity",
+      "policy": "ambitious",
+      "mode": "seeded",
+      "cycles": 360,
+      "min": 1,
+      "max": 4,
+      "meanPopulation": 3.077777777777778,
+      "finalPopulation": 4,
+      "zeroManaCycles": 3,
+      "mana": 8,
+      "ambient": 262,
+      "births": 52,
+      "conservative": 2,
+      "failed": 122,
+      "guarded": 1,
+      "manual": 0,
+      "valid": true
+    },
+    {
+      "name": "continuity",
+      "policy": "expansion",
+      "mode": "all-fail",
+      "cycles": 360,
+      "min": 1,
+      "max": 2,
+      "meanPopulation": 1.038888888888889,
+      "finalPopulation": 1,
+      "zeroManaCycles": 58,
+      "mana": 2,
+      "ambient": 175,
+      "births": 20,
+      "conservative": 20,
+      "failed": 92,
+      "guarded": 89,
+      "manual": 0,
+      "valid": true
+    },
+    {
+      "name": "continuity",
+      "policy": "expansion",
+      "mode": "seeded",
+      "cycles": 360,
+      "min": 1,
+      "max": 8,
+      "meanPopulation": 5.611111111111111,
+      "finalPopulation": 5,
+      "zeroManaCycles": 0,
+      "mana": 20,
+      "ambient": 459,
+      "births": 93,
+      "conservative": 0,
+      "failed": 209,
+      "guarded": 0,
+      "manual": 0,
+      "valid": true
+    }
+  ],
+  "portfolios": [
+    {
+      "choice": "lateReserve",
+      "tick": 24,
+      "stock": {
+        "remains": 51,
+        "material": 6,
+        "mana": 14,
+        "thermal": 0,
+        "binding": 0,
+        "runic": 0
+      },
+      "workers": [
+        {
+          "id": 1,
+          "lineage": 1,
+          "predecessor": null,
+          "property": "runic",
+          "thermal": 3,
+          "binding": 0,
+          "integrity": 3,
+          "role": "idle",
+          "stress": 0
+        },
+        {
+          "id": 2,
+          "lineage": 2,
+          "predecessor": null,
+          "property": "none",
+          "thermal": 2,
+          "binding": 1,
+          "integrity": 3,
+          "role": "idle",
+          "stress": 0
+        },
+        {
+          "id": 3,
+          "lineage": 3,
+          "predecessor": null,
+          "property": "none",
+          "thermal": 0,
+          "binding": 0,
+          "integrity": 30,
+          "role": "idle"
+        }
+      ],
+      "probability": 0.7649999999999999,
+      "independentRecovery": true,
+      "forcedSuccess": {
+        "outcome": "advancement",
+        "qualified": false,
+        "remainingMana": 11,
+        "population": 3,
+        "mastery": [
+          "reincarnate",
+          "renew:none:none:both"
+        ],
+        "work": 7
+      },
+      "forcedFailure": {
+        "outcome": "stagnation",
+        "qualified": false,
+        "remainingMana": 11,
+        "population": 1,
+        "mastery": [],
+        "work": 6
+      },
+      "counts": {
+        "advancement": 81,
+        "stagnation": 15,
+        "collapse": 0,
+        "unverified": 0,
+        "qualified": 0
+      },
+      "N": 96
+    },
+    {
+      "choice": "qualification",
+      "tick": 24,
+      "stock": {
+        "remains": 52,
+        "material": 6,
+        "mana": 20,
+        "thermal": 0,
+        "binding": 0,
+        "runic": 0
+      },
+      "workers": [
+        {
+          "id": 1,
+          "lineage": 1,
+          "predecessor": null,
+          "property": "runic",
+          "thermal": 3,
+          "binding": 0,
+          "integrity": 3,
+          "role": "idle",
+          "stress": 0
+        },
+        {
+          "id": 2,
+          "lineage": 2,
+          "predecessor": null,
+          "property": "none",
+          "thermal": 3,
+          "binding": 0,
+          "integrity": 3,
+          "role": "idle",
+          "stress": 0
+        }
+      ],
+      "probability": 0.7649999999999999,
+      "independentRecovery": false,
+      "forcedSuccess": {
+        "outcome": "advancement",
+        "qualified": true,
+        "remainingMana": 17,
+        "population": 2,
+        "mastery": [
+          "reincarnate",
+          "renew:none:none:both"
+        ],
+        "work": 7
+      },
+      "forcedFailure": {
+        "outcome": "collapse",
+        "qualified": false,
+        "remainingMana": 17,
+        "population": 0,
+        "mastery": [],
+        "work": 6
+      },
+      "counts": {
+        "advancement": 81,
+        "stagnation": 0,
+        "collapse": 15,
+        "unverified": 0,
+        "qualified": 81
+      },
+      "N": 96
+    },
+    {
+      "choice": "earlyReserve",
+      "tick": 24,
+      "stock": {
+        "remains": 51,
+        "material": 6,
+        "mana": 14,
+        "thermal": 0,
+        "binding": 0,
+        "runic": 0
+      },
+      "workers": [
+        {
+          "id": 1,
+          "lineage": 1,
+          "predecessor": null,
+          "property": "runic",
+          "thermal": 2,
+          "binding": 1,
+          "integrity": 3,
+          "role": "idle",
+          "stress": 0
+        },
+        {
+          "id": 2,
+          "lineage": 2,
+          "predecessor": null,
+          "property": "none",
+          "thermal": 3,
+          "binding": 0,
+          "integrity": 3,
+          "role": "idle",
+          "stress": 0
+        },
+        {
+          "id": 3,
+          "lineage": 3,
+          "predecessor": null,
+          "property": "none",
+          "thermal": 0,
+          "binding": 0,
+          "integrity": 27,
+          "role": "idle",
+          "stress": 0
+        }
+      ],
+      "probability": 0.7809999999999999,
+      "independentRecovery": true,
+      "forcedSuccess": {
+        "outcome": "advancement",
+        "qualified": true,
+        "remainingMana": 11,
+        "population": 3,
+        "mastery": [
+          "reincarnate",
+          "renew:none:none:both"
+        ],
+        "work": 7
+      },
+      "forcedFailure": {
+        "outcome": "stagnation",
+        "qualified": false,
+        "remainingMana": 11,
+        "population": 1,
+        "mastery": [],
+        "work": 6
+      },
+      "counts": {
+        "advancement": 81,
+        "stagnation": 15,
+        "collapse": 0,
+        "unverified": 0,
+        "qualified": 81
+      },
+      "N": 96
+    }
+  ],
+  "notes": [
+    "Zero passive mana is a stress-test override, not an accepted replacement for baseline protagonist recovery.",
+    "One stochastic attempt and one population birth per routine tick; multiple deterministic actions are admitted greedily.",
+    "The persistent request generator is a test policy, not a general autonomous lifecycle or objective scheduler.",
+    "All portfolio branches reach tick 24 legally from one fixture, but energy stocks differ because preparation is the intervention. Early reserve alters operator experience and first-attempt probability.",
+    "Thermal qualification is measured by actual retirement eligibility; it is not a harvested imprint or completed civilization objective."
+  ]
+}
