@@ -38,7 +38,7 @@ export function createSessionAPI(createEngine,createRecoveryEngine,lifecycleRequ
    demand(stocks(s.inventory)&&Array.isArray(s.workers)&&s.workers.length<=Math.min(c.technicalCap,3*c.integrity+1),"Invalid inventory or workforce");
    const ids=new Set(),lineages=new Set();
    for(const w of s.workers){
-     demand(subset(w,["id","lineage","predecessor","property","thermal","binding","integrity","role","stress"])&&id(w.id)&&w.id<s.nextId&&id(w.lineage)&&w.lineage<=w.id&&!ids.has(w.id)&&!lineages.has(w.lineage)&&props.includes(w.property)&&roles.includes(w.role)&&nat(w.thermal)&&nat(w.binding)&&id(w.integrity)&&w.integrity<=c.integrity&&nat(w.stress??0)&&(w.stress??0)<=3,"Invalid or duplicate form");
+     demand(subset(w,["id","lineage","predecessor","property","thermal","binding","integrity","role","stress"])&&id(w.id)&&w.id<s.nextId&&id(w.lineage)&&w.lineage<=w.id&&!ids.has(w.id)&&!lineages.has(w.lineage)&&props.includes(w.property)&&roles.includes(w.role)&&(w.role!=="convert"||w.property==="thermal")&&(w.role!=="reconstruct"||w.property==="binding")&&nat(w.thermal)&&nat(w.binding)&&id(w.integrity)&&w.integrity<=c.integrity&&nat(w.stress??0)&&(w.stress??0)<=3,"Invalid or duplicate form");
      demand(w.predecessor===null?w.lineage===w.id:id(w.predecessor)&&w.lineage<=w.predecessor&&w.predecessor<w.id,"Invalid lineage predecessor");
      ids.add(w.id);lineages.add(w.lineage);
    }
