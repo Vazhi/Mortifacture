@@ -203,6 +203,16 @@ The hard-floor concept is expressed as a joint recovery invariant. Individual es
 
 Recovery paths should derive from existing resources, entities, capabilities and policies. Define them precisely before implementing collapse; do not simply clamp a hidden stability statistic or hand out resources to satisfy the invariant. Where possible, provide a constructive protected path under the normal economy. If the invariant is infeasible with a proposed policy or fixture, expose the limitation rather than claiming guaranteed autonomy. Knowledge and mastery are permanent; discovery and baseline recovery must not be rare-roll gated.
 
+### Recoverability through conservative operation (accepted)
+
+A viable civilization-level recovery path is a repeatable, legally executable route that retains or regenerates access to usable raw inputs, energy and workforce reproduction before remaining capacity expires. These functions are evaluated jointly through the actual resource and entity dependencies, not as separate arbitrary minimum statistics. Losing a specialist or advanced capability may cause regression without collapse. The immortal protagonist's ability to start over does not count as autonomous preservation of the existing civilization.
+
+Basic conservative operations have dependable outcomes when their inputs, eligible operators, time and integrity requirements are satisfied. They consume ordinary resources, productive time and form integrity; no free grants or immortal reserve workers. Conservative execution is slower and/or less resource-efficient than suitable ambitious operation, and is limited to basic recovery rather than unsolved advanced transformations. These differences are provisional implementation parameters, not extra resource types or a separate maintenance system. The protected route must remain executable under all permitted ordinary failure sequences, including the deterioration that occurs while waiting for resources or replacement.
+
+Ordinary automation must evaluate commitments against a constructive recovery witness (a feasible sequence or invariant of existing operations), reserve only what it actually requires, and reject or redirect actions that would eliminate the last viable route. A player-authorized developmental commitment can deliberately compromise that witness. A policy or fixture lacking a proven recovery path must not be represented as protected. No probability greater than zero alone proves a guaranteed recovery path; arbitrarily long strings of failures must be addressed through dependable operations and scheduling.
+
+Conservative operation can preserve existence without acquiring new qualitative capabilities. Do not use its limitations to force repeated manual work on mastered pathways. Exact conservative recipes, duration, resource and integrity costs, witness conditions and admission rules must be established in the headless experiment. Test a conservative basic reproduction cycle first, then evaluate one existing transformation as a developmental transition.
+
 Probabilities and their causes should be visible. Persist seeded randomness, log attempts, temporary failure effects, recovery and blocked operations separately. Test viable focused and deliberately complementary approaches, not merely their expected output. Distinguish architecture-driven inability to advance from civilization extinction.
 
 The deterministic baseline and earlier optional stochastic variant remain available as historical experimental controls. The latter's direct fatal reincarnation roll, fixed commitment vector and manual deterministic bypass are not final design: the fatal roll conflicts with the accepted recoverability direction and requires replacement in the next experiment. No new currency or disaster system.
@@ -325,6 +335,8 @@ Before implementing affected mechanics, specify:
 | T43 | A mastered successful pathway remains automatable without repeated discretionary transition authorization; knowledge survives civilizational collapse |
 | T44 | Committed productive capacity cannot simultaneously perform its former work; uncommitted capacity continues under ordinary rules; preview accurately identifies displaced functions |
 | T45 | Abort releases surviving reversible commitments without restoring spent inputs, elapsed wear or already transformed assets; actual recoverability determines resolution |
+| T46 | Conservative basic recovery has dependable valid outcomes, pays ordinary costs and wear, and can regenerate essential functions repeatedly without protagonist intervention or protected entity integrity |
+| T47 | Recovery admission/guard uses an executable witness that accounts for input availability, eligible operators, timing and deterioration; loss of advanced capability alone does not imply collapse |
 
 Strategic diversity is a playtest/design gate, not something guaranteed by passing deterministic unit tests.
 
