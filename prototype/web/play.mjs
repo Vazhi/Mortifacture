@@ -71,7 +71,7 @@ function renewChoices(v){
 }
 function render(){
  const v=origin.view(game),has=k=>v.discovered.includes(k),founded=v.stage==="workshop",embodied=v.stage!=="phylactery";
- $("awakening").hidden=false;$("phylactery").hidden=embodied;$("vessel").hidden=!embodied;
+ $("awakening").hidden=false;$("phylactery").toggleAttribute("hidden",embodied);$("vessel").toggleAttribute("hidden",!embodied);
  text("form-name",embodied?"The Lich":"Phylactery");text("form-caption",embodied?"Essence anchored · Physical vessel":"Physical capabilities unavailable");
  text("narrative",founded?"The dead can work again. Their forms are finite; what they learn may outlast them.":embodied?"A body responds to your will. You can now work directly upon the ruins.":"Consciousness returns. You have no flesh, no limbs, no voice. Only a fragment of your former essence remains.");
  const keys=founded?(has("retirement")?["mana","remains","material",...["thermal","binding","runic"].filter(k=>v.inventory[k]>0||v.mastery.includes("retire:"+k))]:has("repeated")?["mana","remains","material"]:["mana","remains"]):game.opening.drawn?["mana","remains"]:[];
