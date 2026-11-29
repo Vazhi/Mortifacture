@@ -44,9 +44,11 @@ function startOptions(){
  return {variant,scenario,seed,weights,fixture:val("fixture"),mode:val("mode"),lineage:scenario==="continuity"?num("initial-lineage"):null,property:val("comparison-property")};
 }
 function build(o){return o.variant==="normal"?session.start(o.scenario,o.seed,o.weights,{fixture:o.fixture,mode:o.mode,lineage:o.lineage}):comparison.start(o.scenario,o.variant,o.seed,o.property);}
-function refreshFoundation(){const compare=val("variant")!=="normal";for(const id of ["fixture","mode","weight-thermal","weight-binding","weight-runic","initial-lineage"])$(id).disabled=compare; $("comparison-property").disabled=!compare;}
+function refreshFoundation(){const compare=val("variant")!=="normal";for(const id of ["fixture","mode","weight-thermal","weight-binding","weight-runic","initial-lineage"])$(id).disabled=compare; $("comparison-property").disabled=!compare;
+ const showField={fixture:!compare,mode:!compare,"weight-thermal":!compare&&val("mode")==="seeded","weight-binding":!compare&&val("mode")==="seeded","weight-runic":!compare&&val("mode")==="seeded","initial-lineage":!compare&&val("scenario")==="continuity","comparison-property":compare};for(const [id,on] of Object.entries(showField))$(id).closest("label").classList.toggle("portrait-optional",!on);
+}
 $("foundation").addEventListener("submit",e=>{e.preventDefault();stop();try{const o=startOptions(),next=build(o);if(current&&!confirm("Replace the current workshop? Export it first if you want to preserve it."))return;replaceSession(next,o);notice("Workshop founded. Start paused.");}catch(e){notice(e.message,true);}});
-$("variant").addEventListener("change",refreshFoundation);refreshFoundation();
+for(const id of ["variant","mode","scenario"])$(id).addEventListener("change",refreshFoundation);refreshFoundation();
 $("restart").addEventListener("click",()=>{if(!initialOptions)return notice("Imported session has no foundation options. Use Foundation instead.",true);stop();if(confirm("Restart the same foundation and discard the current workshop?")){try{replaceSession(build(initialOptions),initialOptions);notice("Workshop restarted.");}catch(e){notice(e.message,true);}}});
 function command(){
  const op=val("op"),operator=num("operator"),property=val("property"),id=operator;
