@@ -60,6 +60,11 @@ export function createSessionAPI(createEngine,createRecoveryEngine,lifecycleRequ
  }
  function policy(s,p){
    if(p===null)return p;
+   if(p?.name==="routes"){
+     const z=p.overrides;
+     demand(exact(p,["name","overrides"])&&exact(z,["target","property","harvestAt","renewAt","retire","forge","renew","cultivate","reclaim","specialists"])&&id(z.target)&&z.target<=s.config.technicalCap&&props.slice(1).includes(z.property)&&id(z.harvestAt)&&z.harvestAt<=s.config.integrity&&id(z.renewAt)&&z.renewAt<=s.config.integrity&&id(z.specialists)&&z.specialists<=s.config.technicalCap&&["retire","forge","renew","cultivate","reclaim"].every(k=>typeof z[k]==="boolean"),"Invalid route policy");
+     return clone(p);
+   }
    if(typeof p==="string"){demand(Object.hasOwn(o.policies[s.name],p),"Unknown policy");return p;}
    demand(exact(p,["name","overrides"])&&Object.hasOwn(o.policies[s.name],p.name),"Unknown policy");
    const permitted={expansion:["risky","thermal"],conservation:p.name==="materialFirst"?["target","binders","preferMaterial","reclaim"]:["target","specialists","harvestAt","preferRebuild","horizontal"],continuity:["renew","renewAt","materialReserve","reclaimMinimum","allowSelfSupport"]}[s.name];
@@ -70,7 +75,44 @@ export function createSessionAPI(createEngine,createRecoveryEngine,lifecycleRequ
    }
    return clone(p);
  }
- function policyRequests(v){const p=v.policy;if(p===null)return [];const name=typeof p==="string"?p:p.name;const opts={...o.policies[v.state.name][name],...(typeof p==="object"?p.overrides:{}),lineage:v.objective.lineage};return name==="materialFirst"&&v.state.name==="conservation"?scarcity.requests(v.state,opts):o.requests(v.state,opts);}
+ function routeRequests(s,p){
+   const c=s.config,inv=s.inventory,ws=s.workers.slice().sort((a,b)=>b.integrity-a.integrity||a.id-b.id),out=[],used=new Set();
+   const free=w=>!used.has(w.id),stable=w=>free(w)&&w.integrity>c.decay+1&&!w.stress;
+   const add=(cmd,...ids)=>{out.push(cmd);ids.forEach(i=>used.add(i));};
+   let risky=false,born=false;const k=p.property,eligible=w=>e.eligibility(s,w,k);
+   if(p.reclaim&&inv.remains>1&&inv.material<Math.max(c.forgeMaterial,c.renewMaterial)*2)add({op:"reclaim"});
+   if(p.renew&&inv.material>=c.renewMaterial&&inv.mana>=c.renewMana){
+     for(const t of ws.filter(w=>stable(w)&&w.integrity<=p.renewAt&&s.mastery.includes("renew:"+w.property+":"+w.property+":both")).sort((a,b)=>a.integrity-b.integrity)){
+       const r=ws.find(w=>stable(w)&&w.property==="runic"&&w.id!==t.id)??(t.property==="runic"?t:null);
+       if(r){add({op:"reincarnate",operator:r.id,target:t.id,property:t.property,retain:"both"},r.id,t.id);risky=true;break;}
+     }
+   }
+   if(p.retire&&s.mastery.includes("retire:"+k)&&inv[k]===0){
+     const donor=ws.filter(w=>free(w)&&w.property==="none"&&eligible(w)&&w.integrity<=p.harvestAt).sort((a,b)=>a.integrity-b.integrity)[0];
+     const spare=ws.find(w=>free(w)&&w.role==="idle"&&w.id!==donor?.id&&w.integrity>c.decay+1);
+     if(donor&&spare&&ws.length>2)add({op:"retire",id:donor.id,property:k,replacement:spare.id},donor.id,spare.id);
+   }
+   if(p.forge&&!risky&&s.mastery.includes("forge:"+k)&&inv[k]>0&&inv.material>=c.forgeMaterial&&inv.mana>=c.forgeMana&&ws.filter(w=>w.property===k).length<p.specialists){
+     const r=ws.find(w=>stable(w)&&w.binding>=c.bindingNeed);
+     if(r){add({op:"forge",operator:r.id,property:k},r.id);risky=true;born=true;}
+   }
+   if(p.cultivate&&!inv[k]&&!ws.some(w=>w.property==="none"&&eligible(w))){
+     const donor=ws.filter(w=>free(w)&&w.property==="none"&&w.integrity>2*(Math.max(0,(k==="binding"?0:c.thermalNeed)-w.thermal)+Math.max(0,(k==="thermal"?0:c.bindingNeed)-w.binding))+2).sort((a,b)=>b.thermal+b.binding-a.thermal-a.binding||b.integrity-a.integrity)[0];
+     if(donor){
+       if(k!=="thermal"&&donor.binding<c.bindingNeed&&!born&&ws.length<p.target&&inv.remains&&inv.mana>=s.recovery.conservativeMana){add({op:"animate",operator:donor.id,mode:"conservative"},donor.id);born=true;}
+       else if(k!=="binding"&&donor.thermal<c.thermalNeed)add({op:"ambient",operator:donor.id},donor.id);
+     }
+   }
+   for(const w of ws){
+     if(!free(w)||w.role==="idle")continue;
+     if(w.role==="ambient")add({op:"ambient",operator:w.id},w.id);
+     else if(w.role==="convert"&&!risky&&stable(w)&&w.property==="thermal"&&inv.remains){add({op:"convert",operator:w.id},w.id);risky=true;}
+     else if(w.role==="animate"&&!born&&ws.length<p.target&&inv.remains&&inv.mana>=s.recovery.conservativeMana){add({op:"animate",operator:w.id,mode:"conservative"},w.id);born=true;}
+     else if(w.role==="reconstruct"&&!born&&!risky&&ws.length<p.target&&stable(w)&&w.property==="binding"&&inv.material>=c.rebuildMaterial&&inv.mana>=c.bindMana){add({op:"reconstruct",operator:w.id},w.id);born=true;risky=true;}
+   }
+   return out;
+ }
+ function policyRequests(v){const p=v.policy;if(p===null)return [];if(p?.name==="routes")return routeRequests(v.state,p.overrides);const name=typeof p==="string"?p:p.name;const opts={...o.policies[v.state.name][name],...(typeof p==="object"?p.overrides:{}),lineage:v.objective.lineage};return name==="materialFirst"&&v.state.name==="conservation"?scarcity.requests(v.state,opts):o.requests(v.state,opts);}
  const sample=s=>({tick:s.tick,pop:s.workers.length,births:s.stats.births,reconstructed:s.stats.reconstructed,retired:s.stats.retired,material:s.inventory.material});
  function objective(s,lineage){
    demand(s.name!=="continuity"?lineage===null:id(lineage)&&s.workers.some(w=>w.lineage===lineage),"Select an existing lineage for Continuity");
@@ -174,5 +216,12 @@ export function createSessionAPI(createEngine,createRecoveryEngine,lifecycleRequ
  function save(v){validateSession(v);return JSON.stringify(v);}
  function load(serialized){demand(typeof serialized==="string"&&serialized.length<=10_000_000,"Invalid save payload");const v=JSON.parse(serialized);if(v.schema===1){v.schema=2;v.exposure=null;}return validateSession(v);}
  function preview(v,cmd){validateSession(v);command(cmd);return x.preview(v.state,cmd);}
- return {start,dispatch,save,load,inspect,preview,validateSession,validateState};
+ function describe(v,cmd,kind="routine",prefix=[]){validateSession(v);command(cmd);prefix.forEach(command);return x.describe(v.state,cmd,kind,prefix);}
+ function plan(v,commands){validateSession(v);commands.forEach(command);return x.planBatch(v.state,commands);}
+ function plannedPolicy(v){validateSession(v);return policyRequests(v);}
+ function catalog(v){
+   validateSession(v);const s=v.state,c=s.config;
+   return {policies:clone(o.policies[s.name]),routeDefaults:{target:9,property:"thermal",harvestAt:20,renewAt:13,retire:false,forge:false,renew:false,cultivate:false,reclaim:false,specialists:1},roles,qualification:s.workers.map(w=>({id:w.id,eligible:props.filter(p=>e.eligibility(s,w,p)),roles:roles.filter(r=>r!=="convert"||w.property==="thermal").filter(r=>r!=="reconstruct"||w.property==="binding")})),source:{remains:{amount:c.remainsRate,period:c.remainsInterval??1},mana:{amount:c.baselineMana,period:c.manaInterval??1}},recipes:{ambient:{output:{mana:c.ambient}},convert:{input:{remains:1},output:{mana:c.conversion},property:"thermal"},animate:{input:{remains:1,mana:c.bindMana}},conservative:{input:{remains:1,mana:s.recovery.conservativeMana}},lich:{input:{remains:1,mana:c.bindMana}},reclaim:{input:{remains:1},output:{material:c.reclaimYield}},reconstruct:{input:{material:c.rebuildMaterial,mana:c.bindMana},property:"binding"}},investigations:[...props.map(p=>"retire:"+p),...props.slice(1).map(p=>"forge:"+p),...props.flatMap(p=>props.flatMap(q=>retain.map(k=>"renew:"+p+":"+q+":"+k)))]};
+ }
+ return {start,dispatch,save,load,inspect,preview,describe,plan,plannedPolicy,catalog,validateSession,validateState};
 }
