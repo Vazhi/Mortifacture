@@ -13,9 +13,16 @@ Review: [[Design Review v0.7]].
 
 ## Current evidence
 
-See [initial headless review](../prototype/README.md). 15 initial assertions and one legal Expansion reference sequence passed; 12 policy runs revealed ordinary reproduction can grow without sustained inheritance. The revised developmental-filter experiment adds 12 passing assertions (27 total initial/new assertions, not a one-to-one mapping to GDD tests). From one common Continuity checkpoint, waiting maintains basic operation but no reincarnation; legal intervention demonstrates renewal and horizontal succession, followed by 200 cycles of automated operation. The v0.7 recovery experiment adds 15 passing assertions, 3,600 conservative/forced-failure cycles and 576 seeded transition trials. The subsequent productive recovery/opportunity-cost experiment adds seven passing assertions, 6,480 production cycles and 288 transition trials; all 48 prior assertions and the reference sequence passed again. These 55 assertions are not the complete 47-requirement GDD suite. Prioritize the next experimental gate in the review before UI or feature expansion.
+See [initial headless review](../prototype/README.md). 15 initial assertions and one legal Expansion reference sequence passed; 12 policy runs revealed ordinary reproduction can grow without sustained inheritance. The revised developmental-filter experiment adds 12 passing assertions (27 total initial/new assertions, not a one-to-one mapping to GDD tests). From one common Continuity checkpoint, waiting maintains basic operation but no reincarnation; legal intervention demonstrates renewal and horizontal succession, followed by 200 cycles of automated operation. The v0.7 recovery experiment adds 15 passing assertions, 3,600 conservative/forced-failure cycles and 576 seeded transition trials. The subsequent productive recovery/opportunity-cost experiment adds seven passing assertions, 6,480 production cycles and 288 transition trials; all 48 prior assertions and the reference sequence passed again. These 55 assertions are not the complete 50-requirement GDD suite. Prioritize the next experimental gate in the review before UI or feature expansion.
 
-## Immediate gate — protected recovery and developmental transitions
+## Immediate design gate — protection-ending milestone
+
+- [ ] Define the qualitative milestone, genuine new developmental access, prerequisites, and explicit player authorization. Neither waiting nor accumulation can trigger expiration.
+- [ ] Specify irreversible civilization-scoped protection state, persistence, transition ordering, and legal successor foundation.
+- [ ] After milestone selection, implement and compare protected versus unprotected policies while preserving conservative operations and mastery. Show both post-milestone survival and emergent collapse without forced catastrophe.
+- [ ] Complete T48–T50. Existing recovery experiments cover protected development only; no milestone implementation or post-milestone evidence yet.
+
+## Protected recovery and developmental transitions
 
 - [x] Implement and test a restricted conservative recovery witness and guard, temporary failure stress, one explicit runic-renewal transition, background work, abort, and subsequent mastered execution. See [results](../prototype/results-recovery.json) and [scope-limited invariant](../prototype/README.md#constructive-invariant-scope-limited).
 - [x] Extend the restricted witness and batch guard to a zero-passive-mana stress fixture; test persistent basic production policies under forced failure and seeded outcomes.
@@ -24,7 +31,7 @@ See [initial headless review](../prototype/README.md). 15 initial assertions and
 - [ ] Compare realized qualitative rewards under genuinely competing uses of qualified capacity; test more than one developmental path and objective, without forcing existential exposure.
 
 - [ ] Define conservative basic operation contracts (dependable, ordinary input/time/wear costs; no advanced breakthroughs) and an executable recovery witness through raw inputs, energy and workforce reproduction; distinguish regression, survival and immortal re-foundation.
-- [ ] Implement and verify the conservative reproduction cycle first; specify and prove autonomous recoverability invariant under natural decay and all permitted failure sequences. Do not use hidden resource floors.
+- [ ] Implement and verify the conservative reproduction cycle first; specify and prove protected autonomous recoverability invariant under natural decay and all permitted failure sequences. Do not use hidden resource floors.
 - [x] Replace immediate fatal-roll renewal with bounded transient extra deterioration and explicit return to baseline in the opt-in recovery variant; retain the older model only as a historical control.
 - [ ] Define one player-initiated developmental transition using existing workshop operations: exclusive commitment of existing workers/lineages/functions, preview of displaced capacity and surviving recovery paths, preparation choices, and advancement/stagnation/collapse predicates.
 - [x] Implement abort of the experimental renewal transition without refunding incurred costs or restoring integrity; validate broader abort and resolution semantics when generalizing transitions.
