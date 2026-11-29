@@ -1,7 +1,7 @@
 ---
 project: mortifacture
 reviewed_version: "0.7"
-status: design-contract-pending
+status: restricted-headless-evidence
 ---
 
 # Design Review v0.7
@@ -20,11 +20,11 @@ Productive-capacity commitment: redirect existing workers, qualified lineages an
 
 ## Accepted recovery direction
 
-Conservative basic operations provide dependable recovery at ordinary resource, time and integrity costs. Recovery requires a repeatable route through raw inputs, energy and workforce reproduction; advanced capability loss may be regression rather than collapse. Ordinary automation must preserve an executable recovery witness, including timing and natural deterioration, rather than protecting arbitrary stock levels or individual workers. A player-authorized commitment can compromise that witness. Exact costs, durations, witness and admission conditions remain unimplemented.
+Conservative basic operations provide dependable recovery at ordinary resource, time and integrity costs. Recovery requires a repeatable route through raw inputs, energy and workforce reproduction; advanced capability loss may be regression rather than collapse. Ordinary automation must preserve an executable recovery witness, including timing and natural deterioration, rather than protecting arbitrary stock levels or individual workers. A player-authorized commitment can compromise that witness. A restricted implementation now specifies provisional costs, durations, witness and admission conditions; see the evidence below.
 
 ## Evidence and gaps
 
-The earlier 33 assertions, legal reference sequence, and 720-run stochastic sweep are historical evidence about the previous implementation. The sweep's fatal renewal roll is incompatible with the new direction; no new simulation has yet been run. The prototype controller, chosen population target, fixed commitment weights, and incomplete provenance remain provisional. No proof of worst-case recoverability, strategic diversity, or player enjoyment.
+The 33 earlier assertions and legal reference sequence passed regression testing. The earlier fatal-renewal sweep remains a historical control. The opt-in v0.7 controller passed 15 new assertions, 3,600 conservative/forced-failure cycles, and 576 paired seeded transition runs. All ordinary tested runs retained a recovery witness. The new witness has a constructive induction argument within the positive passive-supply model and one-action guard; it is not a general guarantee for the final economy. A legal prepared Continuity branch prevents collapse on failed renewal by maintaining one independent replacement-capable worker; an exposed branch may lose both committed workers to baseline decay after temporary stress dissipates. The outcomes differ by preparation, not by changed first-attempt probability. See [prototype review](../prototype/README.md) and [raw results](../prototype/results-recovery.json). Fixed commitment weights, costs, controller scope and incomplete provenance remain provisional. No proof of strategic diversity, objective-level progress, or player enjoyment.
 
 | Priority | Unresolved contract |
 | --- | --- |
@@ -36,4 +36,4 @@ The earlier 33 assertions, legal reference sequence, and 720-run stochastic swee
 | P1 | Compare different preparation architectures at matched stocks and show why more waiting is not a universal solution. |
 | P1 | Preserve once-only discovery and mastery; previously solved operations remain automatable. |
 
-Next: derive and test a conservative reproduction invariant, then specify one minimal transition using existing workshop mechanics, then revise the headless engine and test T37–T47 alongside prior regressions. Do not expand scope or tune probabilities to force a desired result. No implementation of new rules or tests yet.
+Next: integrate the restricted recovery guard with persistent autonomous production and lineage policies, then test constrained supply, matched preparation portfolios and meaningful objective progress. The present extra-worker preparation is cheap and removes collapse risk in the sampled case, so the risk/reward trade-off is not yet demonstrated. Generalize only as needed within the five functional nodes. Complete T37–T47 coverage and prior acceptance gates; do not treat 48 experimental assertions as 47/47 specification coverage. No new design decisions are implied by these provisional rates or contracts.
