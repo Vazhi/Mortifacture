@@ -11,6 +11,10 @@ tags:
 Canonical: [[Mortifacture - Game Design Document v0.6]].
 Review: [[Design Review v0.6]].
 
+## Current evidence
+
+See [initial headless review](../prototype/README.md). 15 initial assertions and one legal Expansion reference sequence passed; 12 policy runs revealed ordinary reproduction can grow without sustained inheritance. The full 36 GDD tests are not implemented. Prioritize the next experimental gate in the review before UI or feature expansion.
+
 ## Phase 0 — simulation contract
 
 - [ ] Specify normal-cost protagonist animation and zero-workforce resource recovery, ambient mana and destructive thermal conversion, binding reconstruction and qualified transformations.
@@ -49,7 +53,7 @@ Review: [[Design Review v0.6]].
 
 ## Exit gate
 
-Legal playable prototype across three configurations; selected objectives achievable without unrelated mandatory demonstrations; qualitatively different successor capabilities; measured repeatability and autonomous growth; evidence that lifecycle decisions improve on conventional crafting. No implementation or tests completed yet.
+Legal playable prototype across three configurations; selected objectives achievable without unrelated mandatory demonstrations; qualitatively different successor capabilities; measured repeatability and autonomous growth; evidence that lifecycle decisions improve on conventional crafting. Initial experimental kernel and partial assertions exist; full exit gate remains unmet.
 
 ## Deferred campaign design
 
