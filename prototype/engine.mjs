@@ -65,6 +65,7 @@ export function createEngine(){
       if(w){spent.add(w.id);if(s.recovery)w.stress=Math.min(s.recovery.maxStress,(w.stress??0)+s.recovery.failureStress);else w.integrity-=c.wear;}
       event("operation-failed",{op,operator:w?.id??null,probability:p});return false;
     };
+    const riskReady=(w)=>!s.recovery||!w||((w.stress??0)===0&&w.integrity>c.decay+Math.max(0,s.recovery.failureStress-1));
     const birth=(property="none",history=null,renewal=false)=>{const w=form(s,s.variant==="C"?property:"none",history);births.push(w);if(!renewal)s.stats.births++;return w;};
     const reject=(action,reason)=>{s.stats.blocked++;event("blocked",{action,reason});return false;};
     function process(cmd,automatic=false){
@@ -81,6 +82,7 @@ export function createEngine(){
       }
       if(s.recovery&&op==="convert"){
         if(!act||act.property!=="thermal"||!available({remains:1}))return fail("conversion inputs/operator");
+        if(!riskReady(act))return fail("unstable or insufficient integrity");
         pay({remains:1});if(!trial("convert",act,automatic))return false;give("mana",c.conversion);work(act,"thermal");s.stats.converted++;return true;
       }
       if(op==="reclaim"){
@@ -91,6 +93,7 @@ export function createEngine(){
         const manual=operator===undefined;
         if((manual&&(automatic||manualAnimation))||(!manual&&!act))return fail("animator unavailable");
         const conservative=!!s.recovery&&mode==="conservative"&&!manual;
+        if(!conservative&&!riskReady(act))return fail("unstable or insufficient integrity");
         const cost={remains:1,mana:conservative?s.recovery.conservativeMana:c.bindMana};
         if(size()>=c.technicalCap||!available(cost))return fail("animation inputs/capacity");
         pay(cost);if(!trial("animate",act,automatic,conservative))return false;birth();s.stats.animated++;
@@ -101,12 +104,14 @@ export function createEngine(){
       if(op==="reconstruct"){
         if(!act||act.property!=="binding"||s.variant!=="C")return fail("binding property required");
         if(size()>=c.technicalCap||!available({material:c.rebuildMaterial,mana:c.bindMana}))return fail("reconstruction inputs/capacity");
+        if(!riskReady(act))return fail("unstable or insufficient integrity");
         pay({material:c.rebuildMaterial,mana:c.bindMana});if(!trial("reconstruct",act,automatic))return false;birth();work(act,"binding");s.stats.reconstructed++;return true;
       }
       if(op==="forge"){
         if(!act||!properties.slice(1).includes(property)||act.binding<c.bindingNeed)return fail("qualified binder required");
         if(automatic&&!(s.recovery&&cmd.demonstration)&&!s.mastery.includes("forge:"+property))return fail("forge demonstration required");
         if(size()>=c.technicalCap||!available({material:c.forgeMaterial,mana:c.forgeMana,[property]:1}))return fail("forge inputs/capacity");
+        if(!riskReady(act))return fail("unstable or insufficient integrity");
         pay({material:c.forgeMaterial,mana:c.forgeMana,[property]:1});if(!trial("forge",act,automatic))return false;birth(property);work(act,"binding");s.stats.forged++;
         if((!automatic||(s.recovery&&cmd.demonstration))&&s.mastery.includes("retire:"+property)&&!s.mastery.includes("forge:"+property))s.mastery.push("forge:"+property);
         event("forged",{id:births[births.length-1].id,operator:act.id,property,automatic});return true;
@@ -130,6 +135,7 @@ export function createEngine(){
         const cost={material:c.renewMaterial,mana:c.renewMana};
         if(property!=="none"&&property!==t.property)cost[property]=1;
         if(!available(cost))return fail("renewal inputs");
+        if(!riskReady(act)||!riskReady(t))return fail("unstable or insufficient integrity");
         pay(cost);
         if(!trial("reincarnate",act,automatic)){
           spent.add(t.id);
@@ -229,8 +235,8 @@ export function createEngine(){
     }
     // Phase 4: predictable natural decay. Exhausted forms are removed without harvest.
     // Births are not aged until their first full tick.
-    for(const w of s.workers){if(removed.has(w.id))continue;w.integrity-=c.decay+(s.recovery?(w.stress??0):0);
-      if(s.recovery)w.stress=Math.max(0,(w.stress??0)-1);
+    for(const w of s.workers){if(removed.has(w.id))continue;if(s.recovery)w.stress=Math.max(0,(w.stress??0)-1);
+      w.integrity-=c.decay+(s.recovery?(w.stress??0):0);
       if(w.integrity<=0){removed.add(w.id);s.stats.expired++;event("expired",{id:w.id});}}
     s.workers=s.workers.filter(w=>!removed.has(w.id)).concat(births);
     for(const k of keys)s.inventory[k]+=pending[k];
