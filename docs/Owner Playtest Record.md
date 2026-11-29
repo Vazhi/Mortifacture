@@ -1,6 +1,6 @@
 # Phase D — owner playtest record
 
-Status: awaiting actual player feedback. No human play has been inferred from automated execution.
+Status: first owner feedback received; onboarding redesign required. No human play has been inferred from automated execution.
 
 ## Session D2-01 — first normal workshop
 
@@ -18,7 +18,7 @@ Record when available:
 | Launch / screen readability / touch navigation | Not observed |
 | Save, close/reload, import/resume | Not observed |
 | First meaningful decision and rationale | Not observed |
-| First obstacle or misunderstood rule | Not observed |
+| First obstacle or misunderstood rule | Too much information at once; player does not know where to start. |
 | First autonomous production path | Not observed |
 | Objective / stopping reason | Not observed |
 | Time, interruption and assistance | Not observed |
@@ -30,3 +30,11 @@ Player feedback should be collected in their own words before interpreting logs.
 ## Later sessions
 
 Use the matched A/B/C task and a separate normal C developmental transition session as specified in the [definition of done](Playtest%20Definition%20of%20Done.md). Add actual evidence and issues as play proceeds. Do not pre-populate preference, engagement or balance conclusions.
+
+## D2-01 — immediate owner feedback
+
+> My immediate feedback is there is way too much provided to the player at once. Gameplay should be introduced at a comfortable pace one mechanic at a time. I don't even know where to start. Secondly due to the nature of the game I don't want a pause button. It's always running. The built in training wheels will prevent collapse before tire player has a chance to build a stable progression so there's no need for pausing.
+
+Observed blocker: information overload before meaningful first action. Owner rejects player-controlled pausing because protected recovery is intended to support uninterrupted play. No save/log or later objective outcome received.
+
+Accepted direction: progressive disclosure, continuous active gameplay without pause/step controls. Proposed implementation: simplified normal first-play interface introducing mechanics through successful actions; keep technical controls separate. Background/closed-app progression remains deferred. Reopen affected interface/time gates. Exact lesson sequence and pacing are provisional.
