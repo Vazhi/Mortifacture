@@ -44,13 +44,14 @@ export function createEngine(){
   function step(original,commands=[],policy=null,experimental={}){
     const s=clone(original),c=s.config; s.events=[];s.tick++;
     const pending=Object.fromEntries(keys.map(k=>[k,0])), births=[],spent=new Set(),removed=new Set();
+    if(s.recovery)s.recovery.flow={spent:Object.fromEntries(keys.map(k=>[k,0])),produced:Object.fromEntries(keys.map(k=>[k,0]))};
     let manualAnimation=false,manualReclaim=false;
     const event=(type,detail={})=>s.events.push({type,...detail});
     const get=id=>s.workers.find(w=>w.id===id&&!removed.has(id));
     const size=()=>s.workers.length-removed.size+births.length;
     const available=cost=>Object.entries(cost).every(([k,v])=>s.inventory[k]>=v);
-    const pay=cost=>{for(const [k,v] of Object.entries(cost))s.inventory[k]-=v;};
-    const give=(k,v)=>pending[k]+=v;
+    const pay=cost=>{for(const [k,v] of Object.entries(cost)){s.inventory[k]-=v;if(s.recovery)s.recovery.flow.spent[k]+=v;}};
+    const give=(k,v)=>{pending[k]+=v;if(s.recovery)s.recovery.flow.produced[k]+=v;};
     const actor=(id)=>{const w=get(id);return w&&!spent.has(id)&&w.integrity>0?w:null;};
     const work=(w,kind)=>{spent.add(w.id);w[kind]++;w.integrity-=c.wear;s.stats.work++;};
     // A valid automated attempt pays inputs first. Failure consumes the turn and wear,
@@ -105,7 +106,7 @@ export function createEngine(){
         if(!act||act.property!=="binding"||s.variant!=="C")return fail("binding property required");
         if(size()>=c.technicalCap||!available({material:c.rebuildMaterial,mana:c.bindMana}))return fail("reconstruction inputs/capacity");
         if(!riskReady(act))return fail("unstable or insufficient integrity");
-        pay({material:c.rebuildMaterial,mana:c.bindMana});if(!trial("reconstruct",act,automatic))return false;birth();work(act,"binding");s.stats.reconstructed++;return true;
+        pay({material:c.rebuildMaterial,mana:c.bindMana});if(!trial("reconstruct",act,automatic))return false;birth();work(act,"binding");s.stats.reconstructed++;if(s.recovery)event("reconstructed",{operator:act.id});return true;
       }
       if(op==="forge"){
         if(!act||!properties.slice(1).includes(property)||act.binding<c.bindingNeed)return fail("qualified binder required");
