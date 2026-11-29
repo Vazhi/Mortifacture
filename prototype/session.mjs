@@ -9,6 +9,7 @@ import { createScarcityExperiment } from './scarcity.mjs';
 export function createSessionAPI(createEngine,createRecoveryEngine,lifecycleRequests,createObjectiveExperiment,scarcityFactory=createScarcityExperiment){
  const x=createRecoveryEngine(createEngine),e=x.e,o=createObjectiveExperiment(createEngine,createRecoveryEngine,lifecycleRequests),scarcity=scarcityFactory(createEngine,createRecoveryEngine);
  o.policies.conservation.materialFirst={recycle:true,reclaim:true,preferMaterial:true,target:10,binders:2};
+ o.policies.continuity.renew.allowSelfSupport=true;o.policies.continuity.late.allowSelfSupport=true;
  const candidate={expansion:{manaInterval:6,ambient:1},conservation:{remainsInterval:6},continuity:{remainsRate:1,remainsInterval:4}};
  const keys=["remains","material","mana","thermal","binding","runic"],props=["none","thermal","binding","runic"],roles=["idle","ambient","convert","animate","reconstruct"],names=["expansion","conservation","continuity"],retain=["none","thermal","binding","both"],clone=v=>JSON.parse(JSON.stringify(v));
  const demand=(v,msg)=>{if(!v)throw Error(msg);},obj=v=>v!==null&&typeof v==="object"&&!Array.isArray(v),nat=v=>Number.isSafeInteger(v)&&v>=0,id=v=>nat(v)&&v>0;
@@ -61,7 +62,7 @@ export function createSessionAPI(createEngine,createRecoveryEngine,lifecycleRequ
    if(p===null)return p;
    if(typeof p==="string"){demand(Object.hasOwn(o.policies[s.name],p),"Unknown policy");return p;}
    demand(exact(p,["name","overrides"])&&Object.hasOwn(o.policies[s.name],p.name),"Unknown policy");
-   const permitted={expansion:["risky","thermal"],conservation:p.name==="materialFirst"?["target","binders","preferMaterial","reclaim"]:["target","specialists","harvestAt","preferRebuild","horizontal"],continuity:["renew","renewAt","materialReserve","reclaimMinimum"]}[s.name];
+   const permitted={expansion:["risky","thermal"],conservation:p.name==="materialFirst"?["target","binders","preferMaterial","reclaim"]:["target","specialists","harvestAt","preferRebuild","horizontal"],continuity:["renew","renewAt","materialReserve","reclaimMinimum","allowSelfSupport"]}[s.name];
    demand(subset(p.overrides,permitted),"Unknown policy option");
    for(const [k,v] of Object.entries(p.overrides)){
      if(["target","specialists","binders","harvestAt","renewAt","materialReserve","reclaimMinimum"].includes(k))demand(id(v)&&v<=(k==="target"?s.config.technicalCap:["specialists","binders","materialReserve","reclaimMinimum"].includes(k)?s.config.technicalCap:s.config.integrity),"Invalid policy threshold");
