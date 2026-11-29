@@ -1,8 +1,8 @@
 export function createScarcityExperiment(createEngine,createRecoveryEngine){
  const x=createRecoveryEngine(createEngine),keys=["remains","material","mana","thermal","binding","runic"],weights={thermal:.1,binding:.8,runic:.1};
  const birth=id=>({op:"animate",operator:id,mode:"conservative"});
- function prepare(interval,seed,w=weights){
-   let s=x.enable(x.e.initial("conservation",{remainsInterval:interval}),seed,w,{productive:true});
+ function prepare(interval,seed,w=weights,config={}){
+   let s=x.enable(x.e.initial("conservation",{remainsInterval:interval,...config}),seed,w,{productive:true});
    const flow=Object.fromEntries(keys.map(k=>[k,{spent:0,produced:0}])),add=()=>{for(const k of keys)for(const dir of ["spent","produced"])flow[k][dir]+=s.recovery.flow[dir][k];};
    const batch=cmd=>{s=x.routineBatch(s,cmd,true);add();},demo=cmd=>{s=x.demonstrate(s,cmd,true);add();};
    const initial=JSON.parse(JSON.stringify(s));
