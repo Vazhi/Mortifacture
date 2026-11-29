@@ -1,6 +1,6 @@
 # Phase C — Minimal playable interface — Definition of Done
 
-Status: defined; implementation not started.
+Status: complete — technical exit verified (2026-11-29).
 Prerequisite: revised headless H1–H7 and R1–R7 exit verified (158 assertions, 20 suites).
 Canonical design: [GDD v0.7](Mortifacture%20-%20Game%20Design%20Document%20v0.7.md).
 Controlling mechanics: [Headless Simulation Contract](Headless%20Simulation%20Contract.md).
@@ -42,3 +42,7 @@ The interface must make the core design testable, not obscure it with presentati
 - Define browser-test dependencies and local runtime only as needed; keep tests reproducible and nonzero-exit on failure. No claim of browser verification until a browser actually executes the tests. If actual browser or human smoke execution is unavailable, record it as a blocked/unverified item, not a pass. Human comparative preference and actual 10–20 minute pacing calibration belong to D; lack of that calibration alone does not block technical readiness.
 - C7 moves only technical comparative readiness from D to C. Phase D still owns human experiment design, recruitment, observation, comparison, design revision and final pacing conclusions.
 - At each natural stopping point during authorized implementation, inspect the gates, address the highest-priority remaining blocker, validate and record evidence. Do not expand into Phase D or campaign content automatically. Stop at C1–C9 verified exit, or report the exact unresolved blocker and evidence. This document defines the phase; it does not itself authorize or claim implementation.
+
+## Final acceptance ledger
+
+All C1–C9 gates are met in the tested desktop workshop contract. [Native Node regression](https://github.com/Vazhi/Mortifacture/actions/runs/46264066196): 178/178 assertions, 21 suites, 47/47 headless evidence links, R1–R6 evidence pass. [Browser acceptance](https://github.com/Vazhi/Mortifacture/actions/runs/46264066171): 26/26 checks each in Chromium 141.0.7390.37 and Firefox 142.0.1, zero uncaught page errors. Verified code commit `9a202876d4988500bf269659c418dd2eb5b4b218`. [Full acceptance review](Interface%20Acceptance%20Review.md) contains named tests, objective ticks, comparison data, resolved blockers and remaining limits; [Workshop User Guide](Workshop%20User%20Guide.md) contains launch and controls. No human smoke session available; pacing and comparative preference remain unmeasured and are deferred to Phase D as specified. No known blocking technical defect in the tested scope. Phase C stops here; Phase D is not started.
