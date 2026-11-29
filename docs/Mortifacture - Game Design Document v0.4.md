@@ -104,7 +104,7 @@ Manual experimentation establishes a pathway; a reusable policy executes it ther
 | Retirement | Consume remains for material, or retire an entity for material and at most one eligible imprint |
 | Successor construction | Construct specialists from imprints/materials or perform reincarnation |
 
-Shared inventories and small entity queues suffice. Nodes route entities, not individual material units. No separate storage graph, general scripting or extra currencies. Provide a viable initial workforce in every scenario; the player must not be required to animate their first animator using a nonexistent worker. Starting entities, baseline income and recovery from loss of all animators require explicit fixture rules.
+Shared inventories and small entity queues suffice. Nodes route entities, not individual material units. No separate storage graph, general scripting or extra currencies. The immortal protagonist is always available as an animator, including at foundation and after loss of every animated worker. The player can manually animate a worker without an existing animated animator. This removes the need for a guaranteed starting animator or a special workforce-recovery mechanic. For the prototype, the protagonist is not a harvestable worker; manual animation pays the normal input costs and respects capacity. Automated animation still requires an eligible assigned worker. Starting resources, baseline income and recovery from resource shortages remain fixture and balance requirements.
 
 ### Accepted capability directions
 
@@ -191,7 +191,7 @@ Implementation remains headless first, rendering second. Use deterministic integ
 Before implementing affected mechanics, specify:
 
 - Full initial inventory, entity slots, graph edges and source phases for each scenario.
-- Exact service inputs/outputs, binding bootstrap, distinct thermal specialization and reincarnation contracts; confirm conservation and legal nonduplicative transfer.
+- Exact service inputs/outputs, protagonist animation action, distinct thermal specialization and reincarnation contracts; confirm conservation and legal nonduplicative transfer.
 - Total action order for manual commands, replacement reservations, reassignment, retirement and work.
 - Mastery awarded once at committed successful manual retirement with output acceptance guaranteed; document the precise manual demonstration requirement.
 - Atomic reservations of assets, inventory and replacement; failed operations leave state unchanged.
@@ -227,7 +227,7 @@ Before implementing affected mechanics, specify:
 | T24 | Reincarnation consumes one old form, preserves only authorized history, produces no retirement materials/imprint and creates one successor |
 | T25 | Self-succession and competing reincarnation/retirement commands cannot duplicate entities or property |
 | T26 | Initial inherited access/mastery respects scenario fixtures; no mandatory repeated discovery or reroll |
-| T27 | All scenarios can legally bootstrap both services and demonstrate all capabilities under capacity constraints |
+| T27 | In every scenario, the protagonist can manually animate without an existing worker, including after workforce loss, given sufficient inputs and capacity; both services and all capabilities remain reachable |
 
 Strategic diversity is a playtest/design gate, not something guaranteed by passing deterministic unit tests.
 
@@ -285,7 +285,7 @@ All historical qualification, chronicle persistence across runs, procedural foun
 - **Reskinned timer:** if history only establishes eligibility after fixed time, lifecycle gameplay may not differ from crafting.
 - **Linear inheritance:** if every lineage ends at the same mandatory recipe, specialization is illusory.
 - **Dominant policy:** if early retirement always wins, there is no useful lifecycle choice.
-- **Capability ambiguity:** animation supplies real replacement labor, but thermal specialization and reincarnation still need concrete nonredundant contracts and balanced costs. Avoid a bootstrap deadlock and unlimited replication.
+- **Capability ambiguity:** animation supplies real replacement labor, but thermal specialization and reincarnation still need concrete nonredundant contracts and balanced costs. Prevent resource softlocks and unlimited replication; the permanent protagonist resolves the missing-animator dependency.
 - **Scarcity:** if source limits mostly cause waiting, tune rather than adding resource layers.
 - **Repeated runs:** if constraints only change speed, future roguelite generation will not help.
 - **Complexity:** more history must not increase compulsory operational obligations.
