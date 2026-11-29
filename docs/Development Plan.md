@@ -37,6 +37,7 @@ See [initial headless review](../prototype/README.md). 15 initial assertions and
 - [ ] Demonstrate repeatable guarded automated transitions (T19), separate inventory drift and sustainability (T20).
 - [ ] Demonstrate dependency, equilibrium and autonomous net growth; verify throughput constraints (T34–T35).
 - [ ] Compare retirement timing, role allocation, renewal and horizontal inheritance across conditions. Reject universal dominant policy, free recycling, experience farming and mere waiting.
+- [ ] Developmental-filter experiment: show a legitimately sustainable existing policy that cannot by mere waiting attain a different qualitative capability; show a legal reconfiguration or demonstrated new principle that crosses that limit. Confirm the mastered path can subsequently be automated. No injected disaster or arbitrary milestone penalty.
 - [ ] Tune deterioration and time-to-mastery so automation removes recurring manual work rather than creating a maintenance simulator.
 
 ## Phase C — minimal interface
@@ -57,4 +58,4 @@ Legal playable prototype across three configurations; selected objectives achiev
 
 ## Deferred campaign design
 
-GDD v0.6 §9 records the accepted narrative and contextual access direction. Historical qualification, biological life, civilization simulation, procedural runs and NG+ remain outside the PoC.
+GDD v0.6 §9 records the accepted narrative and contextual access direction. Historical qualification, biological life, civilization simulation, procedural runs and NG+ remain outside the PoC. The accepted Great Filter-inspired developmental principle is tested only through existing workshop mechanics; later filters and original collapse remain deferred.
