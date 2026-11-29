@@ -8,8 +8,8 @@ tags:
 
 # Development Plan
 
-Canonical: [[Mortifacture - Game Design Document v0.4]].
-Review: [[Design Review v0.4]].
+Canonical: [[Mortifacture - Game Design Document v0.5]].
+Review: [[Design Review v0.5]].
 
 ## Phase 0 — capability and simulation contracts
 
@@ -24,7 +24,7 @@ Review: [[Design Review v0.4]].
 - [ ] Implement deterministic state transition, entity IDs, five functional nodes, inventory and assignment.
 - [ ] Implement productive experience, selective retirement and qualitative inheritance.
 - [ ] Implement artifact clues, manual mastery and reusable fixed lifecycle policies.
-- [ ] Run GDD v0.4 T01–T17, T21 and T23–T27; add regressions for discovered bugs.
+- [ ] Run GDD v0.5 T01–T17, T21 and T23–T27; add regressions for discovered bugs.
 
 ## Phase B — reference scenarios
 
@@ -48,3 +48,7 @@ Review: [[Design Review v0.4]].
 ## Exit gate
 
 Legal, repeatable prototype across three configurations; qualitative successor differences; evidence that lifecycle decisions improve on matched conventional crafting. Historical qualification, procedural runs and NG+ remain future work. No implementation or tests completed yet.
+
+## Deferred campaign design
+
+The accepted narrative and contextual access direction are documented in GDD v0.5 §9. No campaign, biological life, civilization qualification or NG+ work enters the PoC backlog. Exact historical qualification and objective/system mapping remain future contracts.
