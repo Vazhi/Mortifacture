@@ -1,6 +1,6 @@
 # Headless prototype — Definition of Done
 
-Status: complete within the defined headless scope (2026-11-29). Scope: Phases 0, A and B, plus headless matched-rule preparation from Phase D. The user authorized autonomous iteration through the whole headless phase, not just economic validation.
+Status: reopened — final mechanical robustness and strategy validation (2026-11-29). Scope: Phases 0, A and B, plus headless matched-rule preparation from Phase D. The user authorized autonomous iteration through the whole headless phase, not just economic validation.
 
 ## Exit contract
 
@@ -32,7 +32,7 @@ At every natural stopping point, inspect evidence, identify the highest-priority
 
 Priority: consolidate and harden simulation boundary, then economic and objective validation, matched comparison, coverage audit and final exit review. No feature expansion into campaign systems or UI before exit.
 
-## Final ledger — 2026-11-29
+## Historical first exit ledger — superseded by revision 2
 
 | Gate | Decision | Recorded evidence |
 | --- | --- | --- |
@@ -44,6 +44,22 @@ Priority: consolidate and harden simulation boundary, then economic and objectiv
 | H6 | Met mechanically | 27 legal A/B/C paths with matched blank starts across scenarios and properties; B/C same cost/time to forge, only C performs specialist function. Human choice quality, preference, and enjoyment are deferred. |
 | H7 | Met | [Native Node 22 CI](https://github.com/Vazhi/Mortifacture/actions/runs/46254768801): 16 suites, 133/133 assertions, legal reference PASS, all 47 evidence links pass. [Acceptance map](../prototype/acceptance-map.json) records T39/T42/T47 scope limits and T48–T51 campaign deferral. |
 
-**Exit decision:** the focused headless workshop is complete as a mechanically validated prototype, with explicit limitations above. No known blocking defect remains within the admitted public session contract. This is not 51/51 final-game acceptance, a proof of all possible strategies, or a playable graphical product. Exact costs/intervals, real-time pacing, player experience and optional risk balancing remain provisional. Do not expand campaign systems to address untested interface/playtest concerns.
+**Historical exit decision (superseded):** the focused headless workshop is complete as a mechanically validated prototype, with explicit limitations above. No known blocking defect remains within the admitted public session contract. This is not 51/51 final-game acceptance, a proof of all possible strategies, or a playable graphical product. Exact costs/intervals, real-time pacing, player experience and optional risk balancing remain provisional. Do not expand campaign systems to address untested interface/playtest concerns.
 
 Next phase: minimal interface (Phase C), using the validated session API, then matched human comparative playtesting (Phase D). Reopen a headless gate if actual interface or playtest evidence exposes a contract defect. The autonomous mandate for this completed headless phase ends at this boundary; no UI changes made.
+
+## Revision 2 — mandatory final headless gates
+
+The first exit was premature. Retain H1–H7 and add the following mechanical requirements. Interface and campaign work remain deferred until all mandatory gates have adequate evidence.
+
+| Gate | Decision of done |
+| --- | --- |
+| R1 — protection | Audit every public action, including import, no-time actions, active transition, abort, founder and manual animation. Explicitly classify protected, exposed, uncertified and collapsed states; reject unsupported imports that lack a certificate without a legitimate exposure history. Prove preservation for all accepted protected operations, replay certificates and check branch guards under arbitrary permitted outcomes. |
+| R2 — recovery assessment | Distinguish loss of advanced capacity, executable recovery, loss of certification and actual collapse. Check the constructive certificate against an independent bounded oracle on small states; do not report an incomplete certificate as proof of collapse. Ensure viable alternative recovery routes are not wrongly described as impossible. |
+| R3 — preparation | Matched legal choices must demonstrate competing uses of productive capacity, input/time/wear costs and consequences at a bounded horizon; include a later preparation control and actual realized rewards. No invented timer, arbitrary risk surcharge or forced existential sacrifice. |
+| R4 — architecture | Find economically/operationally unviable indiscriminate specialization under actual constrained conditions, and viable deliberately complementary/focused alternatives under comparable conditions. Measure sustained capabilities and objectives, not merely declared weights or population. Do not impose a blanket mixing penalty. |
+| R5 — sensitivity | Evaluate meaningful ranges of cost, source cadence, decay and productive wear, all three scenarios and multiple policies. Identify dominance and fragile regions, propose supported provisional operating ranges, preserve legal reference reachability. Negative findings stay visible. |
+| R6 — extended stability | Compare long-horizon workforce, capability usage, actual stock drift, failure costs and guard interventions; distinguish first-passage accomplishment from sustained operation. Include adverse outcomes and late resource depletion. |
+| R7 — verified exit | Rerun native Node suite, trace T39/T42/T47 to strengthened evidence, record exact limits, and close only gates actually met. Human enjoyment, final tuning, UI and campaign biology are not mechanical exit requirements. |
+
+Priority: R1/R2 first, R3/R4 next, then R5/R6 and final audit. A failed or untested gate remains open; do not force a passing outcome.
