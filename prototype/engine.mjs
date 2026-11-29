@@ -86,7 +86,7 @@ export function createEngine(){
       const w=get(id),act=actor(operator??id);
       const fail=reason=>reject(op,reason);
       if(op==="assign"){
-        if(!w||w.integrity<=0||!roles.includes(role)||spent.has(id))return fail("invalid assignment");
+        if(!w||w.integrity<=0||!roles.includes(role)||spent.has(id)||s.recovery&&!roleCapable(w,role))return fail("invalid or incompatible assignment");
         w.role=role;event("assigned",{id,role});return true;
       }
       if(s.recovery&&op==="ambient"){
