@@ -120,7 +120,7 @@ export function createRecoveryEngine(createEngine){
   // Unlike routine requests, these are direct player interventions.
   function demonstrate(s,cmd,forcedOutcome){
     if(s.recovery.transition||!witness(s))throw Error("Protected demonstration unavailable");
-    if(!["retire","forge"].includes(cmd.op)||!["thermal","binding","runic"].includes(cmd.property))throw Error("Unsupported demonstration");
+    if(!["retire","forge"].includes(cmd.op)||!["thermal","binding","runic",...(cmd.op==="retire"?["none"]:[])].includes(cmd.property))throw Error("Unsupported demonstration");
     const key=cmd.op+":"+cmd.property;
     if(s.mastery.includes(key))throw Error("Already mastered");
     if(cmd.op==="forge"&&!s.mastery.includes("retire:"+cmd.property))throw Error("Demonstrate corresponding retirement first");
