@@ -37,7 +37,7 @@ The five-node scope, three authored configurations and deferred campaign systems
 
 ## Accepted progression clarification
 
-Developmental filters (Great Filter-inspired) separate solved autonomous execution from new qualitative breakthroughs. Test whether an existing sustainable policy can remain viable without automatically acquiring a new capability, and whether a different legal configuration or demonstrated principle can cross that limit. This is an additional design gate, not evidence already obtained. No forced collapse or new disaster system. Specific later filters remain deferred.
+Developmental filters (Great Filter-inspired) separate solved autonomous execution from new qualitative breakthroughs. Test whether an existing sustainable policy can remain viable without automatically acquiring a new capability, and whether a different legal configuration or demonstrated principle can cross that limit. The initial headless filter experiment now supports this gate in one Continuity fixture with a chosen workforce target, legal manual demonstration and three divergent automated policies. This is limited evidence; consequential scarcity, objective predicates, all-fixture viability and cost-matched comparison remain unverified. See [prototype review](../prototype/README.md). No forced collapse or new disaster system. Specific later filters remain deferred.
 
 ## Deferred
 
