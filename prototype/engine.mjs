@@ -162,7 +162,7 @@ export function createEngine(){
       return fail("unknown command");
     }
     // Phase 1: source output, manual actions in listed order. Output is next-tick usable.
-    give("remains",c.remainsRate);give("mana",c.baselineMana);
+    give("remains",s.tick%(c.remainsInterval??1)===0?c.remainsRate:0);give("mana",c.baselineMana);
     for(const cmd of commands){
       const automatic=!!s.recovery&&!!experimental.automatic;
       if(!automatic)s.stats.manual++;
