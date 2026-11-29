@@ -1,6 +1,6 @@
 ---
 project: mortifacture
-gdd_version: "0.6"
+gdd_version: "0.7"
 status: planned
 tags:
   - gamedev/roadmap
@@ -8,12 +8,20 @@ tags:
 
 # Development Plan
 
-Canonical: [[Mortifacture - Game Design Document v0.6]].
-Review: [[Design Review v0.6]].
+Canonical: [[Mortifacture - Game Design Document v0.7]].
+Review: [[Design Review v0.7]].
 
 ## Current evidence
 
-See [initial headless review](../prototype/README.md). 15 initial assertions and one legal Expansion reference sequence passed; 12 policy runs revealed ordinary reproduction can grow without sustained inheritance. The revised developmental-filter experiment adds 12 passing assertions (27 total initial/new assertions, not a one-to-one mapping to GDD tests). From one common Continuity checkpoint, waiting maintains basic operation but no reincarnation; legal intervention demonstrates renewal and horizontal succession, followed by 200 cycles of automated operation. The full 36 GDD tests are not implemented. Prioritize the next experimental gate in the review before UI or feature expansion.
+See [initial headless review](../prototype/README.md). 15 initial assertions and one legal Expansion reference sequence passed; 12 policy runs revealed ordinary reproduction can grow without sustained inheritance. The revised developmental-filter experiment adds 12 passing assertions (27 total initial/new assertions, not a one-to-one mapping to GDD tests). From one common Continuity checkpoint, waiting maintains basic operation but no reincarnation; legal intervention demonstrates renewal and horizontal succession, followed by 200 cycles of automated operation. The full GDD suite (now 43 requirements) is not implemented. Prioritize the next experimental gate in the review before UI or feature expansion.
+
+## Immediate gate — protected recovery and developmental transitions
+
+- [ ] Define essential recovery paths using existing assets and operations; distinguish survival from immortal re-foundation.
+- [ ] Specify and prove autonomous recoverability invariant under natural decay and all permitted failure sequences. Do not use hidden resource floors.
+- [ ] Replace immediate fatal-roll renewal with bounded transient extra deterioration and explicit return to baseline.
+- [ ] Define one player-initiated developmental transition using existing workshop operations, including preparation choices, commitment, and advancement/stagnation/collapse predicates.
+- [ ] Implement and execute T37–T43 alongside prior regressions. Prior simulation results do not validate these new rules.
 
 ## Phase 0 — simulation contract
 
