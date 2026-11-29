@@ -42,3 +42,9 @@ Accepted direction: progressive disclosure, continuous active gameplay without p
 ## C′ pre-playtest iteration
 
 Owner clarified that the player is the first productive entity, then approved the phylactery opening and the portrait visual mock-up. The next owner session starts from the phylactery in the separate default Awakening build, not from the prepopulated scenario laboratory. No human retest outcome has been received. Exact mechanics/costs and fixed cycle pacing remain provisional. See [phase gates](Awakening%20Definition%20of%20Done.md).
+
+## C′ exit and next human session
+
+Native [Node regression](https://github.com/Vazhi/Mortifacture/actions/runs/46268314337) passed (197/197, 22 suites, 47/47 evidence links). Final [browser run](https://github.com/Vazhi/Mortifacture/actions/runs/46268314262) passed: 26/26 desktop checks per browser, four laboratory portrait runs and four Awakening portrait runs (360/412 px, Chromium 141 and Firefox 142), including the corrected SVG form visibility. Verified commit `9e5be833e14b383468b7b0e21fcbd716fa2c0403`. [Standalone HTML artifact](https://github.com/Vazhi/Mortifacture/actions/runs/46268314262/artifacts/15313530229), SHA-256 `3e1685d391d9f23e32975984a07766be16a9a33b2e39ffd8a760d4433fd85304`.
+
+D2-02: restart from the default phylactery in portrait, not from a laboratory scenario. Uncoached play; no prescribed solution. Owner may stop at the first confusion or interesting decision. Report device launch, touch, clarity, timing, and what they expected. Export local playtest record if possible. No human findings from the new build yet.
