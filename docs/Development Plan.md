@@ -57,7 +57,8 @@ Launch with `node prototype/web/serve.mjs` and open http://127.0.0.1:4173/. No h
 [Awakening Redesign](Awakening%20Redesign.md) controls DR1–DR8. Preserve lifecycle engineering and approved origin; replace cycle-bound interactions and prescribed disclosure with concurrent timed productive commitments, meaningful investments, valuable delegation and aggregate workforce management. DR1–DR7 are technical handoff; DR8 is actual owner retest. Prior verified evidence remains historical, not certification of revised timing.
 
 - [x] DR1 specification: [Temporal Simulation Contract v0.1](Temporal%20Simulation%20Contract.md), including initial numerical fixture and unexecuted reference trace.
-- [ ] DR1–DR2 implementation and verification: authoritative event-time kernel, concurrent traces, reservations, accounting, recovery proof, persistence and affected headless regression.
+- [x] Initial DR1 deterministic transaction core and experimental suite: 20/20 direct JavaScript assertions; added to native regression runner. Raw experimental module only; legacy playable runtime unchanged.
+- [ ] Remaining DR1–DR2 implementation and verification: authoritative event-time kernel, concurrent traces, reservations, accounting, recovery proof, persistence and affected headless regression.
 - [ ] DR3–DR4: legal alternative opening routes, measured opportunity costs and mastery-based delegation.
 - [ ] DR5–DR6: grouped assignments, contextual lifecycle decisions and stable discovery order.
 - [ ] DR7: integrated native/browser verification, Android-ready artifact, guide and exportable event log.
