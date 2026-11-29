@@ -64,6 +64,8 @@ export function capabilityExperiment(createEngine,createRecoveryEngine,lifecycle
    let v=a.start(scenario,123,w,{fixture,...(scenario==="continuity"?{lineage:1}:{})});
    const z=v.state;z.workers=[];z.stats.expired=2;for(const k of Object.keys(z.inventory))z.inventory[k]=0;
    v.objective.trace=[{tick:0,pop:0,births:0,reconstructed:0,retired:0,material:0}];
+   // Constructed boundary representing the endpoint of an explicitly exposed collapse, not proof of reachability.
+   z.recovery.history=[{path:"renew:none:none:both",started:0,ended:0,outcome:"collapse",reason:"constructed depletion boundary",attempts:0,expose:true}];z.recovery.authorizations=1;v.exposure={authorization:1};
    a.validateSession(v);
    let n=0;while(!v.state.workers.length&&n++<50)v=a.dispatch(v,{type:"founder"});
    founder.push({scenario,fixture,cycles:n,pop:v.state.workers.length,valid:!!a.inspect(v).recovery,paid:v.state.stats.animated===1&&v.state.stats.manual===1});
