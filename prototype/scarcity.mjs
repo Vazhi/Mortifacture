@@ -46,8 +46,8 @@ export function createScarcityExperiment(createEngine,createRecoveryEngine){
    return out;
  }
  function run(interval,seed,p,w=weights,forced,cycles=180){
-   const prep=prepare(interval,seed,w),start=prep.s;let s=start;
-   const flow=Object.fromEntries(keys.map(k=>[k,{spent:0,produced:0}])),trace=[],tail=[],stats=start.stats;let first=null,evidence=null,valid=true,popSum=0,scarce=0;
+   const prep=p.independent?(()=>{const s=x.enable(x.e.initial("conservation",{remainsInterval:interval}),seed,w,{productive:true});return {s,initial:s,flow:Object.fromEntries(keys.map(k=>[k,{spent:0,produced:0}]))};})():prepare(interval,seed,w),start=prep.s;let s=start;
+   const flow=Object.fromEntries(keys.map(k=>[k,{spent:0,produced:0}])),trace=[],tail=[],stats=start.stats;let first=null,evidence=null,valid=true,popSum=0,scarce=0,firstCost=null;
    for(let i=0;i<cycles;i++){
      s=x.routineBatch(s,requests(s,p),forced);
      for(const k of keys)for(const dir of ["spent","produced"])flow[k][dir]+=s.recovery.flow[dir][k];
@@ -56,13 +56,13 @@ export function createScarcityExperiment(createEngine,createRecoveryEngine){
      if(first===null&&i>=29){
        const b=i===29?start:trace[i-30],pop=b.workers?.length??b.pop,recon=s.stats.reconstructed-b.stats.reconstructed,births=s.stats.births-b.stats.births;
        if(Math.min(...trace.slice(-30).map(t=>t.pop))>=3&&point.pop>=pop&&recon>=4&&recon*2>=births&&s.stats.retired>b.stats.retired&&s.inventory.material>=b.inventory.material){
-         first=s.tick;evidence={startPopulation:pop,endPopulation:point.pop,reconstructed:recon,births,retired:s.stats.retired-b.stats.retired,materialChange:s.inventory.material-b.inventory.material};
+         first=s.tick;firstCost=Object.fromEntries(keys.map(k=>[k,flow[k].spent+prep.flow[k].spent]));evidence={startPopulation:pop,endPopulation:point.pop,reconstructed:recon,births,retired:s.stats.retired-b.stats.retired,materialChange:s.inventory.material-b.inventory.material};
        }
      }
    }
    const totalFlow=Object.fromEntries(keys.map(k=>[k,Object.fromEntries(["spent","produced"].map(d=>[d,flow[k][d]+prep.flow[k][d]]))]));
    valid&&=keys.every(k=>s.inventory[k]===prep.initial.inventory[k]+totalFlow[k].produced-totalFlow[k].spent);
-   return {interval,cycles,first,met:first!==null,evidence,valid,popMean:popSum/cycles,tailPopulation:tail.reduce((a,t)=>a+t.pop,0)/tail.length,finalPopulation:s.workers.length,minPopulation:Math.min(...trace.map(t=>t.pop)),zeroRemainsCycles:scarce,flow,totalFlow,tailStockChange:Object.fromEntries(keys.map(k=>[k,s.inventory[k]-trace[cycles-91].inventory[k]])),endStock:s.inventory,births:s.stats.births-stats.births,reconstructed:s.stats.reconstructed-stats.reconstructed,retired:s.stats.retired-stats.retired,forged:s.stats.forged-stats.forged,reclaimed:s.stats.reclaimed-stats.reclaimed,failures:Object.values(s.reliability.failures).reduce((a,b)=>a+b,0),prepared:{tick:start.tick,population:start.workers.length,inventory:start.inventory,mastery:start.mastery,flow:prep.flow}};
+   return {interval,cycles,first,met:first!==null,evidence,firstCost,valid,popMean:popSum/cycles,tailPopulation:tail.reduce((a,t)=>a+t.pop,0)/tail.length,finalPopulation:s.workers.length,minPopulation:Math.min(...trace.map(t=>t.pop)),zeroRemainsCycles:scarce,flow,totalFlow,tailStockChange:Object.fromEntries(keys.map(k=>[k,s.inventory[k]-trace[cycles-91].inventory[k]])),endStock:s.inventory,births:s.stats.births-stats.births,reconstructed:s.stats.reconstructed-stats.reconstructed,retired:s.stats.retired-stats.retired,forged:s.stats.forged-stats.forged,reclaimed:s.stats.reclaimed-stats.reclaimed,failures:Object.values(s.reliability.failures).reduce((a,b)=>a+b,0),prepared:{tick:start.tick,population:start.workers.length,inventory:start.inventory,mastery:start.mastery,flow:prep.flow}};
  }
  return {x,prepare,run,weights,requests};
 }
