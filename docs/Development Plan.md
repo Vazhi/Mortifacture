@@ -1,61 +1,50 @@
 ---
 project: mortifacture
+gdd_version: "0.3"
 status: planned
-gdd_version: "0.2"
 tags:
   - gamedev/roadmap
-  - gamedev/prototype
 ---
 
 # Development Plan
 
-Canonical source: [[Mortifacture - Game Design Document v0.2]].
-Review: [[Design Review]].
+Canonical: [[Mortifacture - Game Design Document v0.3]].
+Review: [[Design Review v0.3]].
 
-> [!important] Scope
-> This is a documentation-first initialization. All implementation and test tasks remain open. No framework or license has been selected.
+## Phase 0 — capability and simulation contracts
 
-## Phase 0 — resolve simulation contracts
+- [ ] Specify exact base service operations and distinct thermal, archival and runic successor capabilities. Avoid generic upgrades or new resource systems.
+- [ ] Establish repeatable archival work and nonduplicative runic transfer; revise candidate capabilities if redundant.
+- [ ] Define three authored fixtures, legal reference schedules, shared inventories, entity routes, source timers and action ordering.
+- [ ] Define mastery provenance, guarded replacement and atomic transactions.
+- [ ] Choose minimal implementation stack; values data-driven.
 
-- [ ] Resolve review P0 findings; record explicit rules and test fixtures.
-- [ ] Define typed ports, request ordering, resource/asset reservations, queued delivery, source timers, action rejection and manual mastery.
-- [ ] Define a reproducible initial graph and an explicit legal reference schedule.
-- [ ] Choose the smallest practical implementation stack; keep content values data-driven.
+## Phase A — headless engine
 
-## Phase A — deterministic headless engine
+- [ ] Implement deterministic state transition, entity IDs, six functional nodes, inventory and assignment.
+- [ ] Implement productive experience, selective retirement and qualitative inheritance.
+- [ ] Implement artifact clues, manual mastery and reusable fixed lifecycle policies.
+- [ ] Run GDD v0.3 T01–T17 and T21; add regressions for discovered bugs.
 
-- [ ] Implement pure state transition, graph, resource stores, unique asset registry and allocation.
-- [ ] Implement basic sources, binding, dismantling and overflow.
-- [ ] Verify GDD T01, T02, T13, T16 and T17; assert conservation and nonnegative inventory on every cycle.
+## Phase B — reference scenarios
 
-## Phase B — lifecycle
+- [ ] Verify every scenario reaches the same principal target legally (T18).
+- [ ] Compare early/late retirement, role allocation and successor choices under each constraint.
+- [ ] Demonstrate two guarded automated replacements (T19); separately log sustainability and drift (T20).
+- [ ] Tune waiting time and costs. Reject universally dominant policy or merely slower scenario variants.
 
-- [ ] Implement assignment, productive service, reassigning, exclusive extraction, manual preview and mastery.
-- [ ] Implement guarded replacement and two-stage hybrid policies.
-- [ ] Verify T03–T06, T18–T20 and manual/automated lifecycle equivalence.
+## Phase C — minimal interface
 
-## Phase C — discovery and succession
+- [ ] Implement lifecycle graph, entity inspector, transition preview, blocker feedback and policy controls.
+- [ ] Implement pause, save/export/import and local test logging.
+- [ ] Re-run relevant deterministic tests with UI commands.
 
-- [ ] Implement repeatable artifact acquisition, optional testimony, clues and recipe visibility.
-- [ ] Implement echo and runic furnace generations, lineage and retirement.
-- [ ] Verify T07–T11 and T21–T22.
-- [ ] Implement autonomy objective; verify T15 and T23.
-- [ ] Run an end-to-end reference playthrough and record cycle count, ash budget, peak storage and manual interventions. Tune before UI polish.
+## Phase D — comparative playtest
 
-## Phase D — interface and persistence
-
-- [ ] Implement typed node graph, inspector, previews, blocker diagnostics and lifecycle policy panel.
-- [ ] Implement pause, module collapse, save/export/import and local event log.
-- [ ] Verify T12, T14, T24 and invalid-save rejection.
-- [ ] Add the comparison variant only after the main loop works.
-
-## Phase E — playtest
-
-- [ ] Execute all 24 canonical GDD test cases and regression tests added during review.
-- [ ] Compare lifecycle vs matched fixed-output variant with exploratory participants.
-- [ ] Measure discovery comprehension, meaningful retirement choices, automation adoption, blocked time and completion.
-- [ ] Update GDD with evidence. Do not add content to compensate for a weak core loop.
+- [ ] Implement matched fixed-recipe, lifecycle and inheritance variants (T22).
+- [ ] Observe meaningful decisions, experimentation, retire/retain reasoning, automation adoption, repeated opening friction and scenario strategy differences.
+- [ ] Record failures, evidence and scope revisions. No expansion until lifecycle gameplay earns its place.
 
 ## Exit gate
 
-A reproducible playable prototype with validated deterministic economy, a legal complete progression path, repeatable autonomous succession, and evidence that lifecycle engineering adds meaningful decisions. Market validation and full-game systems are separate gates.
+Legal, repeatable prototype across three configurations; qualitative successor differences; evidence that lifecycle decisions improve on matched conventional crafting. Historical qualification, procedural runs and NG+ remain future work. No implementation or tests completed yet.
