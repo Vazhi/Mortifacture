@@ -58,8 +58,10 @@ Launch with `node prototype/web/serve.mjs` and open http://127.0.0.1:4173/. No h
 
 - [x] DR1 specification: [Temporal Simulation Contract v0.1](Temporal%20Simulation%20Contract.md), including initial numerical fixture and unexecuted reference trace.
 - [x] Initial DR1 deterministic transaction core and experimental suite: 20/20 direct JavaScript assertions; added to native regression runner. Raw experimental module only; legacy playable runtime unchanged.
+- [x] Owner approval of [Dynamic Productive History and Strategic Momentum](Dynamic%20Productive%20History.md): adaptive weighted affinities, permanent history, sustained strategic growth and complementary economic trajectories.
+- [ ] Specify and test deterministic affinity/history/competence and inheritance contracts before advanced lifecycle and policy implementation. Preserve existing scheduler work; revalidate affected recovery and persistence rules.
 - [ ] Remaining DR1–DR2 implementation and verification: authoritative event-time kernel, concurrent traces, reservations, accounting, recovery proof, persistence and affected headless regression.
-- [ ] DR3–DR4: legal alternative opening routes, measured opportunity costs and mastery-based delegation.
+- [ ] DR3–DR4: legal alternative opening routes, measured opportunity costs, mastery-based delegation; compare sustained Thermal, Binding, Runic, deliberate hybrid and frequent rebalancing under matched effort/time, plus context changes where switching or complementary workers is rational.
 - [ ] DR5–DR6: grouped assignments, contextual lifecycle decisions and stable discovery order.
 - [ ] DR7: integrated native/browser verification, Android-ready artifact, guide and exportable event log.
 - [ ] DR8: uncoached owner retest before resuming comparative human trials.
