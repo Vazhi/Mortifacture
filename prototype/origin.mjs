@@ -31,7 +31,7 @@ export function createOriginGame(session,createEngine){
      case "birth":demand(has("gather")&&exact(intent,["kind","operator"]),"Demonstrate gathering first");return {type:"tick",commands:[{op:"animate",operator:intent.operator,mode:"conservative"}]};
      case "delegate":demand(has("birth")&&exact(intent,["kind"]),"Demonstrate worker animation first");return {type:"policy",name:"conservative"};
      case "route":demand(has("repeated")&&exact(intent,["kind","id","role"]),"Routes not discovered");return {type:"tick",commands:[{op:"assign",id:intent.id,role:intent.role}]};
-     case "policy":demand(has("repeated")&&exact(intent,["kind","name","overrides"]),"Policy unavailable");return {type:"policy",name:intent.name,overrides:intent.overrides};
+     case "policy":demand(has("repeated")&&exact(intent,["kind","name","overrides"]),"Policy unavailable");return intent.name===null?{type:"policy",name:null}:{type:"policy",name:intent.name,overrides:intent.overrides};
      case "reclaim":demand(has("repeated")&&exact(intent,["kind"]),"Discover recurring production first");return {type:"tick",commands:[{op:"reclaim"}]};
      case "retire":demand(has("repeated")&&exact(intent,["kind","id","property","replacement"]),"Retirement unavailable");{
        const cmd={op:"retire",id:intent.id,property:intent.property,replacement:intent.replacement};
