@@ -26,7 +26,7 @@ export function prepareLifecycle(x,seed,weights){
 }
 
 export function lifecycleRequests(s,e,p){
- const c=s.config,inv=s.inventory,ws=s.workers,cmd=[],used=new Set(),kinds=["runic","thermal","binding"];
+ const c=s.config,inv=s.inventory,ws=s.workers,cmd=[],used=new Set(),kinds=p.kinds??["runic","thermal","binding"];
  const add=(r,...ids)=>{if(ids.some(id=>used.has(id)))return false;cmd.push(r);ids.forEach(id=>used.add(id));return true};
  const free=w=>!used.has(w.id);
  const stable=w=>w.integrity>2&&!(w.stress??0)&&free(w);
@@ -63,6 +63,10 @@ export function lifecycleRequests(s,e,p){
    const need=w=>Math.max(0,(needed==="binding"?0:c.thermalNeed)-w.thermal)+Math.max(0,(needed==="thermal"?0:c.bindingNeed)-w.binding);
    return need(a)-need(b)||b.integrity-a.integrity;
  })[0]:null;
+ if(!birth&&!risky&&p.preferRebuild&&ws.length<target&&inv.material>=c.rebuildMaterial&&inv.mana>=c.bindMana){
+   const binder=sorted.find(w=>w.property==="binding"&&stable(w));
+   if(binder){add({op:"reconstruct",operator:binder.id},binder.id);birth=true;risky=true;}
+ }
  if(!birth&&ws.length<target&&inv.remains>=2&&inv.mana>=s.recovery.conservativeMana+2){
    const apprentice=sorted.filter(w=>free(w)&&w.integrity>2*(c.bindingNeed-w.binding)+3&&w.binding<c.bindingNeed&&w.property!=="thermal").sort((a,b)=>b.binding-a.binding||b.integrity-a.integrity)[0];
    const b=donor&&needed!=="thermal"&&donor.binding<c.bindingNeed&&free(donor)?donor:apprentice??sorted.find(w=>free(w)&&w.integrity>3);
