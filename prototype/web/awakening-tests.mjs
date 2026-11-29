@@ -18,14 +18,14 @@ for(const [name,type] of [['chromium',chromium],['firefox',firefox]]){
   const save=async()=>{if(await page.locator('#menu').isHidden())await tap('menu-toggle');const f=page.waitForEvent('download');await tap('save');const dl=await f,p=out+name+'-'+width+'-awakening-save.json';await dl.saveAs(p);const actual=origin.load(await readFile(p,'utf8'));assert.deepEqual(actual,expected);return p;};
   try{
    await page.clock.install();await page.goto(url);await overflow();
-   assert.equal(await page.locator('#form-name').innerText(),'Phylactery');assert.equal(await page.locator('#actions button').count(),1);
+   assert.equal(await page.locator('#form-name').innerText(),'Phylactery');assert.ok(await page.locator('#phylactery').isVisible());assert.ok(await page.locator('#vessel').isHidden());assert.equal(await page.locator('#actions button').count(),1);
    assert.equal(await page.locator('#action-draw').innerText(),'Draw ambient mana\nGather 2 mana.');
    assert.ok(await page.locator('#workers-section').isHidden());assert.equal(await page.getByRole('button',{name:/pause|step|speed/i}).count(),0);
    await page.screenshot({path:out+name+'-'+width+'-awakening.png'});
    // Clock keeps running while session menu is open.
    await tap('menu-toggle');await tick();await tap('menu-toggle');checks.push('P2-continuous-menu');
    for(const a of ['draw','recover','draw','embody'])await act('action-'+a,a);
-   assert.equal(await page.locator('#form-name').innerText(),'The Lich');assert.ok(await page.locator('#workers-section').isHidden());
+   assert.equal(await page.locator('#form-name').innerText(),'The Lich');assert.ok(await page.locator('#phylactery').isHidden());assert.ok(await page.locator('#vessel').isVisible());assert.ok(await page.locator('#workers-section').isHidden());
    const p=await save();await tap('menu-toggle');
    await page.reload();await page.locator('#form-name').waitFor();assert.equal(await page.locator('#cycle').innerText(),'Cycle '+origin.view(expected).tick);
    await tap('menu-toggle');await page.locator('#load').setInputFiles(p);await page.locator('#feedback').getByText('Save restored. Time continues.').waitFor();
@@ -40,7 +40,7 @@ for(const [name,type] of [['chromium',chromium],['firefox',firefox]]){
    await act('action-reclaim',{kind:'reclaim'});assert.ok(await page.locator('#action-retire').isVisible());assert.equal(await page.locator('#action-forge').count(),0);
    await act('action-toggle-production',{kind:'policy',name:null,overrides:{}});await tick();assert.equal(expected.workshop.policy,null);
    await overflow();await save();checks.push('P1-P3-P6-paid-origin-and-disclosure');
-   await page.screenshot({path:out+name+'-'+width+'-origin-workshop.png'});
+   await tap('menu-toggle');await page.evaluate(()=>scrollTo(0,0));await page.screenshot({path:out+name+'-'+width+'-origin-workshop.png'});await tap('menu-toggle');
    const d=page.waitForEvent('download');await tap('export-log');const dl=await d;const path=out+name+'-'+width+'-origin-log.json';await dl.saveAs(path);const record=JSON.parse(await readFile(path,'utf8'));assert.ok(record.log.length>0);assert.equal(record.final,origin.save(expected));
    assert.equal(errors.length,0,errors.join('\n'));checks.push('P4-P7-portrait-file-export');
    reports.push({browser:name,version:browser.version(),width,pass:true,checks});console.log(name+' '+width+' awakening PASS');
