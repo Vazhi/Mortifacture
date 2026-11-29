@@ -1,0 +1,62 @@
+{
+  "checks": [
+    {
+      "name": "Reassignment preserves previous thermal history and only actual binding work adds binding history",
+      "pass": true
+    },
+    {
+      "name": "Failed replacement reservation rolls back completely and leaves donor available for legal work",
+      "pass": true
+    },
+    {
+      "name": "Already terminal forms cannot be harvested, assigned work or renewed",
+      "pass": true
+    },
+    {
+      "name": "Automatic replacement cannot inherit a role it is unable to execute",
+      "pass": true
+    },
+    {
+      "name": "An explicitly demonstrated pathway cannot award mastery a second time",
+      "pass": true
+    },
+    {
+      "name": "Equivalent legal manual and automatic mastered renewal produce identical forms, resources, experience and mastery",
+      "pass": true
+    },
+    {
+      "name": "Hybrid automation completes both service histories and repeated retirement/forging without manual repetition",
+      "pass": true
+    },
+    {
+      "name": "Regression, maintained workforce and autonomous growth are distinct measured outcomes",
+      "pass": true
+    },
+    {
+      "name": "Waiting under a basic persistent policy accumulates resources without discovering novel pathways",
+      "pass": true
+    },
+    {
+      "name": "Architecture mode and derived support replay across validated persistence",
+      "pass": true
+    }
+  ],
+  "passed": 10,
+  "total": 10,
+  "hybrid": {
+    "harvest": 13,
+    "forge": 12
+  },
+  "growth": {
+    "regressionPopulation": 1,
+    "regressionBirths": 3,
+    "regressionLosses": 4,
+    "equilibriumMin": 9,
+    "equilibriumMax": 10,
+    "growthPopulation": 13
+  },
+  "notes": [
+    "Synthetic malformed-state probes are limited to boundary unit tests. Legal scenario, capability and objective paths are tested independently.",
+    "Finite equilibrium window is not indefinite sustainability. Architecture weights are provisional."
+  ]
+}
