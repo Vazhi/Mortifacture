@@ -64,7 +64,8 @@ export function lifecycleRequests(s,e,p){
    return need(a)-need(b)||b.integrity-a.integrity;
  })[0]:null;
  if(!birth&&ws.length<target&&inv.remains>=2&&inv.mana>=s.recovery.conservativeMana+2){
-   const b=donor&&needed!=="thermal"&&donor.binding<c.bindingNeed&&free(donor)?donor:sorted.find(w=>free(w)&&w.integrity>3&&w.binding<c.bindingNeed&&w.property!=="thermal")??sorted.find(w=>free(w)&&w.integrity>3);
+   const apprentice=sorted.filter(w=>free(w)&&w.integrity>2*(c.bindingNeed-w.binding)+3&&w.binding<c.bindingNeed&&w.property!=="thermal").sort((a,b)=>b.binding-a.binding||b.integrity-a.integrity)[0];
+   const b=donor&&needed!=="thermal"&&donor.binding<c.bindingNeed&&free(donor)?donor:apprentice??sorted.find(w=>free(w)&&w.integrity>3);
    if(b){add({op:"animate",operator:b.id,mode:"conservative"},b.id);birth=true;}
  }
  if(donor&&free(donor)&&needed!=="binding"&&donor.thermal<c.thermalNeed)add({op:"ambient",operator:donor.id},donor.id);
