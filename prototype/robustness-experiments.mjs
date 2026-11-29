@@ -56,7 +56,34 @@ export function robustnessExperiment(createEngine,createRecoveryEngine,lifecycle
  check("Uncertified surviving forms are not reported as collapsed; ordinary automation and new exposure are rejected",a.inspect(u).recoveryStatus==="uncertified"&&reject(()=>tick(u))&&reject(()=>a.dispatch(u,{type:"authorize",command:cmd,expose:true})));
  let n=0;while(a.inspect(u).recoveryStatus!=="protected"&&n++<40)u=a.dispatch(u,{type:"recover"});
  check("Explicit recovery from uncertified state uses actual supplies and clears episode",a.inspect(u).recoveryStatus==="protected"&&u.exposure===null);
- return {checks,passed:checks.filter(c=>c.pass).length,total:checks.length,oracle:{cases,certified,cooperative,mismatches,replayFailures,examples},protectedCount,states,notes:["Oracle enumerates all dependable idle/gather/birth schedules in bounded two-worker abstraction, not every risky advanced path. Constructed boundary states are distinct from legal exposure traces.","Schema 2 tracks exposure episode; only certified schema-1 saves migrate. Import validates structural provenance, not cryptographic authenticity."]};
+ // Imported cooperative boundary: actual advertised source schedule; no exposure.
+ let coop=init("expansion",{fixture:"constrained"});coop.state.inventory.remains=1;coop.state.inventory.mana=0;coop.state.workers.forEach(w=>w.integrity=5);
+ coop=a.load(JSON.stringify(coop));const initialCoop=a.inspect(coop).recovery;
+ const cBirth=coop.state.stats.births;for(let i=0;i<3;i++)coop=a.load(a.save(tick(coop,[])));
+ check("Imported certified cooperative boundary remains protected through autonomous guarded recovery",initialCoop?.cooperative===true&&coop.state.stats.births>cBirth&&a.inspect(coop).recoveryStatus==="protected");
+ // A real risky route exists although dependable basic recovery is unavailable.
+ function conditional(seed){
+   let v=a.start("conservation",seed,{thermal:.9,binding:0,runic:.1},{fixture:"constrained",mode:"seeded"});
+   const s=v.state;s.inventory.remains=0;s.inventory.mana=3;s.inventory.material=2;s.workers.forEach(w=>w.integrity=3);
+   v.objective.trace[0].material=2;s.recovery.authorizations=1;s.recovery.history=[{path:"renew:none:none:both",started:0,ended:0,outcome:"unverified",reason:"constructed post-exposure boundary",attempts:0,expose:true}];v.exposure={authorization:1};
+   return a.load(JSON.stringify(v));
+ }
+ const yes=conditional(1),no=conditional(123456789),route={op:"reconstruct",operator:1},before=a.save(yes),assessment=a.inspect(yes).recoveryAssessment;
+ check("Uncertified is not impossible: read-only assessment identifies conditional reconstruction",assessment.status==="uncertified"&&assessment.alternatives.some(r=>r.command.op==="reconstruct"&&!r.failureCertified&&r.cost.material===2)&&a.save(yes)===before&&reject(()=>a.dispatch(v,{type:"attemptRecovery",command:route})));
+ const success=a.dispatch(yes,{type:"attemptRecovery",command:route}),failure=a.dispatch(no,{type:"attemptRecovery",command:route});
+ check("Explicit conditional recovery resolves actual seeded success and failure without automatic exposure",a.inspect(success).recoveryStatus==="protected"&&success.exposure===null&&success.state.stats.reconstructed===1&&a.inspect(failure).recoveryStatus==="uncertified"&&failure.state.stats.reconstructed===0&&failure.state.inventory.material===0&&failure.state.reliability.failures.reconstruct===1&&failure.exposure.authorization===1);
+ // Long mixed command/import audit over every public fixture and risk mode.
+ let audited=0,publicValid=true;
+ for(const name of ["expansion","conservation","continuity"])for(const fixture of ["baseline","constrained"])for(const mode of ["deterministic","seeded","architecture"]){
+   let s=init(name,{fixture,mode});for(let i=0;i<120;i++){
+     const ws=s.state.workers.slice().sort((a,b)=>b.integrity-a.integrity||a.id-b.id),operator=ws[0].id;
+     const commands=i%4===0?[{op:"animate",operator,mode:"ambitious"},amb(operator)]:i%4===1?ws.map(w=>amb(w.id)):i%4===2?[{op:"reclaim"},{op:"animate",operator,mode:"conservative"}]:[{op:"convert",operator}];
+     s=tick(s,commands);if(i%10===0)s=a.load(a.save(s));
+     publicValid&&=a.inspect(s).recoveryStatus==="protected"&&s.exposure===null&&s.state.workers.length>0;audited++;
+   }
+ }
+ check("All public fixtures and risk modes preserve certification through mixed requests and imports",publicValid&&audited===2160);
+ return {checks,passed:checks.filter(c=>c.pass).length,total:checks.length,audited,conditional:{success:a.inspect(success).recoveryStatus,failure:a.inspect(failure).recoveryStatus,assessment},oracle:{cases,certified,cooperative,mismatches,replayFailures,examples},protectedCount,states,notes:["Oracle enumerates all dependable idle/gather/birth schedules in bounded two-worker abstraction, not every risky advanced path. Constructed boundary states are distinct from legal exposure traces.","Schema 2 tracks exposure episode; only certified schema-1 saves migrate. Import validates structural provenance, not cryptographic authenticity."]};
 }
 const report=robustnessExperiment(createEngine,createRecoveryEngine,lifecycleRequests,createObjectiveExperiment,createScarcityExperiment,createSessionAPI);
 console.log(JSON.stringify(report,null,2));
