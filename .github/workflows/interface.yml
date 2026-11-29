@@ -24,11 +24,13 @@ jobs:
       - run: node prototype/web/browser-tests.mjs
       - run: node prototype/web/build-offline.mjs
       - run: node prototype/web/portrait-tests.mjs
+      - run: node prototype/web/build-awakening.mjs
+      - run: node prototype/web/awakening-tests.mjs
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: android-playtest
-          path: prototype/web/test-output/mortifacture-android.html
+          path: prototype/web/test-output/mortifacture-awakening.html
       - uses: actions/upload-artifact@v4
         if: always()
         with:
