@@ -1,6 +1,6 @@
 ---
 project: mortifacture
-gdd_version: "0.3"
+gdd_version: "0.4"
 status: planned
 tags:
   - gamedev/roadmap
@@ -8,28 +8,28 @@ tags:
 
 # Development Plan
 
-Canonical: [[Mortifacture - Game Design Document v0.3]].
-Review: [[Design Review v0.3]].
+Canonical: [[Mortifacture - Game Design Document v0.4]].
+Review: [[Design Review v0.4]].
 
 ## Phase 0 — capability and simulation contracts
 
 - [ ] Specify exact base service operations and distinct thermal, archival and runic successor capabilities. Avoid generic upgrades or new resource systems.
-- [ ] Establish repeatable archival work and nonduplicative runic transfer; revise candidate capabilities if redundant.
-- [ ] Define three authored fixtures, legal reference schedules, shared inventories, entity routes, source timers and action ordering.
+- [ ] Specify animation bootstrap, body/material conservation, thermal specialization, and nonduplicative reincarnation (including limited self-succession). Define preserved experience and opportunity costs; revise redundant capabilities.
+- [ ] Define Expansion, Conservation and Continuity fixtures (starting inheritance, visible constraints, legacy objectives, mastery), legal reference schedules, shared inventories, entity routes, source timers and action ordering.
 - [ ] Define mastery provenance, guarded replacement and atomic transactions.
 - [ ] Choose minimal implementation stack; values data-driven.
 
 ## Phase A — headless engine
 
-- [ ] Implement deterministic state transition, entity IDs, six functional nodes, inventory and assignment.
+- [ ] Implement deterministic state transition, entity IDs, five functional nodes, inventory and assignment.
 - [ ] Implement productive experience, selective retirement and qualitative inheritance.
 - [ ] Implement artifact clues, manual mastery and reusable fixed lifecycle policies.
-- [ ] Run GDD v0.3 T01–T17 and T21; add regressions for discovered bugs.
+- [ ] Run GDD v0.4 T01–T17, T21 and T23–T27; add regressions for discovered bugs.
 
 ## Phase B — reference scenarios
 
 - [ ] Verify every scenario reaches the same principal target legally (T18).
-- [ ] Compare early/late retirement, role allocation and successor choices under each constraint.
+- [ ] Compare early/late retirement, role allocation, horizontal succession and reincarnation under each constraint.
 - [ ] Demonstrate two guarded automated replacements (T19); separately log sustainability and drift (T20).
 - [ ] Tune waiting time and costs. Reject universally dominant policy or merely slower scenario variants.
 
