@@ -58,7 +58,7 @@ export function opportunityExperiment(createEngine,createRecoveryEngine){
  let depleted=false,recovered=false;
  for(let i=0;i<180;i++){
    s=x.routineBatch(s);
-   if(s.inventory.mana<x.recovery?.conservativeMana||s.inventory.mana<4)depleted=true;
+   if(s.inventory.mana<s.recovery.conservativeMana)depleted=true;
    if(depleted&&s.recovery.conservativeBirths>0&&s.stats.ambient>0)recovered=true;
  }
  assert("Recovery really manufactures missing mana after initial stock is insufficient",depleted&&recovered);
