@@ -35,10 +35,53 @@
     {
       "name": "Explicit recovery from uncertified state uses actual supplies and clears episode",
       "pass": true
+    },
+    {
+      "name": "Imported certified cooperative boundary remains protected through autonomous guarded recovery",
+      "pass": true
+    },
+    {
+      "name": "Uncertified is not impossible: read-only assessment identifies conditional reconstruction",
+      "pass": true
+    },
+    {
+      "name": "Explicit conditional recovery resolves actual seeded success and failure without automatic exposure",
+      "pass": true
+    },
+    {
+      "name": "All public fixtures and risk modes preserve certification through mixed requests and imports",
+      "pass": true
     }
   ],
-  "passed": 9,
-  "total": 9,
+  "passed": 13,
+  "total": 13,
+  "audited": 2160,
+  "conditional": {
+    "success": "protected",
+    "failure": "uncertified",
+    "assessment": {
+      "status": "uncertified",
+      "certificate": null,
+      "alternatives": [
+        {
+          "command": {
+            "op": "reconstruct",
+            "operator": 1
+          },
+          "probability": 0.24,
+          "failureCertified": false,
+          "cost": {
+            "remains": 0,
+            "material": 2,
+            "mana": 3,
+            "thermal": 0,
+            "binding": 0,
+            "runic": 0
+          }
+        }
+      ]
+    }
+  },
   "oracle": {
     "cases": 5184,
     "certified": 3002,
