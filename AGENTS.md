@@ -1,6 +1,6 @@
 # Mortifacture — implementation instructions
 
-Read [GDD v0.6](docs/Mortifacture%20-%20Game%20Design%20Document%20v0.6.md), [development plan](docs/Development%20Plan.md), and [design review v0.6](docs/Design%20Review%20v0.6.md). Earlier versions are historical only.
+Read [GDD v0.7](docs/Mortifacture%20-%20Game%20Design%20Document%20v0.7.md), [development plan](docs/Development%20Plan.md), and [design review v0.7](docs/Design%20Review%20v0.7.md). Earlier versions are historical only.
 
 ## Scope and accepted mechanics
 
@@ -26,9 +26,18 @@ Read [GDD v0.6](docs/Mortifacture%20-%20Game%20Design%20Document%20v0.6.md), [de
 
 - Choice-dependent commitment and compatibility may improve some operational probabilities while reducing others. Do not make indiscriminate mixing universally optimal or force all mixed architectures to fail.
 - Preserve deterministic discovery, permanent mastery and accessible manual bootstrap. No rare-roll progression, random disaster or reset farming.
-- Valid failed attempts can consume specified inputs, labor and integrity or lineage; no successful-service experience. Rejected commands do not consume inputs or PRNG draws.
+- Valid failed attempts can consume specified inputs and labor and impose temporary extra deterioration; no immediate fatal roll or successful-service experience. Rejected commands do not consume inputs or PRNG draws.
 - Persist seed/random state, expose probabilities, log attempt/failure counts, and compare matched initial conditions across many seeds. The fixed commitment vector and exact failure consequences are provisional; avoid inevitable lineage destruction through repeated independent risks.
 - Keep deterministic reference experiments unchanged and run regressions.
+
+## Preparation, production and transitions
+
+- The central loop is preparation, production, deliberate developmental transition, and resolution (advancement, stagnation, collapse).
+- Preserve a constructive recovery path during routine automation, including worst-case permitted failures and natural deterioration. No arbitrary inventory floors or free grants.
+- Only consequential player authorization may expose all essential recovery paths to simultaneous loss. Subsequent resolution may execute automatically.
+- A transition must arise from existing mechanics. Do not add a challenge mode, scripted disaster or mandatory stage sequence.
+- The old direct fatal renewal roll is superseded experimentally; replace it with temporary bounded deterioration. Retain old results as historical evidence. Define the recovery invariant before claiming protection.
+- Mastered pathways remain automatable; survival alone is not proof of an advancement.
 
 ## Implementation discipline
 
