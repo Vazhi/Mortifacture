@@ -25,20 +25,18 @@ The [Headless Definition of Done](Headless%20Definition%20of%20Done.md) controls
 
 [CI evidence](https://github.com/Vazhi/Mortifacture/actions/runs/46257485089); [robustness review](Headless%20Robustness%20Review.md). Run `node prototype/run-tests.mjs`. Exact costs, pacing, objective thresholds, scenario supply constraints and risk balance remain provisional; no playtest preference claim.
 
-## Phase C — minimal playable interface (defined; not started)
+## Phase C — minimal playable interface (verified complete)
 
-The [Interface Definition of Done](Interface%20Definition%20of%20Done.md) controls C1–C9: launch, workshop legibility, functional routing/automation, progression, recovery, persistence/time, comparative readiness, usability and browser integration. The checklist below is a summary; use the full gate ledger for acceptance.
+The [Interface Definition of Done](Interface%20Definition%20of%20Done.md) C1–C9 gates are complete. [Interface acceptance review](Interface%20Acceptance%20Review.md) records the evidence and resolved related blockers. [Workshop User Guide](Workshop%20User%20Guide.md) provides startup, operations, persistence and comparison instructions.
 
-- [ ] Build a minimal desktop-browser interface consuming the validated session API, not bypassing the recovery/command boundary.
-- [ ] Represent the existing five functional nodes, shared inventories, entity routes, integrity, service qualifications, lineage and mastery.
-- [ ] Provide named baseline/constrained scenarios, selected primary objective, objective evidence, deterministic default/optional seeded and architecture-linked modes, editable policy templates, pause and manual overrides.
-- [ ] Provide deterministic artifact clues/investigation, blocked-operation feedback, actual input/output costs, transition preview, exclusive commitment, explicit exposure authorization, resolution and abort.
-- [ ] Provide save/export/import, local event log, reset/foundation, and inspectable reproducible session state. No offline progression.
-- [ ] Run relevant deterministic and seeded checks through the interface; ensure it cannot access internal forced outcomes or raw-kernel bypass.
-- [ ] Prepare shared A/B/C comparative interface, validated experiment controls, matched tasks and local exportable action logs; no raw-engine bypass.
-- [ ] Verify keyboard interaction, browser integration and scripted walkthrough; record human smoke pacing if available. Actual human pacing calibration and preference testing are Phase D. Do not impose a timer to force advancement.
+- [x] Local desktop-browser workshop with real guarded routes, manual requests, policies, artifact/mastery/objective state and five-node visualization.
+- [x] Protected/exposed/uncertified/collapsed flows, explicit conditional recovery, save/import and time controls.
+- [x] Matched A/B/C shared interface, learned repeat policies, deterministic comparison journal and exportable local experiment data.
+- [x] [Native Node regression](https://github.com/Vazhi/Mortifacture/actions/runs/46264066196): 178/178 assertions, 21 suites, 47/47 headless evidence links, R1–R6 evidence pass. [Browser acceptance](https://github.com/Vazhi/Mortifacture/actions/runs/46264066171): 26/26 checks each in Chromium 141.0.7390.37 and Firefox 142.0.1, zero uncaught page errors.
 
-## Phase D — comparative human playtest
+Launch with `node prototype/web/serve.mjs` and open http://127.0.0.1:4173/. No human playtest, final pacing calibration or campaign implementation. Desktop Chromium and Firefox verified; mobile/Safari not tested.
+
+## Phase D — comparative human playtest (next; not started)
 
 - [x] Matched mechanical comparison of A fixed recipes, B lifecycle extraction, C qualitative inheritance in one simulation.
 - [ ] Use the matched A/B/C controls and local experiment logs delivered by Phase C; design and execute human comparisons without claiming the experimental controls are campaign configurations.
