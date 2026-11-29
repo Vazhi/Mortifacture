@@ -12,6 +12,8 @@ This document supersedes conflicting cycle-bound interaction and prescribed-disc
 
 ## Approved interaction and progression direction
 
+The owner-approved [Dynamic Productive History and Strategic Momentum](Dynamic%20Productive%20History.md) amendment governs affinity, competence, lich history, developmental trajectories and new qualification semantics. Binary service thresholds below describe the previous experimental model only; their replacement must be specified and verified before advanced lifecycle implementation.
+
 | Milestone | New possibility |
 | --- | --- |
 | Awakening | Paid embodiment and physical production |
