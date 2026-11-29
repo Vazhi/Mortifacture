@@ -11,6 +11,10 @@ tags:
 Canonical: [[Mortifacture - Game Design Document v0.7]].
 Review: [[Design Review v0.7]].
 
+## Headless exit contract
+
+Use [Headless Definition of Done](Headless%20Definition%20of%20Done.md) as the controlling checklist for autonomous iteration across the whole headless prototype. Campaign and UI gates remain separate.
+
 ## Current evidence
 
 See [initial headless review](../prototype/README.md). 15 initial assertions and one legal Expansion reference sequence passed; 12 policy runs revealed ordinary reproduction can grow without sustained inheritance. The revised developmental-filter experiment adds 12 passing assertions (27 total initial/new assertions, not a one-to-one mapping to GDD tests). From one common Continuity checkpoint, waiting maintains basic operation but no reincarnation; legal intervention demonstrates renewal and horizontal succession, followed by 200 cycles of automated operation. The v0.7 recovery experiment adds 15 passing assertions, 3,600 conservative/forced-failure cycles and 576 seeded transition trials. The subsequent productive recovery/opportunity-cost experiment adds seven passing assertions, 6,480 production cycles and 288 transition trials; all 48 prior assertions and the reference sequence passed again. The protected specialist lifecycle experiment adds eight passing assertions, 111 runs and 26,640 cycles; all 55 earlier assertions and the reference sequence passed again. The objective experiment adds nine passing assertions, 438 runs and 29,784 evaluation cycles; all 63 earlier assertions and the legal reference sequence passed regression again. The constrained-remains experiment adds eight passing assertions, 197 runs and 36,216 evaluation cycles; all 72 earlier assertions and the legal reference sequence passed regression. These 80 assertions are not the complete 51-requirement GDD suite. Prioritize the next experimental gate in the review before UI or feature expansion.
