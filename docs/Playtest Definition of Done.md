@@ -1,0 +1,33 @@
+# Phase D — Human playtesting and core-loop validation — Definition of Done
+
+Status: active; human evidence not yet collected.
+Prerequisite: Phase C verified at 9a202876d4988500bf269659c418dd2eb5b4b218.
+Purpose: determine whether the validated lifecycle mechanics produce understandable, consequential, engaging decisions during real play, rather than assume mechanical correctness establishes enjoyment.
+
+## Scope
+
+Start with an uncoached owner playtest on Android in portrait. Provide a touch-first portrait layout with no mandatory horizontal scrolling, reachable controls, compact resource display, actual save/log export and a way to resume. Mobile readiness is an explicit additional integration gate, not a relaxation of C1–C9. Preserve the same authoritative simulation and matched comparison mechanics. Do not instruct the player to follow the reference solution; offer help only on request and record that intervention.
+
+Then conduct matched A/B/C comparisons using the same scenario, seed, target imprint and starting inputs. Record ordering, previous exposure, actual rules learned, and timing differences. A/B/C differ in the accepted mechanics; do not tune away their costs to manufacture equality. A deterministic matched comparison tests discovery, inheritance and automation; normal C tests the fuller risk/recovery loop.
+
+## Mandatory exit gates
+
+| Gate | Decision of done |
+| --- | --- |
+| D1 — Test readiness | Portrait mobile browser layout passes automated narrow-viewport touch checks plus desktop regression; actual owner Android launch, touch operation, export and resume verified through owner feedback. Record device/browser and version if available. |
+| D2 — First-play discovery | Record an actual uncoached normal C session from a fresh foundation: first meaningful decision, time to first repeatable automation, objective progress, observed misunderstandings, blocked actions and requested assistance. Stop at objective completion or a deliberate stopping point; do not require the player to finish an unenjoyable session. |
+| D3 — Matched comparisons | Owner completes or deliberately abandons one matched A/B/C session per variant; counterbalance order across any additional players where possible. Capture common-task attainment, repeated automation, actual choices and costs, action logs, subjective experience, and reasons for stopping. No fabricated human data. |
+| D4 — Risk and recovery | In normal C, observe a real preparation/transition decision, preview comprehension, outcome and next action. Include player experience of regression or conditional risk if it naturally occurs or in a clearly labeled optional scenario; never compel collapse. |
+| D5 — Evidence analysis | Separate mechanical results from reported enjoyment and preference. Identify recurring friction, dominant/degenerate strategies, overlooked consequences, pacing and cognitive load; compare what the player intended with what logs show. Record confounds and limited sample. |
+| D6 — Iteration | Prioritize observed blockers, distinguish interface friction from mechanic problems, repair reproducibly and re-run affected headless, desktop and portrait tests. Re-test material changes with an actual player. Avoid scope expansion as a substitute for improving the core loop. |
+| D7 — Decision and handoff | Produce a playtest report with evidence, unresolved issues, supported design changes, and an explicit proceed/iterate/pivot decision. Close only when D1–D6 evidence exists and no known blocker prevents evaluating the loop. Do not require a positive preference result; negative results may justify redesign. Final tuning and campaign content remain separate. |
+
+## First-session protocol
+
+Start normal C, deterministic, Expansion, baseline, default seed 123456789; keep paused initially. The user may change pace, inspect, experiment and stop freely. Ask them to report what they tried, what they expected, and any confusing or frustrating interaction; do not provide solution steps unless requested. Capture initial and final logs and optional screenshots. Time target 10–20 minutes is a hypothesis, not a deadline or completion criterion. Actual Android feedback is indispensable; browser emulation does not substitute for it.
+
+Next matched comparison: Expansion baseline, thermal imprint, default seed, same initial inputs. Pick the order before trials; initial owner order A/B/C is a provisional choice, not a counterbalanced study. Each session includes first construction and a chance to automate/repeat, unless the player chooses to stop. Record whether they would continue voluntarily and why; do not reduce this to a single score. Then normal C Continuity or Conservation for deeper decisions and risk, with actual player choices.
+
+## Evidence and stopping rule
+
+Use local experiment exports (no external telemetry), screenshots and the player's own account. Record assistance and interruptions. Automated validation and scripted traces are technical evidence only. A single owner study can identify issues and guide iteration, not generalize preference or prove novelty. Optional independent players strengthen evidence; do not invent recruitment or outcomes. Pause at natural human checkpoints for actual feedback; autonomous work may resolve technical blockers but cannot substitute for human experience. No campaign expansion before D exit.
