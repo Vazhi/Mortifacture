@@ -1,6 +1,6 @@
 ---
 project: mortifacture
-gdd_version: "0.4"
+gdd_version: "0.6"
 status: planned
 tags:
   - gamedev/roadmap
@@ -8,47 +8,49 @@ tags:
 
 # Development Plan
 
-Canonical: [[Mortifacture - Game Design Document v0.5]].
-Review: [[Design Review v0.5]].
+Canonical: [[Mortifacture - Game Design Document v0.6]].
+Review: [[Design Review v0.6]].
 
-## Phase 0 — capability and simulation contracts
+## Phase 0 — simulation contract
 
-- [ ] Specify exact base service operations and distinct thermal, archival and runic successor capabilities. Avoid generic upgrades or new resource systems.
-- [ ] Specify normal-cost protagonist animation with zero animated workers, body/material conservation, thermal specialization, and nonduplicative reincarnation (including limited self-succession). Define preserved experience and opportunity costs; revise redundant capabilities.
-- [ ] Define Expansion, Conservation and Continuity fixtures (starting inheritance, visible constraints, legacy objectives, mastery), legal reference schedules, shared inventories, entity routes, source timers and action ordering.
-- [ ] Define mastery provenance, guarded replacement and atomic transactions.
-- [ ] Choose minimal implementation stack; values data-driven.
+- [ ] Specify normal-cost protagonist animation and zero-workforce resource recovery, ambient mana and destructive thermal conversion, binding reconstruction and qualified transformations.
+- [ ] Define initial form integrity, natural decay and work wear, threshold ordering, terminal disposition, retirement yields and integrity-aware policy guards.
+- [ ] Specify reincarnation target/catalyst, property inputs, retained experience/qualifications, renewal costs and one-for-one conservation; no simultaneous retirement outputs.
+- [ ] Define Expansion, Conservation and Continuity fixtures, available objectives and predicates, starting mastery and inherited assets, legal reference schedules and source rates.
+- [ ] Define deterministic actions, reservations, output delivery, mastery events, population accounting and persistence.
+- [ ] Select a minimal implementation stack; values data-driven.
 
 ## Phase A — headless engine
 
-- [ ] Implement deterministic state transition, entity IDs, five functional nodes, inventory and assignment.
-- [ ] Implement productive experience, selective retirement and qualitative inheritance.
-- [ ] Implement artifact clues, manual mastery and reusable fixed lifecycle policies.
-- [ ] Run GDD v0.5 T01–T17, T21 and T23–T27; add regressions for discovered bugs.
+- [ ] Implement deterministic state transition, five functional nodes, entity IDs, inventories and assignments.
+- [ ] Implement experience, qualifications, deterioration, selective retirement, inheritance and reincarnation.
+- [ ] Implement artifact discovery and reusable integrity-aware lifecycle policies.
+- [ ] Run GDD v0.6 T01–T17, T21 and T23–T33; add regression cases.
 
-## Phase B — reference scenarios
+## Phase B — reference scenarios and balance
 
-- [ ] Verify every scenario reaches the same principal target legally (T18).
-- [ ] Compare early/late retirement, role allocation, horizontal succession and reincarnation under each constraint.
-- [ ] Demonstrate two guarded automated replacements (T19); separately log sustainability and drift (T20).
-- [ ] Tune waiting time and costs. Reject universally dominant policy or merely slower scenario variants.
+- [ ] Verify legal reference paths and reachable player-selected objectives across fixtures (T18, T27, T36).
+- [ ] Demonstrate repeatable guarded automated transitions (T19), separate inventory drift and sustainability (T20).
+- [ ] Demonstrate dependency, equilibrium and autonomous net growth; verify throughput constraints (T34–T35).
+- [ ] Compare retirement timing, role allocation, renewal and horizontal inheritance across conditions. Reject universal dominant policy, free recycling, experience farming and mere waiting.
+- [ ] Tune deterioration and time-to-mastery so automation removes recurring manual work rather than creating a maintenance simulator.
 
 ## Phase C — minimal interface
 
-- [ ] Implement lifecycle graph, entity inspector, transition preview, blocker feedback and policy controls.
-- [ ] Implement pause, save/export/import and local test logging.
-- [ ] Re-run relevant deterministic tests with UI commands.
+- [ ] Implement configurable lifecycle graph, entity/integrity inspector, transition preview, blocker feedback, objective selection and policy controls.
+- [ ] Implement pause, save/export/import and local event log.
+- [ ] Re-run relevant deterministic tests through UI commands.
 
 ## Phase D — comparative playtest
 
-- [ ] Implement matched fixed-recipe, lifecycle and inheritance variants (T22).
-- [ ] Observe meaningful decisions, experimentation, retire/retain reasoning, automation adoption, repeated opening friction and scenario strategy differences.
-- [ ] Record failures, evidence and scope revisions. No expansion until lifecycle gameplay earns its place.
+- [ ] Implement fixed-recipe, lifecycle and inheritance variants as configurable rules in the same simulation (T22).
+- [ ] Observe meaningful choices, experimentation, retirement versus renewal, automation adoption, growth and scenario-specific strategies.
+- [ ] Record evidence and revise scope only as justified. No expansion to compensate for a weak core loop.
 
 ## Exit gate
 
-Legal, repeatable prototype across three configurations; qualitative successor differences; evidence that lifecycle decisions improve on matched conventional crafting. Historical qualification, procedural runs and NG+ remain future work. No implementation or tests completed yet.
+Legal playable prototype across three configurations; selected objectives achievable without unrelated mandatory demonstrations; qualitatively different successor capabilities; measured repeatability and autonomous growth; evidence that lifecycle decisions improve on conventional crafting. No implementation or tests completed yet.
 
 ## Deferred campaign design
 
-The accepted narrative and contextual access direction are documented in GDD v0.5 §9. No campaign, biological life, civilization qualification or NG+ work enters the PoC backlog. Exact historical qualification and objective/system mapping remain future contracts.
+GDD v0.6 §9 records the accepted narrative and contextual access direction. Historical qualification, biological life, civilization simulation, procedural runs and NG+ remain outside the PoC.
