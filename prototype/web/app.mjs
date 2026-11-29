@@ -55,7 +55,10 @@ function command(){
  return {op,operator};
 }
 function preview(kind){
- try{const c=command(),p=kind==="transition"?api().preview(current,c):api().describe(current,c,kind,kind==="routine"?queue:[]);show("preview-result",pretty({request:c,...p}));return p;}catch(e){show("preview-result",e.message);return null;}
+ try{const c=command(),p=kind==="transition"?api().preview(current,c):api().describe(current,c,kind,kind==="routine"?queue:[]);const cost=p.cost??p.paid,output=p.produced;
+ const units=v=>Object.entries(v??{}).filter(([,n])=>n>0).map(([k,n])=>n+" "+k).join(", ")||"none";
+ const summary=p.accepted===false?"Unavailable: "+p.reason:kind==="transition"?"Commit forms "+p.ids.join(", ")+". Cost: "+units(cost)+". "+(p.recovery?"Independent recovery certified.":"No independent dependable recovery certificate; exposure required."):"Admissible. Paid inputs (including prior queued commands): "+units(cost)+". Staged outputs, including source income: "+units(output)+".";
+ show("preview-result",summary+(p.probability!==undefined?"\nModeled success: "+(p.probability*100).toFixed(1)+"%":"")+"\n\n"+pretty({request:c,...p}));return p;}catch(e){show("preview-result",e.message);return null;}
 }
 $("preview").addEventListener("click",()=>preview("routine"));
 $("demo-preview").addEventListener("click",()=>preview("demonstrate"));
@@ -76,7 +79,7 @@ $("select-lineage").addEventListener("click",()=>apply({type:"selectLineage",lin
 function advance(fromTimer=false){
  if(!current||queue.length)return false;
  const active=current.state.recovery.transition;
- return apply(active?{type:"resolve"}:isComparison()?{type:"tick",commands:[]}:{type:"tick"},{keepRunning:fromTimer});
+ return apply(active?{type:"resolve"}:{type:"tick"},{keepRunning:fromTimer});
 }
 function schedule(){if(!running)return;timer=setTimeout(()=>{timer=null;if(document.hidden||!running){stop();return;}if(!advance(true)){stop();return;}if(!isComparison()&&!["protected","exposed"].includes(api().inspect(current).recoveryStatus)){stop();return;}schedule();},num("speed"));}
 $("step").addEventListener("click",()=>advance());
@@ -92,7 +95,7 @@ function policyEditor(catalog){
  const defaultValues=p==="routes"?catalog.routeDefaults:catalog.policies[p]??{};
  const currentP=current.policy,overrides=typeof currentP==="object"&&currentP?.name===p?currentP.overrides:{};
  for(const [k,defaultValue] of Object.entries({...defaultValues,...overrides})){
-   if(p!=="routes"&&!namedKeys[current.state.name]?.includes(k))continue;
+   if(!isComparison()&&p!=="routes"&&!namedKeys[current.state.name]?.includes(k))continue;
    const label=element("label",k.replace(/([A-Z])/g," $1")),v=overrides[k]??defaultValue;
    let input;if(k==="property"){input=element("select");for(const m of modes){const o=element("option",m);o.value=m;input.append(o);}input.value=v;}
    else{input=element("input");if(typeof v==="boolean"){input.type="checkbox";input.checked=v;}else{input.type="number";input.min=1;input.max=256;input.value=v;}}
@@ -111,7 +114,8 @@ $("import").addEventListener("click",()=>importFrom("save-text"));$("initial-imp
 $("download-log").addEventListener("click",()=>download("mortifacture-experiment.json",pretty({schema:1,initialOptions,initialSave,finalSave:api().save(current),actions,activeMs:elapsed(),firstDecision,firstAutomation,firstObjective})));
 for(const b of document.querySelectorAll("[data-node]"))b.addEventListener("click",()=>{const op=nodeOps[b.dataset.node];if(Array.from($("op").options).some(o=>o.value===op))$("op").value=op;recipe();$("op").focus();});
 for(const id of ["op","operator","property","retain","target","animation","replacement","role"])$(id).addEventListener("change",recipe);
-function recipe(){if(!current)return;const c=api().catalog(current),op=val("op"),p=val("property");let text=c.recipes[op==="animate"&&val("animation")==="conservative"&&!isComparison()?"conservative":op];if(!text&&["forge","retire","reincarnate"].includes(op)){const path=op==="reincarnate"?"renew:"+(current.state.workers.find(w=>w.id===num("target"))?.property??"none")+":"+p+":"+val("retain"):op+":"+p;const known=api().inspect(current).artifact.known;text=known[path]??(current.state.mastery.includes(path)?"Mastered. Preview for actual requirements.":"Investigate the pathway or preview a legal attempt.");}
+function recipe(){if(!current)return;const c=api().catalog(current),op=val("op"),p=val("property");
+ const visible={operator:!["reclaim","craft"].includes(op),target:op==="reincarnate",replacement:op==="retire",property:["retire","forge","reincarnate","craft"].includes(op),retain:op==="reincarnate",animation:op==="animate",role:op==="assign"};for(const [id,on] of Object.entries(visible))$(id).closest("label").hidden=!on;let text=c.recipes[op==="animate"&&val("animation")==="conservative"&&!isComparison()?"conservative":op];if(!text&&["forge","retire","reincarnate"].includes(op)){const path=op==="reincarnate"?"renew:"+(current.state.workers.find(w=>w.id===num("target"))?.property??"none")+":"+p+":"+val("retain"):op+":"+p;const known=api().inspect(current).artifact.known;text=known[path]??(current.state.mastery.includes(path)?"Mastered. Preview for actual requirements.":"Investigate the pathway or preview a legal attempt.");}
  if(op==="assign"){const allowed=c.qualification.find(q=>q.id===num("operator"))?.roles??[];setOptions("role",allowed.length?allowed:["idle"]);}
  show("recipe",typeof text==="string"?text:pretty(text??{operation:op}));buttons();}
 function renderQueue(){
@@ -120,7 +124,7 @@ function renderQueue(){
 }
 function buttons(){
  if(!current)return;const compare=isComparison(),s=current.state,t=s.recovery.transition,status=compare?"protected":api().inspect(current).recoveryStatus,normal=!t&&status==="protected",hasQueue=queue.length>0;
- const enabled={step:!running&&!hasQueue&&(normal||!!t),run:!running&&!hasQueue&&(normal||!!t),pause:running,execute:normal&&hasQueue&&!running,"queue-add":normal&&!running,"clear-queue":hasQueue,preview:normal,"demo-preview":normal&&!compare,demonstrate:normal&&!compare&&!hasQueue&&["retire","forge"].includes(val("op")),"transition-preview":normal&&!compare&&val("op")==="reincarnate",authorize:normal&&!compare&&!hasQueue&&val("op")==="reincarnate",expose:normal&&!compare&&!hasQueue&&val("op")==="reincarnate",lich:normal&&!compare&&!hasQueue,resolve:!!t&&!running,abort:!!t,recover:status==="uncertified",founder:status==="collapsed",investigate:!compare&&!t,"apply-policy":!compare&&!t,"stop-policy":!compare&&!t,"select-lineage":!compare&&s.name==="continuity"&&!t&&!current.objective?.completed,restart:!!initialOptions};
+ const enabled={step:!running&&!hasQueue&&(normal||!!t),run:!running&&!hasQueue&&(normal||!!t),pause:running,execute:normal&&hasQueue&&!running,"queue-add":normal&&!running,"clear-queue":hasQueue,preview:normal,"demo-preview":normal&&!compare,demonstrate:normal&&!compare&&!hasQueue&&["retire","forge"].includes(val("op")),"transition-preview":normal&&!compare&&val("op")==="reincarnate",authorize:normal&&!compare&&!hasQueue&&val("op")==="reincarnate",expose:normal&&!compare&&!hasQueue&&val("op")==="reincarnate",lich:normal&&!compare&&!hasQueue,resolve:!!t&&!running,abort:!!t,recover:status==="uncertified",founder:status==="collapsed",investigate:!compare&&!t,"apply-policy":!t,"stop-policy":!t,"select-lineage":!compare&&s.name==="continuity"&&!t&&!current.objective?.completed,restart:!!initialOptions};
  for(const [id,on] of Object.entries(enabled))$(id).disabled=!on;
  show("clock","Cycle "+s.tick+" · "+(running?"Running":"Paused"));
 }
@@ -129,7 +133,7 @@ function render(resetEditor=false){
  show("session-status",(compare?"Experiment "+current.variant:current.fixture+" · "+s.name)+" · "+inspect.reliability.mode);
  $("stocks").replaceChildren(...Object.entries(s.inventory).map(([k,v])=>{const d=element("div",undefined,"stock"),n=element("strong",String(v)),l=element("small",k);n.id="stock-"+k;d.append(l,n);return d;}));
  show("node-source","+"+c.source.remains.amount+" remains / "+c.source.remains.period+" cycle(s); +"+c.source.mana.amount+" mana / "+c.source.mana.period);
- const planned=compare||t||inspect.recoveryStatus!=="protected"?[]:api().plannedPolicy(current);
+ const planned=t||inspect.recoveryStatus!=="protected"?[]:api().plannedPolicy(current);
  const routes=planned.map(cmdText);show("planned",routes.length?"Planned policy requests: "+routes.length:"No policy requests this cycle");show("planned-detail",pretty(planned));
  const nodeGroups={thermal:["ambient","convert"],binding:["animate","reconstruct"],retirement:["retire"],successor:["forge","reincarnate","craft"]};
  for(const [node,ops] of Object.entries(nodeGroups))show("node-"+node,planned.filter(p=>ops.includes(p.op)).map(cmdText).join("; ")||"No planned request");
@@ -137,18 +141,18 @@ function render(resetEditor=false){
  for(const id of ["operator","target","replacement"])setOptions(id,opts,id==="replacement"?s.workers[1]?.id:s.workers[0]?.id);
  setOptions("background",[["","Automatic recovery background"],...opts.filter(o=>!t?.ids.includes(Number(o[0])))]);
  setOptions("lineage",s.workers.map(w=>[String(w.lineage),"Lineage "+w.lineage+" · form "+w.id]),current.objective?.lineage);
- const opList=compare?["ambient","animate","reclaim","retire","forge",...(current.variant==="A"?["craft"]:current.variant==="C"?["convert","reconstruct","reincarnate"]:[])]:normalOps;
+ const opList=compare?["ambient","animate","reclaim","assign","retire","forge",...(current.variant==="A"?["craft"]:current.variant==="C"?["convert","reconstruct","reincarnate"]:[])]:normalOps;
  setOptions("op",opList.map(o=>[o,opLabels[o]]));
  if(compare)$("animation").value="conservative";$("animation").disabled=compare;
  const rows=s.workers.map(w=>{const tr=element("tr");if(t?.ids.includes(w.id))tr.className="committed";const q=c.qualification.find(v=>v.id===w.id),button=element("button","#"+w.id);button.setAttribute("aria-label","Select form "+w.id);button.addEventListener("click",()=>{$("operator").value=w.id;recipe();$("op").focus();});const td=element("td");td.append(button);tr.append(td);for(const v of [w.lineage+" / "+(w.predecessor??"—"),w.property,w.integrity+" / "+(w.stress??0),w.thermal+" / "+w.binding,q?.eligible.join(", ")??"",w.role+(t?.ids.includes(w.id)?" · committed":"")])tr.append(element("td",String(v)));return tr;});
  $("workers").replaceChildren(...rows);
  const net=s.stats.births-s.stats.expired-s.stats.retired;show("population",s.workers.length+" forms · "+s.stats.births+" births / "+s.stats.expired+" expired / "+s.stats.retired+" retired / "+s.stats.renewed+" renewed · net "+net+" ("+(net>0?"growth":net<0?"regression":"equilibrium")+") since foundation");
  const oldPolicy=val("policy");setOptions("policy",[["","No policy"],...Object.keys(c.policies).map(k=>[k,k]),...(!compare?[["routes","Custom guarded routes"]]:[])]);
- if(resetEditor||oldPolicy!==val("policy")){if(!compare)$("policy").value=typeof current.policy==="string"?current.policy:current.policy?.name??"";policyEditor(c);}
+ if(resetEditor||oldPolicy!==val("policy")){$("policy").value=typeof current.policy==="string"?current.policy:current.policy?.name??"";policyEditor(c);}
  show("active-policy",pretty(current.policy??null));
  setOptions("investigation",c.investigations);
  show("artifact","Target: "+inspect.artifact.target+". "+inspect.artifact.clue);
- show("known",pretty(inspect.artifact.known));show("mastery","Learned pathways: "+(s.mastery.join(", ")||"none")+" · inherited properties are not mastery.");
+ show("known",pretty(inspect.artifact.known));show("mastery","Learned pathways: "+((compare?inspect.learned:s.mastery).join(", ")||"none")+" · inherited properties are not mastery.");
  show("objective-text",objectiveLabels[inspect.objective.name]+(compare?" Target: "+current.property:""));
  show("objective-evidence",pretty(inspect.objective.completed?{completed:inspect.objective.completed}:{selected:inspect.objective.lineage??null,autonomousSamples:inspect.objective.trace?.length??0,renewals:inspect.objective.renewals,qualifiedUses:inspect.objective.qualifiedUses}));
  show("recovery-status",inspect.recoveryStatus+" · "+(inspect.recoveryStatus==="uncertified"?"No dependable certificate; conditional routes may remain.":inspect.recoveryStatus==="collapsed"?"No workers remain.":inspect.recoveryStatus==="exposed"?"Player-authorized risk.":"Dependable recovery certified."));
