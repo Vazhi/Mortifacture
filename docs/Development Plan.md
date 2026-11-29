@@ -36,7 +36,9 @@ The [Interface Definition of Done](Interface%20Definition%20of%20Done.md) C1–C
 
 Launch with `node prototype/web/serve.mjs` and open http://127.0.0.1:4173/. No human playtest, final pacing calibration or campaign implementation. Desktop Chromium and Firefox verified; mobile/Safari not tested.
 
-## Phase D — comparative human playtest (next; not started)
+## Phase D — comparative human playtest (active)
+
+[Playtest Definition of Done](Playtest%20Definition%20of%20Done.md) controls D1–D7. Begin with owner Android portrait readiness and uncoached first play; no human findings yet.
 
 - [x] Matched mechanical comparison of A fixed recipes, B lifecycle extraction, C qualitative inheritance in one simulation.
 - [ ] Use the matched A/B/C controls and local experiment logs delivered by Phase C; design and execute human comparisons without claiming the experimental controls are campaign configurations.
