@@ -1,14 +1,18 @@
 ---
 project: mortifacture
 gdd_version: "0.7"
-status: experimental
+status: headless-complete
 ---
 
 # Headless simulation — experimental review
 
+## Current exit status
+
+Headless H1–H7 is complete within the [simulation contract](../docs/Headless%20Simulation%20Contract.md). Native Node v22.23.5 [CI run 46254768801](https://github.com/Vazhi/Mortifacture/actions/runs/46254768801) passed 133/133 assertions, all 16 suites, the legal reference sequence and all 47 acceptance evidence links. T39/T42/T47 scope-limited, T48–T51 campaign-deferred. Earlier statements below that Node CLI was unverified describe historical experiment dates, not current status. See [final ledger](../docs/Headless%20Definition%20of%20Done.md).
+
 ## Run
 
-Dependency-free JavaScript ES modules. Execute locally with Node.js:
+Dependency-free JavaScript ES modules. Complete suite: `node prototype/run-tests.mjs`. Individual historical suites:
 
 ```sh
 node prototype/experiments.mjs
@@ -257,3 +261,14 @@ At interval 1, direct matched spends 62 remains, 258 mana and six material inclu
 Conservation predicate is achieved by recycling plus reclamation in 12/12 trials at intervals 1 and 3; zero trials at intervals 6 and 9. Retirement-only recycling did not meet the full reconstruction-share predicate at any tested cadence, even though it reduced raw consumption or increased workforce. Mean preparation-inclusive gross costs conditional on objective completion for the combined policy: interval 1, 12.67 remains, 26.17 material, 56.25 mana; interval 3, 12.75 remains, 26.17 material, 63.25 mana. Failed runs are not included in these conditional completion means. Material units are not interchangeable with remains. The stronger constraint currently makes the advertised objective unreachable under the tested policies; do not adopt those rates as a final fixture or weaken the predicate to manufacture success. Objective reachability requires further policy or mechanic validation. No claim of all possible strategies failing.
 
 Limitations: only Conservation with binding-focused reliability, 12 seeds per group, provisional interval override and controller staffing target; stochastic setup is forced successful; no new evidence for Continuity under scarce material, Expansion under constrained energy, or general commitment diversity. Node CLI remains unverified. All 80 experimental assertions do not map one-to-one onto 51 GDD requirements. Next: examine bottlenecks in the reconstruction-heavy policy and compare Continuity early/late renewal under scarce material, with preparation-inclusive costs, before fixing scenario balance or starting the matched rule-variant comparison. Raw results in `results-scarcity.json`.
+
+## Final headless closure evidence
+
+- Session boundary: `session.mjs`, `session-experiments.mjs` — 16 checks including deterministic public objective references for all six advertised starts, validated replay, corruption rejection, selected objective/policy/artifact persistence, exposed collapse and founding.
+- Conservation follow-up: `conservation-experiments.mjs` — 5 checks, 194 runs and 35,256 evaluation cycles. Material-first reclamation policy resolves the earlier unchanged-objective blocker: 16/16 at interval six, both target-ten and target-seven variants, with independent direct late workforce 4.83 versus 6.63/6.61. Deterministic reference reaches objective tick 37, costs 9 remains, 24 material, 47 mana including preparation. At interval nine material-first completes 14/16 and focused 12/16; not the advertised constrained configuration.
+- Constraint follow-up: `constraint-experiments.mjs` — 6 checks, 292 runs and 19,812 evaluation cycles. Scarce-energy Expansion thermal policy ends at mean 24.25 workers vs basic 20, 76.44 vs 112 successful work cycles, 36.19 vs 22 remains spent. Both complete 16/16. This is short opening evidence, not indefinite thermal succession. Moderate Continuity raw interval four: early/middle/late complete 10/14/10 out of 16, consume mean 35.88/25.88/21.63 material including preparation, and maintain mean populations 4.23/5.81/6.09. Strong interval eight early renewal sees zero material mean 33 cycles and completes 5/16; late completes 1/16 at lower cost. Moderate candidate is advertised; stronger cases stress tests. Costs conditional on successful completion exclude unsuccessful trials, gross evaluation costs include failures.
+- Matched comparison: `comparison-experiments.mjs` — 6 checks, 27 paths. A skips donor cultivation; B/C consume actual qualified donor, equal costs/work/time through successor construction, C alone yields functional specialist use. Fixed recipe costs and donor loss differ intentionally, no human preference claim.
+- Architecture reliability: `architecture-experiments.mjs` — 5 checks, 97 evaluations (48 lifecycle, 48 objective, one forced-failure). Legal cultivation changes runic support 1 to 0.5 and modeled probability 0.94 to 0.59 without changing runic actor history. Architecture mixed endpoint all properties 15/16 versus horizontal 8/16 and renewal 0/16; none of these groups continuously maintained all properties across all 240 cycles. Focused objectives Expansion/Conservation/Continuity 16/16, 16/16, 15/16. Optional model, not universal superiority or proof of unviable equal commitment.
+- Capability access: `capability-experiments.mjs` — 5 checks, all 18 legal public scenario/configuration/property paths, actual matched retirement vs renewal outcomes, property-changing renewal, conflict rejection and depleted founder source-flow test on all six configurations.
+- Contract audit: `contract-experiments.mjs` — 10 checks; reassignment, rollback, terminal rejection, compatible replacement, idempotent mastery, equivalent manual/auto outputs, 13 autonomous hybrid retirements and 12 forges, regression/equilibrium/growth, waiting without discovery, architecture-mode replay.
+- Final native Node regression: `results-headless-regression.json`, `acceptance-map.json`, `run-tests.mjs`. 133/133 assertions; legal reference PASS. All 47 headless requirements trace to executable evidence; proof/interpretation limits explicitly documented. No UI or campaign expansion.
