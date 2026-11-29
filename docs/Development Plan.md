@@ -42,15 +42,25 @@ Launch with `node prototype/web/serve.mjs` and open http://127.0.0.1:4173/. No h
 
 [Awakening acceptance review](Awakening%20Acceptance%20Review.md): Native [Node regression](https://github.com/Vazhi/Mortifacture/actions/runs/46268314337) passed (197/197, 22 suites, 47/47 evidence links). Final [browser run](https://github.com/Vazhi/Mortifacture/actions/runs/46268314262) passed: 26/26 desktop checks per browser, four laboratory portrait runs and four Awakening portrait runs (360/412 px, Chromium 141 and Firefox 142), including the corrected SVG form visibility. Verified commit `9e5be833e14b383468b7b0e21fcbd716fa2c0403`. [Standalone HTML artifact](https://github.com/Vazhi/Mortifacture/actions/runs/46268314262/artifacts/15313530229), SHA-256 `3e1685d391d9f23e32975984a07766be16a9a33b2e39ffd8a760d4433fd85304`.
 
-## Phase D — comparative human playtest (active; interaction redesign required)
+## Phase D — comparative human playtest (active; D-R approved)
 
-[Playtest Definition of Done](Playtest%20Definition%20of%20Done.md) controls D1–D7. C′ technical exit was followed by owner session D2-02. [D2-02 survey and analysis](Playtest%20D2-02%20-%20Awakening%20Survey.md): opening successful, later progression unsatisfying. Next proposed iteration: immediate timed actions, grouped worker/task representation, stable unlock order and meaningful early alternatives. Exact timing/commitment model requires specification and affected headless gates must reopen. No implementation started from this feedback-recording request. Matched human comparisons remain pending.
+[Playtest Definition of Done](Playtest%20Definition%20of%20Done.md) controls D1–D7. C′ technical exit was followed by owner session D2-02. [D2-02 survey and analysis](Playtest%20D2-02%20-%20Awakening%20Survey.md): opening successful, later progression unsatisfying. Owner subsequently approved the [Awakening redesign](Awakening%20Redesign.md). D-R is the next technical iteration; exact temporal and economic contracts require specification and affected headless gates must reopen. Implementation pending. Matched human comparisons remain pending.
 
 - [x] Matched mechanical comparison of A fixed recipes, B lifecycle extraction, C qualitative inheritance in one simulation.
 - [ ] Use the matched A/B/C controls and local experiment logs delivered by Phase C; design and execute human comparisons without claiming the experimental controls are campaign configurations.
 - [ ] Observe voluntary experimentation, timing and lifecycle decisions, explanations, blocked time, manual effort, automation adoption, replay interest and enjoyment.
 - [ ] Compare under matched inputs and approximately comparable costs. Do not conflate completion rate with preference or originality with quality.
 - [ ] Reopen headless gates if actual use reveals a defect; revise only with evidence. No expansion to compensate for a weak core loop.
+
+## Phase D-R — core gameplay reconstruction (approved; implementation pending)
+
+[Awakening Redesign](Awakening%20Redesign.md) controls DR1–DR8. Preserve lifecycle engineering and approved origin; replace cycle-bound interactions and prescribed disclosure with concurrent timed productive commitments, meaningful investments, valuable delegation and aggregate workforce management. DR1–DR7 are technical handoff; DR8 is actual owner retest. Prior verified evidence remains historical, not certification of revised timing.
+
+- [ ] DR1–DR2: authoritative temporal contract, reservations, accounting, recovery proof, persistence and affected headless regression.
+- [ ] DR3–DR4: legal alternative opening routes, measured opportunity costs and mastery-based delegation.
+- [ ] DR5–DR6: grouped assignments, contextual lifecycle decisions and stable discovery order.
+- [ ] DR7: integrated native/browser verification, Android-ready artifact, guide and exportable event log.
+- [ ] DR8: uncoached owner retest before resuming comparative human trials.
 
 ## Deferred campaign design
 
