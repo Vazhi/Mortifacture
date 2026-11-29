@@ -36,7 +36,7 @@ try{
   async function fields(c){
     await select("op",c.op);
     if(c.operator!==undefined||c.id!==undefined)await select("operator",c.operator??c.id);
-    for(const [k,id] of [["target","target"],["replacement","replacement"],["property","property"],["retain","retain"],["mode","animation"],["role","role"]])if(c[k]!==undefined)await select(id,c[k]);
+    for(const [k,id] of [["target","target"],["replacement","replacement"],["property","property"],["retain","retain"],["mode","animation"],["role","role"]])if(c[k]!==undefined){if(id==="animation"&&expected.schema==="comparison-1"){assert.equal(c[k],"conservative");assert.equal(await page.locator("#animation").inputValue(),"conservative");}else await select(id,c[k]);}
   }
   async function batch(commands){
     for(const c of commands){await fields(c);await click("queue-add");}
