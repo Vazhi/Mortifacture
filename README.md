@@ -6,7 +6,7 @@ A persistent-world lifecycle automation roguelite. Manufacture future capabiliti
 
 ## Status
 
-Design direction accepted; revised headless and minimal playable interface gates completed within the five-node workshop scope. Human comparative playtesting not started. Title clearance is preliminary. No license has been selected.
+Design direction accepted; revised headless and minimal playable interface gates completed within the five-node workshop scope. First owner feedback prompted an Awakening onboarding iteration; comparative playtesting remains pending. Title clearance is preliminary. No license has been selected.
 
 ## Documentation
 
@@ -28,7 +28,7 @@ Desktop browser; five functional lifecycle nodes, thermal and binding services, 
 
 The immortal protagonist can always manually animate using ordinary inputs. The headless workshop supports validated sessions, persistent objectives, policy templates, deterministic investigation, optional seeded and architecture-derived risk, protected recovery and explicit developmental transitions. All three baseline and constrained scenario configurations have deterministic legal objective paths; all 18 capability access paths are tested. A/B/C matched mechanical controls are implemented.
 
-Run `node prototype/web/serve.mjs` with Node 22 and open http://127.0.0.1:4173/. [Native Node regression](https://github.com/Vazhi/Mortifacture/actions/runs/46264066196): 178/178 assertions, 21 suites, 47/47 headless evidence links, R1–R6 evidence pass. [Browser acceptance](https://github.com/Vazhi/Mortifacture/actions/runs/46264066171): 26/26 checks each in Chromium 141.0.7390.37 and Firefox 142.0.1, zero uncaught page errors. Full simulation suite: `node prototype/run-tests.mjs`. Next: human comparative playtesting. Campaign T48–T51 remain deferred.
+Run `node prototype/web/serve.mjs` with Node 22 and open http://127.0.0.1:4173/ for the default phylactery Awakening; the scenario laboratory remains at http://127.0.0.1:4173/web/index.html. Build a self-contained portrait file with `node prototype/web/build-awakening.mjs`. [Native Node regression](https://github.com/Vazhi/Mortifacture/actions/runs/46264066196): 178/178 assertions, 21 suites, 47/47 headless evidence links, R1–R6 evidence pass. [Browser acceptance](https://github.com/Vazhi/Mortifacture/actions/runs/46264066171): 26/26 checks each in Chromium 141.0.7390.37 and Firefox 142.0.1, zero uncaught page errors. Full simulation suite: `node prototype/run-tests.mjs`. Next: human comparative playtesting. Campaign T48–T51 remain deferred.
 
 ## Campaign direction
 
