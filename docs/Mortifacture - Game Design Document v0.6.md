@@ -349,6 +349,21 @@ Alternative routes to restoring life are a proposed direction: the player need n
 
 The player should cultivate their future, not reroll for it.
 
+### Developmental filters (accepted; Great Filter-inspired)
+
+Every major developmental breakthrough should expand what a civilization can accomplish while potentially exposing limitations that its previous architecture could not encounter or overcome. This is a game-design principle inspired by the Great Filter hypothesis, not a claim that real civilizations follow a known sequence of filters.
+
+- A filter arises from actual dependencies, constraints, or incompatibilities of the current system. It is not a scripted catastrophe, hidden population trigger, random extinction roll, arbitrary resource threshold, or recurring maintenance task.
+- Failure may mean stagnation, declining capability, or collapse where the actual system dynamics warrant it. Extinction is neither mandatory nor the default outcome of reaching a milestone.
+- A civilization that has achieved sustainable operation may continue under unchanged conditions. Do not invalidate successful automation to manufacture player activity.
+- Automate execution of mastered operations and reusable policies; the player chooses new objectives and investigates new principles or configurations. Ordinary accumulation or the passage of time alone must not guarantee new qualitative breakthroughs or campaign completion.
+- A filter can be overcome by adapting the current civilization or by founding a new one when its architecture makes succession preferable. No forced reset, fixed universal stage sequence, or compulsory civilization-type checklist.
+- Historically significant failures may yield attributable experimental knowledge or legacies under the existing qualification rules. Failure itself is not a farmable reward.
+
+The first prototype test is already present: physical deterioration, replacement throughput and continuity of specialized lineages. A stable basic workforce is a legitimate accomplishment; more workers and mana alone should not automatically demonstrate a novel lifecycle capability. Verify that autonomous operation can remain viable while a meaningful unsolved objective requires a different configuration or a new demonstrated principle. Once a path is mastered, do not force manual repetition. A mastered policy may legitimately achieve a selected objective; distinguish this from unattended progression through unknown campaign breakthroughs.
+
+Specific later filters, their developmental order (if any), and the original civilization's collapse remain open. Do not introduce additional disaster, stage, or civilization simulation systems into the PoC.
+
 ### Succession timing
 
 Voluntary civilization succession with diminishing additional legacy opportunities remains the accepted direction: a civilization may operate indefinitely, but stockpiling alone adds little historical value. No forced countdown or random catastrophe in the experimental-civilization loop. The separate narrative collapse enabling NG+ follows a completed living civilization; its cause and timing remain undecided.
@@ -364,6 +379,7 @@ Civilization qualification, system-access metaprogression, restoration of biolog
 - **Dominant policy:** if early retirement, reincarnation, or ignoring deterioration until exhaustion always wins, there is no useful lifecycle choice.
 - **Balance and contracts:** accepted thermal conversion, binding transformations, qualified reincarnation and predictable deterioration require concrete rates, costs, eligibility, terminal behavior and deterministic ordering. Prevent resource softlocks, exploitative experience farming and uncontrolled replication. The permanent protagonist resolves the missing-animator dependency.
 - **Scarcity:** if source limits mostly cause waiting, tune rather than adding resource layers.
+- **Unattended completion:** distinguish autonomous execution of a solved objective from discovery of a new principle. Test meaningful qualitative limits, not arbitrary interruptions of successful production.
 - **Repeated runs:** if constraints only change speed, or system unlocks form a checklist, future roguelite generation will not help. Test strategic interaction before expanding system access.
 - **Complexity:** more history must not increase compulsory operational obligations.
 - **Market and title:** originality, consumer demand and formal trademark clearance remain unvalidated.
