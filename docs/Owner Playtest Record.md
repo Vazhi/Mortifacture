@@ -1,6 +1,6 @@
 # Phase D — owner playtest record
 
-Status: first owner feedback received; onboarding redesign required. No human play has been inferred from automated execution.
+Status: D2-02 Awakening owner survey received; iterate core interaction and pacing before next playtest. No human play has been inferred from automated execution.
 
 ## Session D2-01 — first normal workshop
 
@@ -48,3 +48,7 @@ Owner clarified that the player is the first productive entity, then approved th
 Native [Node regression](https://github.com/Vazhi/Mortifacture/actions/runs/46268314337) passed (197/197, 22 suites, 47/47 evidence links). Final [browser run](https://github.com/Vazhi/Mortifacture/actions/runs/46268314262) passed: 26/26 desktop checks per browser, four laboratory portrait runs and four Awakening portrait runs (360/412 px, Chromium 141 and Firefox 142), including the corrected SVG form visibility. Verified commit `9e5be833e14b383468b7b0e21fcbd716fa2c0403`. [Standalone HTML artifact](https://github.com/Vazhi/Mortifacture/actions/runs/46268314262/artifacts/15313530229), SHA-256 `3e1685d391d9f23e32975984a07766be16a9a33b2e39ffd8a760d4433fd85304`.
 
 D2-02: restart from the default phylactery in portrait, not from a laboratory scenario. Uncoached play; no prescribed solution. Owner may stop at the first confusion or interesting decision. Report device launch, touch, clarity, timing, and what they expected. Export local playtest record if possible. No human findings from the new build yet.
+
+## D2-02 — completed owner survey (2026-11-29)
+
+[D2-02 survey and analysis](Playtest%20D2-02%20-%20Awakening%20Survey.md) preserves all 21 responses and additional observations verbatim. Owner played 5–10 minutes, reported reaching retirement, and stopped due to confusion; probably would not continue this save. Opening aesthetics, clear first action, phylactery premise and continuous play were positive. Ten-second preset ticks, tedious repetition, lack of meaningful decisions, unnecessary automation, weak progression and later confusion were negative. Explicit requested changes: actions begin immediately with their own timer; represent automated workers by progressively more powerful categories with task assignment instead of individual cards; retain button unlock order rather than reordering. Prior technical P1–P7 verification remains historical evidence, not a human acceptance result. No save/log supplied; exact operation sequence, device/browser and action durations remain unverified. Proposed decision: iterate on common interaction blockers before A/B/C human comparisons; no implementation authorized by the feedback-recording request alone.
