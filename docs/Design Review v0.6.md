@@ -39,6 +39,10 @@ The five-node scope, three authored configurations and deferred campaign systems
 
 Developmental filters (Great Filter-inspired) separate solved autonomous execution from new qualitative breakthroughs. Test whether an existing sustainable policy can remain viable without automatically acquiring a new capability, and whether a different legal configuration or demonstrated principle can cross that limit. The initial headless filter experiment now supports this gate in one Continuity fixture with a chosen workforce target, legal manual demonstration and three divergent automated policies. This is limited evidence; consequential scarcity, objective predicates, all-fixture viability and cost-matched comparison remain unverified. See [prototype review](../prototype/README.md). No forced collapse or new disaster system. Specific later filters remain deferred.
 
+## Asymmetric reliability
+
+Accepted as optional experimental direction. Initial 720-run sweep shows basic population survival is high across commitments but repeated fatal renewals destroy runic continuity in nearly all profiles. Even runic-focused mixed policy retains runic capability in only 8/48 runs after 200 cycles. The model does not yet demonstrate a robust strategic trade-off; incomplete runic replenishment, abundant inputs and fixed chosen staffing target confound results. Test redundancy, recoverable failure and constrained compatibility before changing baseline. No rare-roll discovery or mandatory catastrophe.
+
 ## Deferred
 
 Historical qualification, contextual system unlocks, civilization succession incentives, restoration of life, campaign endings and NG+ remain outside the prototype. Exact terminal-form disposition, recipe values, qualification rules, objective windows, rates and scenario fixtures are implementation contracts, not verified balance.
