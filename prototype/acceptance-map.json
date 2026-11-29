@@ -1,0 +1,657 @@
+{
+  "scope": "Headless five-node protected workshop; public session variant C plus matched A/B controls. Traceability is evidence linkage, not formal proof of the whole GDD.",
+  "requirements": {
+    "T01": {
+      "status": "pass",
+      "evidence": [
+        {
+          "suite": "experiments",
+          "check": "deterministic replay and JSON round trip"
+        },
+        {
+          "suite": "session-experiments",
+          "check": "Objective and policy state replay byte-identically across subsequent autonomous ticks"
+        }
+      ]
+    },
+    "T02": {
+      "status": "pass",
+      "evidence": [
+        {
+          "suite": "capability-experiments",
+          "check": "A worker cannot execute two conflicting service commands in one cycle"
+        }
+      ]
+    },
+    "T03": {
+      "status": "pass",
+      "evidence": [
+        {
+          "suite": "experiments",
+          "check": "actual binding work earns experience; blocked work does not"
+        },
+        {
+          "suite": "experiments",
+          "check": "idle decay without service; productive wear"
+        }
+      ]
+    },
+    "T04": {
+      "status": "pass",
+      "evidence": [
+        {
+          "suite": "contract-experiments",
+          "check": "Reassignment preserves previous thermal history and only actual binding work adds binding history"
+        }
+      ]
+    },
+    "T05": {
+      "status": "pass",
+      "evidence": [
+        {
+          "suite": "experiments",
+          "check": "ineligible retirement leaves entity and inventory"
+        },
+        {
+          "suite": "recovery-experiments",
+          "check": "Blocked operation consumes no inputs or random state"
+        }
+      ]
+    },
+    "T06": {
+      "status": "pass",
+      "evidence": [
+        {
+          "suite": "experiments",
+          "check": "exclusive retirement; repeated ID rejected"
+        }
+      ]
+    },
+    "T07": {
+      "status": "pass",
+      "evidence": [
+        {
+          "suite": "experiments",
+          "check": "qualified forge consumes imprint and material"
+        },
+        {
+          "suite": "capability-experiments",
+          "check": "Specialization-changing renewal consumes legitimate imprint, retains only selected history, and does not retire"
+        }
+      ]
+    },
+    "T08": {
+      "status": "pass",
+      "evidence": [
+        {
+          "suite": "comparison-experiments",
+          "check": "Only C realizes the corresponding qualitative successor operation"
+        }
+      ]
+    },
+    "T09": {
+      "status": "pass",
+      "evidence": [
+        {
+          "suite": "experiments",
+          "check": "no negative stock or duplicated physical IDs in long runs"
+        },
+        {
+          "suite": "scarcity-experiments",
+          "check": "Every run preserves recovery and reconciles actual flows including preparation"
+        }
+      ]
+    },
+    "T10": {
+      "status": "pass",
+      "evidence": [
+        {
+          "suite": "capability-experiments",
+          "check": "A worker cannot execute two conflicting service commands in one cycle"
+        },
+        {
+          "suite": "experiments",
+          "check": "guarded automatic retirement consumes exactly one and reserves existing replacement"
+        }
+      ]
+    },
+    "T11": {
+      "status": "pass",
+      "evidence": [
+        {
+          "suite": "contract-experiments",
+          "check": "Failed replacement reservation rolls back completely and leaves donor available for legal work"
+        }
+      ]
+    },
+    "T12": {
+      "status": "pass",
+      "evidence": [
+        {
+          "suite": "lifecycle-experiments",
+          "check": "Unknown retirement and injected demonstration flag cannot grant mastery or draw RNG"
+        },
+        {
+          "suite": "filters",
+          "check": "unmastered automation does not grant discovery"
+        }
+      ]
+    },
+    "T13": {
+      "status": "pass",
+      "evidence": [
+        {
+          "suite": "contract-experiments",
+          "check": "An explicitly demonstrated pathway cannot award mastery a second time"
+        },
+        {
+          "suite": "lifecycle-experiments",
+          "check": "Failed forging demonstration pays imprint and inputs, gains no mastery, and preserves recovery"
+        }
+      ]
+    },
+    "T14": {
+      "status": "pass",
+      "evidence": [
+        {
+          "suite": "contract-experiments",
+          "check": "Automatic replacement cannot inherit a role it is unable to execute"
+        },
+        {
+          "suite": "experiments",
+          "check": "guarded automatic retirement consumes exactly one and reserves existing replacement"
+        }
+      ]
+    },
+    "T15": {
+      "status": "pass",
+      "evidence": [
+        {
+          "suite": "contract-experiments",
+          "check": "Hybrid automation completes both service histories and repeated retirement/forging without manual repetition"
+        }
+      ]
+    },
+    "T16": {
+      "status": "pass",
+      "evidence": [
+        {
+          "suite": "contract-experiments",
+          "check": "Equivalent legal manual and automatic mastered renewal produce identical forms, resources, experience and mastery"
+        }
+      ]
+    },
+    "T17": {
+      "status": "pass",
+      "evidence": [
+        {
+          "suite": "session-experiments",
+          "check": "Pending commitment, artifact and PRNG survive export/import"
+        },
+        {
+          "suite": "session-experiments",
+          "check": "Objective and policy state replay byte-identically across subsequent autonomous ticks"
+        },
+        {
+          "suite": "contract-experiments",
+          "check": "Architecture mode and derived support replay across validated persistence"
+        }
+      ]
+    },
+    "T18": {
+      "status": "pass",
+      "evidence": [
+        {
+          "suite": "reference",
+          "check": null
+        },
+        {
+          "suite": "session-experiments",
+          "check": "All three named constrained configurations have deterministic objective completion through validated session commands"
+        },
+        {
+          "suite": "session-experiments",
+          "check": "Deterministic session completes Conservation with binding-only mastery"
+        },
+        {
+          "suite": "session-experiments",
+          "check": "Selected Continuity lineage completes via autonomous qualified renewal and subsequent forging"
+        },
+        {
+          "suite": "session-experiments",
+          "check": "Persisted selected Expansion objective completes through automatic policy"
+        }
+      ]
+    },
+    "T19": {
+      "status": "pass",
+      "evidence": [
+        {
+          "suite": "contract-experiments",
+          "check": "Hybrid automation completes both service histories and repeated retirement/forging without manual repetition"
+        },
+        {
+          "suite": "filters",
+          "check": "mastered renewal maintains original lineages autonomously"
+        }
+      ]
+    },
+    "T20": {
+      "status": "pass",
+      "evidence": [
+        {
+          "suite": "scarcity-experiments",
+          "check": "Recycling saves raw inputs at matched ample throughput and population"
+        },
+        {
+          "suite": "scarcity-experiments",
+          "check": "Every run preserves recovery and reconciles actual flows including preparation"
+        },
+        {
+          "suite": "constraint-experiments",
+          "check": "All evaluations retain recovery and reconcile preparation-inclusive flows"
+        }
+      ]
+    },
+    "T21": {
+      "status": "pass",
+      "evidence": [
+        {
+          "suite": "session-experiments",
+          "check": "Malformed command/action cannot mutate live session"
+        },
+        {
+          "suite": "session-experiments",
+          "check": "Malformed and inconsistent saves rejected without affecting original"
+        }
+      ]
+    },
+    "T22": {
+      "status": "pass",
+      "evidence": [
+        {
+          "suite": "comparison-experiments",
+          "check": "All matched cases start with identical resources, blank forms and configuration"
+        },
+        {
+          "suite": "comparison-experiments",
+          "check": "B and C have identical imprint/forge schedules, spending and time; inherited property alone differs"
+        },
+        {
+          "suite": "comparison-experiments",
+          "check": "Only C realizes the corresponding qualitative successor operation"
+        }
+      ]
+    },
+    "T23": {
+      "status": "pass",
+      "evidence": [
+        {
+          "suite": "experiments",
+          "check": "actual binding work earns experience; blocked work does not"
+        },
+        {
+          "suite": "lifecycle-experiments",
+          "check": "Failed forging demonstration pays imprint and inputs, gains no mastery, and preserves recovery"
+        }
+      ]
+    },
+    "T24": {
+      "status": "pass",
+      "evidence": [
+        {
+          "suite": "capability-experiments",
+          "check": "Specialization-changing renewal consumes legitimate imprint, retains only selected history, and does not retire"
+        },
+        {
+          "suite": "experiments",
+          "check": "reincarnation preserves selected history and lineage; no population gain or imprint"
+        }
+      ]
+    },
+    "T25": {
+      "status": "pass",
+      "evidence": [
+        {
+          "suite": "experiments",
+          "check": "self-succession cannot double-count work or create copies"
+        },
+        {
+          "suite": "experiments",
+          "check": "exclusive retirement; repeated ID rejected"
+        }
+      ]
+    },
+    "T26": {
+      "status": "pass",
+      "evidence": [
+        {
+          "suite": "session-experiments",
+          "check": "Initial inherited access is not pathway mastery"
+        },
+        {
+          "suite": "session-experiments",
+          "check": "Legal exposed collapse permits normal-cost lich foundation with previous mastery intact"
+        }
+      ]
+    },
+    "T27": {
+      "status": "pass",
+      "evidence": [
+        {
+          "suite": "capability-experiments",
+          "check": "Depleted-workforce boundary recovers using actual source income and normal-cost lich animation in all advertised fixtures"
+        },
+        {
+          "suite": "capability-experiments",
+          "check": "All authored and constrained fixtures legally demonstrate all three successor capabilities without debug grants"
+        }
+      ]
+    },
+    "T28": {
+      "status": "pass",
+      "evidence": [
+        {
+          "suite": "experiments",
+          "check": "idle decay without service; productive wear"
+        },
+        {
+          "suite": "experiments",
+          "check": "actual binding work earns experience; blocked work does not"
+        }
+      ]
+    },
+    "T29": {
+      "status": "pass",
+      "evidence": [
+        {
+          "suite": "contract-experiments",
+          "check": "Already terminal forms cannot be harvested, assigned work or renewed"
+        },
+        {
+          "suite": "experiments",
+          "check": "outputs are unavailable until following tick"
+        },
+        {
+          "suite": "experiments",
+          "check": "terminal decay removes workforce; no phantom output"
+        }
+      ]
+    },
+    "T30": {
+      "status": "pass",
+      "evidence": [
+        {
+          "suite": "contract-experiments",
+          "check": "Hybrid automation completes both service histories and repeated retirement/forging without manual repetition"
+        },
+        {
+          "suite": "lifecycle-experiments",
+          "check": "Renewal policy can preserve all original specialist lineages for the test horizon"
+        }
+      ]
+    },
+    "T31": {
+      "status": "pass",
+      "evidence": [
+        {
+          "suite": "experiments",
+          "check": "thermal conversion is qualitative and consumes remains"
+        },
+        {
+          "suite": "recovery-experiments",
+          "check": "Blocked operation consumes no inputs or random state"
+        }
+      ]
+    },
+    "T32": {
+      "status": "pass",
+      "evidence": [
+        {
+          "suite": "session-experiments",
+          "check": "Selected Continuity lineage completes via autonomous qualified renewal and subsequent forging"
+        },
+        {
+          "suite": "capability-experiments",
+          "check": "Specialization-changing renewal consumes legitimate imprint, retains only selected history, and does not retire"
+        }
+      ]
+    },
+    "T33": {
+      "status": "pass",
+      "evidence": [
+        {
+          "suite": "filters",
+          "check": "runic operation executes and is population-neutral apart from unrelated births/losses"
+        },
+        {
+          "suite": "objective-experiments",
+          "check": "All seeded and forced-failure evaluation runs retain recovery and reconcile actual input/output and population flows"
+        }
+      ]
+    },
+    "T34": {
+      "status": "pass",
+      "evidence": [
+        {
+          "suite": "contract-experiments",
+          "check": "Regression, maintained workforce and autonomous growth are distinct measured outcomes"
+        },
+        {
+          "suite": "scarcity-experiments",
+          "check": "Every run preserves recovery and reconciles actual flows including preparation"
+        }
+      ]
+    },
+    "T35": {
+      "status": "pass",
+      "evidence": [
+        {
+          "suite": "scarcity-experiments",
+          "check": "Constrained independent direct reproduction reaches a genuine throughput bottleneck"
+        },
+        {
+          "suite": "scarcity-experiments",
+          "check": "Recycling raises sustainable-looking late-window workforce under constrained input relative to both direct controls"
+        }
+      ]
+    },
+    "T36": {
+      "status": "pass",
+      "evidence": [
+        {
+          "suite": "session-experiments",
+          "check": "All three named constrained configurations have deterministic objective completion through validated session commands"
+        },
+        {
+          "suite": "session-experiments",
+          "check": "Deterministic session completes Conservation with binding-only mastery"
+        },
+        {
+          "suite": "session-experiments",
+          "check": "Selected Continuity lineage completes via autonomous qualified renewal and subsequent forging"
+        },
+        {
+          "suite": "session-experiments",
+          "check": "Persisted selected Expansion objective completes through automatic policy"
+        },
+        {
+          "suite": "objective-experiments",
+          "check": "Expansion requires no specialist discovery; other focused reference preparations use no mandatory third affinity"
+        }
+      ]
+    },
+    "T37": {
+      "status": "pass",
+      "evidence": [
+        {
+          "suite": "recovery-experiments",
+          "check": "Temporary failure: cost paid, no service experience, baseline resumes"
+        }
+      ]
+    },
+    "T38": {
+      "status": "pass",
+      "evidence": [
+        {
+          "suite": "recovery-experiments",
+          "check": "Blocked operation consumes no inputs or random state"
+        },
+        {
+          "suite": "session-experiments",
+          "check": "Pending commitment, artifact and PRNG survive export/import"
+        }
+      ]
+    },
+    "T39": {
+      "status": "scope-limited",
+      "note": "Constructive invariant restricted to admitted protected controller/configuration contracts; see prototype README proof and phase-aware extension. Sampling supplements rather than substitutes for proof.",
+      "evidence": [
+        {
+          "suite": "recovery-experiments",
+          "check": "All attempted stochastic operations fail: protected recovery on every cycle"
+        },
+        {
+          "suite": "opportunity-experiments",
+          "check": "All productive batch runs preserve recovery and accounting without passive mana"
+        },
+        {
+          "suite": "scarcity-experiments",
+          "check": "Combined delayed remains and zero passive mana recover under adversarial attempts"
+        }
+      ]
+    },
+    "T40": {
+      "status": "pass",
+      "evidence": [
+        {
+          "suite": "session-experiments",
+          "check": "Exposure requires explicit authorization when all recovery capacity is committed"
+        },
+        {
+          "suite": "session-experiments",
+          "check": "Malformed command/action cannot mutate live session"
+        },
+        {
+          "suite": "recovery-experiments",
+          "check": "Unmastered renewal cannot be initiated by ordinary automation"
+        }
+      ]
+    },
+    "T41": {
+      "status": "pass",
+      "evidence": [
+        {
+          "suite": "recovery-experiments",
+          "check": "Exposed identical checkpoint: success advances, failure causes delayed baseline collapse"
+        },
+        {
+          "suite": "recovery-experiments",
+          "check": "Prepared independent replacement: failed transition regresses but preserves recovery"
+        }
+      ]
+    },
+    "T42": {
+      "status": "scope-limited",
+      "note": "Evidence of architectural choice and actual opportunity costs, not proof that every transition has unavoidable existential risk. Earlier reserve preparation legitimately eliminates the sampled trade-off.",
+      "evidence": [
+        {
+          "suite": "opportunity-experiments",
+          "check": "Earlier preparation removes the late binary tradeoff without new mechanics"
+        },
+        {
+          "suite": "capability-experiments",
+          "check": "Matched donor retirement versus renewal realizes distinct productive capabilities over the same horizon"
+        },
+        {
+          "suite": "contract-experiments",
+          "check": "Waiting under a basic persistent policy accumulates resources without discovering novel pathways"
+        },
+        {
+          "suite": "constraint-experiments",
+          "check": "Early renewal faces actual material depletion under constrained supply and spends more than late renewal"
+        }
+      ]
+    },
+    "T43": {
+      "status": "pass",
+      "evidence": [
+        {
+          "suite": "recovery-experiments",
+          "check": "Successful demonstrated path remains automatable without new authorization"
+        },
+        {
+          "suite": "session-experiments",
+          "check": "Legal exposed collapse permits normal-cost lich foundation with previous mastery intact"
+        }
+      ]
+    },
+    "T44": {
+      "status": "pass",
+      "evidence": [
+        {
+          "suite": "recovery-experiments",
+          "check": "Committed actors exclusive; uncommitted ordinary production continues"
+        },
+        {
+          "suite": "session-experiments",
+          "check": "Active commitment excludes ordinary ticks and committed background work"
+        }
+      ]
+    },
+    "T45": {
+      "status": "pass",
+      "evidence": [
+        {
+          "suite": "recovery-experiments",
+          "check": "Abort preserves incurred costs and deterioration; recovery uses real replacement"
+        }
+      ]
+    },
+    "T46": {
+      "status": "pass",
+      "evidence": [
+        {
+          "suite": "recovery-experiments",
+          "check": "Conservative replacement: real inputs, wear, no random draw, no protagonist"
+        },
+        {
+          "suite": "recovery-experiments",
+          "check": "Conservative autonomous cycles on all three fixtures"
+        },
+        {
+          "suite": "opportunity-experiments",
+          "check": "Recovery really manufactures missing mana after initial stock is insufficient"
+        }
+      ]
+    },
+    "T47": {
+      "status": "scope-limited",
+      "note": "Sufficient executable witness; an uncertified state with surviving forms is explicitly unverified, not automatically collapse. Does not prove all conceivable recovery paths.",
+      "evidence": [
+        {
+          "suite": "scarcity-experiments",
+          "check": "Unsafe extraction interval is rejected before protected play"
+        },
+        {
+          "suite": "scarcity-experiments",
+          "check": "Combined delayed remains and zero passive mana recover under adversarial attempts"
+        },
+        {
+          "suite": "lifecycle-experiments",
+          "check": "Forced failure really exercises failed risky operations and no successful forge or renewal"
+        },
+        {
+          "suite": "capability-experiments",
+          "check": "Depleted-workforce boundary recovers using actual source income and normal-cost lich animation in all advertised fixtures"
+        }
+      ]
+    }
+  },
+  "deferred": [
+    "T48",
+    "T49",
+    "T50",
+    "T51"
+  ]
+}
