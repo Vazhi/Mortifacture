@@ -8,8 +8,15 @@ export function createScarcityExperiment(createEngine,createRecoveryEngine){
    const initial=JSON.parse(JSON.stringify(s));
    batch([birth(2)]);batch([birth(2)]);
    demo({op:"retire",id:2,property:"binding",replacement:3});
-   batch([{op:"reconstruct",operator:1}]);batch([{op:"reconstruct",operator:1}]);
-   demo({op:"forge",operator:1,property:"binding"});
+   function ensureMaterial(cost){
+     for(let i=0;s.inventory.material<cost;i++){
+       if(i>=30)throw Error("Preparation material unavailable");
+       batch(s.inventory.remains>=1?[{op:"reclaim"}]:[]);
+     }
+   }
+   ensureMaterial(s.config.rebuildMaterial);batch([{op:"reconstruct",operator:1}]);
+   ensureMaterial(s.config.rebuildMaterial);batch([{op:"reconstruct",operator:1}]);
+   ensureMaterial(s.config.forgeMaterial);demo({op:"forge",operator:1,property:"binding"});
    demo({op:"retire",id:3,property:"none",replacement:4});
    if(!s.mastery.includes("forge:binding")||!s.mastery.includes("retire:none")||s.stats.reconstructed!==2||s.stats.blocked)throw Error("invalid preparation");
    return {s,flow,initial};
