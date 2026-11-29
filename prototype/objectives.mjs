@@ -36,7 +36,7 @@ export function createObjectiveExperiment(createEngine,createRecoveryEngine,life
  }
  function continuityRequests(s,policy){
    if(!policy.renew)return lifecycleRequests(s,x.e,{horizontal:true,kinds:["thermal"],specialists:1,harvestAt:20,target:7});
-   const c=s.config,w=s.workers.find(w=>w.lineage===1&&w.property==="runic"),out=[],used=new Set();
+   const c=s.config,w=s.workers.find(w=>w.lineage===(policy.lineage??1)&&w.property==="runic"),out=[],used=new Set();
    const add=(r,...ids)=>{out.push(r);ids.forEach(id=>used.add(id));};
    const sorted=s.workers.slice().sort((a,b)=>b.integrity-a.integrity||a.id-b.id),free=v=>!used.has(v.id),ready=v=>v.integrity>2&&!(v.stress??0)&&free(v);
    let risk=false,born=false;
