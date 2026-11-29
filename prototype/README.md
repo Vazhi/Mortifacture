@@ -1,6 +1,6 @@
 ---
 project: mortifacture
-gdd_version: "0.6"
+gdd_version: "0.7"
 status: experimental
 ---
 
@@ -15,6 +15,7 @@ node prototype/experiments.mjs
 node prototype/reference.mjs
 node prototype/filters.mjs
 node prototype/reliability.mjs
+node prototype/recovery-experiments.mjs
 ```
 
 The initial assertions and reference sequence were executed as JavaScript in the tool runtime. The modules contain the same function bodies; the Node CLI wrappers have not been executed in Node itself.
@@ -99,16 +100,53 @@ Negative finding: equal commitment fails continuity, but even focused runic rene
 Next gate: distinguish failed attempts that permit recovery/retry before exhaustion from terminal failures; test redundant runic capacity, reserve policies and architecture-derived compatibility under constrained supply. Compare viability of intended objectives rather than raw population, and demonstrate at least one statistically robust continuity strategy without making equal investment artificially forbidden. Do not simply tune probabilities to obtain the desired answer.
 
 
-## v0.7 superseding direction — not yet implemented
+## v0.7 superseding direction — historical specification checkpoint
 
 The accepted core loop is preparation, production, player-initiated developmental transition, and resolution. Valid failed operations temporarily accelerate deterioration; the additional rate dissipates. Ordinary autonomous operation must preserve at least one defined recovery path despite unlucky sequences. All essential recovery paths can be compromised only by consequential player-authorized risk. Collapse is distinct from the lich being able to found again. No resource floors, instant fatal renewal rolls, scripted disasters or separate challenge mode.
 
 The existing reliability.mjs sweep and engine are historical experimental controls, not the accepted v0.7 failure model. The 33 assertions and reference sequence predate this change. Define recovery and a minimal transition in existing mechanics before revising the engine. Test T37–T43, including worst-case failure sequences, legal advancement/stagnation/collapse and continuing automation of mastered paths. No implementation or execution of these new tests yet.
 
-### Accepted productive-capacity commitment (not implemented)
+### Accepted productive-capacity commitment (prior checkpoint)
 
 A transition stakes existing productive workers, qualified lineages and their assignments. Committed capacity cannot simultaneously serve its former function. Uncommitted production and normal deterioration continue; failed attempts apply temporary extra deterioration. Preparation should distinguish reserves from actual independent replacement and recovery paths. Abort releases surviving reversible commitments, not spent resources, elapsed wear or completed transformations. Test T44–T45 alongside T37–T43. No new infrastructure mechanic or universal commitment slider. Recovery-path definition and proof remain the immediate blocker; no new simulation results.
 
-### Accepted conservative recovery (not implemented)
+### Accepted conservative recovery (prior checkpoint)
 
 Define a dependable basic reproduction cycle through resource access, energy and reproduction, using ordinary inputs, time and deterioration. Conservative operation is limited to basic recovery, not new capabilities; exact costs and duration remain provisional. Routine guards must preserve a constructive recovery witness for all permitted failures, not arbitrary resource or worker floors. Loss of advanced properties is regression if basic recovery remains viable. Test T46–T47 alongside T37–T45; no new simulation has been executed. The next gate is proving the conservative cycle before testing risk commitments.
+
+
+## v0.7 recovery and transition experiment — implemented within a restricted controller
+
+The new [recovery controller](recovery.mjs) wraps the shared kernel, retaining the deterministic baseline and historical stochastic variant as comparison controls. [Experimental assertions](recovery-experiments.mjs) and [recorded results](results-recovery.json) cover the new behavior. Re-execution in the JavaScript tool runtime passed 15/15 new assertions, 33/33 earlier assertions and the prior legal reference sequence. The 47 GDD requirements are not a one-to-one mapping to these assertions; full coverage and local Node CLI execution remain unverified.
+
+### Provisional mechanics
+
+- Conservative animation costs one remains and four mana (ordinary risky animation costs three mana). It produces a normal worker, uses the operator's turn and ordinary wear, and draws no randomness. No free resources or protected worker integrity.
+- Valid risky failures pay inputs, award no service experience and apply one extra deterioration point on the attempt tick. The next tick returns to baseline. Risky operations require zero residual stress and enough integrity to survive the immediate failure; this is an admission condition, not an integrity floor.
+- Recovery witness: find a surviving uncommitted operator and finite wait until source inflows cover conservative animation and a capacity slot is available. The witness accounts for actual elapsed natural decay and stress. No viable witness is an unverified state, not automatically collapse.
+- Routine operation checks both outcomes of at most one stochastic action in a tick. If either would destroy the witness, fall back to a dependable action or safe idle cycle. Transition authorization explicitly identifies participants, displaced roles, cost, initial reliability, and an independent recovery witness. Protected transitions preserve that witness; an explicit player authorization can waive it for an exposed transition.
+- A new runic renewal path is the only implemented developmental transition. Committed participants cannot perform ordinary work. Uncommitted dependable work can continue. A failed transformation stabilizes using its actual stress countdown before retry; abort releases surviving participants without undoing costs or wear. Successful demonstration unlocks the path for guarded routine use. Collapse is recorded when no autonomous operators remain, rather than when an arbitrary stock or score reaches zero.
+
+### Constructive invariant (scope-limited)
+
+Assume a legal enabled state, positive constant baseline remains and mana inflows, integer decay, fresh integrity sufficient to wait for conservative inputs, technical capacity of at least two, and all ordinary actions routed through the wrapper. A witness is a finite idle prefix followed by one legal deterministic birth. If waiting one tick preserves a witness, idle is safe. Otherwise the existing witness must permit a birth now: if a longer idle prefix were needed, its remaining prefix would still witness recovery after one idle tick. The conservative birth creates a fresh unstressed form; even if the cap is then full, an older form must expire before the newborn, and the fresh lifespan is sufficient for source inflows to cover the next birth. Thus fallback preserves a witness. The controller admits a proposed action only if both outcomes retain a witness, and checks the actual next state. By induction, protected routine operation in this model retains a recovery witness under any sequence of permitted success/failure outcomes. This is not a proof for the eventual game, concurrent arbitrary policies, zero passive supply, arbitrary imported states, or direct calls bypassing the wrapper. Unsupported initial states are rejected; one tested example is two synchronized workers at a cap of two.
+
+### Evidence
+
+Three 600-cycle conservative-only runs and three 600-cycle forced-failure runs cover the three fixtures. In forced-failure runs every admitted risky animation fails; minimum population is one, all runs preserve recovery, and none use the protagonist. Failed attempts / guarded requests / conservative births: Expansion 167/433/25; Conservation 309/291/29; Continuity 304/296/29.
+
+The transition experiment uses 96 paired seeds per commitment profile, 576 runs total. Exposed and prepared branches originate in the same Continuity fixture; the prepared branch spends resources and work on an independent third worker and commits at tick 26 rather than 27. This is a legal preparation comparison, not a perfectly time- or stock-matched experiment. First-attempt probability is unchanged within each pair.
+
+| Profile | Model success probability | Exposed: advance / collapse | Prepared: advance / stagnate / collapse |
+| --- | ---: | ---: | ---: |
+| Equal | 47.33% | 51 / 45 | 51 / 45 / 0 |
+| Runic | 76.50% | 81 / 15 | 81 / 15 / 0 |
+| Binding | 31.00% | 29 / 67 | 29 / 67 / 0 |
+
+In the exposed checkpoint both workers have integrity three. A failed renewal leaves both alive at integrity one; on the next cycle, after stress dissipates, baseline decay exhausts them unless the player aborts and releases the last available replacement opportunity. The prepared branch maintains an independent worker; failure is survivable without advancement. Success is a demonstration of one renewal path, not completion of a civilization objective. Separate tests verify abort, exclusive commitment, uncommitted work, seeded replay, rejected commands, and subsequent automation of mastered renewal.
+
+### Remaining blockers
+
+The witness only guarantees basic reproduction in the current passive-supply model; it does not guarantee preservation of specialist lineages, net growth, meaningful economic self-sufficiency, or general recoverability in a depleted/dependent economy. The controller uses explicit single-action routine commands, not a complete persistent policy scheduler. Transition support is limited to runic renewal, with at most one dependable background operation. There is no full save validation, full discovery provenance, objective resolution, new-era founding flow, or integrated UI. A state without a witness but with surviving workers can be unverified rather than classified as collapse. The technical cap is not a balance mechanism. Risk comparison uses fixed experimental commitment weights, and a single inexpensive extra worker neutralizes collapse risk in the sampled prepared case. This is evidence of preparation changing failure consequences, not evidence of a compelling risk/reward frontier or generally unviable equal investment.
+
+Next: integrate protected recovery with actual autonomous lifecycle policies; compare preparation portfolios at matched stocks, time and available capability; establish meaningful commitment opportunity cost and constrained recovery through existing productive functions, rather than passive resource abundance; then validate scenario-specific objectives. Do not add artificial catastrophe triggers, resource floors, or extra systems to compensate for weak trade-offs.
