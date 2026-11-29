@@ -55,8 +55,18 @@ export function createSessionAPI(createEngine,createRecoveryEngine,lifecycleRequ
    return s;
  }
  function policy(s,p){
-   demand(p===null||typeof p==="string"&&Object.hasOwn(o.policies[s.name],p),"Unknown policy");return p;
+   if(p===null)return p;
+   if(typeof p==="string"){demand(Object.hasOwn(o.policies[s.name],p),"Unknown policy");return p;}
+   demand(exact(p,["name","overrides"])&&Object.hasOwn(o.policies[s.name],p.name),"Unknown policy");
+   const permitted={expansion:["risky","thermal"],conservation:["target","specialists","harvestAt","preferRebuild","horizontal"],continuity:["renew","renewAt"]}[s.name];
+   demand(subset(p.overrides,permitted),"Unknown policy option");
+   for(const [k,v] of Object.entries(p.overrides)){
+     if(["target","specialists","harvestAt","renewAt"].includes(k))demand(id(v)&&v<=(k==="target"?s.config.technicalCap:k==="specialists"?s.config.technicalCap:s.config.integrity),"Invalid policy threshold");
+     else demand(typeof v==="boolean","Invalid policy flag");
+   }
+   return clone(p);
  }
+ function policyRequests(v){const p=v.policy;if(p===null)return [];const name=typeof p==="string"?p:p.name;return o.requests(v.state,{...o.policies[v.state.name][name],...(typeof p==="object"?p.overrides:{}),lineage:v.objective.lineage});}
  const sample=s=>({tick:s.tick,pop:s.workers.length,births:s.stats.births,reconstructed:s.stats.reconstructed,retired:s.stats.retired,material:s.inventory.material});
  function objective(s,lineage){
    demand(s.name!=="continuity"?lineage===null:id(lineage)&&s.workers.some(w=>w.lineage===lineage),"Select an existing lineage for Continuity");
@@ -66,10 +76,15 @@ export function createSessionAPI(createEngine,createRecoveryEngine,lifecycleRequ
    demand(exact(v,["schema","state","policy","objective","artifact"])&&v.schema===1,"Unknown session schema");
    const s=validateState(v.state),j=v.objective;policy(s,v.policy);
    demand(exact(v.artifact,["target","investigated"])&&v.artifact.target===artifactTarget(s.name)&&Array.isArray(v.artifact.investigated)&&v.artifact.investigated.every(k=>masteryKey(k)&&k!=="reincarnate")&&new Set(v.artifact.investigated).size===v.artifact.investigated.length,"Invalid artifact knowledge");
-   demand(exact(j,["name","lineage","trace","renewals","qualifiedUses","completed"])&&j.name===s.name&&(s.name==="continuity"?id(j.lineage)&&j.lineage<s.nextId:j.lineage===null)&&Array.isArray(j.trace)&&j.trace.length>=1&&j.trace.length<=31&&nat(j.renewals)&&nat(j.qualifiedUses),"Invalid selected objective");
-   for(let i=0;i<j.trace.length;i++){const t=j.trace[i];demand(exact(t,["tick","pop","births","reconstructed","retired","material"])&&Object.values(t).every(nat)&&t.tick<=s.tick&&(!i||t.tick===j.trace[i-1].tick+1),"Invalid objective history");}
+   demand(exact(j,["name","lineage","trace","renewals","qualifiedUses","completed"])&&j.name===s.name&&(s.name==="continuity"?id(j.lineage)&&j.lineage<s.nextId:j.lineage===null)&&Array.isArray(j.trace)&&j.trace.length>=1&&j.trace.length<=31&&nat(j.renewals)&&j.renewals<=s.stats.renewed&&nat(j.qualifiedUses)&&j.qualifiedUses<=s.stats.forged,"Invalid selected objective");
+   for(let i=0;i<j.trace.length;i++){const t=j.trace[i];demand(exact(t,["tick","pop","births","reconstructed","retired","material"])&&Object.values(t).every(nat)&&t.tick<=s.tick&&t.births<=s.stats.births&&t.reconstructed<=s.stats.reconstructed&&t.retired<=s.stats.retired&&(!i||t.tick===j.trace[i-1].tick+1&&["births","reconstructed","retired"].every(k=>t[k]>=j.trace[i-1][k])),"Invalid objective history");}
    demand(Object.entries(sample(s)).every(([k,val])=>j.trace.at(-1)[k]===val),"Objective history does not match current state");
-   if(j.completed!==null)demand(exact(j.completed,["tick","evidence"])&&nat(j.completed.tick)&&j.completed.tick<=s.tick&&obj(j.completed.evidence),"Invalid completion record");
+   if(j.completed!==null){
+     demand(exact(j.completed,["tick","evidence"])&&nat(j.completed.tick)&&j.completed.tick<=s.tick,"Invalid completion record");const z=j.completed.evidence;
+     if(j.name==="expansion")demand(exact(z,["startPopulation","endPopulation","births"])&&Object.values(z).every(nat)&&z.endPopulation-z.startPopulation>=3&&z.births>=3,"Invalid growth evidence");
+     if(j.name==="conservation")demand(exact(z,["startPopulation","endPopulation","minPopulation","births","reconstructed","retired","materialChange"])&&Object.values(z).every(nat)&&z.minPopulation>=3&&z.endPopulation>=z.startPopulation&&z.reconstructed>=4&&z.reconstructed*2>=z.births&&z.retired>=1,"Invalid reconstruction evidence");
+     if(j.name==="continuity")demand(exact(z,["lineage","renewals","qualifiedUses"])&&z.lineage===j.lineage&&nat(z.renewals)&&z.renewals>=2&&z.renewals<=j.renewals&&nat(z.qualifiedUses)&&z.qualifiedUses>=1&&z.qualifiedUses<=j.qualifiedUses,"Invalid continuity evidence");
+   }
    return v;
  }
  function record(j,before,s,routine){
@@ -105,10 +120,10 @@ export function createSessionAPI(createEngine,createRecoveryEngine,lifecycleRequ
    const v=clone(original),s=v.state;let next=s,routine=false;
    switch(action.type){
      case "investigate":demand(exact(action,["type","path"]),"Malformed investigation");requirements(s,action.path);if(!v.artifact.investigated.includes(action.path))v.artifact.investigated.push(action.path);break;
-     case "policy":demand(exact(action,["type","name"]),"Malformed policy");v.policy=policy(s,action.name);break;
+     case "policy":demand(exact(action,["type","name"])||exact(action,["type","name","overrides"]),"Malformed policy");v.policy=policy(s,Object.hasOwn(action,"overrides")?{name:action.name,overrides:action.overrides}:action.name);break;
      case "tick":{
        demand(exact(action,["type"])||exact(action,["type","commands"]),"Malformed tick");
-       const cmds=Object.hasOwn(action,"commands")?action.commands:v.policy===null?[]:o.requests(s,{...o.policies[s.name][v.policy],lineage:v.objective.lineage});
+       const cmds=Object.hasOwn(action,"commands")?action.commands:policyRequests(v);
        demand(Array.isArray(cmds)&&cmds.length<=s.config.technicalCap*2,"Invalid command batch");cmds.forEach(command);
        next=x.routineBatch(s,cmds);routine=!Object.hasOwn(action,"commands");if(!routine)next.stats.manual++;break;
      }
@@ -135,5 +150,6 @@ export function createSessionAPI(createEngine,createRecoveryEngine,lifecycleRequ
  }
  function save(v){validateSession(v);return JSON.stringify(v);}
  function load(serialized){demand(typeof serialized==="string"&&serialized.length<=10_000_000,"Invalid save payload");return validateSession(JSON.parse(serialized));}
- return {start,dispatch,save,load,inspect,validateSession,validateState};
+ function preview(v,cmd){validateSession(v);command(cmd);return x.preview(v.state,cmd);}
+ return {start,dispatch,save,load,inspect,preview,validateSession,validateState};
 }
