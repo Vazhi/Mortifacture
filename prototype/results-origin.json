@@ -1,0 +1,503 @@
+{
+  "checks": [
+    {
+      "name": "Fresh phylactery exposes only mana gathering and owns no stock, body, workers or mastery",
+      "pass": true
+    },
+    {
+      "name": "Unembodied time never grants resources or causes civilization collapse",
+      "pass": true
+    },
+    {
+      "name": "Premature animation cannot create a body or worker and still spends a cycle",
+      "pass": true
+    },
+    {
+      "name": "Embodiment consumes actual gathered remains and mana without making another worker",
+      "pass": true
+    },
+    {
+      "name": "Opening save replays paid history exactly",
+      "pass": true
+    },
+    {
+      "name": "Invalid opening journal cannot grant embodiment",
+      "pass": true
+    },
+    {
+      "name": "First worker handoff keeps actual cycle, net stocks, IDs and zero mastery",
+      "pass": true
+    },
+    {
+      "name": "Origin session and its opening linkage round-trip",
+      "pass": true
+    },
+    {
+      "name": "Cannot attach a founded session to an unfounded origin",
+      "pass": true
+    },
+    {
+      "name": "Delegation and retirement unavailable before actual discovery",
+      "pass": true
+    },
+    {
+      "name": "Actual worker work reveals history and physical wear before delegation",
+      "pass": true
+    },
+    {
+      "name": "Successful worker reproduction enables delegation, followed by actual repeated births",
+      "pass": true
+    },
+    {
+      "name": "Material and retirement disclosure follows real work not elapsed time",
+      "pass": true
+    },
+    {
+      "name": "Unattended founded world preserves protected recovery across 1200 real cycles",
+      "pass": true
+    },
+    {
+      "name": "Delegated production keeps running without manual ticks or discovery grants",
+      "pass": true
+    },
+    {
+      "name": "Paid origin reaches actual hybrid cultivation, retirement and runic forging with architecture risk",
+      "pass": true
+    },
+    {
+      "name": "Legal origin can authorize and resolve an actual runic transition without forced outcomes",
+      "pass": true
+    },
+    {
+      "name": "Continuous origin advances precisely one cycle per accepted, blocked, idle or zero-time intent",
+      "pass": true
+    },
+    {
+      "name": "Late discovered game remains replayable from validated export",
+      "pass": true
+    }
+  ],
+  "passed": 19,
+  "total": 19,
+  "trace": [
+    {
+      "intent": "draw",
+      "last": {
+        "intent": "draw",
+        "accepted": true,
+        "message": null,
+        "tick": 1
+      }
+    },
+    {
+      "intent": "recover",
+      "last": {
+        "intent": "recover",
+        "accepted": true,
+        "message": null,
+        "tick": 2
+      }
+    },
+    {
+      "intent": "draw",
+      "last": {
+        "intent": "draw",
+        "accepted": true,
+        "message": null,
+        "tick": 3
+      }
+    },
+    {
+      "intent": "embody",
+      "last": {
+        "intent": "embody",
+        "accepted": true,
+        "message": "Your essence inhabits a body.",
+        "tick": 4
+      }
+    },
+    {
+      "intent": "recover",
+      "last": {
+        "intent": "recover",
+        "accepted": true,
+        "message": null,
+        "tick": 5
+      }
+    },
+    {
+      "intent": "draw",
+      "last": {
+        "intent": "draw",
+        "accepted": true,
+        "message": null,
+        "tick": 6
+      }
+    },
+    {
+      "intent": "draw",
+      "last": {
+        "intent": "draw",
+        "accepted": true,
+        "message": null,
+        "tick": 7
+      }
+    },
+    {
+      "intent": "animate",
+      "last": {
+        "intent": "animate",
+        "accepted": true,
+        "message": "Your first worker awakens.",
+        "tick": 8
+      }
+    },
+    {
+      "intent": {
+        "kind": "gather",
+        "operator": 1
+      },
+      "last": {
+        "intent": {
+          "kind": "gather",
+          "operator": 1
+        },
+        "accepted": true,
+        "message": null,
+        "tick": 9
+      }
+    },
+    {
+      "intent": {
+        "kind": "birth",
+        "operator": 1
+      },
+      "last": {
+        "intent": {
+          "kind": "birth",
+          "operator": 1
+        },
+        "accepted": true,
+        "message": null,
+        "tick": 13
+      }
+    },
+    {
+      "intent": {
+        "kind": "delegate"
+      },
+      "last": {
+        "intent": {
+          "kind": "delegate"
+        },
+        "accepted": true,
+        "message": null,
+        "tick": 14
+      }
+    },
+    {
+      "intent": {
+        "kind": "policy",
+        "name": null,
+        "overrides": {}
+      },
+      "last": {
+        "intent": {
+          "kind": "policy",
+          "name": null,
+          "overrides": {}
+        },
+        "accepted": true,
+        "message": null,
+        "tick": 19
+      }
+    },
+    {
+      "intent": {
+        "kind": "reclaim"
+      },
+      "last": {
+        "intent": {
+          "kind": "reclaim"
+        },
+        "accepted": true,
+        "message": null,
+        "tick": 20
+      }
+    },
+    {
+      "intent": {
+        "kind": "reclaim"
+      },
+      "last": {
+        "intent": {
+          "kind": "reclaim"
+        },
+        "accepted": true,
+        "message": null,
+        "tick": 21
+      }
+    },
+    {
+      "intent": {
+        "kind": "reclaim"
+      },
+      "last": {
+        "intent": {
+          "kind": "reclaim"
+        },
+        "accepted": true,
+        "message": null,
+        "tick": 22
+      }
+    },
+    {
+      "intent": {
+        "kind": "lich"
+      },
+      "last": {
+        "intent": {
+          "kind": "lich"
+        },
+        "accepted": true,
+        "message": null,
+        "tick": 23
+      }
+    },
+    {
+      "intent": {
+        "kind": "lich"
+      },
+      "last": {
+        "intent": {
+          "kind": "lich"
+        },
+        "accepted": true,
+        "message": null,
+        "tick": 24
+      }
+    },
+    {
+      "intent": {
+        "kind": "lich"
+      },
+      "last": {
+        "intent": {
+          "kind": "lich"
+        },
+        "accepted": true,
+        "message": null,
+        "tick": 25
+      }
+    },
+    {
+      "intent": {
+        "kind": "gather",
+        "operator": 6
+      },
+      "last": {
+        "intent": {
+          "kind": "gather",
+          "operator": 6
+        },
+        "accepted": true,
+        "message": null,
+        "tick": 26
+      }
+    },
+    {
+      "intent": {
+        "kind": "gather",
+        "operator": 6
+      },
+      "last": {
+        "intent": {
+          "kind": "gather",
+          "operator": 6
+        },
+        "accepted": true,
+        "message": null,
+        "tick": 27
+      }
+    },
+    {
+      "intent": {
+        "kind": "gather",
+        "operator": 6
+      },
+      "last": {
+        "intent": {
+          "kind": "gather",
+          "operator": 6
+        },
+        "accepted": true,
+        "message": null,
+        "tick": 28
+      }
+    },
+    {
+      "intent": {
+        "kind": "birth",
+        "operator": 6
+      },
+      "last": {
+        "intent": {
+          "kind": "birth",
+          "operator": 6
+        },
+        "accepted": true,
+        "message": null,
+        "tick": 29
+      }
+    },
+    {
+      "intent": {
+        "kind": "birth",
+        "operator": 6
+      },
+      "last": {
+        "intent": {
+          "kind": "birth",
+          "operator": 6
+        },
+        "accepted": true,
+        "message": null,
+        "tick": 30
+      }
+    },
+    {
+      "intent": {
+        "kind": "retire",
+        "id": 6,
+        "property": "runic",
+        "replacement": 1
+      },
+      "last": {
+        "intent": {
+          "kind": "retire",
+          "id": 6,
+          "property": "runic",
+          "replacement": 1
+        },
+        "accepted": true,
+        "message": null,
+        "tick": 31
+      }
+    },
+    {
+      "intent": {
+        "kind": "lich"
+      },
+      "last": {
+        "intent": {
+          "kind": "lich"
+        },
+        "accepted": true,
+        "message": null,
+        "tick": 32
+      }
+    },
+    {
+      "intent": {
+        "kind": "lich"
+      },
+      "last": {
+        "intent": {
+          "kind": "lich"
+        },
+        "accepted": true,
+        "message": null,
+        "tick": 33
+      }
+    },
+    {
+      "intent": {
+        "kind": "birth",
+        "operator": 5
+      },
+      "last": {
+        "intent": {
+          "kind": "birth",
+          "operator": 5
+        },
+        "accepted": true,
+        "message": null,
+        "tick": 34
+      }
+    },
+    {
+      "intent": {
+        "kind": "forge",
+        "operator": 5,
+        "property": "runic"
+      },
+      "last": {
+        "intent": {
+          "kind": "forge",
+          "operator": 5,
+          "property": "runic"
+        },
+        "accepted": true,
+        "message": null,
+        "tick": 37
+      }
+    },
+    {
+      "intent": {
+        "kind": "renew",
+        "operator": 15,
+        "target": 15,
+        "property": "runic",
+        "retain": "both",
+        "expose": false
+      },
+      "last": {
+        "intent": {
+          "kind": "renew",
+          "operator": 15,
+          "target": 15,
+          "property": "runic",
+          "retain": "both",
+          "expose": false
+        },
+        "accepted": true,
+        "message": null,
+        "tick": 40
+      }
+    }
+  ],
+  "final": {
+    "tick": 40,
+    "discovered": [
+      "gather",
+      "birth",
+      "delegate",
+      "repeated",
+      "material",
+      "retirement",
+      "forging",
+      "renewal"
+    ],
+    "mastery": [
+      "retire:runic",
+      "forge:runic",
+      "reincarnate",
+      "renew:runic:runic:both"
+    ],
+    "renew": true,
+    "history": [
+      {
+        "path": "renew:runic:runic:both",
+        "started": 39,
+        "ended": 40,
+        "outcome": "advancement",
+        "reason": "renewal demonstrated",
+        "attempts": 1,
+        "expose": false
+      }
+    ]
+  },
+  "notes": [
+    "Default origin uses architecture-derived seeded probabilities. No outcome overrides. Unattended and delegated runs exercise 1200 cycles each. Visual discoveries are not economic mastery."
+  ]
+}
