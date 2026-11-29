@@ -10,12 +10,12 @@ Design direction accepted; experimental headless kernel implemented, playable pr
 
 ## Documentation
 
-- [GDD v0.6](docs/Mortifacture%20-%20Game%20Design%20Document%20v0.6.md) — canonical Obsidian-compatible specification.
+- [GDD v0.7](docs/Mortifacture%20-%20Game%20Design%20Document%20v0.7.md) — canonical Obsidian-compatible specification.
 - [Development plan](docs/Development%20Plan.md) — implementation and validation gates.
-- [Design review v0.6](docs/Design%20Review%20v0.6.md) — remaining simulation risks.
+- [Design review v0.7](docs/Design%20Review%20v0.7.md) — remaining simulation risks.
 - [AGENTS.md](AGENTS.md) — implementation constraints.
 
-Historical GDD versions v0.2–v0.5 and their reviews remain in docs, superseded and not an implementation backlog.
+Historical GDD versions v0.2–v0.6 and their reviews remain in docs, superseded and not an implementation backlog.
 
 ## Proof of concept
 
@@ -26,3 +26,7 @@ The immortal protagonist can always manually animate using ordinary inputs. Firs
 ## Campaign direction
 
 Awaken as a lich after the first civilization collapses in a biologically dead world. Cultivate successive experimental civilizations, restore life and become alive again. Narrative time can span centuries or millennia. NG+ follows a later collapse in the same world. Successful objectives unlock qualitative systems; knowledge persists, while operational access requires current infrastructure and conditions. Baseline raw deposits remain accessible; throughput and opportunity costs create scarcity. Progression is inspired by developmental filters: success exposes architecture-dependent limits; established automation remains valid, while new principles require investigation. No forced disasters or fixed universal stage sequence. Campaign systems remain outside the PoC.
+
+## Core loop (v0.7)
+
+Preparation → production → player-initiated developmental transition → advancement, stagnation or collapse. Protect recoverability during routine automation; temporary failure effects dissipate. Consequential player decisions can expose all essential recovery paths to loss. Existing headless results predate these rules, which remain unimplemented.
