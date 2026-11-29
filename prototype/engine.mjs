@@ -64,6 +64,7 @@ export function createEngine(){
     const pay=cost=>{for(const [k,v] of Object.entries(cost)){s.inventory[k]-=v;if(s.recovery)s.recovery.flow.spent[k]+=v;}};
     const give=(k,v)=>{pending[k]+=v;if(s.recovery)s.recovery.flow.produced[k]+=v;};
     const actor=(id)=>{const w=get(id);return w&&!spent.has(id)&&w.integrity>0?w:null;};
+    const roleCapable=(w,role)=>role==="convert"?s.variant==="C"&&w.property==="thermal":role==="reconstruct"?s.variant==="C"&&w.property==="binding":roles.includes(role);
     const work=(w,kind)=>{spent.add(w.id);w[kind]++;w.integrity-=c.wear;s.stats.work++;};
     // A valid automated attempt pays inputs first. Failure consumes the turn and wear,
     // but earns no service experience. Blocked commands do not advance the PRNG.
@@ -85,7 +86,7 @@ export function createEngine(){
       const w=get(id),act=actor(operator??id);
       const fail=reason=>reject(op,reason);
       if(op==="assign"){
-        if(!w||!roles.includes(role)||spent.has(id))return fail("invalid assignment");
+        if(!w||w.integrity<=0||!roles.includes(role)||spent.has(id))return fail("invalid assignment");
         w.role=role;event("assigned",{id,role});return true;
       }
       if(s.recovery&&op==="ambient"){
@@ -129,10 +130,10 @@ export function createEngine(){
         event("forged",{id:births[births.length-1].id,operator:act.id,property,automatic});return true;
       }
       if(op==="retire"){
-        if(!w||spent.has(id)||!properties.includes(property)||!eligibility(s,w,property))return fail("ineligible retirement");
+        if(!w||w.integrity<=0||spent.has(id)||!properties.includes(property)||!eligibility(s,w,property))return fail("ineligible retirement");
         if(automatic&&(!(s.recovery&&cmd.demonstration)&&!s.mastery.includes("retire:"+property)||!replacement))return fail("mastery/replacement required");
         const r=replacement?actor(replacement):null;
-        if(replacement&&(!r||r.id===id||r.role!=="idle"))return fail("replacement unavailable");
+        if(replacement&&(!r||r.id===id||r.role!=="idle"||!roleCapable(r,w.role)))return fail("replacement unavailable");
         removed.add(id);spent.add(id);give("material",c.retireYield);s.stats.retired++;
         if(property!=="none"){give(property,1);s.stats.harvested[property]++;}
         if((!automatic||(s.recovery&&cmd.demonstration))&&!s.mastery.includes("retire:"+property))s.mastery.push("retire:"+property);
@@ -141,7 +142,7 @@ export function createEngine(){
       }
       if(op==="reincarnate"){
         const t=get(target??id);
-        if(s.variant!=="C"||!act||act.property!=="runic"||!t||spent.has(t.id)||!properties.includes(property)||!["thermal","binding","both","none"].includes(retain))return fail("runic operator/target required");
+        if(s.variant!=="C"||!act||act.property!=="runic"||!t||t.integrity<=0||spent.has(t.id)||!properties.includes(property)||!["thermal","binding","both","none"].includes(retain))return fail("runic operator/target required");
         const path="renew:"+t.property+":"+property+":"+retain;
         if(automatic&&!(s.recovery&&cmd.demonstration)&&!s.mastery.includes(path))return fail("renewal demonstration required");
         const cost={material:c.renewMaterial,mana:c.renewMana};
@@ -157,7 +158,7 @@ export function createEngine(){
         }
         const h={id:t.id,lineage:t.lineage,thermal:retain==="thermal"||retain==="both"?t.thermal:0,binding:retain==="binding"||retain==="both"?t.binding:0};
         removed.add(t.id);spent.add(t.id);
-        const n=birth(property,h,true);n.role=t.role;s.stats.renewed++;
+        const n=birth(property,h,true);n.role=roleCapable(n,t.role)?t.role:"idle";s.stats.renewed++;
         // External operator earns binding service. Self-renewal preserves existing history only.
         if(act.id!==t.id)work(act,"binding");
         if((!automatic||(s.recovery&&cmd.demonstration))&&!s.mastery.includes("reincarnate"))s.mastery.push("reincarnate");
