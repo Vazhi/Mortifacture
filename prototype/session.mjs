@@ -75,9 +75,22 @@ export function createSessionAPI(createEngine,createRecoveryEngine,lifecycleRequ
    demand(s.name!=="continuity"?lineage===null:id(lineage)&&s.workers.some(w=>w.lineage===lineage),"Select an existing lineage for Continuity");
    return {name:s.name,lineage,trace:[sample(s)],renewals:0,qualifiedUses:0,completed:null};
  }
+ function recoveryStatus(v){
+   const s=v.state,t=s.recovery.transition;
+   if(t?.expose)return "exposed";
+   if(x.witness(s,t?.ids??[]))return "protected";
+   return s.workers.length?"uncertified":"collapsed";
+ }
  function validateSession(v){
-   demand(exact(v,["schema","fixture","state","policy","objective","artifact"])&&v.schema===1,"Unknown session schema");
+   demand(exact(v,["schema","fixture","state","policy","objective","artifact","exposure"])&&v.schema===2,"Unknown session schema");
    const s=validateState(v.state),j=v.objective;policy(s,v.policy);
+   const status=recoveryStatus(v),r=s.recovery;
+   if(status==="protected")demand(v.exposure===null,"Stale exposure marker");
+   else{
+     demand(exact(v.exposure,["authorization"])&&id(v.exposure.authorization)&&v.exposure.authorization===r.authorizations,"Missing current explicit exposure");
+     if(status==="exposed")demand(r.transition?.expose===true,"Invalid active exposure");
+     else demand(!r.transition&&r.history.at(-1)?.expose===true&&["unverified","collapse"].includes(r.history.at(-1).outcome),"Uncertified import lacks exposure outcome");
+   }
    demand(["baseline","constrained"].includes(v.fixture),"Unknown fixture");const expected=e.initial(s.name,v.fixture==="constrained"?candidate[s.name]:{}).config;demand(exact(s.config,Object.keys(expected))&&Object.keys(expected).every(k=>s.config[k]===expected[k]),"Unadvertised fixture configuration");
    demand(exact(v.artifact,["target","investigated"])&&v.artifact.target===artifactTarget(s.name)&&Array.isArray(v.artifact.investigated)&&v.artifact.investigated.every(k=>masteryKey(k)&&k!=="reincarnate")&&new Set(v.artifact.investigated).size===v.artifact.investigated.length,"Invalid artifact knowledge");
    demand(exact(j,["name","lineage","trace","renewals","qualifiedUses","completed"])&&j.name===s.name&&(s.name==="continuity"?id(j.lineage)&&j.lineage<s.nextId:j.lineage===null)&&Array.isArray(j.trace)&&j.trace.length>=1&&j.trace.length<=31&&nat(j.renewals)&&j.renewals<=s.stats.renewed&&nat(j.qualifiedUses)&&j.qualifiedUses<=s.stats.forged,"Invalid selected objective");
@@ -112,16 +125,16 @@ export function createSessionAPI(createEngine,createRecoveryEngine,lifecycleRequ
    if(op==="forge")return {operation:op,property:p,binding:c.bindingNeed,cost:{material:c.forgeMaterial,mana:c.forgeMana,[p]:1},prerequisite:"retire:"+p};
    return {operation:"reincarnate",from:p,to,retain:keep,operator:"runic",cost:{material:c.renewMaterial,mana:c.renewMana,...(to!=="none"&&to!==p?{[to]:1}:{})},consumesForm:true};
  }
- function inspect(v){validateSession(v);const s=v.state;return {artifact:{target:v.artifact.target,clue:{thermal:"Gather mana through successful thermal service.",binding:"Create forms through successful binding service.",runic:"Cultivate both service histories on the same form."}[v.artifact.target],known:Object.fromEntries(v.artifact.investigated.map(k=>[k,requirements(s,k)]))},objective:clone(v.objective),policy:v.policy,recovery:x.witness(s,s.recovery.transition?.ids??[]),activeTransition:clone(s.recovery.transition),reliability:s.recovery.deterministic?{mode:"deterministic"}:{mode:s.reliability.architecture?"architecture":"seeded",weights:s.reliability.architecture?e.architectureWeights(s):clone(s.reliability.weights)}};}
+ function inspect(v){validateSession(v);const s=v.state;return {recoveryStatus:recoveryStatus(v),artifact:{target:v.artifact.target,clue:{thermal:"Gather mana through successful thermal service.",binding:"Create forms through successful binding service.",runic:"Cultivate both service histories on the same form."}[v.artifact.target],known:Object.fromEntries(v.artifact.investigated.map(k=>[k,requirements(s,k)]))},objective:clone(v.objective),policy:v.policy,recovery:x.witness(s,s.recovery.transition?.ids??[]),activeTransition:clone(s.recovery.transition),reliability:s.recovery.deterministic?{mode:"deterministic"}:{mode:s.reliability.architecture?"architecture":"seeded",weights:s.reliability.architecture?e.architectureWeights(s):clone(s.reliability.weights)}};}
  function start(name,seed,w,{lineage=null,policy:p=null,config={},mode="deterministic",fixture="baseline"}={}){
    // Baseline mana zero is a stress fixture, not an advertised depleted-founder start.
    demand(names.includes(name)&&["deterministic","seeded","architecture"].includes(mode)&&weights(w)&&exact(config,[])&&["baseline","constrained"].includes(fixture),"Unsupported public foundation");
    const s=x.enable(e.initial(name,fixture==="constrained"?candidate[name]:{}),seed,w,{productive:true,deterministic:mode==="deterministic",architecture:mode==="architecture"});
-   return validateSession({schema:1,fixture,state:s,policy:policy(s,p),objective:objective(s,lineage),artifact:{target:artifactTarget(name),investigated:[]}});
+   return validateSession({schema:2,fixture,state:s,exposure:null,policy:policy(s,p),objective:objective(s,lineage),artifact:{target:artifactTarget(name),investigated:[]}});
  }
  function dispatch(original,action){
    validateSession(original);demand(obj(action)&&typeof action.type==="string","Invalid action");
-   const v=clone(original),s=v.state;let next=s,routine=false;
+   const v=clone(original),s=v.state,prior=recoveryStatus(v);let next=s,routine=false;
    switch(action.type){
      case "investigate":demand(exact(action,["type","path"]),"Malformed investigation");requirements(s,action.path);if(!v.artifact.investigated.includes(action.path))v.artifact.investigated.push(action.path);break;
      case "policy":demand(exact(action,["type","name"])||exact(action,["type","name","overrides"]),"Malformed policy");v.policy=policy(s,Object.hasOwn(action,"overrides")?{name:action.name,overrides:action.overrides}:action.name);break;
@@ -132,13 +145,13 @@ export function createSessionAPI(createEngine,createRecoveryEngine,lifecycleRequ
        next=x.routineBatch(s,cmds);routine=!Object.hasOwn(action,"commands");if(!routine)next.stats.manual++;break;
      }
      case "demonstrate":demand(exact(action,["type","command"]),"Malformed demonstration");command(action.command);next=x.demonstrate(s,action.command);break;
-     case "authorize":demand(exact(action,["type","command","expose"])&&typeof action.expose==="boolean","Malformed authorization");command(action.command);next=x.authorize(s,action.command,action.expose);break;
+     case "authorize":demand(exact(action,["type","command","expose"])&&typeof action.expose==="boolean","Malformed authorization");command(action.command);demand(prior==="protected","New transition requires certified recovery");next=x.authorize(s,action.command,action.expose);if(action.expose)v.exposure={authorization:next.recovery.authorizations};break;
      case "resolve":demand(exact(action,["type"])||exact(action,["type","production"]),"Malformed resolution");if(action.production!==undefined)command(action.production);next=x.transitionStep(s,undefined,action.production??null);break;
      case "abort":demand(exact(action,["type"]),"Malformed abort");next=x.abort(s);break;
      case "selectLineage":demand(exact(action,["type","lineage"])&&s.name==="continuity"&&!s.recovery.transition&&!v.objective.completed,"Cannot change completed or active objective");v.objective=objective(s,action.lineage);break;
      case "manualAnimate":{
        demand(exact(action,["type"])&&!s.recovery.transition&&s.inventory.remains>=1&&s.inventory.mana>=s.config.bindMana&&s.workers.length<s.config.technicalCap,"Manual animation unavailable");
-       next=e.step(s,[{op:"animate"}],null,{explicitOnly:true});demand(next.stats.animated===s.stats.animated+1&&(!x.witness(s)||!!x.witness(next)),"Manual animation would violate protection");break;
+       next=e.step(s,[{op:"animate"}],null,{explicitOnly:true});demand(next.stats.animated===s.stats.animated+1&&!!x.witness(next),"Manual animation would violate protection");if(!s.workers.length)v.objective=objective(next,next.name==="continuity"?next.workers[0].lineage:null);break;
      }
      case "recover":
      case "founder":{
@@ -152,10 +165,12 @@ export function createSessionAPI(createEngine,createRecoveryEngine,lifecycleRequ
      default:throw Error("Unknown action");
    }
    v.state=next;if(next!==s)record(v.objective,s,next,routine);
+   const after=recoveryStatus(v);if(after==="protected")v.exposure=null;
+   demand(prior!=="protected"||after==="protected"||action.type==="authorize"&&action.expose===true&&after==="exposed","Public action lost mandatory protection");
    return validateSession(v);
  }
  function save(v){validateSession(v);return JSON.stringify(v);}
- function load(serialized){demand(typeof serialized==="string"&&serialized.length<=10_000_000,"Invalid save payload");return validateSession(JSON.parse(serialized));}
+ function load(serialized){demand(typeof serialized==="string"&&serialized.length<=10_000_000,"Invalid save payload");const v=JSON.parse(serialized);if(v.schema===1){v.schema=2;v.exposure=null;}return validateSession(v);}
  function preview(v,cmd){validateSession(v);command(cmd);return x.preview(v.state,cmd);}
  return {start,dispatch,save,load,inspect,preview,validateSession,validateState};
 }
