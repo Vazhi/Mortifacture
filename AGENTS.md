@@ -15,6 +15,13 @@ Read [GDD v0.6](docs/Mortifacture%20-%20Game%20Design%20Document%20v0.6.md), [de
 - Baseline raw deposits do not exhaust on the playable timescale; finite extraction and processed inputs constrain activity. Narrative chronology is independent of ticks.
 - Civilization qualification, historical legacies, contextual system unlocks, biological life, campaign ending, procedural generation and NG+ are deferred. No combat, offline catch-up, multiplayer or extra research systems.
 
+## Developmental filters and genre subversion
+
+- Great Filter-inspired progression: successful systems can expose new architecture-dependent limitations; stagnation or collapse must follow actual mechanics, not random or scripted extinction.
+- Preserve stable autonomy under unchanged conditions. Automate mastered execution, not automatic discovery of new principles. Population and stockpiles alone do not establish new capabilities.
+- Let the player adapt or voluntarily succeed a civilization. No mandatory stage sequence, forced catastrophe, or failure farming.
+- Test the principle using existing deterioration, succession and specialized continuity before adding content. A mastered policy may complete a chosen objective; this is not unattended discovery of an unknown campaign breakthrough.
+
 ## Implementation discipline
 
 - Define exact costs, qualifications, form integrity, terminal disposition, action ordering, versioned fixtures and objective predicates first.
