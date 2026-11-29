@@ -20,6 +20,7 @@ export function createRecoveryEngine(createEngine){
       if(c.integrity<=wait*c.decay)throw Error("Fresh form cannot guarantee conservative reproduction");
     }
     s.recovery={productive,conservativeMana:cost,conservativeBirths:0,failureStress:2,maxStress:3,transition:null,history:[],authorizations:0,guarded:0};
+    if(options.deterministic===true)s.recovery.deterministic=true;
     if(!witness(s))throw Error("No initial recovery witness");
     return s;
   }
