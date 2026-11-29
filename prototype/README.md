@@ -1,14 +1,14 @@
 ---
 project: mortifacture
 gdd_version: "0.7"
-status: headless-complete
+status: headless-complete-revision-2
 ---
 
 # Headless simulation — experimental review
 
 ## Current exit status
 
-Headless H1–H7 is complete within the [simulation contract](../docs/Headless%20Simulation%20Contract.md). Native Node v22.23.5 [CI run 46254768801](https://github.com/Vazhi/Mortifacture/actions/runs/46254768801) passed 133/133 assertions, all 16 suites, the legal reference sequence and all 47 acceptance evidence links. T39/T42/T47 scope-limited, T48–T51 campaign-deferred. Earlier statements below that Node CLI was unverified describe historical experiment dates, not current status. See [final ledger](../docs/Headless%20Definition%20of%20Done.md).
+Revised headless H1–H7 and R1–R7 are complete within the [simulation contract](../docs/Headless%20Simulation%20Contract.md). [Native Node 22 CI](https://github.com/Vazhi/Mortifacture/actions/runs/46257485089): 20 suites, 158/158 assertions, legal reference PASS, all 47 headless evidence links and all six revised mechanical gate evidence checks pass; no remaining scope-limited headless requirement status. T48–T51 campaign-deferred. See [final ledger](../docs/Headless%20Definition%20of%20Done.md) and [robustness review](../docs/Headless%20Robustness%20Review.md). Older results, proof limitations and unverified Node statements below describe historical experiment stages; the current supported public contract is schema 2.
 
 ## Run
 
@@ -272,3 +272,7 @@ Limitations: only Conservation with binding-focused reliability, 12 seeds per gr
 - Capability access: `capability-experiments.mjs` — 5 checks, all 18 legal public scenario/configuration/property paths, actual matched retirement vs renewal outcomes, property-changing renewal, conflict rejection and depleted founder source-flow test on all six configurations.
 - Contract audit: `contract-experiments.mjs` — 10 checks; reassignment, rollback, terminal rejection, compatible replacement, idempotent mastery, equivalent manual/auto outputs, 13 autonomous hybrid retirements and 12 forges, regression/equilibrium/growth, waiting without discovery, architecture-mode replay.
 - Final native Node regression: `results-headless-regression.json`, `acceptance-map.json`, `run-tests.mjs`. 133/133 assertions; legal reference PASS. All 47 headless requirements trace to executable evidence; proof/interpretation limits explicitly documented. No UI or campaign expansion.
+
+## Revision 2 closure
+
+The first closure was reopened by user request. New suites: `robustness-experiments.mjs` (13), `preparation-experiments.mjs` (3), `portfolio-experiments.mjs` (4), `sensitivity-experiments.mjs` (5). All 25 new and 133 prior assertions passed together under native Node; reference and revised evidence-map audit passed. `results-headless-regression.json` records current code commit and workflow, and the four new result files contain raw evidence. Cooperative certificate and schema-2 exposure provenance replace the prior narrow assessment; explicitly conditional recovery does not imply guaranteed survival. Extended comparisons expose and resolve self-support starvation and preparation cost assumptions; unselective early all-affinity maintenance is conditionally operationally unviable without arbitrary penalties. Parameter sampling identifies fragile combined conditions; the original named candidates remain provisional. [Full evidence and limits](../docs/Headless%20Robustness%20Review.md). Next phase is minimal interface; no interface or campaign changes made.
