@@ -1,6 +1,6 @@
 # Headless prototype — Definition of Done
 
-Status: in progress. Scope: Phases 0, A and B, plus headless matched-rule preparation from Phase D. The user authorized autonomous iteration through the whole headless phase, not just economic validation.
+Status: complete within the defined headless scope (2026-11-29). Scope: Phases 0, A and B, plus headless matched-rule preparation from Phase D. The user authorized autonomous iteration through the whole headless phase, not just economic validation.
 
 ## Exit contract
 
@@ -31,3 +31,19 @@ At every natural stopping point, inspect evidence, identify the highest-priority
 - H7 open: 80 assertions are not T01–T47 coverage; actual Node CLI not yet verified.
 
 Priority: consolidate and harden simulation boundary, then economic and objective validation, matched comparison, coverage audit and final exit review. No feature expansion into campaign systems or UI before exit.
+
+## Final ledger — 2026-11-29
+
+| Gate | Decision | Recorded evidence |
+| --- | --- | --- |
+| H1 | Met | [Simulation contract](Headless%20Simulation%20Contract.md), session boundary, contract and capability suites. All six advertised configurations use explicit recipes and consistent accounting. |
+| H2 | Met | Validated versioned session, editable policy, selected objective, artifact knowledge, seeded and architecture-mode replay, active transition save/load, malformed input rejection. Structural validation is not cryptographic authentication. |
+| H3 | Met in supported scope | Constructive phase-aware witness and controller admission proof; adversarial tests; exposed collapse, protected stagnation, advancement, exclusive commitment and abort; depleted founder tested in all six advertised configurations. Zero-passive-mana depleted founder is excluded from advertised configurations. T39/T47 retain explicit proof limits. |
+| H4 | Met | All six objective references completed in deterministic public sessions, 18 legal scenario/configuration/property access paths, repeated automatic hybrid succession, matched donor retirement versus renewal with actual downstream use. |
+| H5 | Met for headless evidence | Constrained Conservation material-first policy completes 16/16 at interval six; direct workforce 4.83 versus material-first 6.63. Thermal constrained opening uses fewer productive cycles with greater workforce at higher remains expense. Continuity renewal timing trades material expenditure, workforce and success; middle timing improves moderate-scarcity outcomes. Architecture-derived support is implemented and seeded-tested, with focused and complementary viability; equal mixing is not proven generally unviable. Exact rates are provisional candidates. |
+| H6 | Met mechanically | 27 legal A/B/C paths with matched blank starts across scenarios and properties; B/C same cost/time to forge, only C performs specialist function. Human choice quality, preference, and enjoyment are deferred. |
+| H7 | Met | [Native Node 22 CI](https://github.com/Vazhi/Mortifacture/actions/runs/46254768801): 16 suites, 133/133 assertions, legal reference PASS, all 47 evidence links pass. [Acceptance map](../prototype/acceptance-map.json) records T39/T42/T47 scope limits and T48–T51 campaign deferral. |
+
+**Exit decision:** the focused headless workshop is complete as a mechanically validated prototype, with explicit limitations above. No known blocking defect remains within the admitted public session contract. This is not 51/51 final-game acceptance, a proof of all possible strategies, or a playable graphical product. Exact costs/intervals, real-time pacing, player experience and optional risk balancing remain provisional. Do not expand campaign systems to address untested interface/playtest concerns.
+
+Next phase: minimal interface (Phase C), using the validated session API, then matched human comparative playtesting (Phase D). Reopen a headless gate if actual interface or playtest evidence exposes a contract defect. The autonomous mandate for this completed headless phase ends at this boundary; no UI changes made.
