@@ -3,8 +3,9 @@ import { createRecoveryEngine } from './recovery.mjs';
 import { lifecycleRequests } from './lifecycle.mjs';
 import { createObjectiveExperiment } from './objectives.mjs';
 import { createSessionAPI } from './session.mjs';
-export function sessionExperiment(createEngine,createRecoveryEngine,lifecycleRequests,createObjectiveExperiment,createSessionAPI){
- const a=createSessionAPI(createEngine,createRecoveryEngine,lifecycleRequests,createObjectiveExperiment),checks=[],refs=[],w={thermal:.1,binding:.15,runic:.75};
+import { createScarcityExperiment } from './scarcity.mjs';
+export function sessionExperiment(createEngine,createRecoveryEngine,lifecycleRequests,createObjectiveExperiment,createSessionAPI,createScarcityExperiment){
+ const a=createSessionAPI(createEngine,createRecoveryEngine,lifecycleRequests,createObjectiveExperiment,createScarcityExperiment),checks=[],refs=[],w={thermal:.1,binding:.15,runic:.75};
  const assert=(name,pass)=>checks.push({name,pass:!!pass});
  const init=(name,opts={})=>a.start(name,123456789,w,{...(name==="continuity"?{lineage:1}:{}),...opts});
  const tick=(s,commands)=>a.dispatch(s,commands===undefined?{type:"tick"}:{type:"tick",commands});
@@ -27,12 +28,19 @@ export function sessionExperiment(createEngine,createRecoveryEngine,lifecycleReq
  for(let i=0;i<90&&!c.objective.completed;i++)c=tick(c);
  assert("Deterministic session completes Conservation with binding-only mastery",!!c.objective.completed&&c.state.mastery.every(k=>k.endsWith(":binding"))&&c.objective.completed.evidence.reconstructed>=4);
  refs.push({name:c.state.name,tick:c.objective.completed?.tick,evidence:c.objective.completed?.evidence});
- let k=init("continuity");
+ function prepareContinuity(k){
  for(let i=0;i<3;i++)k=tick(k,[amb(2),amb(1)]);
- k=tick(k,[birth(1),amb(2)]);k=tick(k,[birth(1),amb(3)]);k=demo(k,{op:"retire",id:2,property:"thermal",replacement:3});k=demo(k,{op:"forge",operator:1,property:"thermal"});k=auth(k,renew(1,1,"runic"));k=a.dispatch(k,{type:"resolve"});k=a.dispatch(k,{type:"policy",name:"renew",overrides:{renewAt:23}});
+ k=tick(k,[birth(1),amb(2)]);k=tick(k,[birth(1),amb(3)]);k=demo(k,{op:"retire",id:2,property:"thermal",replacement:3});k=demo(k,{op:"forge",operator:1,property:"thermal"});k=auth(k,renew(1,1,"runic"));k=a.dispatch(k,{type:"resolve"});return k;
+ }
+ let k=prepareContinuity(init("continuity"));k=a.dispatch(k,{type:"policy",name:"renew",overrides:{renewAt:23}});
  for(let i=0;i<90&&!k.objective.completed;i++)k=tick(k);
  assert("Selected Continuity lineage completes via autonomous qualified renewal and subsequent forging",!!k.objective.completed&&k.objective.completed.evidence.lineage===1&&k.objective.completed.evidence.qualifiedUses>=1&&!k.state.mastery.includes("forge:binding"));
  refs.push({name:k.state.name,tick:k.objective.completed?.tick,evidence:k.objective.completed?.evidence});
+ const constrained=[];
+ let ec=init("expansion",{fixture:"constrained",policy:"thermal"});for(let i=0;i<24&&!ec.objective.completed;i++)ec=tick(ec);constrained.push({name:"expansion",completed:ec.objective.completed});
+ let cc=init("conservation",{fixture:"constrained"});cc=tick(cc,[birth(2)]);cc=tick(cc,[birth(2)]);cc=demo(cc,{op:"retire",id:2,property:"binding",replacement:3});cc=tick(cc,[{op:"reconstruct",operator:1}]);cc=tick(cc,[{op:"reconstruct",operator:1}]);cc=demo(cc,{op:"forge",operator:1,property:"binding"});cc=demo(cc,{op:"retire",id:3,property:"none",replacement:4});cc=a.dispatch(cc,{type:"policy",name:"materialFirst"});for(let i=0;i<180&&!cc.objective.completed;i++)cc=tick(cc);constrained.push({name:"conservation",completed:cc.objective.completed});
+ let kc=prepareContinuity(init("continuity",{fixture:"constrained"}));kc=a.dispatch(kc,{type:"policy",name:"renew",overrides:{renewAt:15,materialReserve:4,reclaimMinimum:1}});for(let i=0;i<90&&!kc.objective.completed;i++)kc=tick(kc);constrained.push({name:"continuity",completed:kc.objective.completed});
+ assert("All three named constrained configurations have deterministic objective completion through validated session commands",constrained.every(q=>q.completed)&&[ec,cc,kc].every(q=>same(q,round(q))));
  let t=init("continuity",{mode:"seeded"});t=auth(t,renew(1,1,"runic"));const replay=round(t);
  assert("Pending commitment, artifact and PRNG survive export/import",same(t,replay)&&same(a.dispatch(t,{type:"resolve"}),a.dispatch(replay,{type:"resolve"})));
  assert("Active commitment excludes ordinary ticks and committed background work",rejected(()=>tick(t))&&rejected(()=>a.dispatch(t,{type:"resolve",production:amb(1)})));
@@ -55,8 +63,8 @@ export function sessionExperiment(createEngine,createRecoveryEngine,lifecycleReq
  assert("Legal exposed collapse permits normal-cost lich foundation with previous mastery intact",collapsed&&z.state.workers.length===1&&z.state.inventory.remains===before.state.inventory.remains-1+before.state.config.remainsRate&&z.state.inventory.mana===before.state.inventory.mana-before.state.config.bindMana+before.state.config.baselineMana&&z.state.mastery.includes("retire:none"));
  assert("Objective and policy state replay byte-identically across subsequent autonomous ticks",same(tick(c),tick(round(c)))&&same(tick(k),tick(round(k))));
  assert("Initial inherited access is not pathway mastery",JSON.parse(orig).state.workers[0].property==="thermal"&&JSON.parse(orig).state.mastery.length===0);
- return {checks,passed:checks.filter(q=>q.pass).length,total:checks.length,refs,notes:["Session validation checks schema and consistency, not cryptographic authenticity or proof of all prior history.","Only supported protected variant C, positive passive mana public foundations; experimental overrides and A/B controls remain internal.","Deterministic and seeded mode chosen at foundation; no outcome override exposed.","Policy settings restricted to existing named generators; full player graph belongs to later interface."]};
+ return {checks,passed:checks.filter(q=>q.pass).length,total:checks.length,refs,constrained,notes:["Session validation checks schema and consistency, not cryptographic authenticity or proof of all prior history.","Only supported protected variant C, positive passive mana public foundations; experimental overrides and A/B controls remain internal.","Deterministic and seeded mode chosen at foundation; no outcome override exposed.","Policy settings restricted to existing named generators; full player graph belongs to later interface."]};
 }
-const report=sessionExperiment(createEngine,createRecoveryEngine,lifecycleRequests,createObjectiveExperiment,createSessionAPI);
+const report=sessionExperiment(createEngine,createRecoveryEngine,lifecycleRequests,createObjectiveExperiment,createSessionAPI,createScarcityExperiment);
 console.log(JSON.stringify(report,null,2));
 if(report.passed!==report.total)process.exitCode=1;
