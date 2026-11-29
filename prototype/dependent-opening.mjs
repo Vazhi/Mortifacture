@@ -31,7 +31,7 @@ export function createDependentOpening(createTimedKernel,{technicalCap=256}={}){
     v.cursor=s.events.length;
     // Do not disclose a new action automatically on satisfying the predicate.
     // Offer a single optional investigation after actual wear and useful work.
-    if(!v.developmentOffered&&v.completedCollections>=5&&s.stats.births>=2&&s.workers.some(w=>w.integrity<=cfg.integrity*0.8)){
+    if(!v.developmentOffered&&v.completedCollections>=5&&s.stats.births>=2&&s.workers.some(w=>(v.history[w.id]?.counts.collect??0)>=4&&w.integrity<=cfg.integrity*0.8)){
       v.developmentOffered=true;v.disclosures.push({at:s.nowMs,mechanic:"investigate",reason:"experienced collection, expansion, and visible physical wear"});
     }
   }
