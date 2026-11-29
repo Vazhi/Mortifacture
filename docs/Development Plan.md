@@ -13,16 +13,20 @@ Review: [[Design Review v0.7]].
 
 ## Current evidence
 
-See [initial headless review](../prototype/README.md). 15 initial assertions and one legal Expansion reference sequence passed; 12 policy runs revealed ordinary reproduction can grow without sustained inheritance. The revised developmental-filter experiment adds 12 passing assertions (27 total initial/new assertions, not a one-to-one mapping to GDD tests). From one common Continuity checkpoint, waiting maintains basic operation but no reincarnation; legal intervention demonstrates renewal and horizontal succession, followed by 200 cycles of automated operation. The full GDD suite (now 47 requirements) is not implemented. Prioritize the next experimental gate in the review before UI or feature expansion.
+See [initial headless review](../prototype/README.md). 15 initial assertions and one legal Expansion reference sequence passed; 12 policy runs revealed ordinary reproduction can grow without sustained inheritance. The revised developmental-filter experiment adds 12 passing assertions (27 total initial/new assertions, not a one-to-one mapping to GDD tests). From one common Continuity checkpoint, waiting maintains basic operation but no reincarnation; legal intervention demonstrates renewal and horizontal succession, followed by 200 cycles of automated operation. The v0.7 recovery experiment adds 15 passing assertions, 3,600 conservative/forced-failure cycles and 576 seeded transition trials. All 33 earlier assertions and the legal reference sequence passed again. These 48 assertions are not the complete 47-requirement GDD suite. Prioritize the next experimental gate in the review before UI or feature expansion.
 
 ## Immediate gate — protected recovery and developmental transitions
 
+- [x] Implement and test a restricted conservative recovery witness and guard, temporary failure stress, one explicit runic-renewal transition, background work, abort, and subsequent mastered execution. See [results](../prototype/results-recovery.json) and [scope-limited invariant](../prototype/README.md#constructive-invariant-scope-limited).
+- [ ] Generalize the witness to constrained productive supply and integrate with persistent multi-operation lifecycle policies. Preserve protection under all admitted outcomes without relying on passive abundance.
+- [ ] Compare matched preparation alternatives, including opportunity costs and meaningful progress rewards; test more than one developmental path and objective.
+
 - [ ] Define conservative basic operation contracts (dependable, ordinary input/time/wear costs; no advanced breakthroughs) and an executable recovery witness through raw inputs, energy and workforce reproduction; distinguish regression, survival and immortal re-foundation.
 - [ ] Implement and verify the conservative reproduction cycle first; specify and prove autonomous recoverability invariant under natural decay and all permitted failure sequences. Do not use hidden resource floors.
-- [ ] Replace immediate fatal-roll renewal with bounded transient extra deterioration and explicit return to baseline.
+- [x] Replace immediate fatal-roll renewal with bounded transient extra deterioration and explicit return to baseline in the opt-in recovery variant; retain the older model only as a historical control.
 - [ ] Define one player-initiated developmental transition using existing workshop operations: exclusive commitment of existing workers/lineages/functions, preview of displaced capacity and surviving recovery paths, preparation choices, and advancement/stagnation/collapse predicates.
-- [ ] Specify abort: release surviving reversible commitments; retain all incurred costs, wear and completed transformations; evaluate actual recovery.
-- [ ] Implement and execute T37–T47 alongside prior regressions. Prior simulation results do not validate these new rules.
+- [x] Implement abort of the experimental renewal transition without refunding incurred costs or restoring integrity; validate broader abort and resolution semantics when generalizing transitions.
+- [ ] Map and complete T37–T47 against the restricted implementation, including persistence, all-fixture objectives and discovery/authorization boundaries. The 15 new experimental assertions are partial evidence, not full acceptance.
 
 ## Phase 0 — simulation contract
 
