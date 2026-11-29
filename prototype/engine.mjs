@@ -29,7 +29,7 @@ export function createEngine(){
   // Experimental fixed commitment budget; no new currency. Weights sum to one.
   // Reliability is visible, capped, and shaped by working history and operator fit.
   function reliability(s,op,w){
-    if(!s.reliability)return 1;
+    if(!s.reliability||s.recovery?.deterministic)return 1;
     const domain=op==="convert"?"thermal":op==="reincarnate"?"runic":"binding";
     const weights=s.reliability.weights;
     const fit=domain==="thermal"?w?.property==="thermal":domain==="runic"?w?.property==="runic":w?.property==="binding";
@@ -57,7 +57,7 @@ export function createEngine(){
     // A valid automated attempt pays inputs first. Failure consumes the turn and wear,
     // but earns no service experience. Blocked commands do not advance the PRNG.
     const trial=(op,w,automatic,conservative=false)=>{
-      if(!s.reliability||conservative||(!automatic&&!s.recovery)||(!w&&s.recovery))return true;
+      if(!s.reliability||s.recovery?.deterministic||conservative||(!automatic&&!s.recovery)||(!w&&s.recovery))return true;
       const q=s.reliability,p=reliability(s,op,w);
       let x=q.rng;x^=x<<13;x^=x>>>17;x^=x<<5;q.rng=x>>>0;
       q.attempts[op]=(q.attempts[op]??0)+1;
