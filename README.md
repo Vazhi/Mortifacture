@@ -29,4 +29,4 @@ Awaken as a lich after the first civilization collapses in a biologically dead w
 
 ## Core loop (v0.7)
 
-Preparation → production → player-initiated developmental transition → advancement, stagnation or collapse. Protect recoverability during routine automation; temporary failure effects dissipate. Consequential player decisions can expose all essential recovery paths to loss. Existing headless results predate these rules, which remain unimplemented.
+Preparation → production → player-initiated developmental transition → advancement, stagnation or collapse. Protect recoverability during foundation and protected development; temporary failure effects dissipate. Consequential player decisions can expose recovery paths to loss. A deliberate qualitative milestone irreversibly ends mandatory recovery protection within the civilization, enabling further advancement; conservative operations remain available. Existing headless experiments cover protected development and explicitly exposed transitions. The milestone and post-milestone economy are not yet implemented.
