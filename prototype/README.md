@@ -1,0 +1,51 @@
+---
+project: mortifacture
+gdd_version: "0.6"
+status: experimental
+---
+
+# Initial headless simulation — review
+
+## Run
+
+Dependency-free JavaScript ES modules. Execute locally with Node.js:
+
+```sh
+node prototype/experiments.mjs
+node prototype/reference.mjs
+```
+
+The initial assertions and reference sequence were executed as JavaScript in the tool runtime. The modules contain the same function bodies; the Node CLI wrappers have not been executed in Node itself.
+
+## Findings
+
+- 15/15 initial assertions passed; these are not the complete 36 GDD requirements.
+- The paired history probe distinguishes fixed crafting from service-dependent extraction. The initial A/B/C comparison is not a cost-matched gameplay experiment.
+- A 12-tick Expansion reference sequence starts from the declared fixture (two workers, including an inherited thermal specialist) with no additional state mutation. It harvests all three imprints, performs thermal conversion and binding reconstruction, forges four specialists, changes a lineage's specialization by reincarnation, and uses its preserved binding qualification to forge a successor. 26 manual commands, 0 blocked operations, final population 9. This validates reachability of these operations in one fixture, not autonomy or objective completion.
+- Renewal versus retirement has a concrete trade-off in the paired probe: renewal retains two workers and one qualified binding specialist with four structural material and no binding imprint; retirement leaves one worker, no qualified binding specialist, seven material and two binding imprints. The probe uses prepared states, not a natural playthrough.
+- Twelve 60-tick runs across three scenarios and four staffing policies reveal a fundamental problem. The default rates let ordinary ambient collection and animation generate substantial workforce growth without maintaining specialized lineages. For example, the Expansion rebuild-heavy policy grows from two to 57 workers. This is not evidence of a compelling succession economy.
+- The ambient-heavy policy assigns zero binders at the two-worker start because the ratio is rounded down. Its collapse is an allocation artifact, not evidence of an economically meaningful dependency phase.
+- The long-run policy grid does not continuously forge or renew inherited specializations. Initial inherited specialists eventually expire. Most differences are throughput effects, not proven strategic diversity. Mana accumulates, remains are binding, and many work attempts block. This is a negative result for the current balance and controller, not a claim that the overall design fails.
+- Positive early growth and a small positive end-window net change do not prove sustainable growth. Growth is measured as births minus permanent removals; one-for-one renewal is population-neutral.
+
+## Provisional contract
+
+The kernel uses integer ticks, baseline remains and mana inflow, ambient mana, destructive thermal conversion, normal-cost manual animation, binding reconstruction, qualified forging, selective retirement, runic renewal and predictable natural/work wear. Source and operation outputs are available on the following tick. Commands are processed in listed order, then the simple policy, then assigned work in stable worker order, then natural deterioration. Expired forms are removed without recovery; newly produced forms do not decay until their first full tick. These are experimental implementation decisions, not new accepted GDD mechanics.
+
+Default rates: 30 integrity, 1 natural decay plus 1 wear per productive operation, 3 thermal and 2 binding service events for extraction, 2 ambient mana, 6 mana per consumed remains, 3 mana plus 1 remains for animation. Scenario rates and all recipe costs are visible in engine.mjs. A technical cap of 256 is not intended as the economic balance mechanism.
+
+## Limits
+
+- No playable interface, actual editable graph, artifact discovery UI, objective predicates, save validation, full manual demonstration provenance, automated hybrid routing, automated specialist forging, or complete scenario-objective matrix.
+- The simplified policy controller is a test instrument, not the final automation interface. It can assign roles each tick. Mastery on retirement currently tests eligibility, not full path provenance.
+- Several assertions use prepared states to isolate mechanics. Only the separate reference sequence is a legal uninterrupted fixture path. No claim of 36/36 GDD tests or playtesting.
+
+## Next experimental gate
+
+1. Make legal, persistent lifecycle policies cultivate, harvest and replenish specialists, and reserve resources for qualified renewal. Test that preserved qualifications produce value unavailable to fresh replacements.
+2. Fix zero-binder rounding as a controller bug; do not mislabel it economic dependency.
+3. Sweep ordinary animation and ambient collection costs against deterioration, recovery throughput, and specialized capability costs. Seek conditions where basic reproduction can stabilize but distinct strategies materially change attainable operations, not simply scale birth rates. Maintain an accessible zero-workforce recovery path.
+4. Compare history-sensitive decisions against the fixed-recipe control under comparable costs. Track retained versus harvested qualifications, opportunity costs, distinct reachable capabilities, blocked work and manual interventions, not merely population totals.
+5. Require the three selected objectives to reward different legal paths. If inheritance is unnecessary in every case, or mandatory in the same sequence in every case, the design has not met its genre-subversion hypothesis.
+
+Do not add content, increase numerical multipliers, or implement the UI to conceal these weaknesses. No commercial originality or player enjoyment is established by this experiment.
