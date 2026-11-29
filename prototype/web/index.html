@@ -18,7 +18,7 @@
 <label>Initial lineage<select id="initial-lineage"><option value="1">1</option><option value="2">2</option></select></label>
 <label>Comparison target<select id="comparison-property"><option>thermal</option><option>binding</option><option>runic</option></select></label>
 <button type="submit" id="start">Found new workshop</button>
-</form><p class="muted">Weights must total 100. A/B/C experiments use matched blank starts, deterministic execution and a common forge task. They are not campaign starts.</p>
+</form><details><summary>Load an existing workshop</summary><label>Saved JSON<textarea id="initial-save" rows="3"></textarea></label><button id="initial-import">Load save</button></details><p class="muted">Weights must total 100. A/B/C experiments use matched blank starts, deterministic execution and a common forge task. They are not campaign starts.</p>
 </section>
 <p id="notice" role="status" aria-live="polite"></p>
 <div id="workshop" hidden>
