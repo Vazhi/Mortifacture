@@ -25,6 +25,10 @@
       "pass": true
     },
     {
+      "name": "All three named constrained configurations have deterministic objective completion through validated session commands",
+      "pass": true
+    },
+    {
       "name": "Pending commitment, artifact and PRNG survive export/import",
       "pass": true
     },
@@ -61,8 +65,8 @@
       "pass": true
     }
   ],
-  "passed": 15,
-  "total": 15,
+  "passed": 16,
+  "total": 16,
   "refs": [
     {
       "name": "expansion",
@@ -93,6 +97,45 @@
         "lineage": 1,
         "renewals": 3,
         "qualifiedUses": 1
+      }
+    }
+  ],
+  "constrained": [
+    {
+      "name": "expansion",
+      "completed": {
+        "tick": 12,
+        "evidence": {
+          "startPopulation": 2,
+          "endPopulation": 14,
+          "births": 12
+        }
+      }
+    },
+    {
+      "name": "conservation",
+      "completed": {
+        "tick": 37,
+        "evidence": {
+          "startPopulation": 5,
+          "endPopulation": 8,
+          "minPopulation": 6,
+          "births": 9,
+          "reconstructed": 7,
+          "retired": 6,
+          "materialChange": 2
+        }
+      }
+    },
+    {
+      "name": "continuity",
+      "completed": {
+        "tick": 67,
+        "evidence": {
+          "lineage": 1,
+          "renewals": 3,
+          "qualifiedUses": 1
+        }
       }
     }
   ],
