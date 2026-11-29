@@ -5,7 +5,8 @@ export function createRecoveryEngine(createEngine){
   const risky=new Set(["convert","animate","reconstruct","forge","reincarnate"]);
   function enable(original,seed,weights,options={}){
     const s=e.enableReliability(original,seed,weights),c=s.config;
-    const productive=options.productive===true;
+    const productive=options.productive===true,interval=c.remainsInterval??1;
+    if(!Number.isInteger(interval)||interval<1||(!productive&&interval!==1))throw Error("Unsupported remains extraction interval");
     // Proof is deliberately restricted to positive baseline inflows and these integer contracts.
     if(![c.integrity,c.decay,c.wear,c.technicalCap,c.baselineMana,c.remainsRate,c.bindMana].every(Number.isInteger)||c.decay<1||c.wear<0||c.baselineMana<(productive?0:1)||c.remainsRate<1||c.bindMana<1||c.technicalCap<2)throw Error("Unsupported recovery configuration");
     const cost=c.bindMana+1;
@@ -13,7 +14,7 @@ export function createRecoveryEngine(createEngine){
       // Sufficient conservative cycle: gather all mana with a single form,
       // then reproduce at its last usable cycle. Restrict the proof to a
       // large technical-cap margin, not a new economic limit.
-      if(!Number.isInteger(c.ambient)||c.ambient<1||c.integrity<=Math.ceil(cost/c.ambient)*(c.decay+c.wear)+c.decay||c.technicalCap<3*c.integrity+3||s.workers.length>c.integrity+1||s.workers.some(w=>w.integrity>c.integrity))throw Error("Unsupported productive recovery configuration");
+      if(!Number.isInteger(c.ambient)||c.ambient<1||c.integrity<=Math.max(interval,Math.ceil(cost/c.ambient))*c.decay+Math.ceil(cost/c.ambient)*c.wear+c.decay||c.technicalCap<3*c.integrity+3||s.workers.length>c.integrity+1||s.workers.some(w=>w.integrity>c.integrity))throw Error("Unsupported productive recovery configuration");
     }else{
       const wait=Math.max(Math.ceil(cost/c.baselineMana),Math.ceil(1/c.remainsRate));
       if(c.integrity<=wait*c.decay)throw Error("Fresh form cannot guarantee conservative reproduction");
@@ -48,7 +49,7 @@ export function createRecoveryEngine(createEngine){
     const age=(w,t)=>w.integrity-c.decay*t-Array.from({length:Math.min(t,w.stress??0)},(_,i)=>Math.max(0,(w.stress??0)-i-1)).reduce((a,b)=>a+b,0);
     for(let t=0;t<c.integrity;t++){
       const g=Math.max(0,Math.ceil((r.conservativeMana-s.inventory.mana-t*c.baselineMana)/c.ambient));
-      if(g>t||s.inventory.remains+t*c.remainsRate<1)continue;
+      if(g>t||s.inventory.remains+(Math.floor((s.tick+t)/(c.remainsInterval??1))-Math.floor(s.tick/(c.remainsInterval??1)))*c.remainsRate<1)continue;
       const alive=s.workers.filter(w=>age(w,t)>0);
       if(alive.length>=c.technicalCap)continue;
       for(const w of alive.filter(w=>!excluded.has(w.id)).sort((a,b)=>age(b,t)-age(a,t)||a.id-b.id)){
