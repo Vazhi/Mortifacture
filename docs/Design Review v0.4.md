@@ -18,11 +18,15 @@ Canonical specification: [[Mortifacture - Game Design Document v0.4]].
 
 The earlier archival-service and generic runic-transfer proposals are superseded, not backlog features. Five functional nodes are proposed after merging animation with reanimation.
 
+## Resolved clarification
+
+The player is always an animator. A missing animated workforce cannot itself prevent manual animation. Verify this invariant in the engine; resource softlocks remain a separate concern.
+
 ## Remaining implementation contracts
 
 | Priority | Risk | Required evidence |
 | --- | --- | --- |
-| P0 | Animation bootstrapping or loss of the last animator may deadlock progression. | Legal starting fixtures and explicit recovery rules; no free workers or hidden grants. |
+| P0 | Resource availability can still prevent manual animation even though the protagonist is permanently available. | Verify normal-cost manual animation with zero workers and reachable inputs/capacity in each fixture. No special recovery system or free grants. |
 | P0 | Ordinary thermal work versus inherited thermal ability is still undefined. | Distinct useful capabilities using existing resources; no additional currencies. |
 | P0 | Reincarnation may be an experience duplication exploit, a shortcut, or universally dominant. | Atomic one-form-to-one-form transformation; defined source, target, catalyst, cost, retained history and inherited property; zero simultaneous retirement outputs. |
 | P0 | Binding may permit free or explosive workforce/material creation. | Conservation tests and bounded capacity; economically useful ordinary retirement. |
