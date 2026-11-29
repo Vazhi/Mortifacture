@@ -13,7 +13,7 @@ export function createRecoveryEngine(createEngine){
       // Sufficient conservative cycle: gather all mana with a single form,
       // then reproduce at its last usable cycle. Restrict the proof to a
       // large technical-cap margin, not a new economic limit.
-      if(!Number.isInteger(c.ambient)||c.ambient<1||c.integrity<=Math.ceil(cost/c.ambient)*(c.decay+c.wear)+c.decay||c.technicalCap<2*c.integrity+3||s.workers.length>c.integrity+1||s.workers.some(w=>w.integrity>c.integrity))throw Error("Unsupported productive recovery configuration");
+      if(!Number.isInteger(c.ambient)||c.ambient<1||c.integrity<=Math.ceil(cost/c.ambient)*(c.decay+c.wear)+c.decay||c.technicalCap<3*c.integrity+3||s.workers.length>c.integrity+1||s.workers.some(w=>w.integrity>c.integrity))throw Error("Unsupported productive recovery configuration");
     }else{
       const wait=Math.max(Math.ceil(cost/c.baselineMana),Math.ceil(1/c.remainsRate));
       if(c.integrity<=wait*c.decay)throw Error("Fresh form cannot guarantee conservative reproduction");
@@ -41,8 +41,10 @@ export function createRecoveryEngine(createEngine){
   function productiveWitness(s,exclude=[]){
     const c=s.config,r=s.recovery,excluded=new Set(exclude);
     // Sufficient certificate: one actor can gather and animate before expiry.
-    // Productive controller admits at most one new birth per tick.
-    // Initial population <= integrity+1, natural decay >=1, cap >=2*integrity+3.
+    // Productive controller admits at most one population birth and one renewal
+    // per tick (including transitions). Every physical ID expires within integrity
+    // ticks unless consumed sooner. Initial population <= integrity+1;
+    // natural decay >=1, technical cap >=3*integrity+3.
     const age=(w,t)=>w.integrity-c.decay*t-Array.from({length:Math.min(t,w.stress??0)},(_,i)=>Math.max(0,(w.stress??0)-i-1)).reduce((a,b)=>a+b,0);
     for(let t=0;t<c.integrity;t++){
       const g=Math.max(0,Math.ceil((r.conservativeMana-s.inventory.mana-t*c.baselineMana)/c.ambient));
