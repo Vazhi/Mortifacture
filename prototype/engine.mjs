@@ -28,21 +28,32 @@ export function createEngine(){
   }
   // Experimental fixed commitment budget; no new currency. Weights sum to one.
   // Reliability is visible, capped, and shaped by working history and operator fit.
-  function reliability(s,op,w){
+  function architectureWeights(s){
+    const support={thermal:0,binding:0,runic:0};
+    for(const w of s.workers){
+      if(w.integrity<=s.config.decay||(w.stress??0)>0)continue;
+      if(w.property!=="none"){support[w.property]++;continue;}
+      const qualified=[...(w.thermal>=s.config.thermalNeed?["thermal"]:[]),...(w.binding>=s.config.bindingNeed?["binding"]:[])];
+      for(const p of qualified)support[p]+=1/qualified.length;
+    }
+    const total=Object.values(support).reduce((a,b)=>a+b,0);
+    return total?Object.fromEntries(Object.entries(support).map(([k,v])=>[k,v/total])):{thermal:1/3,binding:1/3,runic:1/3};
+  }
+  function reliability(s,op,w,weightsOverride){
     if(!s.reliability||s.recovery?.deterministic)return 1;
     const domain=op==="convert"?"thermal":op==="reincarnate"?"runic":"binding";
-    const weights=s.reliability.weights;
+    const weights=weightsOverride??(s.reliability.architecture?architectureWeights(s):s.reliability.weights);
     const fit=domain==="thermal"?w?.property==="thermal":domain==="runic"?w?.property==="runic":w?.property==="binding";
     const experience=domain==="thermal"?w?.thermal??0:domain==="runic"?Math.min(w?.thermal??0,w?.binding??0):w?.binding??0;
     return Math.min(.98,.18+.70*weights[domain]+(fit?.06:0)+.08*Math.min(1,experience/5));
   }
-  function enableReliability(original,seed,weights){
+  function enableReliability(original,seed,weights,{architecture=false}={}){
     if(!Number.isInteger(seed)||seed<1||seed>4294967295||!["thermal","binding","runic"].every(k=>Number.isFinite(weights[k])&&weights[k]>=0)||Math.abs(weights.thermal+weights.binding+weights.runic-1)>1e-9)throw Error("Invalid reliability parameters");
     if(original.reliability)throw Error("Commitment already configured");
-    const s=clone(original);s.reliability={rng:seed>>>0,weights:{...weights},attempts:{},failures:{}};return s;
+    const s=clone(original);s.reliability={rng:seed>>>0,weights:{...weights},attempts:{},failures:{}};if(architecture)s.reliability.architecture=true;return s;
   }
   function step(original,commands=[],policy=null,experimental={}){
-    const s=clone(original),c=s.config; s.events=[];s.tick++;
+    const s=clone(original),c=s.config,riskWeights=original.reliability?.architecture?architectureWeights(original):undefined; s.events=[];s.tick++;
     const pending=Object.fromEntries(keys.map(k=>[k,0])), births=[],spent=new Set(),removed=new Set();
     if(s.recovery)s.recovery.flow={spent:Object.fromEntries(keys.map(k=>[k,0])),produced:Object.fromEntries(keys.map(k=>[k,0]))};
     let manualAnimation=false,manualReclaim=false;
@@ -58,7 +69,7 @@ export function createEngine(){
     // but earns no service experience. Blocked commands do not advance the PRNG.
     const trial=(op,w,automatic,conservative=false)=>{
       if(!s.reliability||s.recovery?.deterministic||conservative||(!automatic&&!s.recovery)||(!w&&s.recovery))return true;
-      const q=s.reliability,p=reliability(s,op,w);
+      const q=s.reliability,p=reliability(s,op,w,riskWeights);
       let x=q.rng;x^=x<<13;x^=x>>>17;x^=x<<5;q.rng=x>>>0;
       q.attempts[op]=(q.attempts[op]??0)+1;
       if(s.recovery&&experimental.outcome!==undefined?experimental.outcome:q.rng/4294967296<p)return true;
@@ -248,5 +259,5 @@ export function createEngine(){
     for(let i=0;i<n;i++){s=step(s,commandsAt[i]??[],policy);trace.push({tick:s.tick,population:s.workers.length,...s.inventory,births:s.stats.births,losses:s.stats.expired+s.stats.retired,renewed:s.stats.renewed,manual:s.stats.manual});}
     return {state:s,trace};
   }
-  return {initial,step,run,eligibility,fixtures,defaults,enableReliability,reliability};
+  return {initial,step,run,eligibility,fixtures,defaults,enableReliability,reliability,architectureWeights};
 }
