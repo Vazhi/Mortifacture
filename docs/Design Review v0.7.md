@@ -12,7 +12,7 @@ Canonical: [[Mortifacture - Game Design Document v0.7]].
 
 Preparation, production, deliberate developmental transition and resolution now define the central loop. Automation supports mastered preparation and production; the player commits to a new advancement and its systemic risks. Resolution distinguishes demonstrated advancement, survival without breakthrough, and collapse. No separate challenge mode, scripted disasters or resource-floor grants.
 
-Temporary operational failure increases deterioration above baseline for a bounded period. Protected ordinary operation must preserve a genuine recovery path even under unlucky outcomes. Only consequential player-authorized transitions may compromise every essential recovery path. The lich's ability to begin again is distinct from preservation of an existing civilization.
+Temporary operational failure increases deterioration above baseline for a bounded period. Protected ordinary operation must preserve a genuine recovery path even under unlucky outcomes. Before the milestone, only consequential player-authorized transitions may compromise every essential recovery path. After the milestone, that protection expires. The lich's ability to begin again is distinct from preservation of an existing civilization.
 
 ## Accepted transition stake
 
@@ -20,7 +20,7 @@ Productive-capacity commitment: redirect existing workers, qualified lineages an
 
 ## Accepted recovery direction
 
-Conservative basic operations provide dependable recovery at ordinary resource, time and integrity costs. Recovery requires a repeatable route through raw inputs, energy and workforce reproduction; advanced capability loss may be regression rather than collapse. Ordinary automation must preserve an executable recovery witness, including timing and natural deterioration, rather than protecting arbitrary stock levels or individual workers. A player-authorized commitment can compromise that witness. A restricted implementation now specifies provisional costs, durations, witness and admission conditions; see the evidence below.
+Conservative basic operations provide dependable recovery at ordinary resource, time and integrity costs. Recovery requires a repeatable route through raw inputs, energy and workforce reproduction; advanced capability loss may be regression rather than collapse. Protected ordinary automation must preserve an executable recovery witness, including timing and natural deterioration, rather than protecting arbitrary stock levels or individual workers. A player-authorized commitment can compromise that witness. A restricted implementation now specifies provisional costs, durations, witness and admission conditions; see the evidence below.
 
 ## Evidence and gaps
 
@@ -46,3 +46,9 @@ Seven additional assertions passed (55 cumulative experimental assertions, not f
 The time-matched Continuity preparation comparison (96 seeds per portfolio) reveals a local choice between reserve creation and thermal retirement qualification. Exposed qualification retains the qualification in 81/96 cases and collapses in 15/96; late reserve advances in 81/96 without the qualification and never collapses. Early reserve advances with the qualification in 81/96 and never collapses. Thus earlier planning removes the sampled trade-off at the cost of resources and some reserve lifespan; the intended existential risk/reward frontier is not established. The reward is actual eligibility rather than realized recovery or objective completion. The early reserve branch also has different operator experience and modeled probability. Results are in [opportunity experiment](../prototype/results-opportunity.json).
 
 Do not artificially make prudent preparation ineffective. The next gate is comparing actual competing uses of scarce qualified capacity, realized progress, and alternative transition paths under legal constraints, together with full specialist policy integration. Zero passive mana is a stress override, not an accepted baseline rule: depleted post-collapse manual bootstrap is unresolved without passive mana. No claim of full GDD acceptance or a finished risk/reward economy.
+
+## Accepted revision — protection expires at a qualitative milestone
+
+The recovery guarantee is foundation/development protection, not permanent immunity. A player-authorized meaningful developmental milestone irreversibly ends the guarantee within the civilization and grants access to further advancement. The player may remain protected indefinitely. Basic conservative operations remain available subject to ordinary constraints; only mandatory witness preservation expires. Post-milestone ordinary automation may lead to emergent collapse without further intervention, but sustainable advanced configurations must remain possible. The immortal protagonist's normal-cost re-foundation remains distinct from preservation of an existing civilization.
+
+The previous 55 assertions and recovery proofs are still relevant to protected development; none test the milestone or post-milestone economy. The new immediate design gate is choosing a milestone and its qualitative reward. Then implement persistence, authorization, and compare policies under both protection regimes (T48–T50). No code or simulation results for this revision yet. Do not implement a numerical threshold, arbitrary risk penalty or mandatory extinction.
