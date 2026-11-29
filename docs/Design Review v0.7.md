@@ -14,6 +14,10 @@ Preparation, production, deliberate developmental transition and resolution now 
 
 Temporary operational failure increases deterioration above baseline for a bounded period. Protected ordinary operation must preserve a genuine recovery path even under unlucky outcomes. Only consequential player-authorized transitions may compromise every essential recovery path. The lich's ability to begin again is distinct from preservation of an existing civilization.
 
+## Accepted transition stake
+
+Productive-capacity commitment: redirect existing workers, qualified lineages and assigned functions toward an experiment, temporarily removing their ordinary productive capacity. Existing resources fund attempts and absorb disruption but cannot replace absent capability. Preparation creates architectural resilience; aggressive commitments can expose essential recovery paths. The player can generally abort, but already incurred costs, deterioration and transformations are irreversible. No additional infrastructure damage system, commitment slider or research currency is specified.
+
 ## Evidence and gaps
 
 The earlier 33 assertions, legal reference sequence, and 720-run stochastic sweep are historical evidence about the previous implementation. The sweep's fatal renewal roll is incompatible with the new direction; no new simulation has yet been run. The prototype controller, chosen population target, fixed commitment weights, and incomplete provenance remain provisional. No proof of worst-case recoverability, strategic diversity, or player enjoyment.
@@ -23,9 +27,9 @@ The earlier 33 assertions, legal reference sequence, and 720-run stochastic swee
 | P0 | Define recovery paths and essential functions in terms of existing entities, resources, capabilities and policies; distinguish recovery from founding anew. |
 | P0 | Define a constructive invariant for autonomous operation, accounting for natural deterioration and worst-case permitted failure sequences. No hidden floors or free resource grants. |
 | P0 | Define bounded temporary deterioration effects and decay; avoid instant fatal random renewal. |
-| P0 | Define a player-authorized transition, what is committed, risk preview, actual dependencies and resolution predicates. No arbitrary challenge timer. |
+| P0 | Define exact entity commitments, exclusive assignment/reservations, risk preview, release/abort semantics, actual dependencies and resolution predicates. No arbitrary challenge timer. |
 | P0 | Demonstrate advancement, stagnation and collapse from legal configurations; prove collapse is unreachable under protected ordinary operation. |
 | P1 | Compare different preparation architectures at matched stocks and show why more waiting is not a universal solution. |
 | P1 | Preserve once-only discovery and mastery; previously solved operations remain automatable. |
 
-Next: specify recovery-path invariant and one minimal transition using existing workshop mechanics, then revise the headless engine and test T37–T43 alongside prior regressions. Do not expand scope or tune probabilities to force a desired result. No implementation of new rules or tests yet.
+Next: specify recovery-path invariant and one minimal transition using existing workshop mechanics, then revise the headless engine and test T37–T45 alongside prior regressions. Do not expand scope or tune probabilities to force a desired result. No implementation of new rules or tests yet.
