@@ -122,26 +122,54 @@ export function createRecoveryEngine(createEngine){
     if(!witness(n))throw Error("Recovery invariant violated");
     return n;
   }
-  function routineBatch(s,requests=[],forcedOutcome){
+  function planBatch(s,requests=[]){
     if(s.recovery.transition)throw Error("Active transition");
     if(!witness(s))throw Error("Unverified recovery: routine operation not admitted");
-    // Greedy priority admission. At most one risky attempt per tick; all
-    // other operations are deterministic, so two branches exhaust outcomes.
-    let chosen=[],rejected=0,riskCount=0,birthCount=0;
+    let chosen=[],decisions=[],riskCount=0,birthCount=0;
     for(const cmd of requests){
       const risk=risky.has(cmd.op)&&!(cmd.op==="animate"&&cmd.mode==="conservative");
       const birth=["animate","reconstruct","forge"].includes(cmd.op);
-      if(!validRoutine(s,cmd)||(risk&&riskCount)||(s.recovery.productive&&birth&&birthCount)){rejected++;continue;}
-      const q=branches(s,[...chosen,cmd]);
-      if(!q.safe||q.success.events.some(x=>x.type==="blocked")||q.failure.events.some(x=>x.type==="blocked")){rejected++;continue;}
+      let reason=null;
+      if(!validRoutine(s,cmd))reason="Unavailable operation or missing pathway mastery";
+      else if(risk&&riskCount)reason="Only one risky operation per cycle";
+      else if(s.recovery.productive&&birth&&birthCount)reason="Only one population birth per cycle";
+      else{
+        const q=branches(s,[...chosen,cmd]);
+        const blocked=[...q.success.events,...q.failure.events].find(x=>x.type==="blocked");
+        if(blocked)reason=blocked.reason;
+        else if(!q.safe)reason="Recovery certificate would be lost";
+      }
+      decisions.push({command:copy(cmd),accepted:reason===null,reason});
+      if(reason!==null)continue;
       chosen.push(cmd);if(risk)riskCount++;if(birth)birthCount++;
     }
     if(!chosen.length&&!branches(s,[]).safe)chosen=fallback(s);
+    return {chosen,decisions,rejected:decisions.filter(d=>!d.accepted).length};
+  }
+  function routineBatch(s,requests=[],forcedOutcome){
+    const {chosen,decisions,rejected}=planBatch(s,requests);
     const n=raw(s,chosen,forcedOutcome);
     n.recovery.guarded+=rejected;
     if(rejected)n.events.push({type:"batch-guard",rejected,accepted:chosen.length});
     if(!witness(n))throw Error("Recovery invariant violated");
     return n;
+  }
+  function describe(s,cmd,kind="routine",prefix=[]){
+    if(kind==="routine"){
+      const p=planBatch(s,[...prefix,cmd]),decision=p.decisions.at(-1);
+      if(!decision.accepted)return decision;
+    }else if(kind==="demonstrate"){
+      if(s.recovery.transition||!witness(s))return {accepted:false,reason:"Protected demonstration unavailable"};
+      if(!["retire","forge"].includes(cmd.op))return {accepted:false,reason:"Not a demonstration operation"};
+      if(s.mastery.includes(cmd.op+":"+cmd.property))return {accepted:false,reason:"Already mastered"};
+      if(cmd.op==="forge"&&!s.mastery.includes("retire:"+cmd.property))return {accepted:false,reason:"Demonstrate corresponding retirement first"};
+    }else throw Error("Unknown preview kind");
+    const request=kind==="demonstrate"?{...cmd,demonstration:true}:cmd;
+    const q=branches(s,[...prefix,request]),blocked=[...q.success.events,...q.failure.events].find(v=>v.type==="blocked");
+    if(blocked||!q.safe)return {accepted:false,reason:blocked?.reason??"Recovery certificate would be lost"};
+    const paid=q.success.recovery.flow.spent,produced=q.success.recovery.flow.produced;
+    const actor=s.workers.find(w=>w.id===cmd.operator);
+    return {accepted:true,reason:null,probability:risky.has(cmd.op)&&!(cmd.op==="animate"&&cmd.mode==="conservative")?e.reliability(s,cmd.op,actor):1,paid,produced,successEvents:q.success.events,failureEvents:q.failure.events};
   }
   // Explicit one-operation lifecycle demonstrations under the protected guard.
   // Retirement is deterministic; forging still uses the same reliability trial.
@@ -273,5 +301,5 @@ export function createRecoveryEngine(createEngine){
     const n=copy(s);n.events=[];
     return resolve(n,n.workers.length?(witness(n)?"stagnation":"unverified"):"collapse","player aborted");
   }
-  return {e,enable,witness,routine,routineBatch,demonstrate,preview,authorize,transitionStep,abort,assess,attemptRecovery};
+  return {e,enable,witness,routine,routineBatch,demonstrate,preview,authorize,transitionStep,abort,assess,attemptRecovery,planBatch,describe};
 }
