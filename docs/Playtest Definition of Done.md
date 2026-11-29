@@ -1,6 +1,6 @@
 # Phase D — Human playtesting and core-loop validation — Definition of Done
 
-Status: active; D2-02 owner survey establishes new pacing, agency and representation blockers.
+Status: active; D2-02 blockers and owner-approved D-R reconstruction pending.
 Prerequisite: Phase C verified at 9a202876d4988500bf269659c418dd2eb5b4b218.
 Purpose: determine whether the validated lifecycle mechanics produce understandable, consequential, engaging decisions during real play, rather than assume mechanical correctness establishes enjoyment.
 
@@ -34,7 +34,7 @@ Before resuming the owner session, satisfy [Awakening Definition of Done](Awaken
 
 ## D2-02 revision — core interaction blockers
 
-[D2-02 survey and analysis](Playtest%20D2-02%20-%20Awakening%20Survey.md) records actual owner feedback. Preserve the approved opening aesthetics, phylactery premise, obvious starting action, continuous active time and paid embodiment/first worker. Before the next owner test, replace preset tick-boundary interaction with immediate action start and individual timers; present automated worker categories and task allocations instead of individual cards by default; retain stable unlock order. Address reported repetition, absence of meaningful early decisions, unnecessary automation and later confusion with genuine useful alternatives and contextual explanation. The detailed T1–T7 proposal in the survey is a candidate technical gate, not a completed phase or a settled scheduler specification. Any new timing contract must revalidate exclusive actor commitment, paid inputs/outputs, protected recovery, persistence and exposed transitions. Defer comparative human A/B/C until common interaction blockers are addressed; actual retest remains required.
+[D2-02 survey and analysis](Playtest%20D2-02%20-%20Awakening%20Survey.md) records actual owner feedback. Preserve the approved opening aesthetics, phylactery premise, obvious starting action, continuous active time and paid embodiment/first worker. Before the next owner test, replace preset tick-boundary interaction with immediate action start and individual timers; present automated worker categories and task allocations instead of individual cards by default; retain stable unlock order. Address reported repetition, absence of meaningful early decisions, unnecessary automation and later confusion with genuine useful alternatives and contextual explanation. The owner approved the [Awakening redesign](Awakening%20Redesign.md) on 2026-11-29; DR1–DR7 now control the technical reconstruction and handoff, superseding the survey's candidate T1–T7 gate list. DR8 is actual owner retest. Exact scheduler and economic parameters remain provisional; no implementation or new verification is claimed. Any new timing contract must revalidate exclusive actor commitment, paid inputs/outputs, protected recovery, persistence and exposed transitions. Defer comparative human A/B/C until common interaction blockers are addressed; actual retest remains required.
 
 ## Evidence and stopping rule
 
