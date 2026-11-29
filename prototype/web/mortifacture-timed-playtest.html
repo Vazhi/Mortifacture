@@ -464,7 +464,7 @@ function mountTimedPlaytest(api){
   }
   function render(refreshChooser=true){
     const s=v.core,founded=s.stage==="founded";$("game").classList.toggle("established",founded);
-    $("phylactery").hidden=s.stage!=="phylactery";$("vessel").hidden=s.stage==="phylactery";
+    $("phylactery").toggleAttribute("hidden",s.stage!=="phylactery");$("vessel").toggleAttribute("hidden",s.stage==="phylactery");
     put("form-name",s.stage==="phylactery"?"Phylactery":"The Lich");
     put("form-caption",s.stage==="phylactery"?"Physical capabilities unavailable":founded?"Immortal animator · independent productive capacity":"Physical capabilities restored");
     put("narrative",s.stage==="phylactery"?"Consciousness returns. You have no flesh, no limbs, no voice. Only a fragment of your former essence remains.":founded?"Your first civilization begins in the remains of the old world.":"Your essence inhabits a vessel. Animate another form to begin a workforce.");
