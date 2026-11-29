@@ -4,8 +4,8 @@
 <body>
 <header><div><h1>Mortifacture</h1><p>Nothing has a final form.</p></div><div id="session-status" aria-live="polite">No workshop founded</div></header>
 <main>
-<section class="panel" aria-labelledby="foundation-title">
-<h2 id="foundation-title">Foundation</h2>
+<section class="panel" id="foundation-panel" aria-labelledby="foundation-title">
+<div class="foundation-heading"><h2 id="foundation-title">Foundation</h2><button type="button" id="toggle-foundation" aria-expanded="true" aria-controls="foundation-content" hidden>Hide setup</button></div><div id="foundation-content">
 <form id="foundation">
 <label>Workshop mode<select id="variant"><option value="normal">Normal · C inheritance</option><option value="A">Experiment A · fixed recipe</option><option value="B">Experiment B · lifecycle extraction</option><option value="C">Experiment C · inheritance</option></select></label>
 <label>Scenario<select id="scenario"><option value="expansion">Expansion</option><option value="conservation">Conservation</option><option value="continuity">Continuity</option></select></label>
@@ -18,16 +18,16 @@
 <label>Initial lineage<select id="initial-lineage"><option value="1">1</option><option value="2">2</option></select></label>
 <label>Comparison target<select id="comparison-property"><option>thermal</option><option>binding</option><option>runic</option></select></label>
 <button type="submit" id="start">Found new workshop</button>
-</form><details><summary>Load an existing workshop</summary><label>Saved JSON<textarea id="initial-save" rows="3"></textarea></label><button id="initial-import">Load save</button></details><p class="muted">Weights must total 100. A/B/C experiments use matched blank starts, deterministic execution and a common forge task. They are not campaign starts.</p>
+</form><details><summary>Load an existing workshop</summary><label>Saved JSON<textarea id="initial-save" rows="3"></textarea></label><button id="initial-import">Load save</button><label>Or select a saved JSON file<input type="file" id="initial-file" accept=".json,application/json,text/plain"></label></details><p class="muted">Weights must total 100. A/B/C experiments use matched blank starts, deterministic execution and a common forge task. They are not campaign starts.</p></div>
 </section>
 <p id="notice" role="status" aria-live="polite"></p>
 <div id="workshop" hidden>
-<section class="panel toolbar" aria-label="Simulation controls">
+<section class="panel toolbar" id="simulation-controls" aria-label="Simulation controls">
 <button id="step">Step one cycle</button><button id="run">Run</button><button id="pause">Pause</button>
 <label>Cycle speed<select id="speed"><option value="10000">Normal · 10 s</option><option value="2000">Fast · 2 s</option><option value="250">Test · 0.25 s</option></select></label>
 <span id="clock"></span><button id="restart">Restart same foundation</button>
 </section>
-<div id="stocks" class="stock-grid" aria-label="Shared inventories"></div>
+<div id="stocks" class="stock-grid" aria-label="Shared inventories"></div><nav class="portrait-nav" aria-label="Workshop sections"><a href="#graph-title">Forms</a><a href="#action-title">Actions</a><a href="#automation-title">Automation</a><a href="#objective-title">Objective</a><a href="#persistence-title">Save</a></nav><p id="portrait-notice" role="status" aria-live="polite"></p>
 <div class="workspace">
 <section class="panel" aria-labelledby="graph-title"><h2 id="graph-title">Workshop routes</h2><p class="muted">Select a node to choose its operation. Routes use shared stock; outputs become available next cycle.</p>
 <div class="graph" id="graph">
@@ -70,9 +70,9 @@
 <div class="buttons"><button id="resolve">Resolve one cycle</button><button id="abort">Abort transition</button><button id="recover">Lich recovery</button><button id="founder">Found after collapse</button></div>
 <div id="alternatives"></div><details><summary>Transition history</summary><pre id="history"></pre></details></section>
 </div>
-<section class="panel"><h2>Persistence and experiment record</h2><p>Exports contain validated simulation state or a replayable comparison journal. Import pauses the workshop, discards unsent commands only after confirmation, and starts a new local action record. No offline progress or external telemetry.</p>
+<section class="panel"><h2 id="persistence-title">Persistence and experiment record</h2><p>Exports contain validated simulation state or a replayable comparison journal. Import pauses the workshop, discards unsent commands only after confirmation, and starts a new local action record. No offline progress or external telemetry.</p>
 <div class="buttons"><button id="export">Export save to text</button><button id="download-save">Download save</button><button id="import">Import text</button><button id="download-log">Download experiment log</button></div>
-<label>Save text<textarea id="save-text" rows="5" spellcheck="false"></textarea></label>
+<label>Import saved JSON file<input type="file" id="save-file" accept=".json,application/json,text/plain"></label><label>Save text<textarea id="save-text" rows="5" spellcheck="false"></textarea></label>
 <p id="log-summary"></p><details><summary>Recent actions</summary><pre id="log"></pre></details>
 </section></div>
 </main><script type="module" src="./app.mjs"></script></body></html>
