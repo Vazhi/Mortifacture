@@ -58,6 +58,31 @@ export function createRecoveryEngine(createEngine){
         return {wait:t,operator:w.id,remainingIntegrity:age(w,t)-g*c.wear,cost:{remains:1,mana:r.conservativeMana},gather:g,command:{op:"animate",operator:w.id,mode:"conservative"},first:t===0?{op:"animate",operator:w.id,mode:"conservative"}:g>0?{op:"ambient",operator:w.id}:null};
       }
     }
+    // If one actor cannot gather enough before expiry, certify a cooperative
+    // dependable schedule. The birth actor must survive; other actors may
+    // contribute their final usable cycle. Greedy early gathering maximizes
+    // each helper's total services because every cycle has nonnegative decay.
+    for(let t=1;t<c.integrity;t++){
+      const need=Math.max(0,Math.ceil((r.conservativeMana-s.inventory.mana-(Math.floor((s.tick+t)/(c.manaInterval??1))-Math.floor(s.tick/(c.manaInterval??1)))*c.baselineMana)/c.ambient));
+      if(!need||s.inventory.remains+(Math.floor((s.tick+t)/(c.remainsInterval??1))-Math.floor(s.tick/(c.remainsInterval??1)))*c.remainsRate<1)continue;
+      const alive=s.workers.filter(w=>age(w,t)>0);
+      if(alive.length>=c.technicalCap)continue;
+      for(const actor of alive.filter(w=>!excluded.has(w.id)).sort((a,b)=>age(b,t)-age(a,t)||a.id-b.id)){
+        let left=need;const schedule=Array.from({length:t},()=>[]);let own=0;
+        for(const w of s.workers.filter(w=>!excluded.has(w.id)).sort((a,b)=>(a.id===actor.id)-(b.id===actor.id)||a.id-b.id)){
+          let g=0;const limit=w.id===actor.id?(c.wear?Math.max(0,Math.floor((age(w,t)-1)/c.wear)):t):t;
+          for(let j=0;j<t&&left>0&&g<limit;j++){
+            if(age(w,j)-g*c.wear<=0)break;
+            schedule[j].push({op:"ambient",operator:w.id});g++;left--;
+          }
+          if(w.id===actor.id)own=g;
+        }
+        if(left===0){
+          const command={op:"animate",operator:actor.id,mode:"conservative"};
+          return {wait:t,operator:actor.id,remainingIntegrity:age(actor,t)-own*c.wear,cost:{remains:1,mana:r.conservativeMana},gather:need,command,first:schedule[0][0]??null,firstBatch:schedule[0],schedule:[...schedule,[command]],cooperative:true};
+        }
+      }
+    }
     return null;
   }
   function raw(s,commands=[],outcome){
@@ -80,6 +105,7 @@ export function createRecoveryEngine(createEngine){
   function fallback(s,exclude=[]){
     if(witness(raw(s,[],false),exclude))return [];
     const w=witness(s,exclude);
+    if(s.recovery.productive&&w?.firstBatch)return w.firstBatch;
     if(s.recovery.productive&&w?.first)return [w.first];
     if(w?.wait===0)return [w.command];
     return []; // if no witness, this is explicitly unverified, not a protected state
