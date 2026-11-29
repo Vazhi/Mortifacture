@@ -13,7 +13,7 @@ Review: [[Design Review v0.6]].
 
 ## Current evidence
 
-See [initial headless review](../prototype/README.md). 15 initial assertions and one legal Expansion reference sequence passed; 12 policy runs revealed ordinary reproduction can grow without sustained inheritance. The full 36 GDD tests are not implemented. Prioritize the next experimental gate in the review before UI or feature expansion.
+See [initial headless review](../prototype/README.md). 15 initial assertions and one legal Expansion reference sequence passed; 12 policy runs revealed ordinary reproduction can grow without sustained inheritance. The revised developmental-filter experiment adds 12 passing assertions (27 total initial/new assertions, not a one-to-one mapping to GDD tests). From one common Continuity checkpoint, waiting maintains basic operation but no reincarnation; legal intervention demonstrates renewal and horizontal succession, followed by 200 cycles of automated operation. The full 36 GDD tests are not implemented. Prioritize the next experimental gate in the review before UI or feature expansion.
 
 ## Phase 0 — simulation contract
 
@@ -37,7 +37,7 @@ See [initial headless review](../prototype/README.md). 15 initial assertions and
 - [ ] Demonstrate repeatable guarded automated transitions (T19), separate inventory drift and sustainability (T20).
 - [ ] Demonstrate dependency, equilibrium and autonomous net growth; verify throughput constraints (T34–T35).
 - [ ] Compare retirement timing, role allocation, renewal and horizontal inheritance across conditions. Reject universal dominant policy, free recycling, experience farming and mere waiting.
-- [ ] Developmental-filter experiment: show a legitimately sustainable existing policy that cannot by mere waiting attain a different qualitative capability; show a legal reconfiguration or demonstrated new principle that crosses that limit. Confirm the mastered path can subsequently be automated. No injected disaster or arbitrary milestone penalty.
+- [ ] Extend the initial passing developmental-filter experiment across fixtures, constrained resources and selected objective predicates: show a legitimately sustainable existing policy that cannot by mere waiting attain a different qualitative capability; show a legal reconfiguration or demonstrated new principle that crosses that limit. Confirm the mastered path can subsequently be automated. No injected disaster or arbitrary milestone penalty.
 - [ ] Tune deterioration and time-to-mastery so automation removes recurring manual work rather than creating a maintenance simulator.
 
 ## Phase C — minimal interface
