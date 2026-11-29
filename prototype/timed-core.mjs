@@ -1,12 +1,12 @@
 // DR1 experimental event-time transaction core. Not a public protected session.
-export function createTimedKernel({technicalCap=256,seed=123456789,mode="deterministic"}={}){
+export function createTimedKernel({technicalCap=256,seed=123456789,mode="deterministic",dependentOpening=false}={}){
   // Internal experimental kernel, NOT a protected public session. DR2 must
   // wrap admission and time advancement in an executable recovery certificate.
   const copy=x=>JSON.parse(JSON.stringify(x)), demand=(v,m)=>{if(!v)throw Error(m);};
   const nat=x=>Number.isSafeInteger(x)&&x>=0;
   const keys=["remains","material","mana","thermal","binding","runic"];
-  const durations=Object.freeze({draw:2000,recover:1500,embody:5000,animate:3000,ambient:2000,reclaim:2000,retire:3000,convert:2000,reconstruct:3000,forge:6000,renew:8000});
-  const cfg=Object.freeze({integrity:300000,decay:1,wear:10000,thermalNeed:3,bindingNeed:2,ambient:2,bindMana:3,conservativeMana:4,reclaimYield:2,retireYield:1,sourcePeriod:10000,remainsRate:3,manaRate:1,technicalCap,conversion:6,rebuildMaterial:2,forgeMaterial:2,forgeMana:4,renewMaterial:2,renewMana:3,stressDuration:10000});
+  const durations=Object.freeze({draw:2000,recover:1500,embody:5000,animate:3000,ambient:2000,reclaim:2000,retire:3000,convert:2000,reconstruct:3000,forge:6000,renew:8000,...(dependentOpening?{collect:6000,reinforce:5000}:{})});
+  const cfg=Object.freeze({integrity:300000,decay:1,wear:10000,thermalNeed:3,bindingNeed:2,ambient:2,bindMana:3,conservativeMana:4,reclaimYield:2,retireYield:1,sourcePeriod:10000,remainsRate:3,manaRate:1,technicalCap,conversion:6,rebuildMaterial:2,forgeMaterial:2,forgeMana:4,renewMaterial:2,renewMana:3,stressDuration:10000,...(dependentOpening?{reinforcedIntegrity:450000}:{})});
   demand(nat(technicalCap)&&technicalCap>=1&&technicalCap<=256,"Invalid internal cap");demand(nat(seed)&&seed>0&&seed<=4294967295&&["deterministic","architecture"].includes(mode),"Invalid seed or mode");
   const exact=(o,ks)=>o!==null&&typeof o==="object"&&!Array.isArray(o)&&Object.keys(o).length===ks.length&&ks.every(k=>Object.hasOwn(o,k));
   const blank=()=>Object.fromEntries(keys.map(k=>[k,0]));
@@ -26,6 +26,7 @@ export function createTimedKernel({technicalCap=256,seed=123456789,mode="determi
   function plan(s,c){
     demand(c&&typeof c.op==="string"&&Object.hasOwn(durations,c.op),"Unknown or unsupported operation");
     const op=c.op;
+    if(dependentOpening)demand(["draw","recover","embody","animate","collect","reclaim","reinforce"].includes(op),"Capability not developed in this opening");
     const participants=[],cost={},outputs={};let birthSlots=0,facility=null,service=null,retire=null,renew=null,property="none";
     const add=a=>{demand(a==="lich"||nat(a)&&a>0&&worker(s,a),"Unknown actor");demand(!active(s,a),"Actor already committed");demand(!participants.includes(a),"Duplicate participant");participants.push(a);};
     const requireLich=()=>{demand(c.actor==="lich","Lich required");add("lich");};
@@ -35,12 +36,14 @@ export function createTimedKernel({technicalCap=256,seed=123456789,mode="determi
       case "draw":ordinary();requireLich();outputs.mana=cfg.ambient;break;
       case "recover":ordinary();requireLich();demand(s.drawn,"First draw ambient mana");if(s.stage==="phylactery")cost.mana=1;outputs.remains=1;break;
       case "embody":ordinary();requireLich();demand(s.stage==="phylactery","Already embodied");cost.remains=1;cost.mana=cfg.bindMana;break;
-      case "animate":ordinary();demand(s.stage!=="phylactery","Create your body first");
+      case "collect":ordinary();demand(dependentOpening,"Collection unavailable");requireWorker();outputs.remains=1;service="binding";break;
+      case "reinforce":ordinary();demand(dependentOpening&&s.stage==="founded","Reinforced construction unavailable");requireLich();cost.material=2;cost.mana=3;birthSlots=1;break;
+      case "animate":ordinary();demand(s.stage!=="phylactery","Create your body first");if(dependentOpening)demand(c.actor==="lich","Only the lich can animate in this opening");
         if(c.actor==="lich"){requireLich();cost.mana=cfg.bindMana;}else{requireWorker();cost.mana=cfg.conservativeMana;service="binding";}
         cost.remains=1;birthSlots=1;break;
       case "ambient":ordinary();requireWorker();outputs.mana=cfg.ambient;service="thermal";break;
       case "reclaim":ordinary();demand(s.stage==="founded","Reclamation requires foundation");
-        if(c.actor==="lich")requireLich();else requireWorker();
+        if(dependentOpening)requireLich();else if(c.actor==="lich")requireLich();else requireWorker();
         facility="reclamation";demand(!s.jobs.some(j=>j.facility===facility),"Reclamation facility occupied");cost.remains=1;outputs.material=cfg.reclaimYield;break;
       case "convert":ordinary();requireWorker();demand(worker(s,c.actor).property==="thermal","Thermal specialist required");cost.remains=1;outputs.mana=cfg.conversion;service="thermal";break;
       case "reconstruct":ordinary();requireWorker();demand(worker(s,c.actor).property==="binding","Binding specialist required");cost.material=cfg.rebuildMaterial;cost.mana=cfg.bindMana;birthSlots=1;service="binding";break;
@@ -94,8 +97,8 @@ export function createTimedKernel({technicalCap=256,seed=123456789,mode="determi
     if(j.command.op==="draw")s.drawn=true;
     if(j.command.op==="embody")s.stage="embodied";
     if(j.birthSlots){
-      const w=form(s,j.property);s.workers.push(w);s.stats.births++;if(j.command.op==="forge"){const path="forge:"+j.property;if(!s.mastery.includes(path))s.mastery.push(path);}
-      if(s.stage!=="founded"){s.stage="founded";s.nextSourceMs=s.nowMs+cfg.sourcePeriod;}
+      const w=form(s,j.property);if(dependentOpening&&j.command.op==="reinforce"){w.integrity=cfg.reinforcedIntegrity;w.maxIntegrity=cfg.reinforcedIntegrity;}s.workers.push(w);s.stats.births++;if(j.command.op==="forge"){const path="forge:"+j.property;if(!s.mastery.includes(path))s.mastery.push(path);}
+      if(s.stage!=="founded"){s.stage="founded";s.nextSourceMs=dependentOpening?null:s.nowMs+cfg.sourcePeriod;}
       event(s,"birth",{id:w.id,operator:j.command.actor,jobId:j.id});
     }
     if(j.renew){const r=j.renew,t=worker(s,r.target);const h={id:t.id,lineage:t.lineage,thermal:["thermal","both"].includes(r.retain)?t.thermal:0,binding:["binding","both"].includes(r.retain)?t.binding:0};const w=form(s,r.property,h);s.workers=s.workers.filter(x=>x.id!==t.id);s.workers.push(w);s.stats.renewed++;const path="renew:"+r.from+":"+r.property+":"+r.retain;if(!s.mastery.includes(path))s.mastery.push(path);event(s,"renewed",{old:t.id,id:w.id,lineage:w.lineage,jobId:j.id});}
