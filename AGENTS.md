@@ -1,26 +1,24 @@
 # Mortifacture — implementation instructions
 
-Read [GDD v0.5](docs/Mortifacture%20-%20Game%20Design%20Document%20v0.5.md), [development plan](docs/Development%20Plan.md), and [design review v0.5](docs/Design%20Review%20v0.5.md). Earlier GDD versions are historical only.
+Read [GDD v0.6](docs/Mortifacture%20-%20Game%20Design%20Document%20v0.6.md), [development plan](docs/Development%20Plan.md), and [design review v0.6](docs/Design%20Review%20v0.6.md). Earlier versions are historical only.
 
 ## Scope and accepted mechanics
 
-- Prioritize entity lifecycle routing and qualitative succession over throughput and material logistics.
-- Five functional node types, shared inventories, thermal and binding affinities and one runic hybrid. One starting artifact. No ash, separate bone/marrow, survey currency, expeditions, smiths, explicit store graph or fixed furnace maturation chain.
-- Productive service only earns experience. Retirement is elective, exclusive, nonduplicative. One active inherited property; each capability must change what a successor can do.
-- Manual discovery once before pathway automation; basic processing automated immediately. Permanent transparent knowledge, deterministic results, no RNG crafting.
-- Animation is productive service and replaces the standalone reanimation node; no archival service. The immortal protagonist is always available for manual animation even with zero animated workers; use normal input costs and capacity. Automated animation requires a worker. Prevent free recursive replication and resource softlocks.
-- Reincarnation consumes an old physical form, preserves selected history in one successor, yields no simultaneous retirement outputs, and must not duplicate properties. Limited self-succession is allowed subject to conservation.
-- Three authored scenarios vary inherited starting capabilities, structural constraints and selected legacy objectives without making the common objective unreachable. No procedural randomization in the PoC.
-- Civilization succession is future direction only: historical significance threshold, bounded operational complexity, player-directed foundations, no luck-gated objectives or prestige currency.
-- No combat, offline catch-up, procedural generation, NG+, multiplayer or expanded research in PoC.
+- Five functional nodes; shared inventories; thermal and binding services, one runic hybrid, one starting artifact. No separate material logistics, ash, marrow/bone split, survey currency, expeditions or archival service.
+- Ordinary thermal work gathers ambient mana; inherited thermal property additionally converts remains into mana. Basic binding animates intact remains; qualified binding operations include reconstruction, specialist construction and transformation.
+- Productive successful operations alone earn relevant experience. Operational qualifications enable distinct operations, not cumulative stat bonuses. Prevent no-effect experience farming.
+- Forms deteriorate predictably with elapsed time and faster through successful work. Immortal protagonist does not deteriorate; always available for normal-cost manual animation even with zero workers. No repair orders, random breakdowns or maintenance industry.
+- Retirement is elective and exclusive; reincarnation consumes an old form, creates one successor, preserves selected experience and lineage and may change specialization with legitimate property inputs. No simultaneous retirement outputs or duplication; one active inherited property.
+- Manual demonstration once before pathway automation; integrity-aware guards and deterministic outcomes. Basic processing available immediately; no repeated mastery grind.
+- Throughput-limited growth: new entities minus permanent removals; reincarnation net zero. Technical/structural caps do not replace economic balancing. Track resource drift and autonomous growth separately from stockpile-funded repeatability.
+- Three authored configurations, visible constraints, inherited starts and player-selected objectives. Every offered objective reachable; no mandatory unrelated pathway demonstrations, randomization or rerolls.
+- Baseline raw deposits do not exhaust on the playable timescale; finite extraction and processed inputs constrain activity. Narrative chronology is independent of ticks.
+- Civilization qualification, historical legacies, contextual system unlocks, biological life, campaign ending, procedural generation and NG+ are deferred. No combat, offline catch-up, multiplayer or extra research systems.
 
 ## Implementation discipline
 
-- Resolve capability contracts and deterministic scheduling first; keep simulation separate from presentation.
-- Define versioned fixtures, atomic reservations, unique IDs, next-cycle availability, save/load and explicit failure feedback.
-- Values and proposed exact capability operations are provisional. Document decisions and evidence; do not silently add systems.
-- Build headless reference runs before UI; compare fixed recipe vs lifecycle vs inheritance at matched costs.
-- Report tests actually run and remaining blockers. Do not claim fun, originality, sustainability or market demand from technical tests.
+- Define exact costs, qualifications, form integrity, terminal disposition, action ordering, versioned fixtures and objective predicates first.
+- Keep simulation separate from presentation; deterministic integer cycles, unique IDs, atomic reservations, next-cycle availability, save/load and explicit failure feedback.
+- Values remain provisional. Document implementation decisions and evidence; do not silently introduce features.
+- Headless reference runs before UI; matched rule variants within one engine. Do not claim tests, fun, sustainability, originality or market demand without evidence.
 - No framework or license commitment without documented need.
-
-- The world is biologically dead at awakening; baseline recoverable raw resources never exhaust within the playable timescale. No free processed inputs. Civilization objectives, contextual system unlocks, life restoration and NG+ are long-term direction only. Do not implement a civilization-type checklist or new campaign systems in the PoC.
