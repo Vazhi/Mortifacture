@@ -36,11 +36,13 @@ The [Interface Definition of Done](Interface%20Definition%20of%20Done.md) C1–C
 
 Launch with `node prototype/web/serve.mjs` and open http://127.0.0.1:4173/. No human playtest, final pacing calibration or campaign implementation. Desktop Chromium and Firefox verified; mobile/Safari not tested.
 
-## Phase C′ — Awakening and Android pre-playtest readiness (active)
+## Phase C′ — Awakening and Android pre-playtest readiness (verified complete)
 
 [Awakening Definition of Done](Awakening%20Definition%20of%20Done.md) P1–P7 controls the revised default game. First owner feedback rejected the overloaded workshop opening and player-controlled pausing. The phylactery origin replaces the default start; the verified workshop remains a separate lab. No later campaign content.
 
-## Phase D — comparative human playtest (temporarily reopened for onboarding iteration)
+[Awakening acceptance review](Awakening%20Acceptance%20Review.md): Native [Node regression](https://github.com/Vazhi/Mortifacture/actions/runs/46268314337) passed (197/197, 22 suites, 47/47 evidence links). Final [browser run](https://github.com/Vazhi/Mortifacture/actions/runs/46268314262) passed: 26/26 desktop checks per browser, four laboratory portrait runs and four Awakening portrait runs (360/412 px, Chromium 141 and Firefox 142), including the corrected SVG form visibility. Verified commit `9e5be833e14b383468b7b0e21fcbd716fa2c0403`. [Standalone HTML artifact](https://github.com/Vazhi/Mortifacture/actions/runs/46268314262/artifacts/15313530229), SHA-256 `3e1685d391d9f23e32975984a07766be16a9a33b2e39ffd8a760d4433fd85304`.
+
+## Phase D — comparative human playtest (active; awaiting owner retest)
 
 [Playtest Definition of Done](Playtest%20Definition%20of%20Done.md) controls D1–D7. Resume owner Android portrait play after C′ exit. First owner feedback is recorded; further human evidence pending.
 
