@@ -1,6 +1,6 @@
 # Mortifacture — implementation instructions
 
-Read [GDD v0.7](docs/Mortifacture%20-%20Game%20Design%20Document%20v0.7.md), [development plan](docs/Development%20Plan.md), and [design review v0.7](docs/Design%20Review%20v0.7.md). Earlier versions are historical only.
+Read [GDD v0.7](docs/Mortifacture%20-%20Game%20Design%20Document%20v0.7.md), [development plan](docs/Development%20Plan.md), and [design review v0.7](docs/Design%20Review%20v0.7.md). Earlier versions are historical only. The headless H1–H7 gate is complete within the [simulation contract](docs/Headless%20Simulation%20Contract.md). The next phase is a minimal interface over the validated session API. Run `node prototype/run-tests.mjs` before changing simulation behavior. No raw-engine or forced-outcome bypass in UI; reopen affected headless gates if evidence warrants.
 
 ## Scope and accepted mechanics
 
