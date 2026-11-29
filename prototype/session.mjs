@@ -203,6 +203,7 @@ export function createSessionAPI(createEngine,createRecoveryEngine,lifecycleRequ
        demand(exact(action,["type"])&&!s.recovery.transition&&s.inventory.remains>=1&&s.inventory.mana>=s.config.bindMana&&s.workers.length<s.config.technicalCap,"Manual animation unavailable");
        next=e.step(s,[{op:"animate"}],null,{explicitOnly:true});demand(next.stats.animated===s.stats.animated+1&&!!x.witness(next),"Manual animation would violate protection");if(!s.workers.length)v.objective=objective(next,next.name==="continuity"?next.workers[0].lineage:null);break;
      }
+     case "exposureWait":demand(exact(action,["type"])&&!s.recovery.transition&&["uncertified","collapsed"].includes(prior),"Exposed waiting unavailable");next=e.step(s,[],null,{explicitOnly:true});break;
      case "attemptRecovery":demand(exact(action,["type","command"])&&prior==="uncertified","Conditional recovery requires current uncertified exposure");command(action.command);next=x.attemptRecovery(s,action.command);break;
      case "recover":
      case "founder":{
