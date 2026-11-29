@@ -28,7 +28,7 @@ export function createScarcityExperiment(createEngine,createRecoveryEngine){
      }
    }
    let made=false;
-   if(p.recycle&&binders.length<2&&inv.binding>0&&inv.material>=c.forgeMaterial&&inv.mana>=c.forgeMana){
+   if(p.recycle&&binders.length<(p.binders??2)&&inv.binding>0&&inv.material>=c.forgeMaterial&&inv.mana>=c.forgeMana){
      const op=sorted.find(w=>stable(w)&&w.binding>=c.bindingNeed);
      if(op){add({op:"forge",operator:op.id,property:"binding"},op.id);made=true;}
    }
@@ -36,11 +36,12 @@ export function createScarcityExperiment(createEngine,createRecoveryEngine){
      const op=sorted.find(w=>w.property==="binding"&&stable(w));
      if(op){add({op:"reconstruct",operator:op.id},op.id);made=true;}
    }
+   if(p.preferMaterial&&p.recycle&&binders.length&&inv.material<4&&inv.remains>=1&&ws.length>=3){add({op:"reclaim"});made=true;}
    if(!made&&ws.length<target&&inv.remains>=1&&inv.mana>=s.recovery.conservativeMana){
      const op=sorted.filter(w=>free(w)&&w.integrity>3).sort((a,b)=>(p.recycle?((b.binding===1)-(a.binding===1)):0)||b.integrity-a.integrity||a.id-b.id)[0];
      if(op){add(birth(op.id),op.id);made=true;}
    }
-   if(p.reclaim&&inv.material<4&&inv.remains>=2&&!out.some(r=>r.op==="animate"&&inv.remains<3))add({op:"reclaim"});
+   if(p.reclaim&&!out.some(c=>c.op==="reclaim")&&inv.material<4&&inv.remains>=2&&!out.some(r=>r.op==="animate"&&inv.remains<3))add({op:"reclaim"});
    // Baseline mana is abundant in this fixture; do not burn lifespan on useless work.
    if(inv.mana<6)for(const w of sorted)if(free(w)&&w.integrity>4)add({op:"ambient",operator:w.id},w.id);
    return out;
