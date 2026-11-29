@@ -34,6 +34,7 @@ Read [GDD v0.7](docs/Mortifacture%20-%20Game%20Design%20Document%20v0.7.md), [de
 
 - The central loop is preparation, production, deliberate developmental transition, and resolution (advancement, stagnation, collapse).
 - Preserve a constructive recovery path during routine automation, including worst-case permitted failures and natural deterioration. No arbitrary inventory floors or free grants.
+- Conservative basic operations are dependable when legally executable, with ordinary resource/time/wear costs and limited scope. Recovery requires a repeatable route through input access, energy and reproduction; advanced capability loss alone is regression, not collapse. Prove an executable recovery witness before declaring protection; no reliance on the lich's manual re-foundation or immortal workers.
 - Only consequential player authorization may expose all essential recovery paths to simultaneous loss. Subsequent resolution may execute automatically.
 - The main stake is existing productive capacity: commit workers, lineages and assigned functions exclusively to an experiment; normal wear and uncommitted production continue. Resources support resilience but cannot substitute universally for capability.
 - Preview displaced functions and recovery paths. Abort generally releases surviving reversible commitments, never refunds incurred costs or reverses completed transformations. No universal commitment slider or new infrastructure damage system.
