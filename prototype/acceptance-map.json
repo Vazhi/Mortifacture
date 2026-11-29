@@ -263,6 +263,14 @@
         {
           "suite": "session-experiments",
           "check": "Malformed and inconsistent saves rejected without affecting original"
+        },
+        {
+          "suite": "robustness-experiments",
+          "check": "Uncertified and collapsed imports without current exposure provenance are rejected"
+        },
+        {
+          "suite": "robustness-experiments",
+          "check": "Old exposure history cannot authorize a new uncertified import after recovery"
         }
       ]
     },
@@ -504,8 +512,8 @@
       ]
     },
     "T39": {
-      "status": "scope-limited",
-      "note": "Constructive invariant restricted to admitted protected controller/configuration contracts; see prototype README proof and phase-aware extension. Sampling supplements rather than substitutes for proof.",
+      "status": "pass",
+      "note": "Proved for every admitted public protected state, including certified imports, by branch admission, cooperative constructive certificate and public transition postcondition. No claim for raw kernel bypass or forged historical provenance.",
       "evidence": [
         {
           "suite": "recovery-experiments",
@@ -518,6 +526,26 @@
         {
           "suite": "scarcity-experiments",
           "check": "Combined delayed remains and zero passive mana recover under adversarial attempts"
+        },
+        {
+          "suite": "robustness-experiments",
+          "check": "Constructive certificates match independent exhaustive basic recovery oracle on bounded states"
+        },
+        {
+          "suite": "robustness-experiments",
+          "check": "Every oracle-certified schedule replays through real kernel with actual costs"
+        },
+        {
+          "suite": "robustness-experiments",
+          "check": "Every protected public action in legal sequence preserves certification through import"
+        },
+        {
+          "suite": "robustness-experiments",
+          "check": "All public fixtures and risk modes preserve certification through mixed requests and imports"
+        },
+        {
+          "suite": "robustness-experiments",
+          "check": "Imported certified cooperative boundary remains protected through autonomous guarded recovery"
         }
       ]
     },
@@ -552,8 +580,8 @@
       ]
     },
     "T42": {
-      "status": "scope-limited",
-      "note": "Evidence of architectural choice and actual opportunity costs, not proof that every transition has unavoidable existential risk. Earlier reserve preparation legitimately eliminates the sampled trade-off.",
+      "status": "pass",
+      "note": "Actual exclusive downstream rewards, gross inputs, work, equal short horizon and paid additional preparation; no mandatory existential sacrifice.",
       "evidence": [
         {
           "suite": "opportunity-experiments",
@@ -570,6 +598,18 @@
         {
           "suite": "constraint-experiments",
           "check": "Early renewal faces actual material depletion under constrained supply and spends more than late renewal"
+        },
+        {
+          "suite": "preparation-experiments",
+          "check": "Matched exclusive donor choices realize distinct downstream operations with real costs"
+        },
+        {
+          "suite": "preparation-experiments",
+          "check": "Additional donor preparation achieves both outcomes by paying extra time, work and material"
+        },
+        {
+          "suite": "preparation-experiments",
+          "check": "Equivalent elapsed idle time does not cultivate a substitute donor or unlock the combined plan"
         }
       ]
     },
@@ -626,8 +666,8 @@
       ]
     },
     "T47": {
-      "status": "scope-limited",
-      "note": "Sufficient executable witness; an uncertified state with surviving forms is explicitly unverified, not automatically collapse. Does not prove all conceivable recovery paths.",
+      "status": "pass",
+      "note": "Cooperative basic certificate checked by bounded independent exhaustive oracle; conditional one-step recovery distinguished from certified recovery and no-worker collapse. Assessment is intentionally not an exhaustive search over all risky advanced strategies.",
       "evidence": [
         {
           "suite": "scarcity-experiments",
@@ -644,6 +684,22 @@
         {
           "suite": "capability-experiments",
           "check": "Depleted-workforce boundary recovers using actual source income and normal-cost lich animation in all advertised fixtures"
+        },
+        {
+          "suite": "robustness-experiments",
+          "check": "Constructive certificates match independent exhaustive basic recovery oracle on bounded states"
+        },
+        {
+          "suite": "robustness-experiments",
+          "check": "Uncertified surviving forms are not reported as collapsed; ordinary automation and new exposure are rejected"
+        },
+        {
+          "suite": "robustness-experiments",
+          "check": "Uncertified is not impossible: read-only assessment identifies conditional reconstruction"
+        },
+        {
+          "suite": "robustness-experiments",
+          "check": "Explicit conditional recovery resolves actual seeded success and failure without automatic exposure"
         }
       ]
     }
@@ -653,5 +709,139 @@
     "T49",
     "T50",
     "T51"
-  ]
+  ],
+  "revision2Gates": {
+    "R1": {
+      "status": "pass",
+      "note": "Supported public protection boundary and constructive proof",
+      "evidence": [
+        {
+          "suite": "robustness-experiments",
+          "check": "Every protected public action in legal sequence preserves certification through import"
+        },
+        {
+          "suite": "robustness-experiments",
+          "check": "All public fixtures and risk modes preserve certification through mixed requests and imports"
+        },
+        {
+          "suite": "robustness-experiments",
+          "check": "Uncertified and collapsed imports without current exposure provenance are rejected"
+        },
+        {
+          "suite": "robustness-experiments",
+          "check": "Every oracle-certified schedule replays through real kernel with actual costs"
+        }
+      ]
+    },
+    "R2": {
+      "status": "pass",
+      "note": "Classification and oracle",
+      "evidence": [
+        {
+          "suite": "robustness-experiments",
+          "check": "Constructive certificates match independent exhaustive basic recovery oracle on bounded states"
+        },
+        {
+          "suite": "robustness-experiments",
+          "check": "Uncertified is not impossible: read-only assessment identifies conditional reconstruction"
+        },
+        {
+          "suite": "robustness-experiments",
+          "check": "Explicit conditional recovery resolves actual seeded success and failure without automatic exposure"
+        },
+        {
+          "suite": "robustness-experiments",
+          "check": "Legal exposed failure and refoundation have distinct states and clear exposure after recovery"
+        }
+      ]
+    },
+    "R3": {
+      "status": "pass",
+      "note": "Matched paid preparation",
+      "evidence": [
+        {
+          "suite": "opportunity-experiments",
+          "check": "Earlier preparation removes the late binary tradeoff without new mechanics"
+        },
+        {
+          "suite": "capability-experiments",
+          "check": "Matched donor retirement versus renewal realizes distinct productive capabilities over the same horizon"
+        },
+        {
+          "suite": "contract-experiments",
+          "check": "Waiting under a basic persistent policy accumulates resources without discovering novel pathways"
+        },
+        {
+          "suite": "constraint-experiments",
+          "check": "Early renewal faces actual material depletion under constrained supply and spends more than late renewal"
+        },
+        {
+          "suite": "preparation-experiments",
+          "check": "Matched exclusive donor choices realize distinct downstream operations with real costs"
+        },
+        {
+          "suite": "preparation-experiments",
+          "check": "Additional donor preparation achieves both outcomes by paying extra time, work and material"
+        },
+        {
+          "suite": "preparation-experiments",
+          "check": "Equivalent elapsed idle time does not cultivate a substitute donor or unlock the combined plan"
+        }
+      ]
+    },
+    "R4": {
+      "status": "pass",
+      "note": "Actual sustained conditional portfolio failure, deliberate complementary and focused control",
+      "evidence": [
+        {
+          "suite": "portfolio-experiments",
+          "check": "Under matched scarce throughput unselective early maintenance fails sustained requested availability relative to deliberate alternatives"
+        },
+        {
+          "suite": "portfolio-experiments",
+          "check": "Complementarity performs actual late reconstruction and renewal while preserving qualified continuity"
+        }
+      ]
+    },
+    "R5": {
+      "status": "pass",
+      "note": "Sampled one-factor and interaction perturbations; no all-parameter or universal dominance claim",
+      "evidence": [
+        {
+          "suite": "sensitivity-experiments",
+          "check": "All three candidates and multiple one-factor perturbations retain objective reachability"
+        },
+        {
+          "suite": "sensitivity-experiments",
+          "check": "All admitted sensitivity and extended runs reconcile actual resources and preserve recovery"
+        }
+      ]
+    },
+    "R6": {
+      "status": "pass",
+      "note": "900/1200-cycle comparisons, actual late work, accounting and forced failure",
+      "evidence": [
+        {
+          "suite": "portfolio-experiments",
+          "check": "All long-horizon architecture portfolios preserve accounting and protected recovery"
+        },
+        {
+          "suite": "portfolio-experiments",
+          "check": "All-failure portfolio cannot create successful advanced late work"
+        },
+        {
+          "suite": "sensitivity-experiments",
+          "check": "Extended runs exercise actual sustained productive work in all three scenarios"
+        },
+        {
+          "suite": "sensitivity-experiments",
+          "check": "Guarded self-support restores productive workforce without sacrificing selected lineage in extended trials"
+        },
+        {
+          "suite": "sensitivity-experiments",
+          "check": "Extended forced failures retain basic recovery without successful advanced operations"
+        }
+      ]
+    }
+  }
 }
