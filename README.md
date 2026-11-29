@@ -6,7 +6,7 @@ A persistent-world lifecycle automation roguelite. Manufacture future capabiliti
 
 ## Status
 
-Design direction accepted; focused proof of concept not implemented. Title clearance is preliminary. No license has been selected.
+Design direction accepted; experimental headless kernel implemented, playable proof of concept not implemented. Title clearance is preliminary. No license has been selected.
 
 ## Documentation
 
@@ -21,7 +21,7 @@ Historical GDD versions v0.2–v0.5 and their reviews remain in docs, superseded
 
 Desktop browser; five functional lifecycle nodes, thermal and binding services, runic reincarnation, one starting artifact, three authored scenarios (Expansion, Conservation, Continuity). Shared inventory, entity routing, predictable natural and work-accelerated deterioration, elective retirement, qualitative succession, manual discovery and repeatable automation. Player-selected objectives; autonomous net growth emerges from interacting systems under finite recovery throughput.
 
-The immortal protagonist can always manually animate using ordinary inputs. First define operation costs, qualifications, integrity rules and legal scenario fixtures, then implement the headless simulation and compare fixed-recipe, lifecycle and inheritance rule variants. No build or run commands yet.
+The immortal protagonist can always manually animate using ordinary inputs. First define operation costs, qualifications, integrity rules and legal scenario fixtures, then implement the headless simulation and compare fixed-recipe, lifecycle and inheritance rule variants. Initial experiments are available in [prototype/README.md](prototype/README.md). Run `node prototype/experiments.mjs` and `node prototype/reference.mjs` (dependency-free JavaScript). Initial assertions and one legal reference sequence passed in the JavaScript tool runtime; balance and full GDD coverage remain unvalidated.
 
 ## Campaign direction
 
