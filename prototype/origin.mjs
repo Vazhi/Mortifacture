@@ -6,7 +6,7 @@ import {session} from './workshop-api.mjs';
 export function createOriginGame(session,createEngine){
  const e=createEngine(),copy=v=>JSON.parse(JSON.stringify(v)),demand=(ok,m)=>{if(!ok)throw Error(m);};
  const exact=(v,ks)=>v&&typeof v==="object"&&!Array.isArray(v)&&Object.keys(v).length===ks.length&&ks.every(k=>Object.hasOwn(v,k));
- const seed=123456789,flags=["gather","birth","delegate","repeated","retirement","forging","renewal"];
+ const seed=123456789,flags=["gather","birth","delegate","repeated","material","retirement","forging","renewal"];
  function start(){return {schema:"awakening-1",journal:[],opening:e.awakeningStart(),workshop:null,discovered:[],last:null};}
  function view(v){
    if(!v.workshop){const s=v.opening;const actions=[];
@@ -33,7 +33,7 @@ export function createOriginGame(session,createEngine){
      case "route":demand(has("repeated")&&exact(intent,["kind","id","role"]),"Routes not discovered");return {type:"tick",commands:[{op:"assign",id:intent.id,role:intent.role}]};
      case "policy":demand(has("repeated")&&exact(intent,["kind","name","overrides"]),"Policy unavailable");return intent.name===null?{type:"policy",name:null}:{type:"policy",name:intent.name,overrides:intent.overrides};
      case "reclaim":demand(has("repeated")&&exact(intent,["kind"]),"Discover recurring production first");return {type:"tick",commands:[{op:"reclaim"}]};
-     case "retire":demand(has("repeated")&&exact(intent,["kind","id","property","replacement"]),"Retirement unavailable");{
+     case "retire":demand(has("material")&&exact(intent,["kind","id","property","replacement"]),"Retirement unavailable");{
        const cmd={op:"retire",id:intent.id,property:intent.property,replacement:intent.replacement};
        return s.mastery.includes("retire:"+intent.property)?{type:"tick",commands:[cmd]}:{type:"demonstrate",command:cmd};
      }
@@ -84,6 +84,7 @@ export function createOriginGame(session,createEngine){
      if(intent?.kind==="birth"&&s.stats.animated>before.stats.animated&&success)add(v,"birth");
      if(intent?.kind==="delegate"&&v.workshop.policy==="conservative")add(v,"delegate");
      if(v.discovered.includes("delegate")&&intent===null&&s.stats.births>before.stats.births)add(v,"repeated");
+     if(intent?.kind==="reclaim"&&s.stats.reclaimed>before.stats.reclaimed&&success)add(v,"material");
      if(intent?.kind==="retire"&&s.stats.retired>before.stats.retired&&success)add(v,"retirement");
      if(intent?.kind==="forge"&&s.stats.forged>before.stats.forged&&success)add(v,"forging");
      if(s.stats.renewed>before.stats.renewed)add(v,"renewal");
@@ -107,7 +108,8 @@ export function createOriginGame(session,createEngine){
      demand(!d.includes("birth")||d.includes("gather")&&s.stats.animated>=2,"Missing reproduction evidence");
      demand(!d.includes("delegate")||d.includes("birth"),"Missing delegation evidence");
      demand(!d.includes("repeated")||d.includes("delegate")&&s.stats.births>=3,"Missing repeated work evidence");
-     demand(!d.includes("retirement")||d.includes("repeated")&&s.stats.retired>0,"Missing retirement evidence");
+     demand(!d.includes("material")||d.includes("repeated")&&s.stats.reclaimed>0,"Missing reclamation evidence");
+     demand(!d.includes("retirement")||d.includes("material")&&s.stats.retired>0,"Missing retirement evidence");
      demand(!d.includes("forging")||d.includes("retirement")&&s.stats.forged>0,"Missing forging evidence");
      demand(!d.includes("renewal")||s.stats.renewed>0,"Missing renewal evidence");
    }
