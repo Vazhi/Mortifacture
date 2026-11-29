@@ -48,4 +48,8 @@ Default rates: 30 integrity, 1 natural decay plus 1 wear per productive operatio
 4. Compare history-sensitive decisions against the fixed-recipe control under comparable costs. Track retained versus harvested qualifications, opportunity costs, distinct reachable capabilities, blocked work and manual interventions, not merely population totals.
 5. Require the three selected objectives to reward different legal paths. If inheritance is unnecessary in every case, or mandatory in the same sequence in every case, the design has not met its genre-subversion hypothesis.
 
+### Accepted developmental-filter gate
+
+Use the existing workshop to test that stable autonomous reproduction need not confer new qualitative abilities. Compare prolonged operation of a mastered policy against a legal change in lifecycle configuration or newly demonstrated principle. The former should be permitted to remain sustainable; the latter should unlock a meaningful capability rather than merely increase output. After demonstration, automation should execute the solved path. Do not interpret an unattended completion of a previously mastered objective as failure. No scripted catastrophe, artificial extinction trigger, or mandatory reset. This is a new experimental requirement, not a result of the recorded runs.
+
 Do not add content, increase numerical multipliers, or implement the UI to conceal these weaknesses. No commercial originality or player enjoyment is established by this experiment.
