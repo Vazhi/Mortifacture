@@ -51,7 +51,7 @@ export function createObjectiveExperiment(createEngine,createRecoveryEngine,life
    if(w&&ready(w)&&!risk&&w.integrity>policy.renewAt&&w.binding>=c.bindingNeed&&s.inventory.thermal&&s.inventory.material>=c.forgeMaterial&&s.inventory.mana>=c.forgeMana&&!s.workers.some(v=>v.property==="thermal")){
       add({op:"forge",operator:w.id,property:"thermal"},w.id);risk=true;born=true;
    }
-   if(!born&&sorted.length<7&&s.inventory.mana>=s.recovery.conservativeMana+3&&s.inventory.remains>=2){const b=sorted.find(v=>v.id!==w?.id&&free(v)&&v.integrity>3);if(b){add(birth(b.id),b.id);born=true;}}
+   if(!born&&sorted.length<7&&s.inventory.mana>=s.recovery.conservativeMana+3&&s.inventory.remains>=2){const b=sorted.find(v=>v.id!==w?.id&&free(v)&&v.integrity>3)??(policy.allowSelfSupport&&w&&ready(w)&&w.integrity>policy.renewAt+c.decay+c.wear+1&&s.inventory.material>=c.renewMaterial?w:null);if(b){add(birth(b.id),b.id);born=true;}}
    if(!s.inventory.thermal&&!sorted.some(v=>v.property==="none"&&x.e.eligibility(s,v,"thermal")&&v.integrity>1)){
      const d=sorted.filter(v=>v.property==="none"&&free(v)&&v.integrity>2*(c.thermalNeed-v.thermal)+2).sort((a,b)=>b.thermal-a.thermal||b.integrity-a.integrity)[0];
      if(d)add(amb(d.id),d.id);
