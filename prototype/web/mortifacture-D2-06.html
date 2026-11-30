@@ -28,9 +28,11 @@
  const practice=w=>mastered(w.history,"collect")+mastered(w.history,"refine");
  const donor=w=>practice(w)>=cfg.donorPractice&&w.history.knowledge>=cfg.donorKnowledge&&w.history.affinity<=cfg.donorAffinity;
  const mentor=w=>practice(w)>=cfg.donorPractice;
- // Fixed-yield imprint: preserve unique architectures first, then minimize remaining physical capacity and surplus knowledge lost.
+ // Fixed-yield sacrifice: minimize normalized surplus above the specific recipe requirements. Preserve rarer architecture and remaining capacity on ties.
  const locked=(v,id)=>!!lichJob(v)?.actors.includes(id)||v.selected?.op==="release"&&v.selected.target===id;
- const bestDonor=v=>v.workers.filter(w=>donor(w)&&!locked(v,w.id)).sort((a,b)=>(a.kind==="refiner")-(b.kind==="refiner")||a.integrity-b.integrity||a.history.knowledge-b.history.knowledge||practice(a)-practice(b)||a.id-b.id)[0];
+ const sacrificeRequirements=Object.freeze({retire:Object.freeze([{minimum:cfg.donorPractice,value:practice},{minimum:cfg.donorKnowledge,value:w=>w.history.knowledge},{minimum:10000-cfg.donorAffinity,value:w=>10000-w.history.affinity}])});
+ const surplus=(w,op="retire")=>{const requirements=sacrificeRequirements[op];demand(requirements,"Unknown sacrifice recipe");const common=requirements.reduce((n,r)=>n*r.minimum,1);return requirements.reduce((n,r)=>n+(r.value(w)-r.minimum)*(common/r.minimum),0)};
+ const bestDonor=(v,op="retire")=>{const requirements=sacrificeRequirements[op];demand(requirements,"Unknown sacrifice recipe");return v.workers.filter(w=>requirements.every(r=>r.value(w)>=r.minimum)&&!locked(v,w.id)).sort((a,b)=>surplus(a,op)-surplus(b,op)||(a.kind==="refiner")-(b.kind==="refiner")||a.integrity-b.integrity||a.history.effort-b.history.effort||a.id-b.id)[0]};
  function interruptWorker(v,id,reason){const j=v.jobs.find(j=>j.actors.includes(id));if(!j)return;demand(j.actor!=="lich","Form committed to lich operation");v.jobs=v.jobs.filter(x=>x.id!==j.id);increment(history(v,j.actor).canceled,j.op);if(j.op==="teach")increment(history(v,j.target).canceled,"learn");v.stats.workerInterruptions++;evt(v,"interrupted",{jobId:j.id,op:j.op,actors:j.actors,reason,released:j.cost,elapsed:v.now-j.start});}
  const group=w=>w.kind==="refiner"?"refiner":"servant";
  const history=(v,id)=>id==="lich"?v.lich:worker(v,id)?.history;
@@ -96,7 +98,7 @@
    discover(v);
    if(v.selected?.target!=null&&!worker(v,v.selected.target)){evt(v,"selectionLost",{op:v.selected.op,target:v.selected.target});v.selected=null;}
    // First successful admission reserves inputs; a blocked selection has no claim. Exact ties: lich, then stable worker ID. Existing reservations always win.
-   if(!lichJob(v)&&v.selected){if(v.selected.op==="embody"&&v.stage!=="phylactery")v.selected=null;else if(v.selected.op==="retire"){const w=bestDonor(v);if(w){interruptWorker(v,w.id,"sacrifice");const p=begin(v,"retire","lich",w.id);demand(p.accepted,p.reason);evt(v,"donorChosen",{id:w.id,kind:w.kind,integrity:w.integrity,knowledge:w.history.knowledge,practice:practice(w)});}else {evt(v,"selectionLost",{op:"retire",reason:"No qualified donor"});v.selected=null;}}else begin(v,v.selected.op,"lich",v.selected.target)}
+   if(!lichJob(v)&&v.selected){if(v.selected.op==="embody"&&v.stage!=="phylactery")v.selected=null;else if(v.selected.op==="retire"){const w=bestDonor(v);if(w){interruptWorker(v,w.id,"sacrifice");const p=begin(v,"retire","lich",w.id);demand(p.accepted,p.reason);evt(v,"donorChosen",{id:w.id,kind:w.kind,integrity:w.integrity,knowledge:w.history.knowledge,practice:practice(w),surplus:surplus(w,"retire")});}else {evt(v,"selectionLost",{op:"retire",reason:"No qualified donor"});v.selected=null;}}else begin(v,v.selected.op,"lich",v.selected.target)}
    // Teaching has priority over independent study. Already committed work is not interrupted.
    for(const w of v.workers.filter(w=>w.role==="mentor").sort((a,b)=>a.id-b.id)){
      if(busy(v,w.id)||!mentor(w))continue;
