@@ -1,10 +1,159 @@
 {
   "schema": "binding-reserve-benchmark-1",
-  "sourceCommit": "41a61ccbb7c91e0af98004c286a65b606368176e",
+  "sourceCommit": "36e0677ed0763237db5c0cf1c69730f826069a6c",
   "rows": [
     {
       "sequence": "TTT",
       "policy": "ordinary",
+      "preparation": {
+        "seconds": 0,
+        "births": 0,
+        "refiners": 0,
+        "queued": 0,
+        "delegated": 0,
+        "stock": {
+          "mana": 16,
+          "remains": 29,
+          "material": 44,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "produced": {
+          "mana": 0,
+          "remains": 0,
+          "material": 0,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "spent": {
+          "mana": 0,
+          "remains": 0,
+          "material": 0,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "lost": {
+          "mana": 0,
+          "remains": 0,
+          "material": 0,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "charged": 0,
+        "failed": 0,
+        "interrupted": 0
+      },
+      "operation": {
+        "seconds": 300,
+        "births": 8,
+        "refiners": 8,
+        "queued": 31,
+        "delegated": 1,
+        "stock": {
+          "mana": 28,
+          "remains": 138,
+          "material": 54,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "produced": {
+          "mana": 700,
+          "remains": 1067,
+          "material": 1410,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "spent": {
+          "mana": 688,
+          "remains": 697,
+          "material": 8,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "lost": {
+          "mana": 0,
+          "remains": 261,
+          "material": 1392,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "charged": 0,
+        "failed": 230,
+        "interrupted": 0
+      },
+      "whole": {
+        "seconds": 300,
+        "births": 8,
+        "refiners": 8,
+        "queued": 31,
+        "delegated": 1,
+        "stock": {
+          "mana": 28,
+          "remains": 138,
+          "material": 54,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "produced": {
+          "mana": 700,
+          "remains": 1067,
+          "material": 1410,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "spent": {
+          "mana": 688,
+          "remains": 697,
+          "material": 8,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "lost": {
+          "mana": 0,
+          "remains": 261,
+          "material": 1392,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "charged": 0,
+        "failed": 230,
+        "interrupted": 0
+      },
+      "completionSeconds": null,
+      "route": {
+        "installation": null,
+        "expansions": [],
+        "kind": null,
+        "resource": null,
+        "target": 0,
+        "mode": "manual",
+        "direction": "deliver",
+        "stored": 0,
+        "delivered": 0,
+        "returned": 0,
+        "consumed": 0,
+        "lost": 0,
+        "capacity": 0,
+        "batch": 0,
+        "quote": null,
+        "active": null
+      }
+    },
+    {
+      "sequence": "TTT",
+      "policy": "priority",
       "preparation": {
         "seconds": 0,
         "births": 0,
@@ -1083,6 +1232,155 @@
     },
     {
       "sequence": "BBB",
+      "policy": "priority",
+      "preparation": {
+        "seconds": 0,
+        "births": 0,
+        "refiners": 0,
+        "queued": 0,
+        "delegated": 0,
+        "stock": {
+          "mana": 90,
+          "remains": 5,
+          "material": 44,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "produced": {
+          "mana": 0,
+          "remains": 0,
+          "material": 0,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "spent": {
+          "mana": 0,
+          "remains": 0,
+          "material": 0,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "lost": {
+          "mana": 0,
+          "remains": 0,
+          "material": 0,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "charged": 0,
+        "failed": 0,
+        "interrupted": 0
+      },
+      "operation": {
+        "seconds": 300,
+        "births": 11,
+        "refiners": 11,
+        "queued": 28,
+        "delegated": 1,
+        "stock": {
+          "mana": 113,
+          "remains": 47,
+          "material": 48,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "produced": {
+          "mana": 740,
+          "remains": 1063,
+          "material": 1196,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "spent": {
+          "mana": 55,
+          "remains": 1021,
+          "material": 11,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "lost": {
+          "mana": 662,
+          "remains": 0,
+          "material": 1181,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "charged": 0,
+        "failed": 73,
+        "interrupted": 0
+      },
+      "whole": {
+        "seconds": 300,
+        "births": 11,
+        "refiners": 11,
+        "queued": 28,
+        "delegated": 1,
+        "stock": {
+          "mana": 113,
+          "remains": 47,
+          "material": 48,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "produced": {
+          "mana": 740,
+          "remains": 1063,
+          "material": 1196,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "spent": {
+          "mana": 55,
+          "remains": 1021,
+          "material": 11,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "lost": {
+          "mana": 662,
+          "remains": 0,
+          "material": 1181,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "charged": 0,
+        "failed": 73,
+        "interrupted": 0
+      },
+      "completionSeconds": null,
+      "route": {
+        "installation": null,
+        "expansions": [],
+        "kind": null,
+        "resource": null,
+        "target": 0,
+        "mode": "manual",
+        "direction": "deliver",
+        "stored": 0,
+        "delivered": 0,
+        "returned": 0,
+        "consumed": 0,
+        "lost": 0,
+        "capacity": 0,
+        "batch": 0,
+        "quote": null,
+        "active": null
+      }
+    },
+    {
+      "sequence": "BBB",
       "policy": "band",
       "preparation": {
         "seconds": 0,
@@ -1853,6 +2151,155 @@
     {
       "sequence": "RRR",
       "policy": "ordinary",
+      "preparation": {
+        "seconds": 0,
+        "births": 0,
+        "refiners": 0,
+        "queued": 0,
+        "delegated": 0,
+        "stock": {
+          "mana": 90,
+          "remains": 90,
+          "material": 44,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "produced": {
+          "mana": 0,
+          "remains": 0,
+          "material": 0,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "spent": {
+          "mana": 0,
+          "remains": 0,
+          "material": 0,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "lost": {
+          "mana": 0,
+          "remains": 0,
+          "material": 0,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "charged": 0,
+        "failed": 0,
+        "interrupted": 0
+      },
+      "operation": {
+        "seconds": 300,
+        "births": 20,
+        "refiners": 20,
+        "queued": 19,
+        "delegated": 1,
+        "stock": {
+          "mana": 124,
+          "remains": 45,
+          "material": 48,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "produced": {
+          "mana": 400,
+          "remains": 1057,
+          "material": 2563,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "spent": {
+          "mana": 40,
+          "remains": 993,
+          "material": 20,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "lost": {
+          "mana": 326,
+          "remains": 109,
+          "material": 2539,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "charged": 0,
+        "failed": 37,
+        "interrupted": 0
+      },
+      "whole": {
+        "seconds": 300,
+        "births": 20,
+        "refiners": 20,
+        "queued": 19,
+        "delegated": 1,
+        "stock": {
+          "mana": 124,
+          "remains": 45,
+          "material": 48,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "produced": {
+          "mana": 400,
+          "remains": 1057,
+          "material": 2563,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "spent": {
+          "mana": 40,
+          "remains": 993,
+          "material": 20,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "lost": {
+          "mana": 326,
+          "remains": 109,
+          "material": 2539,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "charged": 0,
+        "failed": 37,
+        "interrupted": 0
+      },
+      "completionSeconds": null,
+      "route": {
+        "installation": null,
+        "expansions": [],
+        "kind": null,
+        "resource": null,
+        "target": 0,
+        "mode": "manual",
+        "direction": "deliver",
+        "stored": 0,
+        "delivered": 0,
+        "returned": 0,
+        "consumed": 0,
+        "lost": 0,
+        "capacity": 0,
+        "batch": 0,
+        "quote": null,
+        "active": null
+      }
+    },
+    {
+      "sequence": "RRR",
+      "policy": "priority",
       "preparation": {
         "seconds": 0,
         "births": 0,
@@ -2919,6 +3366,155 @@
     },
     {
       "sequence": "TTB",
+      "policy": "priority",
+      "preparation": {
+        "seconds": 0,
+        "births": 0,
+        "refiners": 0,
+        "queued": 0,
+        "delegated": 0,
+        "stock": {
+          "mana": 77,
+          "remains": 21,
+          "material": 44,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "produced": {
+          "mana": 0,
+          "remains": 0,
+          "material": 0,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "spent": {
+          "mana": 0,
+          "remains": 0,
+          "material": 0,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "lost": {
+          "mana": 0,
+          "remains": 0,
+          "material": 0,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "charged": 0,
+        "failed": 0,
+        "interrupted": 0
+      },
+      "operation": {
+        "seconds": 300,
+        "births": 7,
+        "refiners": 7,
+        "queued": 32,
+        "delegated": 1,
+        "stock": {
+          "mana": 36,
+          "remains": 113,
+          "material": 58,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "produced": {
+          "mana": 900,
+          "remains": 1060,
+          "material": 2083,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "spent": {
+          "mana": 941,
+          "remains": 965,
+          "material": 7,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "lost": {
+          "mana": 0,
+          "remains": 3,
+          "material": 2062,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "charged": 0,
+        "failed": 81,
+        "interrupted": 0
+      },
+      "whole": {
+        "seconds": 300,
+        "births": 7,
+        "refiners": 7,
+        "queued": 32,
+        "delegated": 1,
+        "stock": {
+          "mana": 36,
+          "remains": 113,
+          "material": 58,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "produced": {
+          "mana": 900,
+          "remains": 1060,
+          "material": 2083,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "spent": {
+          "mana": 941,
+          "remains": 965,
+          "material": 7,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "lost": {
+          "mana": 0,
+          "remains": 3,
+          "material": 2062,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "charged": 0,
+        "failed": 81,
+        "interrupted": 0
+      },
+      "completionSeconds": null,
+      "route": {
+        "installation": null,
+        "expansions": [],
+        "kind": null,
+        "resource": null,
+        "target": 0,
+        "mode": "manual",
+        "direction": "deliver",
+        "stored": 0,
+        "delivered": 0,
+        "returned": 0,
+        "consumed": 0,
+        "lost": 0,
+        "capacity": 0,
+        "batch": 0,
+        "quote": null,
+        "active": null
+      }
+    },
+    {
+      "sequence": "TTB",
       "policy": "band",
       "preparation": {
         "seconds": 0,
@@ -3701,6 +4297,155 @@
     {
       "sequence": "TRT",
       "policy": "ordinary",
+      "preparation": {
+        "seconds": 0,
+        "births": 0,
+        "refiners": 0,
+        "queued": 0,
+        "delegated": 0,
+        "stock": {
+          "mana": 10,
+          "remains": 90,
+          "material": 44,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "produced": {
+          "mana": 0,
+          "remains": 0,
+          "material": 0,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "spent": {
+          "mana": 0,
+          "remains": 0,
+          "material": 0,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "lost": {
+          "mana": 0,
+          "remains": 0,
+          "material": 0,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "charged": 0,
+        "failed": 0,
+        "interrupted": 0
+      },
+      "operation": {
+        "seconds": 300,
+        "births": 6,
+        "refiners": 6,
+        "queued": 33,
+        "delegated": 1,
+        "stock": {
+          "mana": 20,
+          "remains": 149,
+          "material": 53,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "produced": {
+          "mana": 500,
+          "remains": 999,
+          "material": 1140,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "spent": {
+          "mana": 490,
+          "remains": 299,
+          "material": 6,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "lost": {
+          "mana": 0,
+          "remains": 641,
+          "material": 1125,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "charged": 0,
+        "failed": 189,
+        "interrupted": 0
+      },
+      "whole": {
+        "seconds": 300,
+        "births": 6,
+        "refiners": 6,
+        "queued": 33,
+        "delegated": 1,
+        "stock": {
+          "mana": 20,
+          "remains": 149,
+          "material": 53,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "produced": {
+          "mana": 500,
+          "remains": 999,
+          "material": 1140,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "spent": {
+          "mana": 490,
+          "remains": 299,
+          "material": 6,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "lost": {
+          "mana": 0,
+          "remains": 641,
+          "material": 1125,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "charged": 0,
+        "failed": 189,
+        "interrupted": 0
+      },
+      "completionSeconds": null,
+      "route": {
+        "installation": null,
+        "expansions": [],
+        "kind": null,
+        "resource": null,
+        "target": 0,
+        "mode": "manual",
+        "direction": "deliver",
+        "stored": 0,
+        "delivered": 0,
+        "returned": 0,
+        "consumed": 0,
+        "lost": 0,
+        "capacity": 0,
+        "batch": 0,
+        "quote": null,
+        "active": null
+      }
+    },
+    {
+      "sequence": "TRT",
+      "policy": "priority",
       "preparation": {
         "seconds": 0,
         "births": 0,
