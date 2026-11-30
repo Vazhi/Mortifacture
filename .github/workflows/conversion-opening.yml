@@ -1,0 +1,17 @@
+name: Native Thermal productive conversion D2-13
+on:
+  push:
+    branches: [d2-13-thermal-conversion]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node prototype/containment-opening-tests.mjs
+      - run: node prototype/conversion-opening-tests.mjs
