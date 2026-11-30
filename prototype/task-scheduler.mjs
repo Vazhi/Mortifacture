@@ -1,6 +1,6 @@
 // Deterministic shared scheduler primitives. Resource payment and effects belong to task adapter.
-export function eventQueue(jobs=[]){
- const heap=[],less=(a,b)=>a.due<b.due||a.due===b.due&&a.id<b.id;
+export function eventQueue(jobs=[],backing=null){
+ const heap=backing??[],less=(a,b)=>a.due<b.due||a.due===b.due&&a.id<b.id;
  function push(j){const x={id:j.id,due:j.due};let i=heap.length;heap.push(x);while(i){let p=(i-1)>>1;if(!less(heap[i],heap[p]))break;[heap[i],heap[p]]=[heap[p],heap[i]];i=p}}
  function pop(){if(!heap.length)return null;const first=heap[0],last=heap.pop();if(heap.length){heap[0]=last;let i=0;while(true){let a=2*i+1,b=a+1,k=i;if(a<heap.length&&less(heap[a],heap[k]))k=a;if(b<heap.length&&less(heap[b],heap[k]))k=b;if(k===i)break;[heap[i],heap[k]]=[heap[k],heap[i]];i=k}}return first}
  for(const j of jobs)push(j);
