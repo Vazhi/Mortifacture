@@ -12,11 +12,11 @@ const sequences=[["Thermal","Thermal","Thermal"],["Binding","Binding","Binding"]
 const rows=[];
 for(const sequence of sequences){
  let base=containmentTrainedRoute(api,{sequence});base=req(base,{type:"suspendMask",id:"benchmark",tag:"all",value:true});base=wait(base,120000);base=buy(base,"lattice");
- for(const policy of ["ordinary","band","floor","directed","band-directed","floor-directed"]){
+ for(const policy of ["ordinary","priority","band","floor","directed","band-directed","floor-directed"]){
   let v=base;const directed=policy.includes("directed"),band=policy.includes("band"),floor=policy.includes("floor");
   if(directed){v=buy(v,"installCirculation");v=req(v,{type:"circulationRoute",kind:"assembler",resource:"mana",target:12,mode:"auto",direction:"deliver"})}
   if(band||floor)v=req(v,{type:"productionPolicy",kind:"refiner",output:{resource:"material",low:8,high:24},inputs:floor?{mana:12}:{}});
-  if(band||floor||directed)v=req(v,{type:"priority",actor:"assembler",value:2});
+  if(policy!=="ordinary")v=req(v,{type:"priority",actor:"assembler",value:2});
   const prep=metric(base,v),start=v;v=req(v,{type:"demand",kind:"refiner",count:40});v=req(v,{type:"suspendMask",id:"benchmark",value:false});
   v=wait(v,300000);audit(v);
   const c=api.circulationStatus(v);if(c.stored!==c.delivered-c.returned-c.consumed-c.lost)throw Error("directed ledger");
@@ -24,4 +24,4 @@ for(const sequence of sequences){
   rows.push({sequence:sequence.map(s=>s[0]).join(""),policy,preparation:prep,operation:metric(start,v),whole:metric(base,v),completionSeconds:at===null?null:(at-base.now)/1000,route:c});
  }
 }
-const result={schema:"binding-reserve-benchmark-1",sourceCommit:"41a61ccbb7c91e0af98004c286a65b606368176e",rows};console.log(JSON.stringify(result,null,2));
+const result={schema:"binding-reserve-benchmark-1",sourceCommit:"36e0677ed0763237db5c0cf1c69730f826069a6c",rows};console.log(JSON.stringify(result,null,2));
