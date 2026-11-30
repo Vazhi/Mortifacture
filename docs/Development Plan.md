@@ -86,6 +86,10 @@ The owner accepted civilization-wide history as the primary progression authorit
 
 [Phased gameplay amendment](Dynamic%20Productive%20History.md#owner-approved-phased-gameplay-and-population-simulation): preserve individual-worker Founding; a major demonstrated scale-enabling breakthrough permits conditional exponential workforce growth and changes UX to population-scale management. History remains continuous and civilization-level. Specify transition, lawful growth feedback, cohort representation and conservation, comparative tests and separate human checkpoints before implementation claims. Strategic Direction remains earned at first major history breakthrough; coincidence with scale transition is not yet specified. No campaign expansion until D-R gates are met.
 
+### D2-08 — extended individual Founding and action consolidation
+
+[Development candidate](D2-08%20Founding%20Pacing%20Candidate.md) responds to owner pacing and clarity feedback. Six scoped direct tests passed; browser/native acceptance pending. Magic Research 2 capacity inspiration is recorded as a proposed extension, not implemented storage caps. Preserve prior candidate and do not mark phase complete.
+
 ## Deferred campaign design
 
 Genesis Threshold: deliberate adoption of demonstrated self-reproducing biological life irreversibly ends mandatory protection within the civilization, unlocking population-level adaptive inheritance. Living/undead conditional complementarity and economic competition are accepted directions; exact adoption dependencies and biological mechanics remain open. T48–T51 are campaign-level requirements, outside the five-node headless scope. A proxy would not validate biological development. Full historical qualification, legacy access, campaign ending, civilization generation, archaeology, biological simulation and NG+ remain deferred. See GDD v0.7 and review for accepted contracts.
