@@ -1,0 +1,1 @@
+.thermal-readings{display:flex;justify-content:space-between;gap:4px;font-size:.76rem}.thermal-readings b{color:var(--gold)}.substrate-lot{border-top:1px solid var(--border);padding:4px 0}.substrate-lot small{display:block}.substrate-lot .controls{margin-top:4px}#thermal-participant{max-width:62%;font-size:.74rem}@media(max-height:460px){.thermal-readings{font-size:.7rem}}
