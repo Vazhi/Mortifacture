@@ -1,0 +1,25 @@
+name: Native Assembly D2-13
+on:
+  push:
+    branches: [d2-13-assembly]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: assembly-opening-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  native:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node prototype/thermal-opening-tests.mjs
+      - run: node prototype/architecture-opening-tests.mjs
+      - run: node prototype/feedback-opening-tests.mjs
+      - run: node prototype/conduction-opening-tests.mjs
+      - run: node prototype/assembly-opening-tests.mjs
+      - run: node prototype/planning/native-assembly-growth-screen.mjs > /tmp/assembly-growth.json
+      - run: node -e 'const r=require("/tmp/assembly-growth.json");if(r.length!==24||r.some(x=>!x.complete||!x.replay||Object.values(x.manualIncome).some(n=>n)))process.exit(1)'
