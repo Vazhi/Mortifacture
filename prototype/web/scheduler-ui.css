@@ -1,0 +1,16 @@
+/* Scheduler-only layout additions. Keep the activity bar and primary tabs in the viewport. */
+.header-actions{display:flex;align-items:center;gap:4px}
+#tasks-open{font-size:.78rem;min-height:30px;padding:4px 7px}
+#activity{grid-template-columns:minmax(0,1fr) auto auto}
+#mana-pause,#stop{font-size:.73rem;white-space:nowrap;min-height:31px;padding:3px 6px}
+#mana-pause[aria-pressed=true]{border-color:var(--gold);color:var(--gold)}
+#tasks{width:min(94vw,460px)}
+.task-line{display:flex;align-items:center;gap:5px;justify-content:space-between;margin:5px 0;border-top:1px solid var(--border);padding-top:5px}
+.task-line>div{flex:1;min-width:0}.task-line small{display:block;font-size:.73rem}.task-line select,.task-line button{min-height:30px;font-size:.73rem;padding:3px 5px}
+@media(max-width:380px){#activity{gap:3px}#mana-pause,#stop{font-size:.69rem;padding:3px 4px}}
+
+/* Keep explicit execution modes on the main card, including narrow screens. */
+.decision .controls .repeat-button{flex:1;min-width:0;overflow-wrap:anywhere;font-size:.76rem;padding:4px 5px}.decision .controls button[data-invoke]{min-width:0}.decision.compact .controls .repeat-button{font-size:.69rem}
+
+/* Awakening: both invocation modes, with compact cost and availability feedback. */
+.scene-mode{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:4px;border:1px solid var(--border);border-radius:8px;background:#292335;padding:4px 6px;min-width:0}.scene-mode>div:first-child{min-width:0}.scene-mode b,.scene-mode small{display:block;overflow-wrap:anywhere}.scene-mode b{font-size:.8rem}.scene-mode small{font-size:.69rem}.scene-mode-buttons{display:flex;gap:3px}.scene-mode-buttons button{min-height:30px;font-size:.72rem;padding:3px 5px;white-space:normal}.scene-mode-buttons .repeat-button{max-width:85px}@media(max-height:460px){.scene-mode{padding:2px 4px}.scene-mode-buttons button{min-height:27px;font-size:.66rem}}
