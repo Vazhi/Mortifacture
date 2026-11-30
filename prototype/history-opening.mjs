@@ -11,10 +11,14 @@ export function createHistoryOpening({technicalCap=256}={}){
  const practice=w=>mastered(w.history,"collect")+mastered(w.history,"refine");
  const donor=w=>practice(w)>=cfg.donorPractice&&w.history.knowledge>=cfg.donorKnowledge&&w.history.affinity<=cfg.donorAffinity;
  const mentor=w=>practice(w)>=cfg.donorPractice;
+ // Fixed-yield imprint: preserve unique architectures first, then minimize remaining physical capacity and surplus knowledge lost.
+ const locked=(v,id)=>!!lichJob(v)?.actors.includes(id)||v.selected?.op==="release"&&v.selected.target===id;
+ const bestDonor=v=>v.workers.filter(w=>donor(w)&&!locked(v,w.id)).sort((a,b)=>(a.kind==="refiner")-(b.kind==="refiner")||a.integrity-b.integrity||a.history.knowledge-b.history.knowledge||practice(a)-practice(b)||a.id-b.id)[0];
+ function interruptWorker(v,id,reason){const j=v.jobs.find(j=>j.actors.includes(id));if(!j)return;demand(j.actor!=="lich","Form committed to lich operation");v.jobs=v.jobs.filter(x=>x.id!==j.id);increment(history(v,j.actor).canceled,j.op);if(j.op==="teach")increment(history(v,j.target).canceled,"learn");v.stats.workerInterruptions++;evt(v,"interrupted",{jobId:j.id,op:j.op,actors:j.actors,reason,released:j.cost,elapsed:v.now-j.start});}
  const group=w=>w.kind==="refiner"?"refiner":"servant";
  const history=(v,id)=>id==="lich"?v.lich:worker(v,id)?.history;
  const increment=(o,k)=>o[k]=(o[k]??0)+1;
- function start(){return {schema:"awakening-history-1",now:0,stage:"phylactery",stock:blank(),lich:profile(),workers:[],archive:[],jobs:[],nextId:1,nextJob:1,selected:null,discovered:["draw"],studyOffered:false,studyOpen:false,mentorOpen:false,retireOpen:false,forgeOpen:false,durableOpen:false,disclosures:[{at:0,mechanic:"draw",reason:"awakening"}],events:[],journal:[],stats:{produced:blank(),spent:blank(),births:0,expired:0,retired:0,released:0,starts:0,completed:0,stopped:0,collections:0,study:0,lessons:0,manualSelections:0}};}
+ function start(){return {schema:"awakening-history-2",now:0,stage:"phylactery",stock:blank(),lich:profile(),workers:[],archive:[],jobs:[],nextId:1,nextJob:1,selected:null,discovered:["draw"],studyOffered:false,studyOpen:false,mentorOpen:false,retireOpen:false,forgeOpen:false,durableOpen:false,disclosures:[{at:0,mechanic:"draw",reason:"awakening"}],events:[],journal:[],stats:{produced:blank(),spent:blank(),births:0,expired:0,retired:0,released:0,starts:0,completed:0,stopped:0,collections:0,study:0,lessons:0,manualSelections:0,workerInterruptions:0}};}
  function reveal(v,op,reason){if(!v.discovered.includes(op)){v.discovered.push(op);disclose(v,op,reason)}}
  function disclose(v,mechanic,reason){v.disclosures.push({at:v.now,mechanic,reason});evt(v,"disclosed",{mechanic,reason});}
  function orient(h,op){const [p,e]=weights[op];h.effort+=e;h.thermalEffort+=p*e;h.bindingEffort+=(100-p)*e;for(let i=0;i<e;i++)h.affinity=Math.round((9*h.affinity+p*100)/10);}
@@ -62,7 +66,7 @@ export function createHistoryOpening({technicalCap=256}={}){
    if(j.op==="refine"&&j.actor==="lich"){if(!v.forgeOpen){v.forgeOpen=true;reveal(v,"forge","demonstrated material refinement");} }
    if(j.op==="forge"&&!v.durableOpen){v.durableOpen=true;reveal(v,"durable","refiner built; refined material enables stronger bodies");}
    if(j.wear){const w=worker(v,j.actor);w.integrity=Math.max(0,w.integrity-j.wear);evt(v,"wear",{id:w.id,amount:j.wear,integrity:w.integrity});if(!w.integrity){v.stats.expired++;remove(v,w,"expired")}}
-   if(["retire","release"].includes(j.op)&&v.selected?.op===j.op&&v.selected.target===j.target)v.selected=null;
+   if(["retire","release"].includes(j.op)&&v.selected?.op===j.op&&(j.op==="retire"||v.selected.target===j.target))v.selected=null;
    v.stats.completed++;evt(v,"completed",{jobId:j.id,op:j.op,actors:j.actors,consumed:j.cost,outputs:j.out});
  }
  function discover(v){
@@ -75,7 +79,7 @@ export function createHistoryOpening({technicalCap=256}={}){
    discover(v);
    if(v.selected?.target!=null&&!worker(v,v.selected.target)){evt(v,"selectionLost",{op:v.selected.op,target:v.selected.target});v.selected=null;}
    // First successful admission reserves inputs; a blocked selection has no claim. Exact ties: lich, then stable worker ID. Existing reservations always win.
-   if(!lichJob(v)&&v.selected){if(v.selected.op==="embody"&&v.stage!=="phylactery")v.selected=null;else begin(v,v.selected.op,"lich",v.selected.target)}
+   if(!lichJob(v)&&v.selected){if(v.selected.op==="embody"&&v.stage!=="phylactery")v.selected=null;else if(v.selected.op==="retire"){const w=bestDonor(v);if(w){interruptWorker(v,w.id,"sacrifice");const p=begin(v,"retire","lich",w.id);demand(p.accepted,p.reason);evt(v,"donorChosen",{id:w.id,kind:w.kind,integrity:w.integrity,knowledge:w.history.knowledge,practice:practice(w)});}else {evt(v,"selectionLost",{op:"retire",reason:"No qualified donor"});v.selected=null;}}else begin(v,v.selected.op,"lich",v.selected.target)}
    // Teaching has priority over independent study. Already committed work is not interrupted.
    for(const w of v.workers.filter(w=>w.role==="mentor").sort((a,b)=>a.id-b.id)){
      if(busy(v,w.id)||!mentor(w))continue;
@@ -87,20 +91,20 @@ export function createHistoryOpening({technicalCap=256}={}){
  function nextEvent(v){return Math.min(Infinity,...v.jobs.map(j=>j.due))}
  function advanceMutable(v,t){demand(nat(t)&&t>=v.now&&t<=1e12,"Invalid time");let n=0;while(v.now<t){demand(++n<=100000,"Event limit");const e=nextEvent(v);v.now=Math.min(t,e);if(e===v.now){for(const j of v.jobs.filter(j=>j.due===e).sort((a,b)=>a.id-b.id))resolve(v,j);settle(v)}}return v}
  function canRole(v,w,role){return role==="collect"||role==="refine"&&w.kind==="refiner"||role==="study"&&v.studyOpen&&w.history.knowledge<cfg.studyCap||role==="mentor"&&v.mentorOpen&&mentor(w)}
- function pick(v,kind,role,delta){const ws=v.workers.filter(w=>group(w)===kind);if(delta<0)return ws.filter(w=>w.role===role).sort((a,b)=>a.integrity-b.integrity||a.id-b.id)[0];return ws.filter(w=>w.role==="idle"&&!busy(v,w.id)&&v.selected?.target!==w.id&&canRole(v,w,role)).sort((a,b)=>role==="study"?practice(b)-practice(a)||a.integrity-b.integrity||a.id-b.id:role==="mentor"?practice(b)-practice(a)||a.id-b.id:b.integrity-a.integrity||a.id-b.id)[0]}
+ function pick(v,kind,role,delta){const ws=v.workers.filter(w=>group(w)===kind&&!locked(v,w.id));if(delta<0)return ws.filter(w=>w.role===role).sort((a,b)=>a.integrity-b.integrity||a.id-b.id)[0];return ws.filter(w=>(w.role==="idle"||role!=="collect"&&w.role==="collect")&&canRole(v,w,role)).sort((a,b)=>(a.role!=="idle")-(b.role!=="idle")||(role==="study"?practice(b)-practice(a)||a.integrity-b.integrity:role==="mentor"?practice(b)-practice(a)||a.integrity-b.integrity:b.integrity-a.integrity)||a.id-b.id)[0]}
  function dispatch(v,r){
    demand(r&&typeof r.type==="string","Invalid request");
-   if(r.type==="select"){demand(exact(r,["type","op","target"])&&v.discovered.includes(r.op),"Operation not discovered");if(["retire","release"].includes(r.op)){const w=worker(v,r.target);demand(w&&(r.op==="retire"?donor(w):v.workers.length>=technicalCap),"Ineligible target");demand(w.role==="idle","Remove target assignment first");}else demand(r.target===null,"Unexpected target");demand(r.op!=="embody"||v.stage==="phylactery","Already embodied");v.selected={op:r.op,target:r.target};v.stats.manualSelections++;evt(v,"selected",{op:r.op,target:r.target,current:lichJob(v)?.op??null});}
+   if(r.type==="select"){demand(exact(r,["type","op","target"])&&v.discovered.includes(r.op),"Operation not discovered");if(r.op==="release"){const w=worker(v,r.target);demand(w&&v.workers.length>=technicalCap,"Ineligible target");demand(w.role==="idle","Remove target assignment first");}else{demand(r.target===null,"Unexpected target");if(r.op==="retire")demand(lichJob(v)?.op==="retire"||bestDonor(v),"Requires a living servant with 4 practical cycles, 2 knowledge and 59% binding");}demand(r.op!=="embody"||v.stage==="phylactery","Already embodied");v.selected={op:r.op,target:r.target};v.stats.manualSelections++;evt(v,"selected",{op:r.op,target:r.target,current:lichJob(v)?.op??null});}
    else if(r.type==="stop"){demand(exact(r,["type"]),"Malformed stop");const j=lichJob(v);v.selected=null;if(j){v.jobs=v.jobs.filter(x=>x.id!==j.id);increment(v.lich.canceled,j.op);v.stats.stopped++;evt(v,"stopped",{jobId:j.id,op:j.op,released:j.cost,elapsed:v.now-j.start})}}
-   else if(r.type==="allocate"){demand(exact(r,["type","kind","role","delta"])&&["servant","refiner"].includes(r.kind)&&["collect","study","mentor","refine"].includes(r.role)&&[-1,1].includes(r.delta),"Invalid allocation");const w=pick(v,r.kind,r.role,r.delta);demand(w,"No eligible available servant");w.role=r.delta>0?r.role:"idle";evt(v,"assignment",{id:w.id,role:w.role});}
+   else if(r.type==="allocate"){demand(exact(r,["type","kind","role","delta"])&&["servant","refiner"].includes(r.kind)&&["collect","study","mentor","refine"].includes(r.role)&&[-1,1].includes(r.delta),"Invalid allocation");const w=pick(v,r.kind,r.role,r.delta);demand(w,"No eligible available servant");const previous=w.role;interruptWorker(v,w.id,"reassignment");w.role=r.delta>0?r.role:"idle";evt(v,"assignment",{id:w.id,role:w.role,previous});}
    else if(r.type==="investigate"){demand(exact(r,["type"])&&v.studyOffered&&!v.studyOpen,"Study unavailable");v.studyOpen=true;disclose(v,"study","player chose to investigate accumulated experience");}
    else throw Error("Unknown request");
    return settle(v);
  }
  function submit(original,r){const v=copy(original);dispatch(v,r);demand(v.journal.length<20000,"Journal limit");v.journal.push({at:v.now,request:copy(r)});return v}
- function save(v){return JSON.stringify({schema:"awakening-history-1",technicalCap,at:v.now,journal:v.journal})}
- function load(t){demand(typeof t==="string"&&t.length<=5000000,"Invalid save");const d=JSON.parse(t);demand(exact(d,["schema","technicalCap","at","journal"])&&d.schema==="awakening-history-1"&&d.technicalCap===technicalCap&&nat(d.at)&&Array.isArray(d.journal)&&d.journal.length<=20000,"Incompatible save; start fresh");let v=start();for(const e of d.journal){demand(exact(e,["at","request"])&&nat(e.at)&&e.at>=v.now&&e.at<=d.at,"Invalid journal time");advanceMutable(v,e.at);dispatch(v,e.request);v.journal.push(copy(e))}return advanceMutable(v,d.at)}
+ function save(v){return JSON.stringify({schema:"awakening-history-2",technicalCap,at:v.now,journal:v.journal})}
+ function load(t){demand(typeof t==="string"&&t.length<=5000000,"Invalid save");const d=JSON.parse(t);demand(exact(d,["schema","technicalCap","at","journal"])&&d.schema==="awakening-history-2"&&d.technicalCap===technicalCap&&nat(d.at)&&Array.isArray(d.journal)&&d.journal.length<=20000,"Incompatible save; start fresh");let v=start();for(const e of d.journal){demand(exact(e,["at","request"])&&nat(e.at)&&e.at>=v.now&&e.at<=d.at,"Invalid journal time");advanceMutable(v,e.at);dispatch(v,e.request);v.journal.push(copy(e))}return advanceMutable(v,d.at)}
  function recovery(v){return {root:"immortal lich",canDraw:true,canRecover:mastered(v.lich,"draw")>0,atCapacity:v.workers.length>=technicalCap,releaseTarget:v.workers.length>=technicalCap?v.workers[0]?.id:null}}
- return Object.freeze({start,submit,advanceTo:(v,t)=>advanceMutable(copy(v),t),save,load,preview,pick,available,busy,donor,mentor,practice,group,lichJob,nextEvent,recovery,config:cfg,durations});
+ return Object.freeze({start,submit,advanceTo:(v,t)=>advanceMutable(copy(v),t),save,load,preview,pick,available,busy,donor,bestDonor,locked,mentor,practice,group,lichJob,nextEvent,recovery,config:cfg,durations});
 }
 export const historyOpening=createHistoryOpening();
