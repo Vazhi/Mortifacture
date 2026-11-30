@@ -1,11 +1,11 @@
-name: History Awakening D2-05
+name: History Awakening D2-06
 on:
   push:
     paths:
       - 'prototype/history-*.mjs'
       - 'prototype/web/history-*'
       - 'prototype/web/build-history-opening.mjs'
-      - 'prototype/web/mortifacture-D2-05.html'
+      - 'prototype/web/mortifacture-D2-06.html'
       - '.github/workflows/history-opening.yml'
   workflow_dispatch:
 permissions:
@@ -30,10 +30,10 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: success()
         with:
-          name: mortifacture-D2-05-android-playtest
-          path: prototype/web/test-output/mortifacture-D2-05.html
+          name: mortifacture-D2-06-android-playtest
+          path: prototype/web/test-output/mortifacture-D2-06.html
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: D2-05-evidence
+          name: D2-06-evidence
           path: prototype/web/test-output/
