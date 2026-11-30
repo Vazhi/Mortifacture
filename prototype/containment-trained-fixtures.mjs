@@ -24,6 +24,14 @@ export function containmentTrainedRoute(api,{method="Runic",sequence=[method,met
  if(sequence[2]==="Runic"){request({type:"modifyTarget",op:"advance",kind:"channeler"});if(api.status(v,ao).trial.gen===0)buy("advance");train("channeler",24000)}
  request({type:"suspendMask",id:"conduction-feed",tag:"all",value:true});
  if(sequence[2]==="Runic"){for(let i=0;i<4&&!api.status(v,ao).trial.qualified;i++){const q=api.status(v,ao).trial;if(q.gen>=1&&q.birthCount>=2){buy(ao);continue}request({type:"modifyTarget",op:"empower",kind:"channeler"});buy("empower")}}
+ if(resolveConflict&&sequence[1]==="Binding"&&sequence[2]==="Thermal"&&!api.status(v,ao).trial.qualified){
+ buy(ao);
+ const old=api.abandonPreview(v,"imprintChannel");request({type:"abandonArchitecture",stage:old.stage,assetId:old.assetId});
+ const replacement="trialConductionThermal";request({type:"modifyTarget",op:"empower",kind:"refiner"});
+ for(let i=0;i<3&&!api.status(v,replacement).trial.qualified;i++)buy("empower");
+ if(!api.status(v,replacement).trial.qualified)throw Error("Replacement underprepared: "+api.status(v,replacement).trial.metric);
+ buy(replacement);
+ }
  if(!api.status(v,ao).trial.qualified&&!v.discoveries.imprintAssembly)throw Error("Assembly underprepared: "+api.status(v,ao).trial.metric);
  if(checkpoint==="assemblyReady"){stock(api.status(v,ao).cost);return v}if(!v.discoveries.imprintAssembly)buy(ao);if(!v.discoveries.imprintAssembly)throw Error("Assembly not commissioned");request({type:"suspendMask",id:"conduction-feed",value:false});ensure("channeler","createChanneler",1);if(checkpoint==="commissioned")return v;buy("workshop");buy("createAssembler");if(checkpoint==="workshop")return v;
  request({type:"demand",kind:"collector",count:8});for(let i=0;i<100&&(api.queued(v)||api.delegated(v));i++){stock({mana:6,remains:6});wait(12000)}if(checkpoint==="foundryReady"){stock(api.status(v,"foundry").cost);return v}buy("foundry");wait(30000);return v;
