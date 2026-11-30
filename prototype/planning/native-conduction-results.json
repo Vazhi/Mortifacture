@@ -1,0 +1,1896 @@
+{
+  "routes": [
+    {
+      "sequence": [
+        "Thermal",
+        "Thermal",
+        "Thermal"
+      ],
+      "seconds": 475.5,
+      "phase": "expansion",
+      "retained": {
+        "imprintRefine": "Thermal",
+        "imprintChannel": "Thermal",
+        "imprintAssembly": "Thermal"
+      },
+      "replay": true,
+      "conduction": {
+        "at": 250500,
+        "cost": {
+          "mana": 7,
+          "remains": 2,
+          "material": 5
+        },
+        "out": {
+          "mana": 21
+        },
+        "qualified": true,
+        "metric": "Net 14/12 mana after commissioning; power 1",
+        "coordination": null,
+        "gen": 0,
+        "feed": [
+          {
+            "member": 1,
+            "cost": {
+              "remains": 2,
+              "mana": 3
+            },
+            "material": 6,
+            "duration": 4000
+          }
+        ],
+        "upstreamAsset": 1,
+        "netMana": 14,
+        "grade": 1,
+        "internallyRefined": 6
+      },
+      "spent": {
+        "mana": 255,
+        "remains": 198,
+        "material": 56,
+        "crystal": 0,
+        "compact": 0,
+        "matrix": 0
+      },
+      "population": 18
+    },
+    {
+      "sequence": [
+        "Thermal",
+        "Thermal",
+        "Binding"
+      ],
+      "seconds": 494.5,
+      "phase": "expansion",
+      "retained": {
+        "imprintRefine": "Thermal",
+        "imprintChannel": "Thermal",
+        "imprintAssembly": "Binding"
+      },
+      "replay": true,
+      "conduction": {
+        "at": 250500,
+        "cost": {
+          "mana": 7,
+          "remains": 2,
+          "material": 5
+        },
+        "out": {
+          "mana": 21
+        },
+        "qualified": true,
+        "metric": "Net 14/12 mana after commissioning; power 1",
+        "coordination": null,
+        "gen": 0,
+        "feed": [
+          {
+            "member": 1,
+            "cost": {
+              "remains": 2,
+              "mana": 3
+            },
+            "material": 6,
+            "duration": 4000
+          }
+        ],
+        "upstreamAsset": 1,
+        "netMana": 14,
+        "grade": 1,
+        "internallyRefined": 6
+      },
+      "spent": {
+        "mana": 231,
+        "remains": 206,
+        "material": 60,
+        "crystal": 0,
+        "compact": 0,
+        "matrix": 0
+      },
+      "population": 18
+    },
+    {
+      "sequence": [
+        "Thermal",
+        "Thermal",
+        "Runic"
+      ],
+      "seconds": 490.5,
+      "phase": "expansion",
+      "retained": {
+        "imprintRefine": "Thermal",
+        "imprintChannel": "Thermal",
+        "imprintAssembly": "Runic"
+      },
+      "replay": true,
+      "conduction": {
+        "at": 250500,
+        "cost": {
+          "mana": 7,
+          "remains": 2,
+          "material": 5
+        },
+        "out": {
+          "mana": 21
+        },
+        "qualified": true,
+        "metric": "Net 14/12 mana after commissioning; power 1",
+        "coordination": null,
+        "gen": 0,
+        "feed": [
+          {
+            "member": 1,
+            "cost": {
+              "remains": 2,
+              "mana": 3
+            },
+            "material": 6,
+            "duration": 4000
+          }
+        ],
+        "upstreamAsset": 1,
+        "netMana": 14,
+        "grade": 1,
+        "internallyRefined": 6
+      },
+      "spent": {
+        "mana": 229,
+        "remains": 194,
+        "material": 58,
+        "crystal": 0,
+        "compact": 0,
+        "matrix": 0
+      },
+      "population": 18
+    },
+    {
+      "sequence": [
+        "Thermal",
+        "Binding",
+        "Thermal"
+      ],
+      "seconds": 490.5,
+      "phase": "expansion",
+      "retained": {
+        "imprintRefine": "Thermal",
+        "imprintChannel": "Binding",
+        "imprintAssembly": "Thermal"
+      },
+      "replay": true,
+      "conduction": {
+        "at": 254500,
+        "cost": {
+          "mana": 9,
+          "remains": 4,
+          "material": 5
+        },
+        "out": {
+          "mana": 27
+        },
+        "qualified": true,
+        "metric": "9/8 internally refined material; 2 participants; net 18/12 mana",
+        "coordination": 9,
+        "gen": 0,
+        "feed": [
+          {
+            "member": 1,
+            "cost": {
+              "remains": 2,
+              "mana": 3
+            },
+            "material": 6,
+            "duration": 4000
+          },
+          {
+            "member": 6,
+            "cost": {
+              "remains": 2,
+              "mana": 2
+            },
+            "material": 3,
+            "duration": 4000
+          }
+        ],
+        "upstreamAsset": 1,
+        "netMana": 18,
+        "grade": 1,
+        "internallyRefined": 9
+      },
+      "spent": {
+        "mana": 255,
+        "remains": 160,
+        "material": 56,
+        "crystal": 0,
+        "compact": 0,
+        "matrix": 0
+      },
+      "population": 18
+    },
+    {
+      "sequence": [
+        "Thermal",
+        "Binding",
+        "Binding"
+      ],
+      "seconds": 508.5,
+      "phase": "expansion",
+      "retained": {
+        "imprintRefine": "Thermal",
+        "imprintChannel": "Binding",
+        "imprintAssembly": "Binding"
+      },
+      "replay": true,
+      "conduction": {
+        "at": 254500,
+        "cost": {
+          "mana": 9,
+          "remains": 4,
+          "material": 5
+        },
+        "out": {
+          "mana": 27
+        },
+        "qualified": true,
+        "metric": "9/8 internally refined material; 2 participants; net 18/12 mana",
+        "coordination": 9,
+        "gen": 0,
+        "feed": [
+          {
+            "member": 1,
+            "cost": {
+              "remains": 2,
+              "mana": 3
+            },
+            "material": 6,
+            "duration": 4000
+          },
+          {
+            "member": 6,
+            "cost": {
+              "remains": 2,
+              "mana": 2
+            },
+            "material": 3,
+            "duration": 4000
+          }
+        ],
+        "upstreamAsset": 1,
+        "netMana": 18,
+        "grade": 1,
+        "internallyRefined": 9
+      },
+      "spent": {
+        "mana": 232,
+        "remains": 172,
+        "material": 60,
+        "crystal": 0,
+        "compact": 0,
+        "matrix": 0
+      },
+      "population": 18
+    },
+    {
+      "sequence": [
+        "Thermal",
+        "Binding",
+        "Runic"
+      ],
+      "seconds": 507.5,
+      "phase": "expansion",
+      "retained": {
+        "imprintRefine": "Thermal",
+        "imprintChannel": "Binding",
+        "imprintAssembly": "Runic"
+      },
+      "replay": true,
+      "conduction": {
+        "at": 254500,
+        "cost": {
+          "mana": 9,
+          "remains": 4,
+          "material": 5
+        },
+        "out": {
+          "mana": 27
+        },
+        "qualified": true,
+        "metric": "9/8 internally refined material; 2 participants; net 18/12 mana",
+        "coordination": 9,
+        "gen": 0,
+        "feed": [
+          {
+            "member": 1,
+            "cost": {
+              "remains": 2,
+              "mana": 3
+            },
+            "material": 6,
+            "duration": 4000
+          },
+          {
+            "member": 6,
+            "cost": {
+              "remains": 2,
+              "mana": 2
+            },
+            "material": 3,
+            "duration": 4000
+          }
+        ],
+        "upstreamAsset": 1,
+        "netMana": 18,
+        "grade": 1,
+        "internallyRefined": 9
+      },
+      "spent": {
+        "mana": 231,
+        "remains": 158,
+        "material": 58,
+        "crystal": 0,
+        "compact": 0,
+        "matrix": 0
+      },
+      "population": 18
+    },
+    {
+      "sequence": [
+        "Thermal",
+        "Runic",
+        "Thermal"
+      ],
+      "seconds": 514.5,
+      "phase": "expansion",
+      "retained": {
+        "imprintRefine": "Thermal",
+        "imprintChannel": "Runic",
+        "imprintAssembly": "Thermal"
+      },
+      "replay": true,
+      "conduction": {
+        "at": 284500,
+        "cost": {
+          "mana": 7,
+          "remains": 1,
+          "material": 5
+        },
+        "out": {
+          "mana": 24
+        },
+        "qualified": true,
+        "metric": "Net 17 mana / 1 remains; need ≥4 net and ≥3 per remain, productive lineage",
+        "coordination": null,
+        "gen": 1,
+        "feed": [
+          {
+            "member": 1,
+            "cost": {
+              "remains": 1,
+              "mana": 2
+            },
+            "material": 6,
+            "duration": 4000
+          }
+        ],
+        "upstreamAsset": 1,
+        "netMana": 17,
+        "grade": 1,
+        "internallyRefined": 6
+      },
+      "spent": {
+        "mana": 261,
+        "remains": 160,
+        "material": 58,
+        "crystal": 0,
+        "compact": 0,
+        "matrix": 0
+      },
+      "population": 18
+    },
+    {
+      "sequence": [
+        "Thermal",
+        "Runic",
+        "Binding"
+      ],
+      "seconds": 534.5,
+      "phase": "expansion",
+      "retained": {
+        "imprintRefine": "Thermal",
+        "imprintChannel": "Runic",
+        "imprintAssembly": "Binding"
+      },
+      "replay": true,
+      "conduction": {
+        "at": 284500,
+        "cost": {
+          "mana": 7,
+          "remains": 1,
+          "material": 5
+        },
+        "out": {
+          "mana": 24
+        },
+        "qualified": true,
+        "metric": "Net 17 mana / 1 remains; need ≥4 net and ≥3 per remain, productive lineage",
+        "coordination": null,
+        "gen": 1,
+        "feed": [
+          {
+            "member": 1,
+            "cost": {
+              "remains": 1,
+              "mana": 2
+            },
+            "material": 6,
+            "duration": 4000
+          }
+        ],
+        "upstreamAsset": 1,
+        "netMana": 17,
+        "grade": 1,
+        "internallyRefined": 6
+      },
+      "spent": {
+        "mana": 237,
+        "remains": 170,
+        "material": 62,
+        "crystal": 0,
+        "compact": 0,
+        "matrix": 0
+      },
+      "population": 18
+    },
+    {
+      "sequence": [
+        "Thermal",
+        "Runic",
+        "Runic"
+      ],
+      "seconds": 528.5,
+      "phase": "expansion",
+      "retained": {
+        "imprintRefine": "Thermal",
+        "imprintChannel": "Runic",
+        "imprintAssembly": "Runic"
+      },
+      "replay": true,
+      "conduction": {
+        "at": 284500,
+        "cost": {
+          "mana": 7,
+          "remains": 1,
+          "material": 5
+        },
+        "out": {
+          "mana": 24
+        },
+        "qualified": true,
+        "metric": "Net 17 mana / 1 remains; need ≥4 net and ≥3 per remain, productive lineage",
+        "coordination": null,
+        "gen": 1,
+        "feed": [
+          {
+            "member": 1,
+            "cost": {
+              "remains": 1,
+              "mana": 2
+            },
+            "material": 6,
+            "duration": 4000
+          }
+        ],
+        "upstreamAsset": 1,
+        "netMana": 17,
+        "grade": 1,
+        "internallyRefined": 6
+      },
+      "spent": {
+        "mana": 235,
+        "remains": 156,
+        "material": 60,
+        "crystal": 0,
+        "compact": 0,
+        "matrix": 0
+      },
+      "population": 18
+    },
+    {
+      "sequence": [
+        "Binding",
+        "Thermal",
+        "Thermal"
+      ],
+      "seconds": 462,
+      "phase": "expansion",
+      "retained": {
+        "imprintRefine": "Binding",
+        "imprintChannel": "Thermal",
+        "imprintAssembly": "Thermal"
+      },
+      "replay": true,
+      "conduction": {
+        "at": 248000,
+        "cost": {
+          "mana": 6,
+          "remains": 4,
+          "material": 5
+        },
+        "out": {
+          "mana": 27
+        },
+        "qualified": true,
+        "metric": "Net 21/12 mana after commissioning; power 1",
+        "coordination": null,
+        "gen": 0,
+        "feed": [
+          {
+            "member": 5,
+            "cost": {
+              "remains": 4,
+              "mana": 2
+            },
+            "material": 8,
+            "duration": 6000
+          }
+        ],
+        "upstreamAsset": 1,
+        "netMana": 21,
+        "grade": 1,
+        "internallyRefined": 8
+      },
+      "spent": {
+        "mana": 188,
+        "remains": 280,
+        "material": 57,
+        "crystal": 0,
+        "compact": 0,
+        "matrix": 0
+      },
+      "population": 18
+    },
+    {
+      "sequence": [
+        "Binding",
+        "Thermal",
+        "Binding"
+      ],
+      "seconds": 490,
+      "phase": "expansion",
+      "retained": {
+        "imprintRefine": "Binding",
+        "imprintChannel": "Thermal",
+        "imprintAssembly": "Binding"
+      },
+      "replay": true,
+      "conduction": {
+        "at": 248000,
+        "cost": {
+          "mana": 6,
+          "remains": 4,
+          "material": 5
+        },
+        "out": {
+          "mana": 27
+        },
+        "qualified": true,
+        "metric": "Net 21/12 mana after commissioning; power 1",
+        "coordination": null,
+        "gen": 0,
+        "feed": [
+          {
+            "member": 5,
+            "cost": {
+              "remains": 4,
+              "mana": 2
+            },
+            "material": 8,
+            "duration": 6000
+          }
+        ],
+        "upstreamAsset": 1,
+        "netMana": 21,
+        "grade": 1,
+        "internallyRefined": 8
+      },
+      "spent": {
+        "mana": 164,
+        "remains": 290,
+        "material": 61,
+        "crystal": 0,
+        "compact": 0,
+        "matrix": 0
+      },
+      "population": 18
+    },
+    {
+      "sequence": [
+        "Binding",
+        "Thermal",
+        "Runic"
+      ],
+      "seconds": 488,
+      "phase": "expansion",
+      "retained": {
+        "imprintRefine": "Binding",
+        "imprintChannel": "Thermal",
+        "imprintAssembly": "Runic"
+      },
+      "replay": true,
+      "conduction": {
+        "at": 248000,
+        "cost": {
+          "mana": 6,
+          "remains": 4,
+          "material": 5
+        },
+        "out": {
+          "mana": 27
+        },
+        "qualified": true,
+        "metric": "Net 21/12 mana after commissioning; power 1",
+        "coordination": null,
+        "gen": 0,
+        "feed": [
+          {
+            "member": 5,
+            "cost": {
+              "remains": 4,
+              "mana": 2
+            },
+            "material": 8,
+            "duration": 6000
+          }
+        ],
+        "upstreamAsset": 1,
+        "netMana": 21,
+        "grade": 1,
+        "internallyRefined": 8
+      },
+      "spent": {
+        "mana": 164,
+        "remains": 274,
+        "material": 59,
+        "crystal": 0,
+        "compact": 0,
+        "matrix": 0
+      },
+      "population": 18
+    },
+    {
+      "sequence": [
+        "Binding",
+        "Binding",
+        "Thermal"
+      ],
+      "seconds": 491,
+      "phase": "expansion",
+      "retained": {
+        "imprintRefine": "Binding",
+        "imprintChannel": "Binding",
+        "imprintAssembly": "Thermal"
+      },
+      "replay": true,
+      "conduction": {
+        "at": 265000,
+        "cost": {
+          "mana": 4,
+          "remains": 12,
+          "material": 6
+        },
+        "out": {
+          "mana": 30
+        },
+        "qualified": true,
+        "metric": "10/8 internally refined material; 3 participants; net 26/12 mana",
+        "coordination": 10,
+        "gen": 0,
+        "feed": [
+          {
+            "member": 5,
+            "cost": {
+              "remains": 4
+            },
+            "material": 4,
+            "duration": 6000
+          },
+          {
+            "member": 6,
+            "cost": {
+              "remains": 4
+            },
+            "material": 4,
+            "duration": 6000
+          },
+          {
+            "member": 7,
+            "cost": {
+              "remains": 4
+            },
+            "material": 2,
+            "duration": 6000
+          }
+        ],
+        "upstreamAsset": 1,
+        "netMana": 26,
+        "grade": 1,
+        "internallyRefined": 10
+      },
+      "spent": {
+        "mana": 179,
+        "remains": 269,
+        "material": 59,
+        "crystal": 0,
+        "compact": 0,
+        "matrix": 0
+      },
+      "population": 19
+    },
+    {
+      "sequence": [
+        "Binding",
+        "Binding",
+        "Binding"
+      ],
+      "seconds": 513,
+      "phase": "expansion",
+      "retained": {
+        "imprintRefine": "Binding",
+        "imprintChannel": "Binding",
+        "imprintAssembly": "Binding"
+      },
+      "replay": true,
+      "conduction": {
+        "at": 265000,
+        "cost": {
+          "mana": 4,
+          "remains": 12,
+          "material": 6
+        },
+        "out": {
+          "mana": 30
+        },
+        "qualified": true,
+        "metric": "10/8 internally refined material; 3 participants; net 26/12 mana",
+        "coordination": 10,
+        "gen": 0,
+        "feed": [
+          {
+            "member": 5,
+            "cost": {
+              "remains": 4
+            },
+            "material": 4,
+            "duration": 6000
+          },
+          {
+            "member": 6,
+            "cost": {
+              "remains": 4
+            },
+            "material": 4,
+            "duration": 6000
+          },
+          {
+            "member": 7,
+            "cost": {
+              "remains": 4
+            },
+            "material": 2,
+            "duration": 6000
+          }
+        ],
+        "upstreamAsset": 1,
+        "netMana": 26,
+        "grade": 1,
+        "internallyRefined": 10
+      },
+      "spent": {
+        "mana": 153,
+        "remains": 285,
+        "material": 63,
+        "crystal": 0,
+        "compact": 0,
+        "matrix": 0
+      },
+      "population": 19
+    },
+    {
+      "sequence": [
+        "Binding",
+        "Binding",
+        "Runic"
+      ],
+      "seconds": 511,
+      "phase": "expansion",
+      "retained": {
+        "imprintRefine": "Binding",
+        "imprintChannel": "Binding",
+        "imprintAssembly": "Runic"
+      },
+      "replay": true,
+      "conduction": {
+        "at": 265000,
+        "cost": {
+          "mana": 4,
+          "remains": 12,
+          "material": 6
+        },
+        "out": {
+          "mana": 30
+        },
+        "qualified": true,
+        "metric": "10/8 internally refined material; 3 participants; net 26/12 mana",
+        "coordination": 10,
+        "gen": 0,
+        "feed": [
+          {
+            "member": 5,
+            "cost": {
+              "remains": 4
+            },
+            "material": 4,
+            "duration": 6000
+          },
+          {
+            "member": 6,
+            "cost": {
+              "remains": 4
+            },
+            "material": 4,
+            "duration": 6000
+          },
+          {
+            "member": 7,
+            "cost": {
+              "remains": 4
+            },
+            "material": 2,
+            "duration": 6000
+          }
+        ],
+        "upstreamAsset": 1,
+        "netMana": 26,
+        "grade": 1,
+        "internallyRefined": 10
+      },
+      "spent": {
+        "mana": 153,
+        "remains": 269,
+        "material": 61,
+        "crystal": 0,
+        "compact": 0,
+        "matrix": 0
+      },
+      "population": 19
+    },
+    {
+      "sequence": [
+        "Binding",
+        "Runic",
+        "Thermal"
+      ],
+      "seconds": 508.5,
+      "phase": "expansion",
+      "retained": {
+        "imprintRefine": "Binding",
+        "imprintChannel": "Runic",
+        "imprintAssembly": "Thermal"
+      },
+      "replay": true,
+      "conduction": {
+        "at": 281000,
+        "cost": {
+          "mana": 5,
+          "remains": 2,
+          "material": 5
+        },
+        "out": {
+          "mana": 16
+        },
+        "qualified": true,
+        "metric": "Net 11 mana / 2 remains; need ≥4 net and ≥3 per remain, productive lineage",
+        "coordination": null,
+        "gen": 1,
+        "feed": [
+          {
+            "member": 5,
+            "cost": {
+              "remains": 2
+            },
+            "material": 4,
+            "duration": 6000
+          }
+        ],
+        "upstreamAsset": 1,
+        "netMana": 11,
+        "grade": 1,
+        "internallyRefined": 4
+      },
+      "spent": {
+        "mana": 184,
+        "remains": 254,
+        "material": 59,
+        "crystal": 0,
+        "compact": 0,
+        "matrix": 0
+      },
+      "population": 18
+    },
+    {
+      "sequence": [
+        "Binding",
+        "Runic",
+        "Binding"
+      ],
+      "seconds": 528.5,
+      "phase": "expansion",
+      "retained": {
+        "imprintRefine": "Binding",
+        "imprintChannel": "Runic",
+        "imprintAssembly": "Binding"
+      },
+      "replay": true,
+      "conduction": {
+        "at": 281000,
+        "cost": {
+          "mana": 5,
+          "remains": 2,
+          "material": 5
+        },
+        "out": {
+          "mana": 16
+        },
+        "qualified": true,
+        "metric": "Net 11 mana / 2 remains; need ≥4 net and ≥3 per remain, productive lineage",
+        "coordination": null,
+        "gen": 1,
+        "feed": [
+          {
+            "member": 5,
+            "cost": {
+              "remains": 2
+            },
+            "material": 4,
+            "duration": 6000
+          }
+        ],
+        "upstreamAsset": 1,
+        "netMana": 11,
+        "grade": 1,
+        "internallyRefined": 4
+      },
+      "spent": {
+        "mana": 158,
+        "remains": 260,
+        "material": 63,
+        "crystal": 0,
+        "compact": 0,
+        "matrix": 0
+      },
+      "population": 18
+    },
+    {
+      "sequence": [
+        "Binding",
+        "Runic",
+        "Runic"
+      ],
+      "seconds": 526.5,
+      "phase": "expansion",
+      "retained": {
+        "imprintRefine": "Binding",
+        "imprintChannel": "Runic",
+        "imprintAssembly": "Runic"
+      },
+      "replay": true,
+      "conduction": {
+        "at": 281000,
+        "cost": {
+          "mana": 5,
+          "remains": 2,
+          "material": 5
+        },
+        "out": {
+          "mana": 16
+        },
+        "qualified": true,
+        "metric": "Net 11 mana / 2 remains; need ≥4 net and ≥3 per remain, productive lineage",
+        "coordination": null,
+        "gen": 1,
+        "feed": [
+          {
+            "member": 5,
+            "cost": {
+              "remains": 2
+            },
+            "material": 4,
+            "duration": 6000
+          }
+        ],
+        "upstreamAsset": 1,
+        "netMana": 11,
+        "grade": 1,
+        "internallyRefined": 4
+      },
+      "spent": {
+        "mana": 158,
+        "remains": 248,
+        "material": 61,
+        "crystal": 0,
+        "compact": 0,
+        "matrix": 0
+      },
+      "population": 18
+    },
+    {
+      "sequence": [
+        "Runic",
+        "Thermal",
+        "Thermal"
+      ],
+      "seconds": 431.5,
+      "phase": "expansion",
+      "retained": {
+        "imprintRefine": "Runic",
+        "imprintChannel": "Thermal",
+        "imprintAssembly": "Thermal"
+      },
+      "replay": true,
+      "conduction": {
+        "at": 223500,
+        "cost": {
+          "mana": 5,
+          "remains": 1,
+          "material": 5
+        },
+        "out": {
+          "mana": 18
+        },
+        "qualified": true,
+        "metric": "Net 13/12 mana after commissioning; power 1",
+        "coordination": null,
+        "gen": 0,
+        "feed": [
+          {
+            "member": 5,
+            "cost": {
+              "remains": 1,
+              "mana": 1
+            },
+            "material": 5,
+            "duration": 4000
+          }
+        ],
+        "upstreamAsset": 1,
+        "netMana": 13,
+        "grade": 1,
+        "internallyRefined": 5
+      },
+      "spent": {
+        "mana": 184,
+        "remains": 207,
+        "material": 57,
+        "crystal": 0,
+        "compact": 0,
+        "matrix": 0
+      },
+      "population": 18
+    },
+    {
+      "sequence": [
+        "Runic",
+        "Thermal",
+        "Binding"
+      ],
+      "seconds": 453.5,
+      "phase": "expansion",
+      "retained": {
+        "imprintRefine": "Runic",
+        "imprintChannel": "Thermal",
+        "imprintAssembly": "Binding"
+      },
+      "replay": true,
+      "conduction": {
+        "at": 223500,
+        "cost": {
+          "mana": 5,
+          "remains": 1,
+          "material": 5
+        },
+        "out": {
+          "mana": 18
+        },
+        "qualified": true,
+        "metric": "Net 13/12 mana after commissioning; power 1",
+        "coordination": null,
+        "gen": 0,
+        "feed": [
+          {
+            "member": 5,
+            "cost": {
+              "remains": 1,
+              "mana": 1
+            },
+            "material": 5,
+            "duration": 4000
+          }
+        ],
+        "upstreamAsset": 1,
+        "netMana": 13,
+        "grade": 1,
+        "internallyRefined": 5
+      },
+      "spent": {
+        "mana": 158,
+        "remains": 216,
+        "material": 61,
+        "crystal": 0,
+        "compact": 0,
+        "matrix": 0
+      },
+      "population": 18
+    },
+    {
+      "sequence": [
+        "Runic",
+        "Thermal",
+        "Runic"
+      ],
+      "seconds": 451.5,
+      "phase": "expansion",
+      "retained": {
+        "imprintRefine": "Runic",
+        "imprintChannel": "Thermal",
+        "imprintAssembly": "Runic"
+      },
+      "replay": true,
+      "conduction": {
+        "at": 223500,
+        "cost": {
+          "mana": 5,
+          "remains": 1,
+          "material": 5
+        },
+        "out": {
+          "mana": 18
+        },
+        "qualified": true,
+        "metric": "Net 13/12 mana after commissioning; power 1",
+        "coordination": null,
+        "gen": 0,
+        "feed": [
+          {
+            "member": 5,
+            "cost": {
+              "remains": 1,
+              "mana": 1
+            },
+            "material": 5,
+            "duration": 4000
+          }
+        ],
+        "upstreamAsset": 1,
+        "netMana": 13,
+        "grade": 1,
+        "internallyRefined": 5
+      },
+      "spent": {
+        "mana": 158,
+        "remains": 203,
+        "material": 59,
+        "crystal": 0,
+        "compact": 0,
+        "matrix": 0
+      },
+      "population": 18
+    },
+    {
+      "sequence": [
+        "Runic",
+        "Binding",
+        "Thermal"
+      ],
+      "seconds": 475.5,
+      "phase": "expansion",
+      "retained": {
+        "imprintRefine": "Runic",
+        "imprintChannel": "Binding",
+        "imprintAssembly": "Thermal"
+      },
+      "replay": true,
+      "conduction": {
+        "at": 257500,
+        "cost": {
+          "mana": 4,
+          "remains": 4,
+          "material": 6
+        },
+        "out": {
+          "mana": 24
+        },
+        "qualified": true,
+        "metric": "8/8 internally refined material; 4 participants; net 20/12 mana",
+        "coordination": 8,
+        "gen": 0,
+        "feed": [
+          {
+            "member": 5,
+            "cost": {
+              "remains": 1
+            },
+            "material": 3,
+            "duration": 4000
+          },
+          {
+            "member": 6,
+            "cost": {
+              "remains": 1
+            },
+            "material": 3,
+            "duration": 4000
+          },
+          {
+            "member": 7,
+            "cost": {
+              "remains": 1
+            },
+            "material": 1,
+            "duration": 4000
+          },
+          {
+            "member": 8,
+            "cost": {
+              "remains": 1
+            },
+            "material": 1,
+            "duration": 4000
+          }
+        ],
+        "upstreamAsset": 1,
+        "netMana": 20,
+        "grade": 1,
+        "internallyRefined": 8
+      },
+      "spent": {
+        "mana": 179,
+        "remains": 190,
+        "material": 60,
+        "crystal": 0,
+        "compact": 0,
+        "matrix": 0
+      },
+      "population": 20
+    },
+    {
+      "sequence": [
+        "Runic",
+        "Binding",
+        "Binding"
+      ],
+      "seconds": 497.5,
+      "phase": "expansion",
+      "retained": {
+        "imprintRefine": "Runic",
+        "imprintChannel": "Binding",
+        "imprintAssembly": "Binding"
+      },
+      "replay": true,
+      "conduction": {
+        "at": 257500,
+        "cost": {
+          "mana": 4,
+          "remains": 4,
+          "material": 6
+        },
+        "out": {
+          "mana": 24
+        },
+        "qualified": true,
+        "metric": "8/8 internally refined material; 4 participants; net 20/12 mana",
+        "coordination": 8,
+        "gen": 0,
+        "feed": [
+          {
+            "member": 5,
+            "cost": {
+              "remains": 1
+            },
+            "material": 3,
+            "duration": 4000
+          },
+          {
+            "member": 6,
+            "cost": {
+              "remains": 1
+            },
+            "material": 3,
+            "duration": 4000
+          },
+          {
+            "member": 7,
+            "cost": {
+              "remains": 1
+            },
+            "material": 1,
+            "duration": 4000
+          },
+          {
+            "member": 8,
+            "cost": {
+              "remains": 1
+            },
+            "material": 1,
+            "duration": 4000
+          }
+        ],
+        "upstreamAsset": 1,
+        "netMana": 20,
+        "grade": 1,
+        "internallyRefined": 8
+      },
+      "spent": {
+        "mana": 153,
+        "remains": 200,
+        "material": 64,
+        "crystal": 0,
+        "compact": 0,
+        "matrix": 0
+      },
+      "population": 20
+    },
+    {
+      "sequence": [
+        "Runic",
+        "Binding",
+        "Runic"
+      ],
+      "seconds": 491.5,
+      "phase": "expansion",
+      "retained": {
+        "imprintRefine": "Runic",
+        "imprintChannel": "Binding",
+        "imprintAssembly": "Runic"
+      },
+      "replay": true,
+      "conduction": {
+        "at": 257500,
+        "cost": {
+          "mana": 4,
+          "remains": 4,
+          "material": 6
+        },
+        "out": {
+          "mana": 24
+        },
+        "qualified": true,
+        "metric": "8/8 internally refined material; 4 participants; net 20/12 mana",
+        "coordination": 8,
+        "gen": 0,
+        "feed": [
+          {
+            "member": 5,
+            "cost": {
+              "remains": 1
+            },
+            "material": 3,
+            "duration": 4000
+          },
+          {
+            "member": 6,
+            "cost": {
+              "remains": 1
+            },
+            "material": 3,
+            "duration": 4000
+          },
+          {
+            "member": 7,
+            "cost": {
+              "remains": 1
+            },
+            "material": 1,
+            "duration": 4000
+          },
+          {
+            "member": 8,
+            "cost": {
+              "remains": 1
+            },
+            "material": 1,
+            "duration": 4000
+          }
+        ],
+        "upstreamAsset": 1,
+        "netMana": 20,
+        "grade": 1,
+        "internallyRefined": 8
+      },
+      "spent": {
+        "mana": 153,
+        "remains": 187,
+        "material": 62,
+        "crystal": 0,
+        "compact": 0,
+        "matrix": 0
+      },
+      "population": 20
+    },
+    {
+      "sequence": [
+        "Runic",
+        "Runic",
+        "Thermal"
+      ],
+      "seconds": 465.5,
+      "phase": "expansion",
+      "retained": {
+        "imprintRefine": "Runic",
+        "imprintChannel": "Runic",
+        "imprintAssembly": "Thermal"
+      },
+      "replay": true,
+      "conduction": {
+        "at": 243500,
+        "cost": {
+          "mana": 5,
+          "remains": 1,
+          "material": 5
+        },
+        "out": {
+          "mana": 12
+        },
+        "qualified": true,
+        "metric": "Net 7 mana / 1 remains; need ≥4 net and ≥3 per remain, productive lineage",
+        "coordination": null,
+        "gen": 1,
+        "feed": [
+          {
+            "member": 5,
+            "cost": {
+              "remains": 1
+            },
+            "material": 3,
+            "duration": 4000
+          }
+        ],
+        "upstreamAsset": 1,
+        "netMana": 7,
+        "grade": 1,
+        "internallyRefined": 3
+      },
+      "spent": {
+        "mana": 181,
+        "remains": 181,
+        "material": 59,
+        "crystal": 0,
+        "compact": 0,
+        "matrix": 0
+      },
+      "population": 18
+    },
+    {
+      "sequence": [
+        "Runic",
+        "Runic",
+        "Binding"
+      ],
+      "seconds": 489.5,
+      "phase": "expansion",
+      "retained": {
+        "imprintRefine": "Runic",
+        "imprintChannel": "Runic",
+        "imprintAssembly": "Binding"
+      },
+      "replay": true,
+      "conduction": {
+        "at": 243500,
+        "cost": {
+          "mana": 5,
+          "remains": 1,
+          "material": 5
+        },
+        "out": {
+          "mana": 12
+        },
+        "qualified": true,
+        "metric": "Net 7 mana / 1 remains; need ≥4 net and ≥3 per remain, productive lineage",
+        "coordination": null,
+        "gen": 1,
+        "feed": [
+          {
+            "member": 5,
+            "cost": {
+              "remains": 1
+            },
+            "material": 3,
+            "duration": 4000
+          }
+        ],
+        "upstreamAsset": 1,
+        "netMana": 7,
+        "grade": 1,
+        "internallyRefined": 3
+      },
+      "spent": {
+        "mana": 155,
+        "remains": 190,
+        "material": 63,
+        "crystal": 0,
+        "compact": 0,
+        "matrix": 0
+      },
+      "population": 18
+    },
+    {
+      "sequence": [
+        "Runic",
+        "Runic",
+        "Runic"
+      ],
+      "seconds": 489.5,
+      "phase": "expansion",
+      "retained": {
+        "imprintRefine": "Runic",
+        "imprintChannel": "Runic",
+        "imprintAssembly": "Runic"
+      },
+      "replay": true,
+      "conduction": {
+        "at": 243500,
+        "cost": {
+          "mana": 5,
+          "remains": 1,
+          "material": 5
+        },
+        "out": {
+          "mana": 12
+        },
+        "qualified": true,
+        "metric": "Net 7 mana / 1 remains; need ≥4 net and ≥3 per remain, productive lineage",
+        "coordination": null,
+        "gen": 1,
+        "feed": [
+          {
+            "member": 5,
+            "cost": {
+              "remains": 1
+            },
+            "material": 3,
+            "duration": 4000
+          }
+        ],
+        "upstreamAsset": 1,
+        "netMana": 7,
+        "grade": 1,
+        "internallyRefined": 3
+      },
+      "spent": {
+        "mana": 155,
+        "remains": 177,
+        "material": 61,
+        "crystal": 0,
+        "compact": 0,
+        "matrix": 0
+      },
+      "population": 18
+    }
+  ],
+  "matched": [
+    {
+      "upstream": "Thermal",
+      "conduction": "Thermal",
+      "sameParticipants": true,
+      "active": {
+        "gross": {
+          "mana": 7,
+          "remains": 2,
+          "material": 5
+        },
+        "out": {
+          "mana": 21
+        },
+        "net": 14,
+        "internal": 6,
+        "qualified": true,
+        "duration": 8000
+      },
+      "retired": {
+        "gross": {
+          "mana": 3,
+          "remains": 2,
+          "material": 2
+        },
+        "out": {
+          "mana": 15
+        },
+        "net": 12,
+        "internal": 4,
+        "qualified": false,
+        "duration": 8000
+      }
+    },
+    {
+      "upstream": "Thermal",
+      "conduction": "Binding",
+      "sameParticipants": true,
+      "active": {
+        "gross": {
+          "mana": 9,
+          "remains": 4,
+          "material": 5
+        },
+        "out": {
+          "mana": 27
+        },
+        "net": 18,
+        "internal": 9,
+        "qualified": true,
+        "duration": 10000
+      },
+      "retired": {
+        "gross": {
+          "mana": 3,
+          "remains": 4,
+          "material": 2
+        },
+        "out": {
+          "mana": 15
+        },
+        "net": 12,
+        "internal": 5,
+        "qualified": false,
+        "duration": 10000
+      }
+    },
+    {
+      "upstream": "Thermal",
+      "conduction": "Runic",
+      "sameParticipants": true,
+      "active": {
+        "gross": {
+          "mana": 7,
+          "remains": 2,
+          "material": 2
+        },
+        "out": {
+          "mana": 24
+        },
+        "net": 17,
+        "internal": 6,
+        "qualified": false,
+        "duration": 8000
+      },
+      "retired": {
+        "gross": {
+          "mana": 5,
+          "remains": 2,
+          "material": 2
+        },
+        "out": {
+          "mana": 16
+        },
+        "net": 11,
+        "internal": 4,
+        "qualified": false,
+        "duration": 8000
+      }
+    },
+    {
+      "upstream": "Binding",
+      "conduction": "Thermal",
+      "sameParticipants": true,
+      "active": {
+        "gross": {
+          "mana": 2,
+          "remains": 4,
+          "material": 2
+        },
+        "out": {
+          "mana": 12
+        },
+        "net": 10,
+        "internal": 4,
+        "qualified": false,
+        "duration": 10000
+      },
+      "retired": {
+        "gross": {
+          "mana": 2,
+          "remains": 2,
+          "material": 2
+        },
+        "out": {
+          "mana": 6
+        },
+        "net": 4,
+        "internal": 2,
+        "qualified": false,
+        "duration": 8000
+      }
+    },
+    {
+      "upstream": "Binding",
+      "conduction": "Binding",
+      "sameParticipants": true,
+      "active": {
+        "gross": {
+          "mana": 2,
+          "remains": 8,
+          "material": 2
+        },
+        "out": {
+          "mana": 18
+        },
+        "net": 16,
+        "internal": 6,
+        "qualified": false,
+        "duration": 12000
+      },
+      "retired": {
+        "gross": {
+          "mana": 2,
+          "remains": 4,
+          "material": 2
+        },
+        "out": {
+          "mana": 9
+        },
+        "net": 7,
+        "internal": 3,
+        "qualified": false,
+        "duration": 10000
+      }
+    },
+    {
+      "upstream": "Binding",
+      "conduction": "Runic",
+      "sameParticipants": true,
+      "active": {
+        "gross": {
+          "mana": 4,
+          "remains": 4,
+          "material": 2
+        },
+        "out": {
+          "mana": 16
+        },
+        "net": 12,
+        "internal": 4,
+        "qualified": false,
+        "duration": 10000
+      },
+      "retired": {
+        "gross": {
+          "mana": 4,
+          "remains": 2,
+          "material": 2
+        },
+        "out": {
+          "mana": 8
+        },
+        "net": 4,
+        "internal": 2,
+        "qualified": false,
+        "duration": 8000
+      }
+    },
+    {
+      "upstream": "Runic",
+      "conduction": "Thermal",
+      "sameParticipants": true,
+      "active": {
+        "gross": {
+          "mana": 2,
+          "remains": 1,
+          "material": 2
+        },
+        "out": {
+          "mana": 9
+        },
+        "net": 7,
+        "internal": 3,
+        "qualified": false,
+        "duration": 8000
+      },
+      "retired": {
+        "gross": {
+          "mana": 2,
+          "remains": 2,
+          "material": 2
+        },
+        "out": {
+          "mana": 9
+        },
+        "net": 7,
+        "internal": 3,
+        "qualified": false,
+        "duration": 8000
+      }
+    },
+    {
+      "upstream": "Runic",
+      "conduction": "Binding",
+      "sameParticipants": true,
+      "active": {
+        "gross": {
+          "mana": 2,
+          "remains": 2,
+          "material": 2
+        },
+        "out": {
+          "mana": 15
+        },
+        "net": 13,
+        "internal": 5,
+        "qualified": false,
+        "duration": 10000
+      },
+      "retired": {
+        "gross": {
+          "mana": 2,
+          "remains": 4,
+          "material": 2
+        },
+        "out": {
+          "mana": 15
+        },
+        "net": 13,
+        "internal": 5,
+        "qualified": false,
+        "duration": 10000
+      }
+    },
+    {
+      "upstream": "Runic",
+      "conduction": "Runic",
+      "sameParticipants": true,
+      "active": {
+        "gross": {
+          "mana": 4,
+          "remains": 1,
+          "material": 2
+        },
+        "out": {
+          "mana": 12
+        },
+        "net": 8,
+        "internal": 3,
+        "qualified": false,
+        "duration": 8000
+      },
+      "retired": {
+        "gross": {
+          "mana": 4,
+          "remains": 2,
+          "material": 2
+        },
+        "out": {
+          "mana": 12
+        },
+        "net": 8,
+        "internal": 3,
+        "qualified": false,
+        "duration": 8000
+      }
+    }
+  ]
+}
