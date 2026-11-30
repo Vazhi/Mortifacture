@@ -1,0 +1,39 @@
+name: Breakthrough Awakening D2-12
+on:
+  push:
+    paths:
+      - 'prototype/breakthrough-*.mjs'
+      - 'prototype/web/breakthrough-*'
+      - 'prototype/web/build-breakthrough-opening.mjs'
+      - 'prototype/web/mortifacture-D2-12.html'
+      - '.github/workflows/breakthrough-opening.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: breakthrough-opening-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node prototype/breakthrough-opening-experiments.mjs
+      - run: npm install --prefix prototype/web --no-audit --no-fund
+      - run: npx --prefix prototype/web playwright install --with-deps chromium firefox
+      - run: node prototype/web/build-breakthrough-opening.mjs
+      - run: node prototype/web/breakthrough-opening-tests.mjs
+      - uses: actions/upload-artifact@v4
+        if: success()
+        with:
+          name: mortifacture-D2-12-android-playtest
+          path: prototype/web/test-output/mortifacture-D2-12.html
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: D2-12-evidence
+          path: prototype/web/test-output/
