@@ -2,6 +2,8 @@ name: Native Thermal productive conversion D2-13
 on:
   push:
     branches: [d2-13-thermal-conversion]
+  pull_request:
+    branches: [d2-13-containment]
   workflow_dispatch:
 permissions:
   contents: read
