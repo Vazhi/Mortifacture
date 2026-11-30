@@ -1,0 +1,20 @@
+name: Native soft containment D2-13
+on:
+  push:
+    branches: [d2-13-containment]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: containment-opening-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  native:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node prototype/challenge-opening-tests.mjs
+      - run: node prototype/containment-opening-tests.mjs
