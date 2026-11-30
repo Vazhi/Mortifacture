@@ -1,0 +1,9183 @@
+{
+  "parameters": {
+    "goals": [
+      12,
+      36,
+      108,
+      324,
+      972,
+      2916
+    ],
+    "yieldGain": 2,
+    "efficiency": 0.55,
+    "parallelGain": 2,
+    "horizon": 1800,
+    "upgradeScale": 1.42
+  },
+  "summary": {
+    "balanced": [
+      {
+        "families": 1,
+        "finished": 3,
+        "total": 3,
+        "best": 339,
+        "bestSeq": "TTT",
+        "median": 515,
+        "thirdReached": 3
+      },
+      {
+        "families": 2,
+        "finished": 18,
+        "total": 18,
+        "best": 455,
+        "bestSeq": "TBT",
+        "median": 665,
+        "thirdReached": 18
+      },
+      {
+        "families": 3,
+        "finished": 6,
+        "total": 6,
+        "best": 546,
+        "bestSeq": "TRB",
+        "median": 728,
+        "thirdReached": 6
+      }
+    ],
+    "manaScarce": [
+      {
+        "families": 1,
+        "finished": 3,
+        "total": 3,
+        "best": 630,
+        "bestSeq": "BBB",
+        "median": 650,
+        "thirdReached": 3
+      },
+      {
+        "families": 2,
+        "finished": 18,
+        "total": 18,
+        "best": 667,
+        "bestSeq": "BBT",
+        "median": 908,
+        "thirdReached": 18
+      },
+      {
+        "families": 3,
+        "finished": 6,
+        "total": 6,
+        "best": 878,
+        "bestSeq": "BRT",
+        "median": 976,
+        "thirdReached": 6
+      }
+    ],
+    "remainsScarce": [
+      {
+        "families": 1,
+        "finished": 3,
+        "total": 3,
+        "best": 560,
+        "bestSeq": "TTT",
+        "median": 1005,
+        "thirdReached": 3
+      },
+      {
+        "families": 2,
+        "finished": 18,
+        "total": 18,
+        "best": 551,
+        "bestSeq": "TRT",
+        "median": 937,
+        "thirdReached": 18
+      },
+      {
+        "families": 3,
+        "finished": 6,
+        "total": 6,
+        "best": 622,
+        "bestSeq": "BRT",
+        "median": 937,
+        "thirdReached": 6
+      }
+    ],
+    "bothScarce": [
+      {
+        "families": 1,
+        "finished": 3,
+        "total": 3,
+        "best": 659,
+        "bestSeq": "TTT",
+        "median": 1005,
+        "thirdReached": 3
+      },
+      {
+        "families": 2,
+        "finished": 18,
+        "total": 18,
+        "best": 750,
+        "bestSeq": "TTB",
+        "median": 1047,
+        "thirdReached": 18
+      },
+      {
+        "families": 3,
+        "finished": 6,
+        "total": 6,
+        "best": 991,
+        "bestSeq": "TBR",
+        "median": 1043,
+        "thirdReached": 6
+      }
+    ],
+    "manaAbundant": [
+      {
+        "families": 1,
+        "finished": 3,
+        "total": 3,
+        "best": 313,
+        "bestSeq": "TTT",
+        "median": 515,
+        "thirdReached": 3
+      },
+      {
+        "families": 2,
+        "finished": 18,
+        "total": 18,
+        "best": 321,
+        "bestSeq": "TRT",
+        "median": 610,
+        "thirdReached": 18
+      },
+      {
+        "families": 3,
+        "finished": 6,
+        "total": 6,
+        "best": 485,
+        "bestSeq": "BRT",
+        "median": 612,
+        "thirdReached": 6
+      }
+    ],
+    "remainsAbundant": [
+      {
+        "families": 1,
+        "finished": 3,
+        "total": 3,
+        "best": 324,
+        "bestSeq": "BBB",
+        "median": 342,
+        "thirdReached": 3
+      },
+      {
+        "families": 2,
+        "finished": 18,
+        "total": 18,
+        "best": 435,
+        "bestSeq": "BTB",
+        "median": 564,
+        "thirdReached": 18
+      },
+      {
+        "families": 3,
+        "finished": 6,
+        "total": 6,
+        "best": 498,
+        "bestSeq": "BRT",
+        "median": 591,
+        "thirdReached": 6
+      }
+    ],
+    "parallel": [
+      {
+        "families": 1,
+        "finished": 3,
+        "total": 3,
+        "best": 247,
+        "bestSeq": "TTT",
+        "median": 271,
+        "thirdReached": 3
+      },
+      {
+        "families": 2,
+        "finished": 18,
+        "total": 18,
+        "best": 243,
+        "bestSeq": "TBT",
+        "median": 431,
+        "thirdReached": 18
+      },
+      {
+        "families": 3,
+        "finished": 6,
+        "total": 6,
+        "best": 394,
+        "bestSeq": "RBT",
+        "median": 481,
+        "thirdReached": 6
+      }
+    ],
+    "asymmetric": [
+      {
+        "families": 1,
+        "finished": 3,
+        "total": 3,
+        "best": 449,
+        "bestSeq": "TTT",
+        "median": 480,
+        "thirdReached": 3
+      },
+      {
+        "families": 2,
+        "finished": 18,
+        "total": 18,
+        "best": 573,
+        "bestSeq": "BBT",
+        "median": 705,
+        "thirdReached": 18
+      },
+      {
+        "families": 3,
+        "finished": 6,
+        "total": 6,
+        "best": 643,
+        "bestSeq": "TRB",
+        "median": 887,
+        "thirdReached": 6
+      }
+    ]
+  },
+  "rows": [
+    {
+      "scenario": "balanced",
+      "familyCount": 1,
+      "seq": "TTT",
+      "continuation": "T",
+      "policy": {
+        "reinvest": 0.15,
+        "focus": 1
+      },
+      "retire": null,
+      "times": [
+        10,
+        19,
+        39,
+        64,
+        137,
+        339
+      ],
+      "finish": 339,
+      "stage": 6,
+      "levels": [
+        10,
+        4,
+        10
+      ],
+      "slots": [
+        "T",
+        "T",
+        "T"
+      ],
+      "upgrades": 24,
+      "spent": {
+        "mana": 2678.400000000011,
+        "remains": 1585.7307362187776,
+        "capital": 645.0786369969746
+      },
+      "retired": []
+    },
+    {
+      "scenario": "balanced",
+      "familyCount": 2,
+      "seq": "TTB",
+      "continuation": "T",
+      "policy": {
+        "reinvest": 0.15,
+        "focus": 1
+      },
+      "retire": null,
+      "times": [
+        10,
+        19,
+        61,
+        101,
+        205,
+        509
+      ],
+      "finish": 509,
+      "stage": 6,
+      "levels": [
+        12,
+        4,
+        12
+      ],
+      "slots": [
+        "T",
+        "T",
+        "B"
+      ],
+      "upgrades": 28,
+      "spent": {
+        "mana": 4038.4000000000015,
+        "remains": 3931.318788392515,
+        "capital": 1290.4189521078997
+      },
+      "retired": []
+    },
+    {
+      "scenario": "balanced",
+      "familyCount": 2,
+      "seq": "TTR",
+      "continuation": "T",
+      "policy": {
+        "reinvest": 0.15,
+        "focus": 8
+      },
+      "retire": null,
+      "times": [
+        9,
+        18,
+        111,
+        153,
+        292,
+        665
+      ],
+      "finish": 665,
+      "stage": 6,
+      "levels": [
+        13,
+        4,
+        14
+      ],
+      "slots": [
+        "T",
+        "T",
+        "R"
+      ],
+      "upgrades": 31,
+      "spent": {
+        "mana": 5286.400000000014,
+        "remains": 4647.912832188354,
+        "capital": 2209.9072998253932
+      },
+      "retired": []
+    },
+    {
+      "scenario": "balanced",
+      "familyCount": 2,
+      "seq": "TBT",
+      "continuation": "T",
+      "policy": {
+        "reinvest": 0.15,
+        "focus": 2
+      },
+      "retire": null,
+      "times": [
+        9,
+        25,
+        42,
+        75,
+        171,
+        455
+      ],
+      "finish": 455,
+      "stage": 6,
+      "levels": [
+        10,
+        8,
+        9
+      ],
+      "slots": [
+        "T",
+        "B",
+        "T"
+      ],
+      "upgrades": 27,
+      "spent": {
+        "mana": 3606.4000000000146,
+        "remains": 1762.2967457479485,
+        "capital": 669.8992069531291
+      },
+      "retired": []
+    },
+    {
+      "scenario": "balanced",
+      "familyCount": 2,
+      "seq": "TBB",
+      "continuation": "T",
+      "policy": {
+        "reinvest": 0.15,
+        "focus": 1
+      },
+      "retire": null,
+      "times": [
+        10,
+        26,
+        63,
+        106,
+        212,
+        507
+      ],
+      "finish": 507,
+      "stage": 6,
+      "levels": [
+        11,
+        6,
+        11
+      ],
+      "slots": [
+        "T",
+        "B",
+        "B"
+      ],
+      "upgrades": 28,
+      "spent": {
+        "mana": 4022.400000000012,
+        "remains": 2341.6643427124836,
+        "capital": 951.105800228504
+      },
+      "retired": []
+    },
+    {
+      "scenario": "balanced",
+      "familyCount": 3,
+      "seq": "TBR",
+      "continuation": "T",
+      "policy": {
+        "reinvest": 0.15,
+        "focus": 2
+      },
+      "retire": null,
+      "times": [
+        9,
+        25,
+        121,
+        164,
+        316,
+        588
+      ],
+      "finish": 588,
+      "stage": 6,
+      "levels": [
+        12,
+        8,
+        12
+      ],
+      "slots": [
+        "T",
+        "B",
+        "R"
+      ],
+      "upgrades": 32,
+      "spent": {
+        "mana": 4670.40000000001,
+        "remains": 2504.721650264788,
+        "capital": 1409.1372515354378
+      },
+      "retired": []
+    },
+    {
+      "scenario": "balanced",
+      "familyCount": 2,
+      "seq": "TRT",
+      "continuation": "T",
+      "policy": {
+        "reinvest": 0.15,
+        "focus": 8
+      },
+      "retire": null,
+      "times": [
+        9,
+        47,
+        66,
+        111,
+        207,
+        479
+      ],
+      "finish": 479,
+      "stage": 6,
+      "levels": [
+        11,
+        4,
+        10
+      ],
+      "slots": [
+        "T",
+        "R",
+        "T"
+      ],
+      "upgrades": 25,
+      "spent": {
+        "mana": 3798.40000000001,
+        "remains": 1710.1538067157244,
+        "capital": 778.4134128463393
+      },
+      "retired": []
+    },
+    {
+      "scenario": "balanced",
+      "familyCount": 3,
+      "seq": "TRB",
+      "continuation": "T",
+      "policy": {
+        "reinvest": 0.15,
+        "focus": 8
+      },
+      "retire": null,
+      "times": [
+        9,
+        47,
+        85,
+        135,
+        248,
+        546
+      ],
+      "finish": 546,
+      "stage": 6,
+      "levels": [
+        12,
+        4,
+        11
+      ],
+      "slots": [
+        "T",
+        "R",
+        "B"
+      ],
+      "upgrades": 27,
+      "spent": {
+        "mana": 4340.800000000008,
+        "remains": 2421.3682470678878,
+        "capital": 1101.0835704018018
+      },
+      "retired": []
+    },
+    {
+      "scenario": "balanced",
+      "familyCount": 2,
+      "seq": "TRR",
+      "continuation": "T",
+      "policy": {
+        "reinvest": 0.15,
+        "focus": 2
+      },
+      "retire": null,
+      "times": [
+        9,
+        47,
+        128,
+        171,
+        321,
+        632
+      ],
+      "finish": 632,
+      "stage": 6,
+      "levels": [
+        13,
+        4,
+        12
+      ],
+      "slots": [
+        "T",
+        "R",
+        "R"
+      ],
+      "upgrades": 29,
+      "spent": {
+        "mana": 5022.400000000005,
+        "remains": 2441.614925703202,
+        "capital": 1559.2751941305587
+      },
+      "retired": []
+    },
+    {
+      "scenario": "balanced",
+      "familyCount": 2,
+      "seq": "BTT",
+      "continuation": "T",
+      "policy": {
+        "reinvest": 0.15,
+        "focus": 1
+      },
+      "retire": null,
+      "times": [
+        9,
+        24,
+        55,
+        94,
+        205,
+        504
+      ],
+      "finish": 504,
+      "stage": 6,
+      "levels": [
+        11,
+        4,
+        10
+      ],
+      "slots": [
+        "B",
+        "T",
+        "T"
+      ],
+      "upgrades": 25,
+      "spent": {
+        "mana": 3998.3999999999814,
+        "remains": 1912.653905250018,
+        "capital": 778.4134128463393
+      },
+      "retired": []
+    },
+    {
+      "scenario": "balanced",
+      "familyCount": 2,
+      "seq": "BTB",
+      "continuation": "B",
+      "policy": {
+        "reinvest": 0.15,
+        "focus": 1
+      },
+      "retire": null,
+      "times": [
+        9,
+        24,
+        46,
+        105,
+        277,
+        800
+      ],
+      "finish": 800,
+      "stage": 6,
+      "levels": [
+        10,
+        4,
+        10
+      ],
+      "slots": [
+        "B",
+        "T",
+        "B"
+      ],
+      "upgrades": 24,
+      "spent": {
+        "mana": 3388.1227835152345,
+        "remains": 6366.400000000001,
+        "capital": 645.0786369969746
+      },
+      "retired": []
+    },
+    {
+      "scenario": "balanced",
+      "familyCount": 3,
+      "seq": "BTR",
+      "continuation": "T",
+      "policy": {
+        "reinvest": 0.15,
+        "focus": 8
+      },
+      "retire": null,
+      "times": [
+        9,
+        23,
+        107,
+        169,
+        341,
+        860
+      ],
+      "finish": 860,
+      "stage": 6,
+      "levels": [
+        13,
+        4,
+        14
+      ],
+      "slots": [
+        "B",
+        "T",
+        "R"
+      ],
+      "upgrades": 31,
+      "spent": {
+        "mana": 6846.3999999999905,
+        "remains": 6835.234227759511,
+        "capital": 2209.9072998253932
+      },
+      "retired": []
+    },
+    {
+      "scenario": "balanced",
+      "familyCount": 2,
+      "seq": "BBT",
+      "continuation": "B",
+      "policy": {
+        "reinvest": 0.15,
+        "focus": 8
+      },
+      "retire": null,
+      "times": [
+        9,
+        18,
+        53,
+        94,
+        209,
+        537
+      ],
+      "finish": 537,
+      "stage": 6,
+      "levels": [
+        10,
+        8,
+        10
+      ],
+      "slots": [
+        "B",
+        "B",
+        "T"
+      ],
+      "upgrades": 28,
+      "spent": {
+        "mana": 2725.0114674426954,
+        "remains": 4262.400000000013,
+        "capital": 763.7969364245128
+      },
+      "retired": []
+    },
+    {
+      "scenario": "balanced",
+      "familyCount": 1,
+      "seq": "BBB",
+      "continuation": "B",
+      "policy": {
+        "reinvest": 0.15,
+        "focus": 1
+      },
+      "retire": null,
+      "times": [
+        9,
+        18,
+        39,
+        79,
+        188,
+        515
+      ],
+      "finish": 515,
+      "stage": 6,
+      "levels": [
+        10,
+        4,
+        10
+      ],
+      "slots": [
+        "B",
+        "B",
+        "B"
+      ],
+      "upgrades": 24,
+      "spent": {
+        "mana": 2563.2828201335465,
+        "remains": 4086.4000000000133,
+        "capital": 645.0786369969749
+      },
+      "retired": []
+    },
+    {
+      "scenario": "balanced",
+      "familyCount": 2,
+      "seq": "BBR",
+      "continuation": "B",
+      "policy": {
+        "reinvest": 0.15,
+        "focus": 8
+      },
+      "retire": null,
+      "times": [
+        9,
+        18,
+        119,
+        168,
+        285,
+        610
+      ],
+      "finish": 610,
+      "stage": 6,
+      "levels": [
+        12,
+        8,
+        11
+      ],
+      "slots": [
+        "B",
+        "B",
+        "R"
+      ],
+      "upgrades": 31,
+      "spent": {
+        "mana": 3267.170954420859,
+        "remains": 4868.800000000009,
+        "capital": 1219.80186982934
+      },
+      "retired": []
+    },
+    {
+      "scenario": "balanced",
+      "familyCount": 3,
+      "seq": "BRT",
+      "continuation": "T",
+      "policy": {
+        "reinvest": 0.15,
+        "focus": 2
+      },
+      "retire": null,
+      "times": [
+        9,
+        46,
+        73,
+        126,
+        278,
+        727
+      ],
+      "finish": 727,
+      "stage": 6,
+      "levels": [
+        11,
+        4,
+        10
+      ],
+      "slots": [
+        "B",
+        "R",
+        "T"
+      ],
+      "upgrades": 25,
+      "spent": {
+        "mana": 5782.400000000006,
+        "remains": 2151.590982692909,
+        "capital": 778.4134128463395
+      },
+      "retired": []
+    },
+    {
+      "scenario": "balanced",
+      "familyCount": 2,
+      "seq": "BRB",
+      "continuation": "T",
+      "policy": {
+        "reinvest": 0.15,
+        "focus": 8
+      },
+      "retire": null,
+      "times": [
+        9,
+        44,
+        66,
+        138,
+        316,
+        776
+      ],
+      "finish": 776,
+      "stage": 6,
+      "levels": [
+        12,
+        4,
+        11
+      ],
+      "slots": [
+        "B",
+        "R",
+        "B"
+      ],
+      "upgrades": 27,
+      "spent": {
+        "mana": 6174.399999999964,
+        "remains": 2956.107501801152,
+        "capital": 1101.083570401802
+      },
+      "retired": []
+    },
+    {
+      "scenario": "balanced",
+      "familyCount": 2,
+      "seq": "BRR",
+      "continuation": "T",
+      "policy": {
+        "reinvest": 0.15,
+        "focus": 8
+      },
+      "retire": null,
+      "times": [
+        9,
+        44,
+        125,
+        181,
+        380,
+        813
+      ],
+      "finish": 813,
+      "stage": 6,
+      "levels": [
+        12,
+        4,
+        12
+      ],
+      "slots": [
+        "B",
+        "R",
+        "R"
+      ],
+      "upgrades": 28,
+      "spent": {
+        "mana": 6470.400000000001,
+        "remains": 3082.530811913683,
+        "capital": 1290.4189521079
+      },
+      "retired": []
+    },
+    {
+      "scenario": "balanced",
+      "familyCount": 2,
+      "seq": "RTT",
+      "continuation": "T",
+      "policy": {
+        "reinvest": 0.15,
+        "focus": 1
+      },
+      "retire": null,
+      "times": [
+        15,
+        29,
+        59,
+        98,
+        212,
+        512
+      ],
+      "finish": 512,
+      "stage": 6,
+      "levels": [
+        11,
+        4,
+        10
+      ],
+      "slots": [
+        "R",
+        "T",
+        "T"
+      ],
+      "upgrades": 25,
+      "spent": {
+        "mana": 4062.399999999995,
+        "remains": 2054.566525062233,
+        "capital": 778.4134128463395
+      },
+      "retired": []
+    },
+    {
+      "scenario": "balanced",
+      "familyCount": 3,
+      "seq": "RTB",
+      "continuation": "T",
+      "policy": {
+        "reinvest": 0.15,
+        "focus": 2
+      },
+      "retire": null,
+      "times": [
+        15,
+        29,
+        68,
+        139,
+        326,
+        845
+      ],
+      "finish": 845,
+      "stage": 6,
+      "levels": [
+        13,
+        4,
+        14
+      ],
+      "slots": [
+        "R",
+        "T",
+        "B"
+      ],
+      "upgrades": 31,
+      "spent": {
+        "mana": 6726.40000000001,
+        "remains": 6383.592448131276,
+        "capital": 2209.9072998253932
+      },
+      "retired": []
+    },
+    {
+      "scenario": "balanced",
+      "familyCount": 2,
+      "seq": "RTR",
+      "continuation": "T",
+      "policy": {
+        "reinvest": 0.15,
+        "focus": 8
+      },
+      "retire": null,
+      "times": [
+        14,
+        28,
+        78,
+        156,
+        349,
+        874
+      ],
+      "finish": 874,
+      "stage": 6,
+      "levels": [
+        13,
+        4,
+        14
+      ],
+      "slots": [
+        "R",
+        "T",
+        "R"
+      ],
+      "upgrades": 31,
+      "spent": {
+        "mana": 6958.400000000001,
+        "remains": 6444.433319636802,
+        "capital": 2209.9072998253932
+      },
+      "retired": []
+    },
+    {
+      "scenario": "balanced",
+      "familyCount": 3,
+      "seq": "RBT",
+      "continuation": "T",
+      "policy": {
+        "reinvest": 0.15,
+        "focus": 2
+      },
+      "retire": null,
+      "times": [
+        15,
+        30,
+        62,
+        114,
+        273,
+        728
+      ],
+      "finish": 728,
+      "stage": 6,
+      "levels": [
+        10,
+        8,
+        10
+      ],
+      "slots": [
+        "R",
+        "B",
+        "T"
+      ],
+      "upgrades": 28,
+      "spent": {
+        "mana": 5808.000000000005,
+        "remains": 2276.9364041202016,
+        "capital": 763.7969364245128
+      },
+      "retired": []
+    },
+    {
+      "scenario": "balanced",
+      "familyCount": 2,
+      "seq": "RBB",
+      "continuation": "T",
+      "policy": {
+        "reinvest": 0.15,
+        "focus": 1
+      },
+      "retire": null,
+      "times": [
+        15,
+        30,
+        62,
+        132,
+        316,
+        792
+      ],
+      "finish": 792,
+      "stage": 6,
+      "levels": [
+        12,
+        5,
+        11
+      ],
+      "slots": [
+        "R",
+        "B",
+        "B"
+      ],
+      "upgrades": 28,
+      "spent": {
+        "mana": 6302.399999999925,
+        "remains": 3014.845029582801,
+        "capital": 1117.347046241802
+      },
+      "retired": []
+    },
+    {
+      "scenario": "balanced",
+      "familyCount": 2,
+      "seq": "RBR",
+      "continuation": "T",
+      "policy": {
+        "reinvest": 0.15,
+        "focus": 1
+      },
+      "retire": null,
+      "times": [
+        15,
+        30,
+        83,
+        168,
+        366,
+        800
+      ],
+      "finish": 800,
+      "stage": 6,
+      "levels": [
+        12,
+        8,
+        12
+      ],
+      "slots": [
+        "R",
+        "B",
+        "R"
+      ],
+      "upgrades": 32,
+      "spent": {
+        "mana": 6366.400000000001,
+        "remains": 3012.4473269453847,
+        "capital": 1409.1372515354378
+      },
+      "retired": []
+    },
+    {
+      "scenario": "balanced",
+      "familyCount": 2,
+      "seq": "RRT",
+      "continuation": "T",
+      "policy": {
+        "reinvest": 0.15,
+        "focus": 1
+      },
+      "retire": null,
+      "times": [
+        15,
+        34,
+        62,
+        116,
+        275,
+        717
+      ],
+      "finish": 717,
+      "stage": 6,
+      "levels": [
+        10,
+        4,
+        10
+      ],
+      "slots": [
+        "R",
+        "R",
+        "T"
+      ],
+      "upgrades": 24,
+      "spent": {
+        "mana": 5702.400000000005,
+        "remains": 2098.5190047172828,
+        "capital": 645.0786369969749
+      },
+      "retired": []
+    },
+    {
+      "scenario": "balanced",
+      "familyCount": 2,
+      "seq": "RRB",
+      "continuation": "T",
+      "policy": {
+        "reinvest": 0.15,
+        "focus": 1
+      },
+      "retire": null,
+      "times": [
+        15,
+        34,
+        73,
+        141,
+        335,
+        815
+      ],
+      "finish": 815,
+      "stage": 6,
+      "levels": [
+        12,
+        4,
+        12
+      ],
+      "slots": [
+        "R",
+        "R",
+        "B"
+      ],
+      "upgrades": 28,
+      "spent": {
+        "mana": 6486.400000000006,
+        "remains": 3347.872597291714,
+        "capital": 1290.4189521079
+      },
+      "retired": []
+    },
+    {
+      "scenario": "balanced",
+      "familyCount": 1,
+      "seq": "RRR",
+      "continuation": "T",
+      "policy": {
+        "reinvest": 0.15,
+        "focus": 8
+      },
+      "retire": null,
+      "times": [
+        14,
+        31,
+        79,
+        152,
+        360,
+        793
+      ],
+      "finish": 793,
+      "stage": 6,
+      "levels": [
+        12,
+        4,
+        12
+      ],
+      "slots": [
+        "R",
+        "R",
+        "R"
+      ],
+      "upgrades": 28,
+      "spent": {
+        "mana": 6310.400000000007,
+        "remains": 2564.9157420036445,
+        "capital": 1290.4189521079
+      },
+      "retired": []
+    },
+    {
+      "scenario": "manaScarce",
+      "familyCount": 1,
+      "seq": "TTT",
+      "continuation": "T",
+      "policy": {
+        "reinvest": 0.15,
+        "focus": 2
+      },
+      "retire": null,
+      "times": [
+        11,
+        23,
+        52,
+        104,
+        245,
+        650
+      ],
+      "finish": 650,
+      "stage": 6,
+      "levels": [
+        10,
+        6,
+        9
+      ],
+      "slots": [
+        "T",
+        "T",
+        "T"
+      ],
+      "upgrades": 25,
+      "spent": {
+        "mana": 2583.2000000000116,
+        "remains": 1408.2537943908096,
+        "capital": 590.5385190583912
+      },
+      "retired": []
+    },
+    {
+      "scenario": "manaScarce",
+      "familyCount": 2,
+      "seq": "TTB",
+      "continuation": "T",
+      "policy": {
+        "reinvest": 0.15,
+        "focus": 1
+      },
+      "retire": null,
+      "times": [
+        12,
+        24,
+        72,
+        133,
+        283,
+        684
+      ],
+      "finish": 684,
+      "stage": 6,
+      "levels": [
+        10,
+        4,
+        10
+      ],
+      "slots": [
+        "T",
+        "T",
+        "B"
+      ],
+      "upgrades": 24,
+      "spent": {
+        "mana": 2719.200000000007,
+        "remains": 1744.474700357377,
+        "capital": 645.0786369969749
+      },
+      "retired": []
+    },
+    {
+      "scenario": "manaScarce",
+      "familyCount": 2,
+      "seq": "TTR",
+      "continuation": "T",
+      "policy": {
+        "reinvest": 0.15,
+        "focus": 8
+      },
+      "retire": null,
+      "times": [
+        11,
+        23,
+        143,
+        214,
+        404,
+        829
+      ],
+      "finish": 829,
+      "stage": 6,
+      "levels": [
+        12,
+        6,
+        11
+      ],
+      "slots": [
+        "T",
+        "T",
+        "R"
+      ],
+      "upgrades": 29,
+      "spent": {
+        "mana": 3299.199999999989,
+        "remains": 1787.5998050780822,
+        "capital": 1140.441181934602
+      },
+      "retired": []
+    },
+    {
+      "scenario": "manaScarce",
+      "familyCount": 2,
+      "seq": "TBT",
+      "continuation": "T",
+      "policy": {
+        "reinvest": 0.15,
+        "focus": 8
+      },
+      "retire": null,
+      "times": [
+        11,
+        31,
+        59,
+        130,
+        324,
+        888
+      ],
+      "finish": 888,
+      "stage": 6,
+      "levels": [
+        9,
+        9,
+        9
+      ],
+      "slots": [
+        "T",
+        "B",
+        "T"
+      ],
+      "upgrades": 27,
+      "spent": {
+        "mana": 3540.8000000000034,
+        "remains": 1744.6740585426974,
+        "capital": 642.1266390813114
+      },
+      "retired": []
+    },
+    {
+      "scenario": "manaScarce",
+      "familyCount": 2,
+      "seq": "TBB",
+      "continuation": "B",
+      "policy": {
+        "reinvest": 0.15,
+        "focus": 1
+      },
+      "retire": null,
+      "times": [
+        12,
+        34,
+        75,
+        143,
+        337,
+        904
+      ],
+      "finish": 904,
+      "stage": 6,
+      "levels": [
+        10,
+        5,
+        10
+      ],
+      "slots": [
+        "T",
+        "B",
+        "B"
+      ],
+      "upgrades": 25,
+      "spent": {
+        "mana": 3599.200000000004,
+        "remains": 6907.698536969402,
+        "capital": 661.3421128369748
+      },
+      "retired": []
+    },
+    {
+      "scenario": "manaScarce",
+      "familyCount": 3,
+      "seq": "TBR",
+      "continuation": "T",
+      "policy": {
+        "reinvest": 0.15,
+        "focus": 8
+      },
+      "retire": null,
+      "times": [
+        11,
+        31,
+        147,
+        221,
+        412,
+        965
+      ],
+      "finish": 965,
+      "stage": 6,
+      "levels": [
+        10,
+        10,
+        10
+      ],
+      "slots": [
+        "T",
+        "B",
+        "R"
+      ],
+      "upgrades": 30,
+      "spent": {
+        "mana": 3843.199999999997,
+        "remains": 2012.2771739203536,
+        "capital": 923.8198274954623
+      },
+      "retired": []
+    },
+    {
+      "scenario": "manaScarce",
+      "familyCount": 2,
+      "seq": "TRT",
+      "continuation": "T",
+      "policy": {
+        "reinvest": 0.15,
+        "focus": 8
+      },
+      "retire": null,
+      "times": [
+        11,
+        54,
+        81,
+        153,
+        343,
+        914
+      ],
+      "finish": 914,
+      "stage": 6,
+      "levels": [
+        10,
+        6,
+        10
+      ],
+      "slots": [
+        "T",
+        "R",
+        "T"
+      ],
+      "upgrades": 26,
+      "spent": {
+        "mana": 3639.200000000004,
+        "remains": 1611.7768510763235,
+        "capital": 684.4362485297747
+      },
+      "retired": []
+    },
+    {
+      "scenario": "manaScarce",
+      "familyCount": 3,
+      "seq": "TRB",
+      "continuation": "T",
+      "policy": {
+        "reinvest": 0.15,
+        "focus": 8
+      },
+      "retire": null,
+      "times": [
+        11,
+        54,
+        89,
+        161,
+        361,
+        917
+      ],
+      "finish": 917,
+      "stage": 6,
+      "levels": [
+        10,
+        5,
+        10
+      ],
+      "slots": [
+        "T",
+        "R",
+        "B"
+      ],
+      "upgrades": 25,
+      "spent": {
+        "mana": 3651.200000000003,
+        "remains": 1824.8695987792253,
+        "capital": 661.3421128369748
+      },
+      "retired": []
+    },
+    {
+      "scenario": "manaScarce",
+      "familyCount": 2,
+      "seq": "TRR",
+      "continuation": "T",
+      "policy": {
+        "reinvest": 0.15,
+        "focus": 8
+      },
+      "retire": null,
+      "times": [
+        11,
+        54,
+        158,
+        247,
+        484,
+        1004
+      ],
+      "finish": 1004,
+      "stage": 6,
+      "levels": [
+        11,
+        6,
+        11
+      ],
+      "slots": [
+        "T",
+        "R",
+        "R"
+      ],
+      "upgrades": 28,
+      "spent": {
+        "mana": 3999.199999999998,
+        "remains": 1801.7574658541212,
+        "capital": 951.105800228504
+      },
+      "retired": []
+    },
+    {
+      "scenario": "manaScarce",
+      "familyCount": 2,
+      "seq": "BTT",
+      "continuation": "B",
+      "policy": {
+        "reinvest": 0.15,
+        "focus": 8
+      },
+      "retire": null,
+      "times": [
+        10,
+        32,
+        77,
+        137,
+        316,
+        864
+      ],
+      "finish": 864,
+      "stage": 6,
+      "levels": [
+        10,
+        6,
+        10
+      ],
+      "slots": [
+        "B",
+        "T",
+        "T"
+      ],
+      "upgrades": 26,
+      "spent": {
+        "mana": 3442.400000000006,
+        "remains": 6326.645629037435,
+        "capital": 684.4362485297747
+      },
+      "retired": []
+    },
+    {
+      "scenario": "manaScarce",
+      "familyCount": 2,
+      "seq": "BTB",
+      "continuation": "B",
+      "policy": {
+        "reinvest": 0.15,
+        "focus": 8
+      },
+      "retire": null,
+      "times": [
+        10,
+        32,
+        57,
+        119,
+        300,
+        848
+      ],
+      "finish": 848,
+      "stage": 6,
+      "levels": [
+        10,
+        3,
+        10
+      ],
+      "slots": [
+        "B",
+        "T",
+        "B"
+      ],
+      "upgrades": 23,
+      "spent": {
+        "mana": 3375.2000000000057,
+        "remains": 6303.000045898854,
+        "capital": 633.6254849969748
+      },
+      "retired": []
+    },
+    {
+      "scenario": "manaScarce",
+      "familyCount": 3,
+      "seq": "BTR",
+      "continuation": "B",
+      "policy": {
+        "reinvest": 0.15,
+        "focus": 8
+      },
+      "retire": null,
+      "times": [
+        10,
+        32,
+        150,
+        235,
+        446,
+        976
+      ],
+      "finish": 976,
+      "stage": 6,
+      "levels": [
+        11,
+        6,
+        11
+      ],
+      "slots": [
+        "B",
+        "T",
+        "R"
+      ],
+      "upgrades": 28,
+      "spent": {
+        "mana": 3887.1999999999975,
+        "remains": 7000.129428607497,
+        "capital": 951.105800228504
+      },
+      "retired": []
+    },
+    {
+      "scenario": "manaScarce",
+      "familyCount": 2,
+      "seq": "BBT",
+      "continuation": "B",
+      "policy": {
+        "reinvest": 0.15,
+        "focus": 8
+      },
+      "retire": null,
+      "times": [
+        10,
+        19,
+        71,
+        131,
+        283,
+        667
+      ],
+      "finish": 667,
+      "stage": 6,
+      "levels": [
+        9,
+        10,
+        9
+      ],
+      "slots": [
+        "B",
+        "B",
+        "T"
+      ],
+      "upgrades": 28,
+      "spent": {
+        "mana": 2655.200000000006,
+        "remains": 4254.246924439052,
+        "capital": 736.024368552695
+      },
+      "retired": []
+    },
+    {
+      "scenario": "manaScarce",
+      "familyCount": 1,
+      "seq": "BBB",
+      "continuation": "B",
+      "policy": {
+        "reinvest": 0.15,
+        "focus": 1
+      },
+      "retire": null,
+      "times": [
+        10,
+        19,
+        47,
+        89,
+        221,
+        630
+      ],
+      "finish": 630,
+      "stage": 6,
+      "levels": [
+        10,
+        5,
+        10
+      ],
+      "slots": [
+        "B",
+        "B",
+        "B"
+      ],
+      "upgrades": 25,
+      "spent": {
+        "mana": 2512.800000000012,
+        "remains": 4083.458112912794,
+        "capital": 661.3421128369748
+      },
+      "retired": []
+    },
+    {
+      "scenario": "manaScarce",
+      "familyCount": 2,
+      "seq": "BBR",
+      "continuation": "B",
+      "policy": {
+        "reinvest": 0.15,
+        "focus": 8
+      },
+      "retire": null,
+      "times": [
+        10,
+        19,
+        148,
+        237,
+        387,
+        801
+      ],
+      "finish": 801,
+      "stage": 6,
+      "levels": [
+        11,
+        11,
+        11
+      ],
+      "slots": [
+        "B",
+        "B",
+        "R"
+      ],
+      "upgrades": 33,
+      "spent": {
+        "mana": 3190.400000000001,
+        "remains": 5232.527675023936,
+        "capital": 1323.8241550435562
+      },
+      "retired": []
+    },
+    {
+      "scenario": "manaScarce",
+      "familyCount": 3,
+      "seq": "BRT",
+      "continuation": "B",
+      "policy": {
+        "reinvest": 0.15,
+        "focus": 8
+      },
+      "retire": null,
+      "times": [
+        10,
+        57,
+        106,
+        167,
+        345,
+        878
+      ],
+      "finish": 878,
+      "stage": 6,
+      "levels": [
+        10,
+        6,
+        10
+      ],
+      "slots": [
+        "B",
+        "R",
+        "T"
+      ],
+      "upgrades": 26,
+      "spent": {
+        "mana": 3495.2000000000053,
+        "remains": 6449.062538841078,
+        "capital": 684.4362485297747
+      },
+      "retired": []
+    },
+    {
+      "scenario": "manaScarce",
+      "familyCount": 2,
+      "seq": "BRB",
+      "continuation": "B",
+      "policy": {
+        "reinvest": 0.15,
+        "focus": 1
+      },
+      "retire": null,
+      "times": [
+        10,
+        57,
+        87,
+        149,
+        327,
+        860
+      ],
+      "finish": 860,
+      "stage": 6,
+      "levels": [
+        10,
+        6,
+        10
+      ],
+      "slots": [
+        "B",
+        "R",
+        "B"
+      ],
+      "upgrades": 26,
+      "spent": {
+        "mana": 3423.2000000000057,
+        "remains": 6552.112417007783,
+        "capital": 684.4362485297747
+      },
+      "retired": []
+    },
+    {
+      "scenario": "manaScarce",
+      "familyCount": 2,
+      "seq": "BRR",
+      "continuation": "B",
+      "policy": {
+        "reinvest": 0.15,
+        "focus": 1
+      },
+      "retire": null,
+      "times": [
+        10,
+        57,
+        160,
+        245,
+        513,
+        1033
+      ],
+      "finish": 1033,
+      "stage": 6,
+      "levels": [
+        11,
+        6,
+        12
+      ],
+      "slots": [
+        "B",
+        "R",
+        "R"
+      ],
+      "upgrades": 29,
+      "spent": {
+        "mana": 4115.199999999995,
+        "remains": 7441.4359720019165,
+        "capital": 1140.441181934602
+      },
+      "retired": []
+    },
+    {
+      "scenario": "manaScarce",
+      "familyCount": 2,
+      "seq": "RTT",
+      "continuation": "T",
+      "policy": {
+        "reinvest": 0.15,
+        "focus": 2
+      },
+      "retire": null,
+      "times": [
+        17,
+        35,
+        77,
+        153,
+        361,
+        955
+      ],
+      "finish": 955,
+      "stage": 6,
+      "levels": [
+        10,
+        6,
+        9
+      ],
+      "slots": [
+        "R",
+        "T",
+        "T"
+      ],
+      "upgrades": 25,
+      "spent": {
+        "mana": 3803.2000000000025,
+        "remains": 1670.8407322222092,
+        "capital": 590.5385190583912
+      },
+      "retired": []
+    },
+    {
+      "scenario": "manaScarce",
+      "familyCount": 3,
+      "seq": "RTB",
+      "continuation": "T",
+      "policy": {
+        "reinvest": 0.15,
+        "focus": 8
+      },
+      "retire": null,
+      "times": [
+        15,
+        35,
+        76,
+        174,
+        408,
+        1033
+      ],
+      "finish": 1033,
+      "stage": 6,
+      "levels": [
+        11,
+        3,
+        10
+      ],
+      "slots": [
+        "R",
+        "T",
+        "B"
+      ],
+      "upgrades": 24,
+      "spent": {
+        "mana": 4115.199999999995,
+        "remains": 2256.54484033248,
+        "capital": 766.9602608463395
+      },
+      "retired": []
+    },
+    {
+      "scenario": "manaScarce",
+      "familyCount": 2,
+      "seq": "RTR",
+      "continuation": "T",
+      "policy": {
+        "reinvest": 0.15,
+        "focus": 8
+      },
+      "retire": null,
+      "times": [
+        15,
+        35,
+        97,
+        188,
+        434,
+        1041
+      ],
+      "finish": 1041,
+      "stage": 6,
+      "levels": [
+        11,
+        6,
+        11
+      ],
+      "slots": [
+        "R",
+        "T",
+        "R"
+      ],
+      "upgrades": 28,
+      "spent": {
+        "mana": 4147.199999999997,
+        "remains": 2109.865853786866,
+        "capital": 951.105800228504
+      },
+      "retired": []
+    },
+    {
+      "scenario": "manaScarce",
+      "familyCount": 3,
+      "seq": "RBT",
+      "continuation": "B",
+      "policy": {
+        "reinvest": 0.15,
+        "focus": 2
+      },
+      "retire": null,
+      "times": [
+        17,
+        33,
+        79,
+        175,
+        408,
+        995
+      ],
+      "finish": 995,
+      "stage": 6,
+      "levels": [
+        9,
+        10,
+        10
+      ],
+      "slots": [
+        "R",
+        "B",
+        "T"
+      ],
+      "upgrades": 29,
+      "spent": {
+        "mana": 3963.199999999995,
+        "remains": 7155.905834031063,
+        "capital": 829.9220980240787
+      },
+      "retired": []
+    },
+    {
+      "scenario": "manaScarce",
+      "familyCount": 2,
+      "seq": "RBB",
+      "continuation": "B",
+      "policy": {
+        "reinvest": 0.15,
+        "focus": 1
+      },
+      "retire": null,
+      "times": [
+        17,
+        33,
+        73,
+        137,
+        328,
+        908
+      ],
+      "finish": 908,
+      "stage": 6,
+      "levels": [
+        10,
+        5,
+        10
+      ],
+      "slots": [
+        "R",
+        "B",
+        "B"
+      ],
+      "upgrades": 25,
+      "spent": {
+        "mana": 3615.200000000005,
+        "remains": 6950.770353821831,
+        "capital": 661.3421128369748
+      },
+      "retired": []
+    },
+    {
+      "scenario": "manaScarce",
+      "familyCount": 2,
+      "seq": "RBR",
+      "continuation": "B",
+      "policy": {
+        "reinvest": 0.15,
+        "focus": 2
+      },
+      "retire": null,
+      "times": [
+        17,
+        33,
+        103,
+        194,
+        431,
+        1015
+      ],
+      "finish": 1015,
+      "stage": 6,
+      "levels": [
+        10,
+        11,
+        11
+      ],
+      "slots": [
+        "R",
+        "B",
+        "R"
+      ],
+      "upgrades": 32,
+      "spent": {
+        "mana": 4043.1999999999925,
+        "remains": 7745.232468933375,
+        "capital": 1190.4893791941915
+      },
+      "retired": []
+    },
+    {
+      "scenario": "manaScarce",
+      "familyCount": 2,
+      "seq": "RRT",
+      "continuation": "B",
+      "policy": {
+        "reinvest": 0.15,
+        "focus": 8
+      },
+      "retire": null,
+      "times": [
+        15,
+        36,
+        82,
+        179,
+        460,
+        1310
+      ],
+      "finish": 1310,
+      "stage": 6,
+      "levels": [
+        9,
+        6,
+        10
+      ],
+      "slots": [
+        "R",
+        "R",
+        "T"
+      ],
+      "upgrades": 25,
+      "spent": {
+        "mana": 5223.199999999993,
+        "remains": 11251.769050175064,
+        "capital": 590.5385190583912
+      },
+      "retired": []
+    },
+    {
+      "scenario": "manaScarce",
+      "familyCount": 2,
+      "seq": "RRB",
+      "continuation": "B",
+      "policy": {
+        "reinvest": 0.15,
+        "focus": 1
+      },
+      "retire": null,
+      "times": [
+        17,
+        40,
+        75,
+        173,
+        456,
+        1325
+      ],
+      "finish": 1325,
+      "stage": 6,
+      "levels": [
+        10,
+        4,
+        10
+      ],
+      "slots": [
+        "R",
+        "R",
+        "B"
+      ],
+      "upgrades": 24,
+      "spent": {
+        "mana": 5283.199999999993,
+        "remains": 11510.833352153892,
+        "capital": 645.0786369969749
+      },
+      "retired": []
+    },
+    {
+      "scenario": "manaScarce",
+      "familyCount": 1,
+      "seq": "RRR",
+      "continuation": "R",
+      "policy": {
+        "reinvest": 0.15,
+        "focus": 8
+      },
+      "retire": null,
+      "times": [
+        15,
+        36,
+        102,
+        208,
+        486,
+        1318
+      ],
+      "finish": 1318,
+      "stage": 6,
+      "levels": [
+        13,
+        6,
+        14
+      ],
+      "slots": [
+        "R",
+        "R",
+        "R"
+      ],
+      "upgrades": 33,
+      "spent": {
+        "mana": 5255.200000000033,
+        "remains": 6374.255581714973,
+        "capital": 2249.2649113581933
+      },
+      "retired": []
+    },
+    {
+      "scenario": "remainsScarce",
+      "familyCount": 1,
+      "seq": "TTT",
+      "continuation": "T",
+      "policy": {
+        "reinvest": 0.15,
+        "focus": 1
+      },
+      "retire": null,
+      "times": [
+        10,
+        21,
+        44,
+        82,
+        187,
+        560
+      ],
+      "finish": 560,
+      "stage": 6,
+      "levels": [
+        12,
+        1,
+        12
+      ],
+      "slots": [
+        "T",
+        "T",
+        "T"
+      ],
+      "upgrades": 25,
+      "spent": {
+        "mana": 3568.566114058781,
+        "remains": 2236.335381706101,
+        "capital": 1265.2202001078997
+      },
+      "retired": []
+    },
+    {
+      "scenario": "remainsScarce",
+      "familyCount": 2,
+      "seq": "TTB",
+      "continuation": "T",
+      "policy": {
+        "reinvest": 0.15,
+        "focus": 1
+      },
+      "retire": null,
+      "times": [
+        10,
+        21,
+        95,
+        148,
+        288,
+        681
+      ],
+      "finish": 681,
+      "stage": 6,
+      "levels": [
+        12,
+        1,
+        11
+      ],
+      "slots": [
+        "T",
+        "T",
+        "B"
+      ],
+      "upgrades": 24,
+      "spent": {
+        "mana": 3512.3909848415165,
+        "remains": 2707.200000000028,
+        "capital": 1075.8848184018018
+      },
+      "retired": []
+    },
+    {
+      "scenario": "remainsScarce",
+      "familyCount": 2,
+      "seq": "TTR",
+      "continuation": "T",
+      "policy": {
+        "reinvest": 0.15,
+        "focus": 8
+      },
+      "retire": null,
+      "times": [
+        10,
+        21,
+        131,
+        192,
+        420,
+        826
+      ],
+      "finish": 826,
+      "stage": 6,
+      "levels": [
+        14,
+        1,
+        13
+      ],
+      "slots": [
+        "T",
+        "T",
+        "R"
+      ],
+      "upgrades": 28,
+      "spent": {
+        "mana": 4958.153172201854,
+        "remains": 3287.2000000000558,
+        "capital": 2184.708547825393
+      },
+      "retired": []
+    },
+    {
+      "scenario": "remainsScarce",
+      "familyCount": 2,
+      "seq": "TBT",
+      "continuation": "T",
+      "policy": {
+        "reinvest": 0.15,
+        "focus": 1
+      },
+      "retire": null,
+      "times": [
+        10,
+        37,
+        63,
+        102,
+        200,
+        589
+      ],
+      "finish": 589,
+      "stage": 6,
+      "levels": [
+        12,
+        3,
+        12
+      ],
+      "slots": [
+        "T",
+        "B",
+        "T"
+      ],
+      "upgrades": 27,
+      "spent": {
+        "mana": 4605.036785627608,
+        "remains": 2354.735381706105,
+        "capital": 1278.9658001079
+      },
+      "retired": []
+    },
+    {
+      "scenario": "remainsScarce",
+      "familyCount": 2,
+      "seq": "TBB",
+      "continuation": "T",
+      "policy": {
+        "reinvest": 0.15,
+        "focus": 1
+      },
+      "retire": null,
+      "times": [
+        10,
+        37,
+        85,
+        145,
+        284,
+        668
+      ],
+      "finish": 668,
+      "stage": 6,
+      "levels": [
+        12,
+        3,
+        11
+      ],
+      "slots": [
+        "T",
+        "B",
+        "B"
+      ],
+      "upgrades": 26,
+      "spent": {
+        "mana": 4286.683429427287,
+        "remains": 2656.7999999999724,
+        "capital": 1089.630418401802
+      },
+      "retired": []
+    },
+    {
+      "scenario": "remainsScarce",
+      "familyCount": 3,
+      "seq": "TBR",
+      "continuation": "T",
+      "policy": {
+        "reinvest": 0.15,
+        "focus": 1
+      },
+      "retire": null,
+      "times": [
+        10,
+        37,
+        150,
+        211,
+        439,
+        937
+      ],
+      "finish": 937,
+      "stage": 6,
+      "levels": [
+        14,
+        3,
+        14
+      ],
+      "slots": [
+        "T",
+        "B",
+        "R"
+      ],
+      "upgrades": 31,
+      "spent": {
+        "mana": 6319.2589202525805,
+        "remains": 3740.8000000000043,
+        "capital": 2580.2300114975687
+      },
+      "retired": []
+    },
+    {
+      "scenario": "remainsScarce",
+      "familyCount": 2,
+      "seq": "TRT",
+      "continuation": "T",
+      "policy": {
+        "reinvest": 0.15,
+        "focus": 1
+      },
+      "retire": null,
+      "times": [
+        10,
+        55,
+        82,
+        126,
+        224,
+        551
+      ],
+      "finish": 551,
+      "stage": 6,
+      "levels": [
+        12,
+        1,
+        12
+      ],
+      "slots": [
+        "T",
+        "R",
+        "T"
+      ],
+      "upgrades": 25,
+      "spent": {
+        "mana": 4463.109134188974,
+        "remains": 2201.135381706104,
+        "capital": 1265.2202001079
+      },
+      "retired": []
+    },
+    {
+      "scenario": "remainsScarce",
+      "familyCount": 3,
+      "seq": "TRB",
+      "continuation": "T",
+      "policy": {
+        "reinvest": 0.15,
+        "focus": 8
+      },
+      "retire": null,
+      "times": [
+        10,
+        54,
+        149,
+        193,
+        322,
+        723
+      ],
+      "finish": 723,
+      "stage": 6,
+      "levels": [
+        12,
+        1,
+        12
+      ],
+      "slots": [
+        "T",
+        "R",
+        "B"
+      ],
+      "upgrades": 25,
+      "spent": {
+        "mana": 4588.28015484287,
+        "remains": 2875.1999999999803,
+        "capital": 1265.2202001078997
+      },
+      "retired": []
+    },
+    {
+      "scenario": "remainsScarce",
+      "familyCount": 2,
+      "seq": "TRR",
+      "continuation": "T",
+      "policy": {
+        "reinvest": 0.15,
+        "focus": 8
+      },
+      "retire": null,
+      "times": [
+        10,
+        54,
+        149,
+        210,
+        439,
+        937
+      ],
+      "finish": 937,
+      "stage": 6,
+      "levels": [
+        14,
+        1,
+        14
+      ],
+      "slots": [
+        "T",
+        "R",
+        "R"
+      ],
+      "upgrades": 29,
+      "spent": {
+        "mana": 6392.762118454916,
+        "remains": 3731.1999999999894,
+        "capital": 2566.4844114975685
+      },
+      "retired": []
+    },
+    {
+      "scenario": "remainsScarce",
+      "familyCount": 2,
+      "seq": "BTT",
+      "continuation": "T",
+      "policy": {
+        "reinvest": 0.15,
+        "focus": 1
+      },
+      "retire": null,
+      "times": [
+        12,
+        30,
+        68,
+        124,
+        264,
+        630
+      ],
+      "finish": 630,
+      "stage": 6,
+      "levels": [
+        12,
+        1,
+        11
+      ],
+      "slots": [
+        "B",
+        "T",
+        "T"
+      ],
+      "upgrades": 24,
+      "spent": {
+        "mana": 4480.813367966561,
+        "remains": 2503.200000000013,
+        "capital": 1075.8848184018018
+      },
+      "retired": []
+    },
+    {
+      "scenario": "remainsScarce",
+      "familyCount": 2,
+      "seq": "BTB",
+      "continuation": "T",
+      "policy": {
+        "reinvest": 0.15,
+        "focus": 1
+      },
+      "retire": null,
+      "times": [
+        12,
+        30,
+        72,
+        164,
+        395,
+        1022
+      ],
+      "finish": 1022,
+      "stage": 6,
+      "levels": [
+        13,
+        1,
+        13
+      ],
+      "slots": [
+        "B",
+        "T",
+        "B"
+      ],
+      "upgrades": 27,
+      "spent": {
+        "mana": 5543.3559446625195,
+        "remains": 4071.2000000000376,
+        "capital": 1802.9326841532175
+      },
+      "retired": []
+    },
+    {
+      "scenario": "remainsScarce",
+      "familyCount": 3,
+      "seq": "BTR",
+      "continuation": "T",
+      "policy": {
+        "reinvest": 0.15,
+        "focus": 1
+      },
+      "retire": null,
+      "times": [
+        12,
+        30,
+        138,
+        220,
+        499,
+        1197
+      ],
+      "finish": 1197,
+      "stage": 6,
+      "levels": [
+        15,
+        1,
+        14
+      ],
+      "slots": [
+        "B",
+        "T",
+        "R"
+      ],
+      "upgrades": 30,
+      "spent": {
+        "mana": 7385.106452644227,
+        "remains": 4771.200000000065,
+        "capital": 3108.6061379120583
+      },
+      "retired": []
+    },
+    {
+      "scenario": "remainsScarce",
+      "familyCount": 2,
+      "seq": "BBT",
+      "continuation": "T",
+      "policy": {
+        "reinvest": 0.15,
+        "focus": 1
+      },
+      "retire": null,
+      "times": [
+        12,
+        27,
+        73,
+        124,
+        271,
+        638
+      ],
+      "finish": 638,
+      "stage": 6,
+      "levels": [
+        12,
+        3,
+        11
+      ],
+      "slots": [
+        "B",
+        "B",
+        "T"
+      ],
+      "upgrades": 26,
+      "spent": {
+        "mana": 6175.072384599279,
+        "remains": 2535.2000000000116,
+        "capital": 1089.630418401802
+      },
+      "retired": []
+    },
+    {
+      "scenario": "remainsScarce",
+      "familyCount": 1,
+      "seq": "BBB",
+      "continuation": "B",
+      "policy": {
+        "reinvest": 0.15,
+        "focus": 1
+      },
+      "retire": null,
+      "times": [
+        12,
+        27,
+        53,
+        127,
+        347,
+        1005
+      ],
+      "finish": 1005,
+      "stage": 6,
+      "levels": [
+        10,
+        2,
+        10
+      ],
+      "slots": [
+        "B",
+        "B",
+        "B"
+      ],
+      "upgrades": 22,
+      "spent": {
+        "mana": 2449.2816529662077,
+        "remains": 4008.800000000003,
+        "capital": 625.5598849969747
+      },
+      "retired": []
+    },
+    {
+      "scenario": "remainsScarce",
+      "familyCount": 2,
+      "seq": "BBR",
+      "continuation": "B",
+      "policy": {
+        "reinvest": 0.15,
+        "focus": 8
+      },
+      "retire": null,
+      "times": [
+        12,
+        27,
+        139,
+        227,
+        449,
+        1104
+      ],
+      "finish": 1104,
+      "stage": 6,
+      "levels": [
+        11,
+        3,
+        11
+      ],
+      "slots": [
+        "B",
+        "B",
+        "R"
+      ],
+      "upgrades": 25,
+      "spent": {
+        "mana": 2955.5420696810615,
+        "remains": 4399.199999999997,
+        "capital": 900.2950366957041
+      },
+      "retired": []
+    },
+    {
+      "scenario": "remainsScarce",
+      "familyCount": 3,
+      "seq": "BRT",
+      "continuation": "T",
+      "policy": {
+        "reinvest": 0.15,
+        "focus": 1
+      },
+      "retire": null,
+      "times": [
+        12,
+        53,
+        88,
+        136,
+        274,
+        622
+      ],
+      "finish": 622,
+      "stage": 6,
+      "levels": [
+        11,
+        1,
+        11
+      ],
+      "slots": [
+        "B",
+        "R",
+        "T"
+      ],
+      "upgrades": 23,
+      "spent": {
+        "mana": 6019.845497842964,
+        "remains": 2471.200000000012,
+        "capital": 886.5494366957039
+      },
+      "retired": []
+    },
+    {
+      "scenario": "remainsScarce",
+      "familyCount": 2,
+      "seq": "BRB",
+      "continuation": "T",
+      "policy": {
+        "reinvest": 0.15,
+        "focus": 8
+      },
+      "retire": null,
+      "times": [
+        12,
+        51,
+        95,
+        177,
+        408,
+        977
+      ],
+      "finish": 977,
+      "stage": 6,
+      "levels": [
+        13,
+        1,
+        12
+      ],
+      "slots": [
+        "B",
+        "R",
+        "B"
+      ],
+      "upgrades": 26,
+      "spent": {
+        "mana": 6942.092315387403,
+        "remains": 3891.1999999999675,
+        "capital": 1534.0764421305585
+      },
+      "retired": []
+    },
+    {
+      "scenario": "remainsScarce",
+      "familyCount": 2,
+      "seq": "BRR",
+      "continuation": "T",
+      "policy": {
+        "reinvest": 0.15,
+        "focus": 8
+      },
+      "retire": null,
+      "times": [
+        12,
+        51,
+        153,
+        235,
+        514,
+        1213
+      ],
+      "finish": 1213,
+      "stage": 6,
+      "levels": [
+        15,
+        1,
+        14
+      ],
+      "slots": [
+        "B",
+        "R",
+        "R"
+      ],
+      "upgrades": 30,
+      "spent": {
+        "mana": 9075.952337194367,
+        "remains": 4835.200000000011,
+        "capital": 3108.6061379120583
+      },
+      "retired": []
+    },
+    {
+      "scenario": "remainsScarce",
+      "familyCount": 2,
+      "seq": "RTT",
+      "continuation": "T",
+      "policy": {
+        "reinvest": 0.15,
+        "focus": 1
+      },
+      "retire": null,
+      "times": [
+        17,
+        32,
+        72,
+        125,
+        286,
+        752
+      ],
+      "finish": 752,
+      "stage": 6,
+      "levels": [
+        13,
+        1,
+        13
+      ],
+      "slots": [
+        "R",
+        "T",
+        "T"
+      ],
+      "upgrades": 27,
+      "spent": {
+        "mana": 5311.478201481891,
+        "remains": 3002.4562420226807,
+        "capital": 1802.9326841532175
+      },
+      "retired": []
+    },
+    {
+      "scenario": "remainsScarce",
+      "familyCount": 3,
+      "seq": "RTB",
+      "continuation": "T",
+      "policy": {
+        "reinvest": 0.15,
+        "focus": 1
+      },
+      "retire": null,
+      "times": [
+        17,
+        32,
+        106,
+        203,
+        456,
+        1157
+      ],
+      "finish": 1157,
+      "stage": 6,
+      "levels": [
+        14,
+        1,
+        14
+      ],
+      "slots": [
+        "R",
+        "T",
+        "B"
+      ],
+      "upgrades": 29,
+      "spent": {
+        "mana": 6519.471773317322,
+        "remains": 4611.200000000052,
+        "capital": 2566.4844114975685
+      },
+      "retired": []
+    },
+    {
+      "scenario": "remainsScarce",
+      "familyCount": 2,
+      "seq": "RTR",
+      "continuation": "T",
+      "policy": {
+        "reinvest": 0.15,
+        "focus": 8
+      },
+      "retire": null,
+      "times": [
+        16,
+        31,
+        94,
+        182,
+        457,
+        1240
+      ],
+      "finish": 1240,
+      "stage": 6,
+      "levels": [
+        16,
+        1,
+        14
+      ],
+      "slots": [
+        "R",
+        "T",
+        "R"
+      ],
+      "upgrades": 31,
+      "spent": {
+        "mana": 8184.328879518165,
+        "remains": 4943.200000000054,
+        "capital": 3878.418989420633
+      },
+      "retired": []
+    },
+    {
+      "scenario": "remainsScarce",
+      "familyCount": 3,
+      "seq": "RBT",
+      "continuation": "T",
+      "policy": {
+        "reinvest": 0.15,
+        "focus": 1
+      },
+      "retire": null,
+      "times": [
+        17,
+        44,
+        81,
+        134,
+        273,
+        732
+      ],
+      "finish": 732,
+      "stage": 6,
+      "levels": [
+        13,
+        3,
+        12
+      ],
+      "slots": [
+        "R",
+        "B",
+        "T"
+      ],
+      "upgrades": 28,
+      "spent": {
+        "mana": 6840.594280728312,
+        "remains": 2919.200000000007,
+        "capital": 1547.8220421305587
+      },
+      "retired": []
+    },
+    {
+      "scenario": "remainsScarce",
+      "familyCount": 2,
+      "seq": "RBB",
+      "continuation": "T",
+      "policy": {
+        "reinvest": 0.15,
+        "focus": 1
+      },
+      "retire": null,
+      "times": [
+        17,
+        44,
+        89,
+        179,
+        429,
+        1164
+      ],
+      "finish": 1164,
+      "stage": 6,
+      "levels": [
+        14,
+        3,
+        14
+      ],
+      "slots": [
+        "R",
+        "B",
+        "B"
+      ],
+      "upgrades": 31,
+      "spent": {
+        "mana": 8123.527795382054,
+        "remains": 4639.20000000001,
+        "capital": 2580.2300114975687
+      },
+      "retired": []
+    },
+    {
+      "scenario": "remainsScarce",
+      "familyCount": 2,
+      "seq": "RBR",
+      "continuation": "T",
+      "policy": {
+        "reinvest": 0.15,
+        "focus": 2
+      },
+      "retire": null,
+      "times": [
+        17,
+        44,
+        112,
+        203,
+        478,
+        1259
+      ],
+      "finish": 1259,
+      "stage": 6,
+      "levels": [
+        16,
+        3,
+        14
+      ],
+      "slots": [
+        "R",
+        "B",
+        "R"
+      ],
+      "upgrades": 33,
+      "spent": {
+        "mana": 9841.802975510154,
+        "remains": 5019.199999999998,
+        "capital": 3892.164589420633
+      },
+      "retired": []
+    },
+    {
+      "scenario": "remainsScarce",
+      "familyCount": 2,
+      "seq": "RRT",
+      "continuation": "T",
+      "policy": {
+        "reinvest": 0.15,
+        "focus": 8
+      },
+      "retire": null,
+      "times": [
+        16,
+        39,
+        74,
+        127,
+        288,
+        691
+      ],
+      "finish": 691,
+      "stage": 6,
+      "levels": [
+        13,
+        1,
+        12
+      ],
+      "slots": [
+        "R",
+        "R",
+        "T"
+      ],
+      "upgrades": 26,
+      "spent": {
+        "mana": 6715.047821252295,
+        "remains": 2747.200000000007,
+        "capital": 1534.0764421305585
+      },
+      "retired": []
+    },
+    {
+      "scenario": "remainsScarce",
+      "familyCount": 2,
+      "seq": "RRB",
+      "continuation": "T",
+      "policy": {
+        "reinvest": 0.15,
+        "focus": 1
+      },
+      "retire": null,
+      "times": [
+        17,
+        40,
+        115,
+        207,
+        459,
+        1160
+      ],
+      "finish": 1160,
+      "stage": 6,
+      "levels": [
+        14,
+        1,
+        14
+      ],
+      "slots": [
+        "R",
+        "R",
+        "B"
+      ],
+      "upgrades": 29,
+      "spent": {
+        "mana": 8106.904544712756,
+        "remains": 4623.199999999941,
+        "capital": 2566.4844114975685
+      },
+      "retired": []
+    },
+    {
+      "scenario": "remainsScarce",
+      "familyCount": 1,
+      "seq": "RRR",
+      "continuation": "T",
+      "policy": {
+        "reinvest": 0.15,
+        "focus": 8
+      },
+      "retire": null,
+      "times": [
+        16,
+        39,
+        99,
+        187,
+        463,
+        1245
+      ],
+      "finish": 1245,
+      "stage": 6,
+      "levels": [
+        16,
+        1,
+        14
+      ],
+      "slots": [
+        "R",
+        "R",
+        "R"
+      ],
+      "upgrades": 31,
+      "spent": {
+        "mana": 9792.349558262695,
+        "remains": 4963.199999999999,
+        "capital": 3878.418989420633
+      },
+      "retired": []
+    },
+    {
+      "scenario": "bothScarce",
+      "familyCount": 1,
+      "seq": "TTT",
+      "continuation": "T",
+      "policy": {
+        "reinvest": 0.15,
+        "focus": 1
+      },
+      "retire": null,
+      "times": [
+        11,
+        23,
+        53,
+        104,
+        243,
+        659
+      ],
+      "finish": 659,
+      "stage": 6,
+      "levels": [
+        10,
+        1,
+        10
+      ],
+      "slots": [
+        "T",
+        "T",
+        "T"
+      ],
+      "upgrades": 21,
+      "spent": {
+        "mana": 2619.20000000001,
+        "remains": 1402.8477771026196,
+        "capital": 619.8798849969746
+      },
+      "retired": []
+    },
+    {
+      "scenario": "bothScarce",
+      "familyCount": 2,
+      "seq": "TTB",
+      "continuation": "T",
+      "policy": {
+        "reinvest": 0.15,
+        "focus": 1
+      },
+      "retire": null,
+      "times": [
+        11,
+        23,
+        126,
+        188,
+        329,
+        750
+      ],
+      "finish": 750,
+      "stage": 6,
+      "levels": [
+        11,
+        1,
+        11
+      ],
+      "slots": [
+        "T",
+        "T",
+        "B"
+      ],
+      "upgrades": 23,
+      "spent": {
+        "mana": 2990.1347758493657,
+        "remains": 1809.9475356846615,
+        "capital": 886.5494366957039
+      },
+      "retired": []
+    },
+    {
+      "scenario": "bothScarce",
+      "familyCount": 2,
+      "seq": "TTR",
+      "continuation": "T",
+      "policy": {
+        "reinvest": 0.15,
+        "focus": 1
+      },
+      "retire": null,
+      "times": [
+        11,
+        23,
+        137,
+        208,
+        431,
+        867
+      ],
+      "finish": 867,
+      "stage": 6,
+      "levels": [
+        12,
+        1,
+        12
+      ],
+      "slots": [
+        "T",
+        "T",
+        "R"
+      ],
+      "upgrades": 25,
+      "spent": {
+        "mana": 3461.3353817060906,
+        "remains": 1895.6987021863088,
+        "capital": 1265.2202001078997
+      },
+      "retired": []
+    },
+    {
+      "scenario": "bothScarce",
+      "familyCount": 2,
+      "seq": "TBT",
+      "continuation": "T",
+      "policy": {
+        "reinvest": 0.15,
+        "focus": 1
+      },
+      "retire": null,
+      "times": [
+        11,
+        36,
+        62,
+        133,
+        331,
+        903
+      ],
+      "finish": 903,
+      "stage": 6,
+      "levels": [
+        10,
+        3,
+        10
+      ],
+      "slots": [
+        "T",
+        "B",
+        "T"
+      ],
+      "upgrades": 23,
+      "spent": {
+        "mana": 3595.200000000005,
+        "remains": 1643.835012734256,
+        "capital": 633.6254849969748
+      },
+      "retired": []
+    },
+    {
+      "scenario": "bothScarce",
+      "familyCount": 2,
+      "seq": "TBB",
+      "continuation": "T",
+      "policy": {
+        "reinvest": 0.15,
+        "focus": 1
+      },
+      "retire": null,
+      "times": [
+        11,
+        36,
+        84,
+        143,
+        342,
+        897
+      ],
+      "finish": 897,
+      "stage": 6,
+      "levels": [
+        10,
+        3,
+        10
+      ],
+      "slots": [
+        "T",
+        "B",
+        "B"
+      ],
+      "upgrades": 23,
+      "spent": {
+        "mana": 3571.2000000000035,
+        "remains": 1778.4479593951955,
+        "capital": 633.6254849969748
+      },
+      "retired": []
+    },
+    {
+      "scenario": "bothScarce",
+      "familyCount": 3,
+      "seq": "TBR",
+      "continuation": "T",
+      "policy": {
+        "reinvest": 0.15,
+        "focus": 2
+      },
+      "retire": null,
+      "times": [
+        11,
+        36,
+        144,
+        233,
+        450,
+        991
+      ],
+      "finish": 991,
+      "stage": 6,
+      "levels": [
+        11,
+        3,
+        11
+      ],
+      "slots": [
+        "T",
+        "B",
+        "R"
+      ],
+      "upgrades": 25,
+      "spent": {
+        "mana": 3947.199999999999,
+        "remains": 1822.3123572494987,
+        "capital": 900.2950366957041
+      },
+      "retired": []
+    },
+    {
+      "scenario": "bothScarce",
+      "familyCount": 2,
+      "seq": "TRT",
+      "continuation": "T",
+      "policy": {
+        "reinvest": 0.15,
+        "focus": 8
+      },
+      "retire": null,
+      "times": [
+        11,
+        54,
+        90,
+        161,
+        355,
+        897
+      ],
+      "finish": 897,
+      "stage": 6,
+      "levels": [
+        10,
+        1,
+        10
+      ],
+      "slots": [
+        "T",
+        "R",
+        "T"
+      ],
+      "upgrades": 21,
+      "spent": {
+        "mana": 3571.200000000005,
+        "remains": 1508.7211583283565,
+        "capital": 619.8798849969746
+      },
+      "retired": []
+    },
+    {
+      "scenario": "bothScarce",
+      "familyCount": 3,
+      "seq": "TRB",
+      "continuation": "T",
+      "policy": {
+        "reinvest": 0.15,
+        "focus": 1
+      },
+      "retire": null,
+      "times": [
+        11,
+        54,
+        141,
+        230,
+        421,
+        993
+      ],
+      "finish": 993,
+      "stage": 6,
+      "levels": [
+        11,
+        1,
+        11
+      ],
+      "slots": [
+        "T",
+        "R",
+        "B"
+      ],
+      "upgrades": 23,
+      "spent": {
+        "mana": 3955.1999999999966,
+        "remains": 1940.863910370892,
+        "capital": 886.5494366957039
+      },
+      "retired": []
+    },
+    {
+      "scenario": "bothScarce",
+      "familyCount": 2,
+      "seq": "TRR",
+      "continuation": "T",
+      "policy": {
+        "reinvest": 0.15,
+        "focus": 1
+      },
+      "retire": null,
+      "times": [
+        11,
+        54,
+        153,
+        242,
+        482,
+        1047
+      ],
+      "finish": 1047,
+      "stage": 6,
+      "levels": [
+        11,
+        1,
+        12
+      ],
+      "slots": [
+        "T",
+        "R",
+        "R"
+      ],
+      "upgrades": 24,
+      "spent": {
+        "mana": 4171.199999999996,
+        "remains": 1911.1279889469956,
+        "capital": 1075.8848184018018
+      },
+      "retired": []
+    },
+    {
+      "scenario": "bothScarce",
+      "familyCount": 2,
+      "seq": "BTT",
+      "continuation": "T",
+      "policy": {
+        "reinvest": 0.15,
+        "focus": 2
+      },
+      "retire": null,
+      "times": [
+        12,
+        32,
+        75,
+        149,
+        360,
+        950
+      ],
+      "finish": 950,
+      "stage": 6,
+      "levels": [
+        10,
+        1,
+        10
+      ],
+      "slots": [
+        "B",
+        "T",
+        "T"
+      ],
+      "upgrades": 21,
+      "spent": {
+        "mana": 3783.200000000003,
+        "remains": 1615.7251267110037,
+        "capital": 619.8798849969746
+      },
+      "retired": []
+    },
+    {
+      "scenario": "bothScarce",
+      "familyCount": 2,
+      "seq": "BTB",
+      "continuation": "T",
+      "policy": {
+        "reinvest": 0.15,
+        "focus": 2
+      },
+      "retire": null,
+      "times": [
+        12,
+        32,
+        80,
+        167,
+        400,
+        997
+      ],
+      "finish": 997,
+      "stage": 6,
+      "levels": [
+        11,
+        1,
+        10
+      ],
+      "slots": [
+        "B",
+        "T",
+        "B"
+      ],
+      "upgrades": 22,
+      "spent": {
+        "mana": 3971.199999999996,
+        "remains": 1937.1274402020595,
+        "capital": 753.2146608463393
+      },
+      "retired": []
+    },
+    {
+      "scenario": "bothScarce",
+      "familyCount": 3,
+      "seq": "BTR",
+      "continuation": "T",
+      "policy": {
+        "reinvest": 0.15,
+        "focus": 8
+      },
+      "retire": null,
+      "times": [
+        12,
+        32,
+        140,
+        237,
+        491,
+        1043
+      ],
+      "finish": 1043,
+      "stage": 6,
+      "levels": [
+        11,
+        1,
+        11
+      ],
+      "slots": [
+        "B",
+        "T",
+        "R"
+      ],
+      "upgrades": 23,
+      "spent": {
+        "mana": 4155.199999999984,
+        "remains": 1876.3359198648236,
+        "capital": 886.5494366957039
+      },
+      "retired": []
+    },
+    {
+      "scenario": "bothScarce",
+      "familyCount": 2,
+      "seq": "BBT",
+      "continuation": "B",
+      "policy": {
+        "reinvest": 0.15,
+        "focus": 8
+      },
+      "retire": null,
+      "times": [
+        12,
+        27,
+        69,
+        147,
+        380,
+        1047
+      ],
+      "finish": 1047,
+      "stage": 6,
+      "levels": [
+        10,
+        3,
+        11
+      ],
+      "slots": [
+        "B",
+        "B",
+        "T"
+      ],
+      "upgrades": 24,
+      "spent": {
+        "mana": 2872.248754626387,
+        "remains": 4171.200000000001,
+        "capital": 766.9602608463395
+      },
+      "retired": []
+    },
+    {
+      "scenario": "bothScarce",
+      "familyCount": 1,
+      "seq": "BBB",
+      "continuation": "B",
+      "policy": {
+        "reinvest": 0.15,
+        "focus": 1
+      },
+      "retire": null,
+      "times": [
+        12,
+        27,
+        53,
+        127,
+        347,
+        1005
+      ],
+      "finish": 1005,
+      "stage": 6,
+      "levels": [
+        10,
+        2,
+        10
+      ],
+      "slots": [
+        "B",
+        "B",
+        "B"
+      ],
+      "upgrades": 22,
+      "spent": {
+        "mana": 2449.2816529662077,
+        "remains": 4008.800000000003,
+        "capital": 625.5598849969747
+      },
+      "retired": []
+    },
+    {
+      "scenario": "bothScarce",
+      "familyCount": 2,
+      "seq": "BBR",
+      "continuation": "B",
+      "policy": {
+        "reinvest": 0.15,
+        "focus": 8
+      },
+      "retire": null,
+      "times": [
+        12,
+        27,
+        139,
+        219,
+        438,
+        1104
+      ],
+      "finish": 1104,
+      "stage": 6,
+      "levels": [
+        11,
+        3,
+        11
+      ],
+      "slots": [
+        "B",
+        "B",
+        "R"
+      ],
+      "upgrades": 25,
+      "spent": {
+        "mana": 2851.4545133489137,
+        "remains": 4402.399999999996,
+        "capital": 900.2950366957041
+      },
+      "retired": []
+    },
+    {
+      "scenario": "bothScarce",
+      "familyCount": 3,
+      "seq": "BRT",
+      "continuation": "T",
+      "policy": {
+        "reinvest": 0.15,
+        "focus": 8
+      },
+      "retire": null,
+      "times": [
+        12,
+        51,
+        90,
+        203,
+        518,
+        1416
+      ],
+      "finish": 1416,
+      "stage": 6,
+      "levels": [
+        10,
+        1,
+        10
+      ],
+      "slots": [
+        "B",
+        "R",
+        "T"
+      ],
+      "upgrades": 21,
+      "spent": {
+        "mana": 5647.199999999988,
+        "remains": 1914.0995287971423,
+        "capital": 619.8798849969746
+      },
+      "retired": []
+    },
+    {
+      "scenario": "bothScarce",
+      "familyCount": 2,
+      "seq": "BRB",
+      "continuation": "T",
+      "policy": {
+        "reinvest": 0.15,
+        "focus": 8
+      },
+      "retire": null,
+      "times": [
+        12,
+        51,
+        95,
+        198,
+        510,
+        1393
+      ],
+      "finish": 1393,
+      "stage": 6,
+      "levels": [
+        10,
+        1,
+        10
+      ],
+      "slots": [
+        "B",
+        "R",
+        "B"
+      ],
+      "upgrades": 21,
+      "spent": {
+        "mana": 5555.199999999992,
+        "remains": 2050.515264429129,
+        "capital": 619.8798849969746
+      },
+      "retired": []
+    },
+    {
+      "scenario": "bothScarce",
+      "familyCount": 2,
+      "seq": "BRR",
+      "continuation": "T",
+      "policy": {
+        "reinvest": 0.15,
+        "focus": 8
+      },
+      "retire": null,
+      "times": [
+        12,
+        51,
+        145,
+        273,
+        578,
+        1486
+      ],
+      "finish": 1486,
+      "stage": 6,
+      "levels": [
+        11,
+        1,
+        11
+      ],
+      "slots": [
+        "B",
+        "R",
+        "R"
+      ],
+      "upgrades": 23,
+      "spent": {
+        "mana": 5927.199999999991,
+        "remains": 2078.400122638167,
+        "capital": 886.5494366957039
+      },
+      "retired": []
+    },
+    {
+      "scenario": "bothScarce",
+      "familyCount": 2,
+      "seq": "RTT",
+      "continuation": "T",
+      "policy": {
+        "reinvest": 0.15,
+        "focus": 2
+      },
+      "retire": null,
+      "times": [
+        16,
+        35,
+        81,
+        158,
+        365,
+        954
+      ],
+      "finish": 954,
+      "stage": 6,
+      "levels": [
+        10,
+        1,
+        10
+      ],
+      "slots": [
+        "R",
+        "T",
+        "T"
+      ],
+      "upgrades": 21,
+      "spent": {
+        "mana": 3799.200000000002,
+        "remains": 1559.3685157863765,
+        "capital": 619.8798849969746
+      },
+      "retired": []
+    },
+    {
+      "scenario": "bothScarce",
+      "familyCount": 3,
+      "seq": "RTB",
+      "continuation": "T",
+      "policy": {
+        "reinvest": 0.15,
+        "focus": 1
+      },
+      "retire": null,
+      "times": [
+        16,
+        35,
+        122,
+        216,
+        464,
+        1040
+      ],
+      "finish": 1040,
+      "stage": 6,
+      "levels": [
+        11,
+        1,
+        11
+      ],
+      "slots": [
+        "R",
+        "T",
+        "B"
+      ],
+      "upgrades": 23,
+      "spent": {
+        "mana": 4143.199999999995,
+        "remains": 1989.636183787376,
+        "capital": 886.5494366957039
+      },
+      "retired": []
+    },
+    {
+      "scenario": "bothScarce",
+      "familyCount": 2,
+      "seq": "RTR",
+      "continuation": "T",
+      "policy": {
+        "reinvest": 0.15,
+        "focus": 2
+      },
+      "retire": null,
+      "times": [
+        16,
+        35,
+        106,
+        202,
+        449,
+        1024
+      ],
+      "finish": 1024,
+      "stage": 6,
+      "levels": [
+        11,
+        1,
+        11
+      ],
+      "slots": [
+        "R",
+        "T",
+        "R"
+      ],
+      "upgrades": 23,
+      "spent": {
+        "mana": 4079.1999999999953,
+        "remains": 1761.7428850611368,
+        "capital": 886.5494366957039
+      },
+      "retired": []
+    },
+    {
+      "scenario": "bothScarce",
+      "familyCount": 3,
+      "seq": "RBT",
+      "continuation": "T",
+      "policy": {
+        "reinvest": 0.15,
+        "focus": 8
+      },
+      "retire": null,
+      "times": [
+        15,
+        38,
+        81,
+        200,
+        522,
+        1441
+      ],
+      "finish": 1441,
+      "stage": 6,
+      "levels": [
+        10,
+        3,
+        10
+      ],
+      "slots": [
+        "R",
+        "B",
+        "T"
+      ],
+      "upgrades": 23,
+      "spent": {
+        "mana": 5747.199999999986,
+        "remains": 1993.6209915060308,
+        "capital": 633.6254849969748
+      },
+      "retired": []
+    },
+    {
+      "scenario": "bothScarce",
+      "familyCount": 2,
+      "seq": "RBB",
+      "continuation": "T",
+      "policy": {
+        "reinvest": 0.15,
+        "focus": 2
+      },
+      "retire": null,
+      "times": [
+        16,
+        41,
+        86,
+        191,
+        512,
+        1411
+      ],
+      "finish": 1411,
+      "stage": 6,
+      "levels": [
+        10,
+        3,
+        10
+      ],
+      "slots": [
+        "R",
+        "B",
+        "B"
+      ],
+      "upgrades": 23,
+      "spent": {
+        "mana": 5627.19999999999,
+        "remains": 2122.0579732918513,
+        "capital": 633.6254849969748
+      },
+      "retired": []
+    },
+    {
+      "scenario": "bothScarce",
+      "familyCount": 2,
+      "seq": "RBR",
+      "continuation": "R",
+      "policy": {
+        "reinvest": 0.15,
+        "focus": 8
+      },
+      "retire": null,
+      "times": [
+        15,
+        38,
+        99,
+        192,
+        485,
+        1324
+      ],
+      "finish": 1324,
+      "stage": 6,
+      "levels": [
+        13,
+        3,
+        14
+      ],
+      "slots": [
+        "R",
+        "B",
+        "R"
+      ],
+      "upgrades": 30,
+      "spent": {
+        "mana": 5279.200000000006,
+        "remains": 3272.9883020285333,
+        "capital": 2198.454147825393
+      },
+      "retired": []
+    },
+    {
+      "scenario": "bothScarce",
+      "familyCount": 2,
+      "seq": "RRT",
+      "continuation": "T",
+      "policy": {
+        "reinvest": 0.15,
+        "focus": 2
+      },
+      "retire": null,
+      "times": [
+        16,
+        39,
+        83,
+        199,
+        518,
+        1435
+      ],
+      "finish": 1435,
+      "stage": 6,
+      "levels": [
+        10,
+        1,
+        10
+      ],
+      "slots": [
+        "R",
+        "R",
+        "T"
+      ],
+      "upgrades": 21,
+      "spent": {
+        "mana": 5723.199999999987,
+        "remains": 1869.6376319529463,
+        "capital": 619.8798849969746
+      },
+      "retired": []
+    },
+    {
+      "scenario": "bothScarce",
+      "familyCount": 2,
+      "seq": "RRB",
+      "continuation": "T",
+      "policy": {
+        "reinvest": 0.15,
+        "focus": 2
+      },
+      "retire": null,
+      "times": [
+        16,
+        39,
+        117,
+        226,
+        538,
+        1421
+      ],
+      "finish": 1421,
+      "stage": 6,
+      "levels": [
+        10,
+        1,
+        10
+      ],
+      "slots": [
+        "R",
+        "R",
+        "B"
+      ],
+      "upgrades": 21,
+      "spent": {
+        "mana": 5667.19999999999,
+        "remains": 2070.541981225247,
+        "capital": 619.8798849969746
+      },
+      "retired": []
+    },
+    {
+      "scenario": "bothScarce",
+      "familyCount": 1,
+      "seq": "RRR",
+      "continuation": "R",
+      "policy": {
+        "reinvest": 0.15,
+        "focus": 8
+      },
+      "retire": null,
+      "times": [
+        15,
+        36,
+        96,
+        200,
+        478,
+        1310
+      ],
+      "finish": 1310,
+      "stage": 6,
+      "levels": [
+        13,
+        1,
+        14
+      ],
+      "slots": [
+        "R",
+        "R",
+        "R"
+      ],
+      "upgrades": 28,
+      "spent": {
+        "mana": 5223.20000000003,
+        "remains": 2955.282809580427,
+        "capital": 2184.708547825393
+      },
+      "retired": []
+    },
+    {
+      "scenario": "manaAbundant",
+      "familyCount": 1,
+      "seq": "TTT",
+      "continuation": "T",
+      "policy": {
+        "reinvest": 0.15,
+        "focus": 1
+      },
+      "retire": null,
+      "times": [
+        10,
+        19,
+        38,
+        64,
+        132,
+        313
+      ],
+      "finish": 313,
+      "stage": 6,
+      "levels": [
+        11,
+        4,
+        11
+      ],
+      "slots": [
+        "T",
+        "T",
+        "T"
+      ],
+      "upgrades": 26,
+      "spent": {
+        "mana": 3220.377739704491,
+        "remains": 2473.600000000008,
+        "capital": 911.7481886957039
+      },
+      "retired": []
+    },
+    {
+      "scenario": "manaAbundant",
+      "familyCount": 2,
+      "seq": "TTB",
+      "continuation": "T",
+      "policy": {
+        "reinvest": 0.15,
+        "focus": 2
+      },
+      "retire": null,
+      "times": [
+        9,
+        18,
+        60,
+        101,
+        205,
+        488
+      ],
+      "finish": 488,
+      "stage": 6,
+      "levels": [
+        12,
+        4,
+        12
+      ],
+      "slots": [
+        "T",
+        "T",
+        "B"
+      ],
+      "upgrades": 28,
+      "spent": {
+        "mana": 4018.7585383588066,
+        "remains": 3870.4000000000165,
+        "capital": 1290.4189521078997
+      },
+      "retired": []
+    },
+    {
+      "scenario": "manaAbundant",
+      "familyCount": 2,
+      "seq": "TTR",
+      "continuation": "T",
+      "policy": {
+        "reinvest": 0.15,
+        "focus": 8
+      },
+      "retire": null,
+      "times": [
+        9,
+        18,
+        112,
+        151,
+        273,
+        587
+      ],
+      "finish": 587,
+      "stage": 6,
+      "levels": [
+        14,
+        4,
+        14
+      ],
+      "slots": [
+        "T",
+        "T",
+        "R"
+      ],
+      "upgrades": 32,
+      "spent": {
+        "mana": 5711.694922036475,
+        "remains": 4662.400000000045,
+        "capital": 2591.683163497569
+      },
+      "retired": []
+    },
+    {
+      "scenario": "manaAbundant",
+      "familyCount": 2,
+      "seq": "TBT",
+      "continuation": "T",
+      "policy": {
+        "reinvest": 0.15,
+        "focus": 2
+      },
+      "retire": null,
+      "times": [
+        9,
+        25,
+        43,
+        75,
+        152,
+        338
+      ],
+      "finish": 338,
+      "stage": 6,
+      "levels": [
+        11,
+        8,
+        11
+      ],
+      "slots": [
+        "T",
+        "B",
+        "T"
+      ],
+      "upgrades": 30,
+      "spent": {
+        "mana": 4180.076092039009,
+        "remains": 2670.4000000000065,
+        "capital": 1030.466488123242
+      },
+      "retired": []
+    },
+    {
+      "scenario": "manaAbundant",
+      "familyCount": 2,
+      "seq": "TBB",
+      "continuation": "T",
+      "policy": {
+        "reinvest": 0.15,
+        "focus": 2
+      },
+      "retire": null,
+      "times": [
+        9,
+        25,
+        61,
+        103,
+        212,
+        488
+      ],
+      "finish": 488,
+      "stage": 6,
+      "levels": [
+        13,
+        6,
+        12
+      ],
+      "slots": [
+        "T",
+        "B",
+        "B"
+      ],
+      "upgrades": 31,
+      "spent": {
+        "mana": 5162.111954097645,
+        "remains": 3870.3999999999905,
+        "capital": 1598.6328056633588
+      },
+      "retired": []
+    },
+    {
+      "scenario": "manaAbundant",
+      "familyCount": 3,
+      "seq": "TBR",
+      "continuation": "T",
+      "policy": {
+        "reinvest": 0.15,
+        "focus": 8
+      },
+      "retire": null,
+      "times": [
+        9,
+        25,
+        124,
+        175,
+        298,
+        612
+      ],
+      "finish": 612,
+      "stage": 6,
+      "levels": [
+        14,
+        8,
+        14
+      ],
+      "slots": [
+        "T",
+        "B",
+        "R"
+      ],
+      "upgrades": 36,
+      "spent": {
+        "mana": 6673.659312040975,
+        "remains": 4888,
+        "capital": 2710.4014629251064
+      },
+      "retired": []
+    },
+    {
+      "scenario": "manaAbundant",
+      "familyCount": 2,
+      "seq": "TRT",
+      "continuation": "T",
+      "policy": {
+        "reinvest": 0.15,
+        "focus": 2
+      },
+      "retire": null,
+      "times": [
+        9,
+        48,
+        62,
+        89,
+        148,
+        321
+      ],
+      "finish": 321,
+      "stage": 6,
+      "levels": [
+        12,
+        4,
+        11
+      ],
+      "slots": [
+        "T",
+        "R",
+        "T"
+      ],
+      "upgrades": 27,
+      "spent": {
+        "mana": 4387.282687181754,
+        "remains": 2537.6000000000095,
+        "capital": 1101.083570401802
+      },
+      "retired": []
+    },
+    {
+      "scenario": "manaAbundant",
+      "familyCount": 3,
+      "seq": "TRB",
+      "continuation": "T",
+      "policy": {
+        "reinvest": 0.15,
+        "focus": 8
+      },
+      "retire": null,
+      "times": [
+        9,
+        48,
+        92,
+        124,
+        223,
+        489
+      ],
+      "finish": 489,
+      "stage": 6,
+      "levels": [
+        12,
+        4,
+        12
+      ],
+      "slots": [
+        "T",
+        "R",
+        "B"
+      ],
+      "upgrades": 28,
+      "spent": {
+        "mana": 4942.431677607621,
+        "remains": 3878.399999999988,
+        "capital": 1290.4189521079
+      },
+      "retired": []
+    },
+    {
+      "scenario": "manaAbundant",
+      "familyCount": 2,
+      "seq": "TRR",
+      "continuation": "T",
+      "policy": {
+        "reinvest": 0.15,
+        "focus": 8
+      },
+      "retire": null,
+      "times": [
+        9,
+        48,
+        129,
+        166,
+        289,
+        632
+      ],
+      "finish": 632,
+      "stage": 6,
+      "levels": [
+        15,
+        4,
+        14
+      ],
+      "slots": [
+        "T",
+        "R",
+        "R"
+      ],
+      "upgrades": 33,
+      "spent": {
+        "mana": 7471.49169689864,
+        "remains": 5028.800000000002,
+        "capital": 3133.804889912058
+      },
+      "retired": []
+    },
+    {
+      "scenario": "manaAbundant",
+      "familyCount": 2,
+      "seq": "BTT",
+      "continuation": "T",
+      "policy": {
+        "reinvest": 0.15,
+        "focus": 1
+      },
+      "retire": null,
+      "times": [
+        9,
+        24,
+        55,
+        97,
+        207,
+        506
+      ],
+      "finish": 506,
+      "stage": 6,
+      "levels": [
+        13,
+        4,
+        13
+      ],
+      "slots": [
+        "B",
+        "T",
+        "T"
+      ],
+      "upgrades": 30,
+      "spent": {
+        "mana": 5587.233859773773,
+        "remains": 4014.40000000004,
+        "capital": 1828.1314361532177
+      },
+      "retired": []
+    },
+    {
+      "scenario": "manaAbundant",
+      "familyCount": 2,
+      "seq": "BTB",
+      "continuation": "B",
+      "policy": {
+        "reinvest": 0.15,
+        "focus": 1
+      },
+      "retire": null,
+      "times": [
+        9,
+        24,
+        47,
+        106,
+        278,
+        801
+      ],
+      "finish": 801,
+      "stage": 6,
+      "levels": [
+        10,
+        4,
+        10
+      ],
+      "slots": [
+        "B",
+        "T",
+        "B"
+      ],
+      "upgrades": 24,
+      "spent": {
+        "mana": 3393.622879403363,
+        "remains": 6374.4,
+        "capital": 645.0786369969746
+      },
+      "retired": []
+    },
+    {
+      "scenario": "manaAbundant",
+      "familyCount": 3,
+      "seq": "BTR",
+      "continuation": "T",
+      "policy": {
+        "reinvest": 0.15,
+        "focus": 8
+      },
+      "retire": null,
+      "times": [
+        9,
+        25,
+        108,
+        176,
+        347,
+        829
+      ],
+      "finish": 829,
+      "stage": 6,
+      "levels": [
+        15,
+        4,
+        14
+      ],
+      "slots": [
+        "B",
+        "T",
+        "R"
+      ],
+      "upgrades": 33,
+      "spent": {
+        "mana": 7714.7119097428185,
+        "remains": 6598.400000000041,
+        "capital": 3133.804889912058
+      },
+      "retired": []
+    },
+    {
+      "scenario": "manaAbundant",
+      "familyCount": 2,
+      "seq": "BBT",
+      "continuation": "T",
+      "policy": {
+        "reinvest": 0.15,
+        "focus": 1
+      },
+      "retire": null,
+      "times": [
+        9,
+        18,
+        58,
+        107,
+        220,
+        535
+      ],
+      "finish": 535,
+      "stage": 6,
+      "levels": [
+        14,
+        8,
+        13
+      ],
+      "slots": [
+        "B",
+        "B",
+        "T"
+      ],
+      "upgrades": 35,
+      "spent": {
+        "mana": 7726.049330586358,
+        "remains": 4247.9999999999845,
+        "capital": 2328.6255992529314
+      },
+      "retired": []
+    },
+    {
+      "scenario": "manaAbundant",
+      "familyCount": 1,
+      "seq": "BBB",
+      "continuation": "B",
+      "policy": {
+        "reinvest": 0.15,
+        "focus": 1
+      },
+      "retire": null,
+      "times": [
+        9,
+        18,
+        39,
+        79,
+        188,
+        515
+      ],
+      "finish": 515,
+      "stage": 6,
+      "levels": [
+        10,
+        4,
+        10
+      ],
+      "slots": [
+        "B",
+        "B",
+        "B"
+      ],
+      "upgrades": 24,
+      "spent": {
+        "mana": 2564.048276384669,
+        "remains": 4086.400000000014,
+        "capital": 645.0786369969749
+      },
+      "retired": []
+    },
+    {
+      "scenario": "manaAbundant",
+      "familyCount": 2,
+      "seq": "BBR",
+      "continuation": "B",
+      "policy": {
+        "reinvest": 0.15,
+        "focus": 8
+      },
+      "retire": null,
+      "times": [
+        9,
+        18,
+        119,
+        168,
+        285,
+        610
+      ],
+      "finish": 610,
+      "stage": 6,
+      "levels": [
+        12,
+        8,
+        11
+      ],
+      "slots": [
+        "B",
+        "B",
+        "R"
+      ],
+      "upgrades": 31,
+      "spent": {
+        "mana": 3267.170954420859,
+        "remains": 4868.800000000009,
+        "capital": 1219.80186982934
+      },
+      "retired": []
+    },
+    {
+      "scenario": "manaAbundant",
+      "familyCount": 3,
+      "seq": "BRT",
+      "continuation": "T",
+      "policy": {
+        "reinvest": 0.15,
+        "focus": 8
+      },
+      "retire": null,
+      "times": [
+        9,
+        44,
+        71,
+        109,
+        210,
+        485
+      ],
+      "finish": 485,
+      "stage": 6,
+      "levels": [
+        13,
+        4,
+        12
+      ],
+      "slots": [
+        "B",
+        "R",
+        "T"
+      ],
+      "upgrades": 29,
+      "spent": {
+        "mana": 7005.444104174324,
+        "remains": 3846.399999999993,
+        "capital": 1559.2751941305587
+      },
+      "retired": []
+    },
+    {
+      "scenario": "manaAbundant",
+      "familyCount": 2,
+      "seq": "BRB",
+      "continuation": "T",
+      "policy": {
+        "reinvest": 0.15,
+        "focus": 1
+      },
+      "retire": null,
+      "times": [
+        9,
+        46,
+        67,
+        134,
+        316,
+        792
+      ],
+      "finish": 792,
+      "stage": 6,
+      "levels": [
+        14,
+        4,
+        14
+      ],
+      "slots": [
+        "B",
+        "R",
+        "B"
+      ],
+      "upgrades": 32,
+      "spent": {
+        "mana": 8578.17129316602,
+        "remains": 6302.400000000011,
+        "capital": 2591.683163497569
+      },
+      "retired": []
+    },
+    {
+      "scenario": "manaAbundant",
+      "familyCount": 2,
+      "seq": "BRR",
+      "continuation": "T",
+      "policy": {
+        "reinvest": 0.15,
+        "focus": 8
+      },
+      "retire": null,
+      "times": [
+        9,
+        44,
+        125,
+        188,
+        354,
+        837
+      ],
+      "finish": 837,
+      "stage": 6,
+      "levels": [
+        15,
+        4,
+        14
+      ],
+      "slots": [
+        "B",
+        "R",
+        "R"
+      ],
+      "upgrades": 33,
+      "spent": {
+        "mana": 9407.084398048888,
+        "remains": 6662.400000000023,
+        "capital": 3133.804889912058
+      },
+      "retired": []
+    },
+    {
+      "scenario": "manaAbundant",
+      "familyCount": 2,
+      "seq": "RTT",
+      "continuation": "T",
+      "policy": {
+        "reinvest": 0.15,
+        "focus": 8
+      },
+      "retire": null,
+      "times": [
+        14,
+        28,
+        57,
+        96,
+        198,
+        515
+      ],
+      "finish": 515,
+      "stage": 6,
+      "levels": [
+        13,
+        4,
+        13
+      ],
+      "slots": [
+        "R",
+        "T",
+        "T"
+      ],
+      "upgrades": 30,
+      "spent": {
+        "mana": 5682.751973423956,
+        "remains": 4089.6000000000377,
+        "capital": 1828.1314361532177
+      },
+      "retired": []
+    },
+    {
+      "scenario": "manaAbundant",
+      "familyCount": 3,
+      "seq": "RTB",
+      "continuation": "T",
+      "policy": {
+        "reinvest": 0.15,
+        "focus": 8
+      },
+      "retire": null,
+      "times": [
+        14,
+        28,
+        67,
+        138,
+        325,
+        839
+      ],
+      "finish": 839,
+      "stage": 6,
+      "levels": [
+        15,
+        4,
+        14
+      ],
+      "slots": [
+        "R",
+        "T",
+        "B"
+      ],
+      "upgrades": 33,
+      "spent": {
+        "mana": 7815.796860780218,
+        "remains": 6678.400000000063,
+        "capital": 3133.804889912058
+      },
+      "retired": []
+    },
+    {
+      "scenario": "manaAbundant",
+      "familyCount": 2,
+      "seq": "RTR",
+      "continuation": "T",
+      "policy": {
+        "reinvest": 0.15,
+        "focus": 8
+      },
+      "retire": null,
+      "times": [
+        14,
+        28,
+        80,
+        153,
+        322,
+        832
+      ],
+      "finish": 832,
+      "stage": 6,
+      "levels": [
+        16,
+        4,
+        14
+      ],
+      "slots": [
+        "R",
+        "T",
+        "R"
+      ],
+      "upgrades": 34,
+      "spent": {
+        "mana": 8771.626355190434,
+        "remains": 6622.400000000018,
+        "capital": 3903.617741420633
+      },
+      "retired": []
+    },
+    {
+      "scenario": "manaAbundant",
+      "familyCount": 3,
+      "seq": "RBT",
+      "continuation": "T",
+      "policy": {
+        "reinvest": 0.15,
+        "focus": 8
+      },
+      "retire": null,
+      "times": [
+        14,
+        29,
+        62,
+        108,
+        218,
+        510
+      ],
+      "finish": 510,
+      "stage": 6,
+      "levels": [
+        13,
+        8,
+        12
+      ],
+      "slots": [
+        "R",
+        "B",
+        "T"
+      ],
+      "upgrades": 33,
+      "spent": {
+        "mana": 7160.403097584744,
+        "remains": 4062.3999999999896,
+        "capital": 1677.9934935580968
+      },
+      "retired": []
+    },
+    {
+      "scenario": "manaAbundant",
+      "familyCount": 2,
+      "seq": "RBB",
+      "continuation": "T",
+      "policy": {
+        "reinvest": 0.15,
+        "focus": 8
+      },
+      "retire": null,
+      "times": [
+        14,
+        29,
+        61,
+        131,
+        308,
+        796
+      ],
+      "finish": 796,
+      "stage": 6,
+      "levels": [
+        14,
+        5,
+        14
+      ],
+      "slots": [
+        "R",
+        "B",
+        "B"
+      ],
+      "upgrades": 33,
+      "spent": {
+        "mana": 8678.370131486547,
+        "remains": 6334.400000000019,
+        "capital": 2607.9466393375687
+      },
+      "retired": []
+    },
+    {
+      "scenario": "manaAbundant",
+      "familyCount": 2,
+      "seq": "RBR",
+      "continuation": "T",
+      "policy": {
+        "reinvest": 0.15,
+        "focus": 8
+      },
+      "retire": null,
+      "times": [
+        14,
+        29,
+        79,
+        163,
+        346,
+        855
+      ],
+      "finish": 855,
+      "stage": 6,
+      "levels": [
+        16,
+        8,
+        14
+      ],
+      "slots": [
+        "R",
+        "B",
+        "R"
+      ],
+      "upgrades": 38,
+      "spent": {
+        "mana": 10351.125145412656,
+        "remains": 6806.399999999978,
+        "capital": 4022.3360408481713
+      },
+      "retired": []
+    },
+    {
+      "scenario": "manaAbundant",
+      "familyCount": 2,
+      "seq": "RRT",
+      "continuation": "T",
+      "policy": {
+        "reinvest": 0.15,
+        "focus": 1
+      },
+      "retire": null,
+      "times": [
+        15,
+        34,
+        62,
+        101,
+        204,
+        522
+      ],
+      "finish": 522,
+      "stage": 6,
+      "levels": [
+        13,
+        4,
+        13
+      ],
+      "slots": [
+        "R",
+        "R",
+        "T"
+      ],
+      "upgrades": 30,
+      "spent": {
+        "mana": 7377.232526698251,
+        "remains": 4155.199999999983,
+        "capital": 1828.1314361532177
+      },
+      "retired": []
+    },
+    {
+      "scenario": "manaAbundant",
+      "familyCount": 2,
+      "seq": "RRB",
+      "continuation": "T",
+      "policy": {
+        "reinvest": 0.15,
+        "focus": 1
+      },
+      "retire": null,
+      "times": [
+        15,
+        34,
+        73,
+        141,
+        328,
+        843
+      ],
+      "finish": 843,
+      "stage": 6,
+      "levels": [
+        15,
+        4,
+        14
+      ],
+      "slots": [
+        "R",
+        "R",
+        "B"
+      ],
+      "upgrades": 33,
+      "spent": {
+        "mana": 9390.713232033866,
+        "remains": 6712.00000000003,
+        "capital": 3133.804889912058
+      },
+      "retired": []
+    },
+    {
+      "scenario": "manaAbundant",
+      "familyCount": 1,
+      "seq": "RRR",
+      "continuation": "T",
+      "policy": {
+        "reinvest": 0.15,
+        "focus": 8
+      },
+      "retire": null,
+      "times": [
+        14,
+        31,
+        82,
+        153,
+        322,
+        833
+      ],
+      "finish": 833,
+      "stage": 6,
+      "levels": [
+        16,
+        4,
+        14
+      ],
+      "slots": [
+        "R",
+        "R",
+        "R"
+      ],
+      "upgrades": 34,
+      "spent": {
+        "mana": 10306.466087732244,
+        "remains": 6630.400000000147,
+        "capital": 3903.617741420633
+      },
+      "retired": []
+    },
+    {
+      "scenario": "remainsAbundant",
+      "familyCount": 1,
+      "seq": "TTT",
+      "continuation": "T",
+      "policy": {
+        "reinvest": 0.15,
+        "focus": 1
+      },
+      "retire": null,
+      "times": [
+        10,
+        18,
+        39,
+        67,
+        137,
+        342
+      ],
+      "finish": 342,
+      "stage": 6,
+      "levels": [
+        10,
+        9,
+        9
+      ],
+      "slots": [
+        "T",
+        "T",
+        "T"
+      ],
+      "upgrades": 28,
+      "spent": {
+        "mana": 2715.2000000000157,
+        "remains": 1777.0524368209071,
+        "capital": 736.024368552695
+      },
+      "retired": []
+    },
+    {
+      "scenario": "remainsAbundant",
+      "familyCount": 2,
+      "seq": "TTB",
+      "continuation": "T",
+      "policy": {
+        "reinvest": 0.15,
+        "focus": 1
+      },
+      "retire": null,
+      "times": [
+        10,
+        18,
+        58,
+        104,
+        226,
+        564
+      ],
+      "finish": 564,
+      "stage": 6,
+      "levels": [
+        13,
+        6,
+        12
+      ],
+      "slots": [
+        "T",
+        "T",
+        "B"
+      ],
+      "upgrades": 31,
+      "spent": {
+        "mana": 4497.600000000004,
+        "remains": 4317.792032360543,
+        "capital": 1598.6328056633588
+      },
+      "retired": []
+    },
+    {
+      "scenario": "remainsAbundant",
+      "familyCount": 2,
+      "seq": "TTR",
+      "continuation": "T",
+      "policy": {
+        "reinvest": 0.15,
+        "focus": 8
+      },
+      "retire": null,
+      "times": [
+        9,
+        17,
+        117,
+        174,
+        317,
+        645
+      ],
+      "finish": 645,
+      "stage": 6,
+      "levels": [
+        13,
+        11,
+        13
+      ],
+      "slots": [
+        "T",
+        "T",
+        "R"
+      ],
+      "upgrades": 37,
+      "spent": {
+        "mana": 5151.999999999998,
+        "remains": 5173.187249087814,
+        "capital": 2240.2074025010697
+      },
+      "retired": []
+    },
+    {
+      "scenario": "remainsAbundant",
+      "familyCount": 2,
+      "seq": "TBT",
+      "continuation": "T",
+      "policy": {
+        "reinvest": 0.15,
+        "focus": 1
+      },
+      "retire": null,
+      "times": [
+        10,
+        28,
+        46,
+        82,
+        178,
+        453
+      ],
+      "finish": 453,
+      "stage": 6,
+      "levels": [
+        9,
+        10,
+        9
+      ],
+      "slots": [
+        "T",
+        "B",
+        "T"
+      ],
+      "upgrades": 28,
+      "spent": {
+        "mana": 3590.400000000015,
+        "remains": 1920.1900525949432,
+        "capital": 736.024368552695
+      },
+      "retired": []
+    },
+    {
+      "scenario": "remainsAbundant",
+      "familyCount": 2,
+      "seq": "TBB",
+      "continuation": "B",
+      "policy": {
+        "reinvest": 0.15,
+        "focus": 2
+      },
+      "retire": null,
+      "times": [
+        9,
+        24,
+        60,
+        100,
+        201,
+        492
+      ],
+      "finish": 492,
+      "stage": 6,
+      "levels": [
+        10,
+        10,
+        10
+      ],
+      "slots": [
+        "T",
+        "B",
+        "B"
+      ],
+      "upgrades": 30,
+      "spent": {
+        "mana": 3902.4000000000087,
+        "remains": 7284.584864988277,
+        "capital": 923.8198274954623
+      },
+      "retired": []
+    },
+    {
+      "scenario": "remainsAbundant",
+      "familyCount": 3,
+      "seq": "TBR",
+      "continuation": "T",
+      "policy": {
+        "reinvest": 0.15,
+        "focus": 1
+      },
+      "retire": null,
+      "times": [
+        10,
+        28,
+        126,
+        182,
+        297,
+        591
+      ],
+      "finish": 591,
+      "stage": 6,
+      "levels": [
+        12,
+        11,
+        11
+      ],
+      "slots": [
+        "T",
+        "B",
+        "R"
+      ],
+      "upgrades": 34,
+      "spent": {
+        "mana": 4694.4000000000115,
+        "remains": 2762.941482557411,
+        "capital": 1513.159536749654
+      },
+      "retired": []
+    },
+    {
+      "scenario": "remainsAbundant",
+      "familyCount": 2,
+      "seq": "TRT",
+      "continuation": "T",
+      "policy": {
+        "reinvest": 0.15,
+        "focus": 2
+      },
+      "retire": null,
+      "times": [
+        9,
+        46,
+        67,
+        103,
+        198,
+        469
+      ],
+      "finish": 469,
+      "stage": 6,
+      "levels": [
+        10,
+        10,
+        9
+      ],
+      "slots": [
+        "T",
+        "R",
+        "T"
+      ],
+      "upgrades": 29,
+      "spent": {
+        "mana": 3718.400000000013,
+        "remains": 1926.497178656733,
+        "capital": 829.9220980240787
+      },
+      "retired": []
+    },
+    {
+      "scenario": "remainsAbundant",
+      "familyCount": 3,
+      "seq": "TRB",
+      "continuation": "T",
+      "policy": {
+        "reinvest": 0.15,
+        "focus": 1
+      },
+      "retire": null,
+      "times": [
+        10,
+        48,
+        77,
+        118,
+        224,
+        523
+      ],
+      "finish": 523,
+      "stage": 6,
+      "levels": [
+        11,
+        7,
+        11
+      ],
+      "slots": [
+        "T",
+        "R",
+        "B"
+      ],
+      "upgrades": 29,
+      "spent": {
+        "mana": 4150.400000000012,
+        "remains": 2534.3143238856933,
+        "capital": 983.8994729122801
+      },
+      "retired": []
+    },
+    {
+      "scenario": "remainsAbundant",
+      "familyCount": 2,
+      "seq": "TRR",
+      "continuation": "T",
+      "policy": {
+        "reinvest": 0.15,
+        "focus": 2
+      },
+      "retire": null,
+      "times": [
+        9,
+        46,
+        138,
+        189,
+        306,
+        597
+      ],
+      "finish": 597,
+      "stage": 6,
+      "levels": [
+        12,
+        11,
+        11
+      ],
+      "slots": [
+        "T",
+        "R",
+        "R"
+      ],
+      "upgrades": 34,
+      "spent": {
+        "mana": 4742.40000000001,
+        "remains": 2758.2150341373285,
+        "capital": 1513.159536749654
+      },
+      "retired": []
+    },
+    {
+      "scenario": "remainsAbundant",
+      "familyCount": 2,
+      "seq": "BTT",
+      "continuation": "B",
+      "policy": {
+        "reinvest": 0.15,
+        "focus": 8
+      },
+      "retire": null,
+      "times": [
+        9,
+        24,
+        62,
+        102,
+        201,
+        486
+      ],
+      "finish": 486,
+      "stage": 6,
+      "levels": [
+        10,
+        11,
+        10
+      ],
+      "slots": [
+        "B",
+        "T",
+        "T"
+      ],
+      "upgrades": 31,
+      "spent": {
+        "mana": 3854.400000000014,
+        "remains": 6995.391598822789,
+        "capital": 1057.154603344827
+      },
+      "retired": []
+    },
+    {
+      "scenario": "remainsAbundant",
+      "familyCount": 2,
+      "seq": "BTB",
+      "continuation": "B",
+      "policy": {
+        "reinvest": 0.15,
+        "focus": 1
+      },
+      "retire": null,
+      "times": [
+        9,
+        25,
+        43,
+        76,
+        168,
+        435
+      ],
+      "finish": 435,
+      "stage": 6,
+      "levels": [
+        10,
+        5,
+        10
+      ],
+      "slots": [
+        "B",
+        "T",
+        "B"
+      ],
+      "upgrades": 25,
+      "spent": {
+        "mana": 3446.4000000000133,
+        "remains": 6434.325465972813,
+        "capital": 661.3421128369748
+      },
+      "retired": []
+    },
+    {
+      "scenario": "remainsAbundant",
+      "familyCount": 3,
+      "seq": "BTR",
+      "continuation": "B",
+      "policy": {
+        "reinvest": 0.15,
+        "focus": 8
+      },
+      "retire": null,
+      "times": [
+        9,
+        24,
+        123,
+        177,
+        289,
+        578
+      ],
+      "finish": 578,
+      "stage": 6,
+      "levels": [
+        12,
+        11,
+        11
+      ],
+      "slots": [
+        "B",
+        "T",
+        "R"
+      ],
+      "upgrades": 34,
+      "spent": {
+        "mana": 4590.400000000012,
+        "remains": 8120.250820366978,
+        "capital": 1513.159536749654
+      },
+      "retired": []
+    },
+    {
+      "scenario": "remainsAbundant",
+      "familyCount": 2,
+      "seq": "BBT",
+      "continuation": "B",
+      "policy": {
+        "reinvest": 0.15,
+        "focus": 2
+      },
+      "retire": null,
+      "times": [
+        9,
+        18,
+        58,
+        101,
+        213,
+        508
+      ],
+      "finish": 508,
+      "stage": 6,
+      "levels": [
+        11,
+        12,
+        11
+      ],
+      "slots": [
+        "B",
+        "B",
+        "T"
+      ],
+      "upgrades": 34,
+      "spent": {
+        "mana": 4030.400000000007,
+        "remains": 5186.515342803148,
+        "capital": 1513.159536749654
+      },
+      "retired": []
+    },
+    {
+      "scenario": "remainsAbundant",
+      "familyCount": 1,
+      "seq": "BBB",
+      "continuation": "B",
+      "policy": {
+        "reinvest": 0.15,
+        "focus": 1
+      },
+      "retire": null,
+      "times": [
+        9,
+        18,
+        37,
+        64,
+        136,
+        324
+      ],
+      "finish": 324,
+      "stage": 6,
+      "levels": [
+        9,
+        10,
+        9
+      ],
+      "slots": [
+        "B",
+        "B",
+        "B"
+      ],
+      "upgrades": 28,
+      "spent": {
+        "mana": 2566.4000000000005,
+        "remains": 4307.395761499702,
+        "capital": 736.024368552695
+      },
+      "retired": []
+    },
+    {
+      "scenario": "remainsAbundant",
+      "familyCount": 2,
+      "seq": "BBR",
+      "continuation": "B",
+      "policy": {
+        "reinvest": 0.15,
+        "focus": 1
+      },
+      "retire": null,
+      "times": [
+        9,
+        18,
+        120,
+        171,
+        303,
+        585
+      ],
+      "finish": 585,
+      "stage": 6,
+      "levels": [
+        12,
+        13,
+        12
+      ],
+      "slots": [
+        "B",
+        "B",
+        "R"
+      ],
+      "upgrades": 37,
+      "spent": {
+        "mana": 4646.4,
+        "remains": 6312.158901802026,
+        "capital": 2160.6865421845087
+      },
+      "retired": []
+    },
+    {
+      "scenario": "remainsAbundant",
+      "familyCount": 3,
+      "seq": "BRT",
+      "continuation": "B",
+      "policy": {
+        "reinvest": 0.15,
+        "focus": 8
+      },
+      "retire": null,
+      "times": [
+        9,
+        48,
+        83,
+        121,
+        220,
+        498
+      ],
+      "finish": 498,
+      "stage": 6,
+      "levels": [
+        10,
+        11,
+        10
+      ],
+      "slots": [
+        "B",
+        "R",
+        "T"
+      ],
+      "upgrades": 31,
+      "spent": {
+        "mana": 3950.400000000015,
+        "remains": 7125.874352775331,
+        "capital": 1057.154603344827
+      },
+      "retired": []
+    },
+    {
+      "scenario": "remainsAbundant",
+      "familyCount": 2,
+      "seq": "BRB",
+      "continuation": "B",
+      "policy": {
+        "reinvest": 0.15,
+        "focus": 8
+      },
+      "retire": null,
+      "times": [
+        9,
+        48,
+        67,
+        100,
+        188,
+        468
+      ],
+      "finish": 468,
+      "stage": 6,
+      "levels": [
+        11,
+        8,
+        10
+      ],
+      "slots": [
+        "B",
+        "R",
+        "B"
+      ],
+      "upgrades": 29,
+      "spent": {
+        "mana": 3721.6000000000113,
+        "remains": 6855.281293678782,
+        "capital": 897.1317122738774
+      },
+      "retired": []
+    },
+    {
+      "scenario": "remainsAbundant",
+      "familyCount": 2,
+      "seq": "BRR",
+      "continuation": "B",
+      "policy": {
+        "reinvest": 0.15,
+        "focus": 8
+      },
+      "retire": null,
+      "times": [
+        9,
+        48,
+        138,
+        186,
+        335,
+        612
+      ],
+      "finish": 612,
+      "stage": 6,
+      "levels": [
+        12,
+        11,
+        12
+      ],
+      "slots": [
+        "B",
+        "R",
+        "R"
+      ],
+      "upgrades": 35,
+      "spent": {
+        "mana": 4862.4000000000015,
+        "remains": 8589.945518642562,
+        "capital": 1702.494918455752
+      },
+      "retired": []
+    },
+    {
+      "scenario": "remainsAbundant",
+      "familyCount": 2,
+      "seq": "RTT",
+      "continuation": "T",
+      "policy": {
+        "reinvest": 0.15,
+        "focus": 2
+      },
+      "retire": null,
+      "times": [
+        16,
+        29,
+        62,
+        103,
+        208,
+        508
+      ],
+      "finish": 508,
+      "stage": 6,
+      "levels": [
+        10,
+        10,
+        9
+      ],
+      "slots": [
+        "R",
+        "T",
+        "T"
+      ],
+      "upgrades": 29,
+      "spent": {
+        "mana": 4030.4000000000005,
+        "remains": 2383.472860902623,
+        "capital": 829.9220980240787
+      },
+      "retired": []
+    },
+    {
+      "scenario": "remainsAbundant",
+      "familyCount": 3,
+      "seq": "RTB",
+      "continuation": "B",
+      "policy": {
+        "reinvest": 0.15,
+        "focus": 2
+      },
+      "retire": null,
+      "times": [
+        16,
+        29,
+        59,
+        110,
+        255,
+        680
+      ],
+      "finish": 680,
+      "stage": 6,
+      "levels": [
+        10,
+        6,
+        10
+      ],
+      "slots": [
+        "R",
+        "T",
+        "B"
+      ],
+      "upgrades": 26,
+      "spent": {
+        "mana": 5406.400000000005,
+        "remains": 11590.497532387939,
+        "capital": 684.4362485297747
+      },
+      "retired": []
+    },
+    {
+      "scenario": "remainsAbundant",
+      "familyCount": 2,
+      "seq": "RTR",
+      "continuation": "B",
+      "policy": {
+        "reinvest": 0.15,
+        "focus": 8
+      },
+      "retire": null,
+      "times": [
+        14,
+        28,
+        82,
+        149,
+        327,
+        812
+      ],
+      "finish": 812,
+      "stage": 6,
+      "levels": [
+        12,
+        11,
+        11
+      ],
+      "slots": [
+        "R",
+        "T",
+        "R"
+      ],
+      "upgrades": 34,
+      "spent": {
+        "mana": 6468.7999999999965,
+        "remains": 12557.031054168965,
+        "capital": 1513.159536749654
+      },
+      "retired": []
+    },
+    {
+      "scenario": "remainsAbundant",
+      "familyCount": 3,
+      "seq": "RBT",
+      "continuation": "T",
+      "policy": {
+        "reinvest": 0.15,
+        "focus": 1
+      },
+      "retire": null,
+      "times": [
+        16,
+        29,
+        61,
+        119,
+        276,
+        723
+      ],
+      "finish": 723,
+      "stage": 6,
+      "levels": [
+        9,
+        10,
+        9
+      ],
+      "slots": [
+        "R",
+        "B",
+        "T"
+      ],
+      "upgrades": 28,
+      "spent": {
+        "mana": 5750.400000000003,
+        "remains": 2356.6058677436336,
+        "capital": 736.024368552695
+      },
+      "retired": []
+    },
+    {
+      "scenario": "remainsAbundant",
+      "familyCount": 2,
+      "seq": "RBB",
+      "continuation": "B",
+      "policy": {
+        "reinvest": 0.15,
+        "focus": 1
+      },
+      "retire": null,
+      "times": [
+        16,
+        29,
+        58,
+        98,
+        202,
+        491
+      ],
+      "finish": 491,
+      "stage": 6,
+      "levels": [
+        10,
+        10,
+        9
+      ],
+      "slots": [
+        "R",
+        "B",
+        "B"
+      ],
+      "upgrades": 29,
+      "spent": {
+        "mana": 3894.3999999999996,
+        "remains": 7256.130252131011,
+        "capital": 829.9220980240787
+      },
+      "retired": []
+    },
+    {
+      "scenario": "remainsAbundant",
+      "familyCount": 2,
+      "seq": "RBR",
+      "continuation": "T",
+      "policy": {
+        "reinvest": 0.15,
+        "focus": 2
+      },
+      "retire": null,
+      "times": [
+        16,
+        29,
+        84,
+        154,
+        335,
+        804
+      ],
+      "finish": 804,
+      "stage": 6,
+      "levels": [
+        11,
+        11,
+        11
+      ],
+      "slots": [
+        "R",
+        "B",
+        "R"
+      ],
+      "upgrades": 33,
+      "spent": {
+        "mana": 6398.399999999841,
+        "remains": 3576.5181439809,
+        "capital": 1323.8241550435562
+      },
+      "retired": []
+    },
+    {
+      "scenario": "remainsAbundant",
+      "familyCount": 2,
+      "seq": "RRT",
+      "continuation": "T",
+      "policy": {
+        "reinvest": 0.15,
+        "focus": 1
+      },
+      "retire": null,
+      "times": [
+        16,
+        36,
+        66,
+        121,
+        277,
+        724
+      ],
+      "finish": 724,
+      "stage": 6,
+      "levels": [
+        9,
+        10,
+        9
+      ],
+      "slots": [
+        "R",
+        "R",
+        "T"
+      ],
+      "upgrades": 28,
+      "spent": {
+        "mana": 5758.400000000002,
+        "remains": 2407.0675506465045,
+        "capital": 736.024368552695
+      },
+      "retired": []
+    },
+    {
+      "scenario": "remainsAbundant",
+      "familyCount": 2,
+      "seq": "RRB",
+      "continuation": "B",
+      "policy": {
+        "reinvest": 0.15,
+        "focus": 8
+      },
+      "retire": null,
+      "times": [
+        14,
+        33,
+        60,
+        110,
+        253,
+        681
+      ],
+      "finish": 681,
+      "stage": 6,
+      "levels": [
+        10,
+        6,
+        10
+      ],
+      "slots": [
+        "R",
+        "R",
+        "B"
+      ],
+      "upgrades": 26,
+      "spent": {
+        "mana": 5414.400000000005,
+        "remains": 11622.495315372575,
+        "capital": 684.4362485297747
+      },
+      "retired": []
+    },
+    {
+      "scenario": "remainsAbundant",
+      "familyCount": 1,
+      "seq": "RRR",
+      "continuation": "B",
+      "policy": {
+        "reinvest": 0.15,
+        "focus": 8
+      },
+      "retire": null,
+      "times": [
+        14,
+        33,
+        84,
+        154,
+        319,
+        789
+      ],
+      "finish": 789,
+      "stage": 6,
+      "levels": [
+        11,
+        11,
+        11
+      ],
+      "slots": [
+        "R",
+        "R",
+        "R"
+      ],
+      "upgrades": 33,
+      "spent": {
+        "mana": 6278.400000000004,
+        "remains": 12529.63680926078,
+        "capital": 1323.8241550435562
+      },
+      "retired": []
+    },
+    {
+      "scenario": "parallel",
+      "familyCount": 1,
+      "seq": "TTT",
+      "continuation": "T",
+      "policy": {
+        "reinvest": 0.15,
+        "focus": 1
+      },
+      "retire": null,
+      "times": [
+        10,
+        18,
+        33,
+        50,
+        101,
+        247
+      ],
+      "finish": 247,
+      "stage": 6,
+      "levels": [
+        12,
+        9,
+        11
+      ],
+      "slots": [
+        "T",
+        "T",
+        "T"
+      ],
+      "upgrades": 32,
+      "spent": {
+        "mana": 3894.3999999999933,
+        "remains": 3705.8434322102844,
+        "capital": 1285.9270314289058
+      },
+      "retired": []
+    },
+    {
+      "scenario": "parallel",
+      "familyCount": 2,
+      "seq": "TTB",
+      "continuation": "T",
+      "policy": {
+        "reinvest": 0.15,
+        "focus": 1
+      },
+      "retire": null,
+      "times": [
+        10,
+        18,
+        43,
+        74,
+        152,
+        371
+      ],
+      "finish": 371,
+      "stage": 6,
+      "levels": [
+        13,
+        7,
+        13
+      ],
+      "slots": [
+        "T",
+        "T",
+        "B"
+      ],
+      "upgrades": 33,
+      "spent": {
+        "mana": 5254.602146109905,
+        "remains": 5868.800000000028,
+        "capital": 1900.2827203697939
+      },
+      "retired": []
+    },
+    {
+      "scenario": "parallel",
+      "familyCount": 2,
+      "seq": "TTR",
+      "continuation": "T",
+      "policy": {
+        "reinvest": 0.15,
+        "focus": 1
+      },
+      "retire": null,
+      "times": [
+        10,
+        18,
+        99,
+        129,
+        219,
+        429
+      ],
+      "finish": 429,
+      "stage": 6,
+      "levels": [
+        14,
+        9,
+        14
+      ],
+      "slots": [
+        "T",
+        "T",
+        "R"
+      ],
+      "upgrades": 37,
+      "spent": {
+        "mana": 6427.3065259953055,
+        "remains": 6796.800000000027,
+        "capital": 2776.5266245246726
+      },
+      "retired": []
+    },
+    {
+      "scenario": "parallel",
+      "familyCount": 2,
+      "seq": "TBT",
+      "continuation": "T",
+      "policy": {
+        "reinvest": 0.15,
+        "focus": 1
+      },
+      "retire": null,
+      "times": [
+        10,
+        23,
+        35,
+        51,
+        100,
+        243
+      ],
+      "finish": 243,
+      "stage": 6,
+      "levels": [
+        10,
+        10,
+        10
+      ],
+      "slots": [
+        "T",
+        "B",
+        "T"
+      ],
+      "upgrades": 30,
+      "spent": {
+        "mana": 3843.2000000000094,
+        "remains": 2257.3568535823715,
+        "capital": 923.8198274954623
+      },
+      "retired": []
+    },
+    {
+      "scenario": "parallel",
+      "familyCount": 2,
+      "seq": "TBB",
+      "continuation": "T",
+      "policy": {
+        "reinvest": 0.15,
+        "focus": 2
+      },
+      "retire": null,
+      "times": [
+        9,
+        22,
+        44,
+        76,
+        177,
+        440
+      ],
+      "finish": 440,
+      "stage": 6,
+      "levels": [
+        14,
+        8,
+        14
+      ],
+      "slots": [
+        "T",
+        "B",
+        "B"
+      ],
+      "upgrades": 36,
+      "spent": {
+        "mana": 6965.6057843137605,
+        "remains": 6388.21444394646,
+        "capital": 2710.401462925107
+      },
+      "retired": []
+    },
+    {
+      "scenario": "parallel",
+      "familyCount": 3,
+      "seq": "TBR",
+      "continuation": "T",
+      "policy": {
+        "reinvest": 0.15,
+        "focus": 8
+      },
+      "retire": null,
+      "times": [
+        9,
+        22,
+        95,
+        124,
+        233,
+        491
+      ],
+      "finish": 491,
+      "stage": 6,
+      "levels": [
+        14,
+        14,
+        14
+      ],
+      "slots": [
+        "T",
+        "B",
+        "R"
+      ],
+      "upgrades": 42,
+      "spent": {
+        "mana": 7788.800000000027,
+        "remains": 7678.866273288447,
+        "capital": 3843.7266172463533
+      },
+      "retired": []
+    },
+    {
+      "scenario": "parallel",
+      "familyCount": 2,
+      "seq": "TRT",
+      "continuation": "T",
+      "policy": {
+        "reinvest": 0.15,
+        "focus": 8
+      },
+      "retire": null,
+      "times": [
+        9,
+        38,
+        52,
+        67,
+        115,
+        263
+      ],
+      "finish": 263,
+      "stage": 6,
+      "levels": [
+        11,
+        9,
+        11
+      ],
+      "slots": [
+        "T",
+        "R",
+        "T"
+      ],
+      "upgrades": 31,
+      "spent": {
+        "mana": 4187.734775849372,
+        "remains": 2462.7401820514656,
+        "capital": 1096.591649722808
+      },
+      "retired": []
+    },
+    {
+      "scenario": "parallel",
+      "familyCount": 3,
+      "seq": "TRB",
+      "continuation": "T",
+      "policy": {
+        "reinvest": 0.15,
+        "focus": 2
+      },
+      "retire": null,
+      "times": [
+        9,
+        40,
+        66,
+        93,
+        170,
+        398
+      ],
+      "finish": 398,
+      "stage": 6,
+      "levels": [
+        13,
+        8,
+        13
+      ],
+      "slots": [
+        "T",
+        "R",
+        "B"
+      ],
+      "upgrades": 34,
+      "spent": {
+        "mana": 6293.216727519213,
+        "remains": 6300.79999999999,
+        "capital": 1946.8497355807558
+      },
+      "retired": []
+    },
+    {
+      "scenario": "parallel",
+      "familyCount": 2,
+      "seq": "TRR",
+      "continuation": "T",
+      "policy": {
+        "reinvest": 0.15,
+        "focus": 8
+      },
+      "retire": null,
+      "times": [
+        9,
+        38,
+        112,
+        137,
+        236,
+        486
+      ],
+      "finish": 486,
+      "stage": 6,
+      "levels": [
+        14,
+        9,
+        14
+      ],
+      "slots": [
+        "T",
+        "R",
+        "R"
+      ],
+      "upgrades": 37,
+      "spent": {
+        "mana": 7692.632352941226,
+        "remains": 7301.828414588027,
+        "capital": 2776.5266245246726
+      },
+      "retired": []
+    },
+    {
+      "scenario": "parallel",
+      "familyCount": 2,
+      "seq": "BTT",
+      "continuation": "B",
+      "policy": {
+        "reinvest": 0.15,
+        "focus": 8
+      },
+      "retire": null,
+      "times": [
+        9,
+        22,
+        45,
+        78,
+        170,
+        431
+      ],
+      "finish": 431,
+      "stage": 6,
+      "levels": [
+        11,
+        9,
+        10
+      ],
+      "slots": [
+        "B",
+        "T",
+        "T"
+      ],
+      "upgrades": 30,
+      "spent": {
+        "mana": 3816.6315190009477,
+        "remains": 6828.800000000014,
+        "capital": 963.2568738734433
+      },
+      "retired": []
+    },
+    {
+      "scenario": "parallel",
+      "familyCount": 2,
+      "seq": "BTB",
+      "continuation": "B",
+      "policy": {
+        "reinvest": 0.15,
+        "focus": 8
+      },
+      "retire": null,
+      "times": [
+        9,
+        22,
+        35,
+        63,
+        149,
+        409
+      ],
+      "finish": 409,
+      "stage": 6,
+      "levels": [
+        10,
+        6,
+        10
+      ],
+      "slots": [
+        "B",
+        "T",
+        "B"
+      ],
+      "upgrades": 26,
+      "spent": {
+        "mana": 3472.557464118605,
+        "remains": 6476.80000000001,
+        "capital": 684.4362485297747
+      },
+      "retired": []
+    },
+    {
+      "scenario": "parallel",
+      "familyCount": 3,
+      "seq": "BTR",
+      "continuation": "B",
+      "policy": {
+        "reinvest": 0.15,
+        "focus": 8
+      },
+      "retire": null,
+      "times": [
+        9,
+        22,
+        98,
+        133,
+        220,
+        481
+      ],
+      "finish": 481,
+      "stage": 6,
+      "levels": [
+        12,
+        9,
+        11
+      ],
+      "slots": [
+        "B",
+        "T",
+        "R"
+      ],
+      "upgrades": 32,
+      "spent": {
+        "mana": 4336.96513235042,
+        "remains": 7628.800000000014,
+        "capital": 1285.9270314289058
+      },
+      "retired": []
+    },
+    {
+      "scenario": "parallel",
+      "familyCount": 2,
+      "seq": "BBT",
+      "continuation": "T",
+      "policy": {
+        "reinvest": 0.15,
+        "focus": 2
+      },
+      "retire": null,
+      "times": [
+        9,
+        17,
+        43,
+        70,
+        154,
+        394
+      ],
+      "finish": 394,
+      "stage": 6,
+      "levels": [
+        11,
+        11,
+        11
+      ],
+      "slots": [
+        "B",
+        "B",
+        "T"
+      ],
+      "upgrades": 33,
+      "spent": {
+        "mana": 6236.800000000021,
+        "remains": 3074.235229868876,
+        "capital": 1323.8241550435562
+      },
+      "retired": []
+    },
+    {
+      "scenario": "parallel",
+      "familyCount": 1,
+      "seq": "BBB",
+      "continuation": "B",
+      "policy": {
+        "reinvest": 0.15,
+        "focus": 1
+      },
+      "retire": null,
+      "times": [
+        9,
+        17,
+        32,
+        50,
+        106,
+        271
+      ],
+      "finish": 271,
+      "stage": 6,
+      "levels": [
+        10,
+        8,
+        10
+      ],
+      "slots": [
+        "B",
+        "B",
+        "B"
+      ],
+      "upgrades": 28,
+      "spent": {
+        "mana": 2718.6065902310606,
+        "remains": 4268.800000000007,
+        "capital": 763.7969364245128
+      },
+      "retired": []
+    },
+    {
+      "scenario": "parallel",
+      "familyCount": 2,
+      "seq": "BBR",
+      "continuation": "B",
+      "policy": {
+        "reinvest": 0.15,
+        "focus": 1
+      },
+      "retire": null,
+      "times": [
+        9,
+        17,
+        96,
+        124,
+        234,
+        475
+      ],
+      "finish": 475,
+      "stage": 6,
+      "levels": [
+        14,
+        14,
+        13
+      ],
+      "slots": [
+        "B",
+        "B",
+        "R"
+      ],
+      "upgrades": 41,
+      "spent": {
+        "mana": 6884.462856351065,
+        "remains": 7531.136247898274,
+        "capital": 3461.9507535741777
+      },
+      "retired": []
+    },
+    {
+      "scenario": "parallel",
+      "familyCount": 3,
+      "seq": "BRT",
+      "continuation": "T",
+      "policy": {
+        "reinvest": 0.15,
+        "focus": 1
+      },
+      "retire": null,
+      "times": [
+        9,
+        40,
+        61,
+        98,
+        186,
+        416
+      ],
+      "finish": 416,
+      "stage": 6,
+      "levels": [
+        12,
+        9,
+        12
+      ],
+      "slots": [
+        "B",
+        "R",
+        "T"
+      ],
+      "upgrades": 33,
+      "spent": {
+        "mana": 6627.200000000012,
+        "remains": 3456.3052549539334,
+        "capital": 1475.2624131350037
+      },
+      "retired": []
+    },
+    {
+      "scenario": "parallel",
+      "familyCount": 2,
+      "seq": "BRB",
+      "continuation": "B",
+      "policy": {
+        "reinvest": 0.15,
+        "focus": 1
+      },
+      "retire": null,
+      "times": [
+        9,
+        40,
+        53,
+        83,
+        169,
+        428
+      ],
+      "finish": 428,
+      "stage": 6,
+      "levels": [
+        11,
+        7,
+        10
+      ],
+      "slots": [
+        "B",
+        "R",
+        "B"
+      ],
+      "upgrades": 28,
+      "spent": {
+        "mana": 3717.7557667426126,
+        "remains": 6780.800000000012,
+        "capital": 850.5646970629155
+      },
+      "retired": []
+    },
+    {
+      "scenario": "parallel",
+      "familyCount": 2,
+      "seq": "BRR",
+      "continuation": "B",
+      "policy": {
+        "reinvest": 0.15,
+        "focus": 1
+      },
+      "retire": null,
+      "times": [
+        9,
+        40,
+        114,
+        151,
+        241,
+        503
+      ],
+      "finish": 503,
+      "stage": 6,
+      "levels": [
+        12,
+        9,
+        12
+      ],
+      "slots": [
+        "B",
+        "R",
+        "R"
+      ],
+      "upgrades": 33,
+      "spent": {
+        "mana": 4582.527863240977,
+        "remains": 7980.800000000012,
+        "capital": 1475.2624131350037
+      },
+      "retired": []
+    },
+    {
+      "scenario": "parallel",
+      "familyCount": 2,
+      "seq": "RTT",
+      "continuation": "T",
+      "policy": {
+        "reinvest": 0.15,
+        "focus": 8
+      },
+      "retire": null,
+      "times": [
+        14,
+        26,
+        49,
+        79,
+        165,
+        404
+      ],
+      "finish": 404,
+      "stage": 6,
+      "levels": [
+        13,
+        9,
+        13
+      ],
+      "slots": [
+        "R",
+        "T",
+        "T"
+      ],
+      "upgrades": 35,
+      "spent": {
+        "mana": 6396.799999999997,
+        "remains": 6083.737350159554,
+        "capital": 2012.9748971803215
+      },
+      "retired": []
+    },
+    {
+      "scenario": "parallel",
+      "familyCount": 3,
+      "seq": "RTB",
+      "continuation": "T",
+      "policy": {
+        "reinvest": 0.15,
+        "focus": 8
+      },
+      "retire": null,
+      "times": [
+        14,
+        26,
+        49,
+        104,
+        241,
+        625
+      ],
+      "finish": 625,
+      "stage": 6,
+      "levels": [
+        15,
+        7,
+        14
+      ],
+      "slots": [
+        "R",
+        "T",
+        "B"
+      ],
+      "upgrades": 36,
+      "spent": {
+        "mana": 8998.598694051338,
+        "remains": 9932.800000000027,
+        "capital": 3205.9561741286343
+      },
+      "retired": []
+    },
+    {
+      "scenario": "parallel",
+      "familyCount": 2,
+      "seq": "RTR",
+      "continuation": "T",
+      "policy": {
+        "reinvest": 0.15,
+        "focus": 1
+      },
+      "retire": null,
+      "times": [
+        15,
+        27,
+        66,
+        124,
+        281,
+        652
+      ],
+      "finish": 652,
+      "stage": 6,
+      "levels": [
+        16,
+        9,
+        14
+      ],
+      "slots": [
+        "R",
+        "T",
+        "R"
+      ],
+      "upgrades": 39,
+      "spent": {
+        "mana": 10125.165914040195,
+        "remains": 10364.800000000005,
+        "capital": 4088.4612024477365
+      },
+      "retired": []
+    },
+    {
+      "scenario": "parallel",
+      "familyCount": 3,
+      "seq": "RBT",
+      "continuation": "T",
+      "policy": {
+        "reinvest": 0.15,
+        "focus": 1
+      },
+      "retire": null,
+      "times": [
+        15,
+        26,
+        50,
+        77,
+        161,
+        394
+      ],
+      "finish": 394,
+      "stage": 6,
+      "levels": [
+        11,
+        11,
+        10
+      ],
+      "slots": [
+        "R",
+        "B",
+        "T"
+      ],
+      "upgrades": 32,
+      "spent": {
+        "mana": 6236.800000000019,
+        "remains": 3216.3227795597245,
+        "capital": 1190.4893791941915
+      },
+      "retired": []
+    },
+    {
+      "scenario": "parallel",
+      "familyCount": 2,
+      "seq": "RBB",
+      "continuation": "B",
+      "policy": {
+        "reinvest": 0.15,
+        "focus": 8
+      },
+      "retire": null,
+      "times": [
+        14,
+        25,
+        48,
+        80,
+        174,
+        455
+      ],
+      "finish": 455,
+      "stage": 6,
+      "levels": [
+        11,
+        8,
+        10
+      ],
+      "slots": [
+        "R",
+        "B",
+        "B"
+      ],
+      "upgrades": 29,
+      "spent": {
+        "mana": 4030.2751168043574,
+        "remains": 7212.800000000013,
+        "capital": 897.1317122738774
+      },
+      "retired": []
+    },
+    {
+      "scenario": "parallel",
+      "familyCount": 2,
+      "seq": "RBR",
+      "continuation": "T",
+      "policy": {
+        "reinvest": 0.15,
+        "focus": 8
+      },
+      "retire": null,
+      "times": [
+        14,
+        25,
+        63,
+        121,
+        292,
+        706
+      ],
+      "finish": 706,
+      "stage": 6,
+      "levels": [
+        14,
+        14,
+        15
+      ],
+      "slots": [
+        "R",
+        "B",
+        "R"
+      ],
+      "upgrades": 43,
+      "spent": {
+        "mana": 11075.303517441755,
+        "remains": 11078.542073160274,
+        "capital": 4385.848343660842
+      },
+      "retired": []
+    },
+    {
+      "scenario": "parallel",
+      "familyCount": 2,
+      "seq": "RRT",
+      "continuation": "T",
+      "policy": {
+        "reinvest": 0.15,
+        "focus": 8
+      },
+      "retire": null,
+      "times": [
+        14,
+        30,
+        52,
+        80,
+        162,
+        402
+      ],
+      "finish": 402,
+      "stage": 6,
+      "levels": [
+        11,
+        9,
+        11
+      ],
+      "slots": [
+        "R",
+        "R",
+        "T"
+      ],
+      "upgrades": 31,
+      "spent": {
+        "mana": 6364.800000000017,
+        "remains": 3337.0671211667864,
+        "capital": 1096.591649722808
+      },
+      "retired": []
+    },
+    {
+      "scenario": "parallel",
+      "familyCount": 2,
+      "seq": "RRB",
+      "continuation": "T",
+      "policy": {
+        "reinvest": 0.15,
+        "focus": 1
+      },
+      "retire": null,
+      "times": [
+        15,
+        31,
+        53,
+        107,
+        247,
+        642
+      ],
+      "finish": 642,
+      "stage": 6,
+      "levels": [
+        14,
+        7,
+        14
+      ],
+      "slots": [
+        "R",
+        "R",
+        "B"
+      ],
+      "upgrades": 35,
+      "spent": {
+        "mana": 10154.249726088856,
+        "remains": 10204.799999999994,
+        "capital": 2663.834447714145
+      },
+      "retired": []
+    },
+    {
+      "scenario": "parallel",
+      "familyCount": 1,
+      "seq": "RRR",
+      "continuation": "T",
+      "policy": {
+        "reinvest": 0.15,
+        "focus": 8
+      },
+      "retire": null,
+      "times": [
+        14,
+        30,
+        67,
+        125,
+        270,
+        685
+      ],
+      "finish": 685,
+      "stage": 6,
+      "levels": [
+        14,
+        9,
+        15
+      ],
+      "slots": [
+        "R",
+        "R",
+        "R"
+      ],
+      "upgrades": 38,
+      "spent": {
+        "mana": 10836.94384351145,
+        "remains": 10892.800000000232,
+        "capital": 3318.648350939162
+      },
+      "retired": []
+    },
+    {
+      "scenario": "asymmetric",
+      "familyCount": 1,
+      "seq": "TTT",
+      "continuation": "T",
+      "policy": {
+        "reinvest": 0.15,
+        "focus": 1
+      },
+      "retire": null,
+      "times": [
+        10,
+        20,
+        42,
+        75,
+        171,
+        449
+      ],
+      "finish": 449,
+      "stage": 6,
+      "levels": [
+        10,
+        5,
+        10
+      ],
+      "slots": [
+        "T",
+        "T",
+        "T"
+      ],
+      "upgrades": 25,
+      "spent": {
+        "mana": 2668.799999999995,
+        "remains": 1527.5376035098325,
+        "capital": 661.3421128369748
+      },
+      "retired": []
+    },
+    {
+      "scenario": "asymmetric",
+      "familyCount": 2,
+      "seq": "TTB",
+      "continuation": "T",
+      "policy": {
+        "reinvest": 0.15,
+        "focus": 1
+      },
+      "retire": null,
+      "times": [
+        10,
+        20,
+        62,
+        115,
+        244,
+        600
+      ],
+      "finish": 600,
+      "stage": 6,
+      "levels": [
+        12,
+        5,
+        11
+      ],
+      "slots": [
+        "T",
+        "T",
+        "B"
+      ],
+      "upgrades": 28,
+      "spent": {
+        "mana": 3577.1999999999875,
+        "remains": 2942.4540023557374,
+        "capital": 1117.347046241802
+      },
+      "retired": []
+    },
+    {
+      "scenario": "asymmetric",
+      "familyCount": 2,
+      "seq": "TTR",
+      "continuation": "T",
+      "policy": {
+        "reinvest": 0.15,
+        "focus": 8
+      },
+      "retire": null,
+      "times": [
+        9,
+        19,
+        121,
+        177,
+        354,
+        705
+      ],
+      "finish": 705,
+      "stage": 6,
+      "levels": [
+        13,
+        5,
+        12
+      ],
+      "slots": [
+        "T",
+        "T",
+        "R"
+      ],
+      "upgrades": 30,
+      "spent": {
+        "mana": 4204.799999999999,
+        "remains": 3133.42298574531,
+        "capital": 1575.5386699705587
+      },
+      "retired": []
+    },
+    {
+      "scenario": "asymmetric",
+      "familyCount": 2,
+      "seq": "TBT",
+      "continuation": "T",
+      "policy": {
+        "reinvest": 0.15,
+        "focus": 2
+      },
+      "retire": null,
+      "times": [
+        9,
+        25,
+        46,
+        94,
+        224,
+        592
+      ],
+      "finish": 592,
+      "stage": 6,
+      "levels": [
+        9,
+        9,
+        9
+      ],
+      "slots": [
+        "T",
+        "B",
+        "T"
+      ],
+      "upgrades": 27,
+      "spent": {
+        "mana": 3526.800000000003,
+        "remains": 1757.5617918493385,
+        "capital": 642.1266390813114
+      },
+      "retired": []
+    },
+    {
+      "scenario": "asymmetric",
+      "familyCount": 2,
+      "seq": "TBB",
+      "continuation": "T",
+      "policy": {
+        "reinvest": 0.15,
+        "focus": 1
+      },
+      "retire": null,
+      "times": [
+        10,
+        28,
+        65,
+        114,
+        249,
+        611
+      ],
+      "finish": 611,
+      "stage": 6,
+      "levels": [
+        10,
+        6,
+        10
+      ],
+      "slots": [
+        "T",
+        "B",
+        "B"
+      ],
+      "upgrades": 26,
+      "spent": {
+        "mana": 3640.799999999999,
+        "remains": 1818.4330784789167,
+        "capital": 684.4362485297747
+      },
+      "retired": []
+    },
+    {
+      "scenario": "asymmetric",
+      "familyCount": 3,
+      "seq": "TBR",
+      "continuation": "T",
+      "policy": {
+        "reinvest": 0.15,
+        "focus": 2
+      },
+      "retire": null,
+      "times": [
+        9,
+        25,
+        135,
+        198,
+        325,
+        705
+      ],
+      "finish": 705,
+      "stage": 6,
+      "levels": [
+        11,
+        10,
+        11
+      ],
+      "slots": [
+        "T",
+        "B",
+        "R"
+      ],
+      "upgrades": 32,
+      "spent": {
+        "mana": 4220.534775849369,
+        "remains": 2213.6850017755714,
+        "capital": 1190.4893791941913
+      },
+      "retired": []
+    },
+    {
+      "scenario": "asymmetric",
+      "familyCount": 2,
+      "seq": "TRT",
+      "continuation": "T",
+      "policy": {
+        "reinvest": 0.15,
+        "focus": 1
+      },
+      "retire": null,
+      "times": [
+        10,
+        49,
+        74,
+        120,
+        247,
+        633
+      ],
+      "finish": 633,
+      "stage": 6,
+      "levels": [
+        11,
+        5,
+        10
+      ],
+      "slots": [
+        "T",
+        "R",
+        "T"
+      ],
+      "upgrades": 26,
+      "spent": {
+        "mana": 3787.2,
+        "remains": 1647.6078079867675,
+        "capital": 794.6768886863395
+      },
+      "retired": []
+    },
+    {
+      "scenario": "asymmetric",
+      "familyCount": 3,
+      "seq": "TRB",
+      "continuation": "T",
+      "policy": {
+        "reinvest": 0.15,
+        "focus": 1
+      },
+      "retire": null,
+      "times": [
+        10,
+        49,
+        88,
+        134,
+        266,
+        643
+      ],
+      "finish": 643,
+      "stage": 6,
+      "levels": [
+        11,
+        5,
+        10
+      ],
+      "slots": [
+        "T",
+        "R",
+        "B"
+      ],
+      "upgrades": 26,
+      "spent": {
+        "mana": 3832.800000000002,
+        "remains": 1894.7490009732164,
+        "capital": 794.6768886863395
+      },
+      "retired": []
+    },
+    {
+      "scenario": "asymmetric",
+      "familyCount": 2,
+      "seq": "TRR",
+      "continuation": "T",
+      "policy": {
+        "reinvest": 0.15,
+        "focus": 1
+      },
+      "retire": null,
+      "times": [
+        10,
+        49,
+        138,
+        201,
+        399,
+        761
+      ],
+      "finish": 761,
+      "stage": 6,
+      "levels": [
+        12,
+        5,
+        12
+      ],
+      "slots": [
+        "T",
+        "R",
+        "R"
+      ],
+      "upgrades": 29,
+      "spent": {
+        "mana": 4540.800000000007,
+        "remains": 2082.177563600389,
+        "capital": 1306.6824279479
+      },
+      "retired": []
+    },
+    {
+      "scenario": "asymmetric",
+      "familyCount": 2,
+      "seq": "BTT",
+      "continuation": "T",
+      "policy": {
+        "reinvest": 0.15,
+        "focus": 2
+      },
+      "retire": null,
+      "times": [
+        9,
+        27,
+        68,
+        121,
+        258,
+        666
+      ],
+      "finish": 666,
+      "stage": 6,
+      "levels": [
+        11,
+        5,
+        10
+      ],
+      "slots": [
+        "B",
+        "T",
+        "T"
+      ],
+      "upgrades": 26,
+      "spent": {
+        "mana": 3988.800000000001,
+        "remains": 1830.5622201734031,
+        "capital": 794.6768886863395
+      },
+      "retired": []
+    },
+    {
+      "scenario": "asymmetric",
+      "familyCount": 2,
+      "seq": "BTB",
+      "continuation": "B",
+      "policy": {
+        "reinvest": 0.15,
+        "focus": 1
+      },
+      "retire": null,
+      "times": [
+        9,
+        27,
+        48,
+        91,
+        223,
+        639
+      ],
+      "finish": 639,
+      "stage": 6,
+      "levels": [
+        10,
+        4,
+        10
+      ],
+      "slots": [
+        "B",
+        "T",
+        "B"
+      ],
+      "upgrades": 24,
+      "spent": {
+        "mana": 3397.331844682318,
+        "remains": 6347.999999999997,
+        "capital": 645.0786369969749
+      },
+      "retired": []
+    },
+    {
+      "scenario": "asymmetric",
+      "familyCount": 3,
+      "seq": "BTR",
+      "continuation": "B",
+      "policy": {
+        "reinvest": 0.15,
+        "focus": 8
+      },
+      "retire": null,
+      "times": [
+        9,
+        27,
+        126,
+        193,
+        418,
+        1036
+      ],
+      "finish": 1036,
+      "stage": 6,
+      "levels": [
+        13,
+        5,
+        14
+      ],
+      "slots": [
+        "B",
+        "T",
+        "R"
+      ],
+      "upgrades": 32,
+      "spent": {
+        "mana": 6190.799999999995,
+        "remains": 8394.134669494324,
+        "capital": 2226.170775665393
+      },
+      "retired": []
+    },
+    {
+      "scenario": "asymmetric",
+      "familyCount": 2,
+      "seq": "BBT",
+      "continuation": "B",
+      "policy": {
+        "reinvest": 0.15,
+        "focus": 8
+      },
+      "retire": null,
+      "times": [
+        9,
+        18,
+        59,
+        108,
+        233,
+        573
+      ],
+      "finish": 573,
+      "stage": 6,
+      "levels": [
+        11,
+        10,
+        10
+      ],
+      "slots": [
+        "B",
+        "B",
+        "T"
+      ],
+      "upgrades": 31,
+      "spent": {
+        "mana": 3412.799999999983,
+        "remains": 4550.260009864938,
+        "capital": 1057.154603344827
+      },
+      "retired": []
+    },
+    {
+      "scenario": "asymmetric",
+      "familyCount": 1,
+      "seq": "BBB",
+      "continuation": "B",
+      "policy": {
+        "reinvest": 0.15,
+        "focus": 1
+      },
+      "retire": null,
+      "times": [
+        9,
+        18,
+        42,
+        75,
+        174,
+        480
+      ],
+      "finish": 480,
+      "stage": 6,
+      "levels": [
+        11,
+        5,
+        10
+      ],
+      "slots": [
+        "B",
+        "B",
+        "B"
+      ],
+      "upgrades": 26,
+      "spent": {
+        "mana": 2858.3999999999874,
+        "remains": 4181.017685097851,
+        "capital": 794.6768886863395
+      },
+      "retired": []
+    },
+    {
+      "scenario": "asymmetric",
+      "familyCount": 2,
+      "seq": "BBR",
+      "continuation": "B",
+      "policy": {
+        "reinvest": 0.15,
+        "focus": 1
+      },
+      "retire": null,
+      "times": [
+        9,
+        18,
+        131,
+        192,
+        370,
+        730
+      ],
+      "finish": 730,
+      "stage": 6,
+      "levels": [
+        12,
+        10,
+        13
+      ],
+      "slots": [
+        "B",
+        "B",
+        "R"
+      ],
+      "upgrades": 35,
+      "spent": {
+        "mana": 4354.799999999976,
+        "remains": 5777.781786263649,
+        "capital": 1838.0163846290461
+      },
+      "retired": []
+    },
+    {
+      "scenario": "asymmetric",
+      "familyCount": 3,
+      "seq": "BRT",
+      "continuation": "B",
+      "policy": {
+        "reinvest": 0.15,
+        "focus": 8
+      },
+      "retire": null,
+      "times": [
+        9,
+        48,
+        88,
+        143,
+        313,
+        828
+      ],
+      "finish": 828,
+      "stage": 6,
+      "levels": [
+        12,
+        5,
+        12
+      ],
+      "slots": [
+        "B",
+        "R",
+        "T"
+      ],
+      "upgrades": 29,
+      "spent": {
+        "mana": 4942.799999999982,
+        "remains": 7053.174849387234,
+        "capital": 1306.6824279479
+      },
+      "retired": []
+    },
+    {
+      "scenario": "asymmetric",
+      "familyCount": 2,
+      "seq": "BRB",
+      "continuation": "B",
+      "policy": {
+        "reinvest": 0.15,
+        "focus": 1
+      },
+      "retire": null,
+      "times": [
+        9,
+        48,
+        72,
+        119,
+        254,
+        669
+      ],
+      "finish": 669,
+      "stage": 6,
+      "levels": [
+        11,
+        5,
+        10
+      ],
+      "slots": [
+        "B",
+        "R",
+        "B"
+      ],
+      "upgrades": 26,
+      "spent": {
+        "mana": 3622.7810340198657,
+        "remains": 6648.000000000002,
+        "capital": 794.6768886863395
+      },
+      "retired": []
+    },
+    {
+      "scenario": "asymmetric",
+      "familyCount": 2,
+      "seq": "BRR",
+      "continuation": "B",
+      "policy": {
+        "reinvest": 0.15,
+        "focus": 1
+      },
+      "retire": null,
+      "times": [
+        9,
+        48,
+        137,
+        204,
+        429,
+        1046
+      ],
+      "finish": 1046,
+      "stage": 6,
+      "levels": [
+        13,
+        5,
+        14
+      ],
+      "slots": [
+        "B",
+        "R",
+        "R"
+      ],
+      "upgrades": 32,
+      "spent": {
+        "mana": 6250.799999999992,
+        "remains": 8583.951172271478,
+        "capital": 2226.170775665393
+      },
+      "retired": []
+    },
+    {
+      "scenario": "asymmetric",
+      "familyCount": 2,
+      "seq": "RTT",
+      "continuation": "T",
+      "policy": {
+        "reinvest": 0.15,
+        "focus": 2
+      },
+      "retire": null,
+      "times": [
+        15,
+        30,
+        65,
+        116,
+        257,
+        650
+      ],
+      "finish": 650,
+      "stage": 6,
+      "levels": [
+        10,
+        5,
+        10
+      ],
+      "slots": [
+        "R",
+        "T",
+        "T"
+      ],
+      "upgrades": 25,
+      "spent": {
+        "mana": 3874.800000000001,
+        "remains": 1827.2022587373167,
+        "capital": 661.3421128369748
+      },
+      "retired": []
+    },
+    {
+      "scenario": "asymmetric",
+      "familyCount": 3,
+      "seq": "RTB",
+      "continuation": "T",
+      "policy": {
+        "reinvest": 0.15,
+        "focus": 8
+      },
+      "retire": null,
+      "times": [
+        14,
+        30,
+        63,
+        149,
+        357,
+        887
+      ],
+      "finish": 887,
+      "stage": 6,
+      "levels": [
+        12,
+        5,
+        12
+      ],
+      "slots": [
+        "R",
+        "T",
+        "B"
+      ],
+      "upgrades": 29,
+      "spent": {
+        "mana": 5296.799999999986,
+        "remains": 4479.752830693856,
+        "capital": 1306.6824279479
+      },
+      "retired": []
+    },
+    {
+      "scenario": "asymmetric",
+      "familyCount": 2,
+      "seq": "RTR",
+      "continuation": "T",
+      "policy": {
+        "reinvest": 0.15,
+        "focus": 2
+      },
+      "retire": null,
+      "times": [
+        15,
+        30,
+        90,
+        180,
+        411,
+        1012
+      ],
+      "finish": 1012,
+      "stage": 6,
+      "levels": [
+        13,
+        5,
+        14
+      ],
+      "slots": [
+        "R",
+        "T",
+        "R"
+      ],
+      "upgrades": 32,
+      "spent": {
+        "mana": 6046.800000000003,
+        "remains": 4071.8992505718275,
+        "capital": 2226.170775665393
+      },
+      "retired": []
+    },
+    {
+      "scenario": "asymmetric",
+      "familyCount": 3,
+      "seq": "RBT",
+      "continuation": "B",
+      "policy": {
+        "reinvest": 0.15,
+        "focus": 1
+      },
+      "retire": null,
+      "times": [
+        15,
+        29,
+        64,
+        144,
+        352,
+        935
+      ],
+      "finish": 935,
+      "stage": 6,
+      "levels": [
+        12,
+        10,
+        12
+      ],
+      "slots": [
+        "R",
+        "B",
+        "T"
+      ],
+      "upgrades": 34,
+      "spent": {
+        "mana": 5584.7999999999765,
+        "remains": 7844.625556614171,
+        "capital": 1569.1601426063874
+      },
+      "retired": []
+    },
+    {
+      "scenario": "asymmetric",
+      "familyCount": 2,
+      "seq": "RBB",
+      "continuation": "B",
+      "policy": {
+        "reinvest": 0.15,
+        "focus": 1
+      },
+      "retire": null,
+      "times": [
+        15,
+        29,
+        64,
+        113,
+        261,
+        771
+      ],
+      "finish": 771,
+      "stage": 6,
+      "levels": [
+        11,
+        5,
+        12
+      ],
+      "slots": [
+        "R",
+        "B",
+        "B"
+      ],
+      "upgrades": 28,
+      "spent": {
+        "mana": 4600.799999999968,
+        "remains": 7417.8670156323615,
+        "capital": 1117.347046241802
+      },
+      "retired": []
+    },
+    {
+      "scenario": "asymmetric",
+      "familyCount": 2,
+      "seq": "RBR",
+      "continuation": "T",
+      "policy": {
+        "reinvest": 0.15,
+        "focus": 8
+      },
+      "retire": null,
+      "times": [
+        14,
+        29,
+        89,
+        171,
+        375,
+        961
+      ],
+      "finish": 961,
+      "stage": 6,
+      "levels": [
+        10,
+        10,
+        9
+      ],
+      "slots": [
+        "R",
+        "B",
+        "R"
+      ],
+      "upgrades": 29,
+      "spent": {
+        "mana": 5740.800000000012,
+        "remains": 2474.9355813346074,
+        "capital": 829.9220980240787
+      },
+      "retired": []
+    },
+    {
+      "scenario": "asymmetric",
+      "familyCount": 2,
+      "seq": "RRT",
+      "continuation": "T",
+      "policy": {
+        "reinvest": 0.15,
+        "focus": 2
+      },
+      "retire": null,
+      "times": [
+        15,
+        37,
+        67,
+        140,
+        359,
+        961
+      ],
+      "finish": 961,
+      "stage": 6,
+      "levels": [
+        10,
+        5,
+        10
+      ],
+      "slots": [
+        "R",
+        "R",
+        "T"
+      ],
+      "upgrades": 25,
+      "spent": {
+        "mana": 5740.800000000011,
+        "remains": 2071.2581058085207,
+        "capital": 661.3421128369748
+      },
+      "retired": []
+    },
+    {
+      "scenario": "asymmetric",
+      "familyCount": 2,
+      "seq": "RRB",
+      "continuation": "T",
+      "policy": {
+        "reinvest": 0.15,
+        "focus": 2
+      },
+      "retire": null,
+      "times": [
+        15,
+        37,
+        66,
+        148,
+        367,
+        958
+      ],
+      "finish": 958,
+      "stage": 6,
+      "levels": [
+        10,
+        5,
+        10
+      ],
+      "slots": [
+        "R",
+        "R",
+        "B"
+      ],
+      "upgrades": 25,
+      "spent": {
+        "mana": 5722.800000000009,
+        "remains": 2355.645900912073,
+        "capital": 661.3421128369748
+      },
+      "retired": []
+    },
+    {
+      "scenario": "asymmetric",
+      "familyCount": 1,
+      "seq": "RRR",
+      "continuation": "T",
+      "policy": {
+        "reinvest": 0.15,
+        "focus": 8
+      },
+      "retire": null,
+      "times": [
+        14,
+        34,
+        90,
+        172,
+        374,
+        972
+      ],
+      "finish": 972,
+      "stage": 6,
+      "levels": [
+        11,
+        5,
+        10
+      ],
+      "slots": [
+        "R",
+        "R",
+        "R"
+      ],
+      "upgrades": 26,
+      "spent": {
+        "mana": 5806.800000000011,
+        "remains": 2106.138655109288,
+        "capital": 794.6768886863395
+      },
+      "retired": []
+    }
+  ],
+  "recovery": [
+    {
+      "scenario": "balanced",
+      "seq": "TBR",
+      "keep": 588,
+      "keepStage": 6,
+      "recovery": 589,
+      "recoveryStage": 6,
+      "retirement": {
+        "stage": 2,
+        "method": "R",
+        "at": 121,
+        "principalLost": 8,
+        "restoredAt": 140
+      }
+    },
+    {
+      "scenario": "balanced",
+      "seq": "TRB",
+      "keep": 546,
+      "keepStage": 6,
+      "recovery": 518,
+      "recoveryStage": 6,
+      "retirement": {
+        "stage": 2,
+        "method": "B",
+        "at": 85,
+        "principalLost": 4,
+        "restoredAt": 97
+      }
+    },
+    {
+      "scenario": "balanced",
+      "seq": "BTR",
+      "keep": 860,
+      "keepStage": 6,
+      "recovery": 548,
+      "recoveryStage": 6,
+      "retirement": {
+        "stage": 2,
+        "method": "R",
+        "at": 107,
+        "principalLost": 7,
+        "restoredAt": 131
+      }
+    },
+    {
+      "scenario": "balanced",
+      "seq": "BRT",
+      "keep": 727,
+      "keepStage": 6,
+      "recovery": 484,
+      "recoveryStage": 6,
+      "retirement": {
+        "stage": 0,
+        "method": "B",
+        "at": 72,
+        "principalLost": 4,
+        "restoredAt": 75
+      }
+    },
+    {
+      "scenario": "balanced",
+      "seq": "RTB",
+      "keep": 845,
+      "keepStage": 6,
+      "recovery": 517,
+      "recoveryStage": 6,
+      "retirement": {
+        "stage": 0,
+        "method": "R",
+        "at": 67,
+        "principalLost": 3,
+        "restoredAt": 72
+      }
+    },
+    {
+      "scenario": "balanced",
+      "seq": "RBT",
+      "keep": 728,
+      "keepStage": 6,
+      "recovery": 472,
+      "recoveryStage": 6,
+      "retirement": {
+        "stage": 0,
+        "method": "R",
+        "at": 62,
+        "principalLost": 5,
+        "restoredAt": 65
+      }
+    },
+    {
+      "scenario": "manaScarce",
+      "seq": "TBR",
+      "keep": 965,
+      "keepStage": 6,
+      "recovery": 751,
+      "recoveryStage": 6,
+      "retirement": {
+        "stage": 0,
+        "method": "T",
+        "at": 147,
+        "principalLost": 6,
+        "restoredAt": 151
+      }
+    },
+    {
+      "scenario": "manaScarce",
+      "seq": "TRB",
+      "keep": 917,
+      "keepStage": 6,
+      "recovery": 710,
+      "recoveryStage": 6,
+      "retirement": {
+        "stage": 1,
+        "method": "R",
+        "at": 89,
+        "principalLost": 4,
+        "restoredAt": 99
+      }
+    },
+    {
+      "scenario": "manaScarce",
+      "seq": "BTR",
+      "keep": 976,
+      "keepStage": 6,
+      "recovery": 758,
+      "recoveryStage": 6,
+      "retirement": {
+        "stage": 1,
+        "method": "T",
+        "at": 152,
+        "principalLost": 6,
+        "restoredAt": 161
+      }
+    },
+    {
+      "scenario": "manaScarce",
+      "seq": "BRT",
+      "keep": 878,
+      "keepStage": 6,
+      "recovery": 683,
+      "recoveryStage": 6,
+      "retirement": {
+        "stage": 1,
+        "method": "R",
+        "at": 106,
+        "principalLost": 5,
+        "restoredAt": 113
+      }
+    },
+    {
+      "scenario": "manaScarce",
+      "seq": "RTB",
+      "keep": 1033,
+      "keepStage": 6,
+      "recovery": 703,
+      "recoveryStage": 6,
+      "retirement": {
+        "stage": 0,
+        "method": "R",
+        "at": 76,
+        "principalLost": 3,
+        "restoredAt": 82
+      }
+    },
+    {
+      "scenario": "manaScarce",
+      "seq": "RBT",
+      "keep": 995,
+      "keepStage": 6,
+      "recovery": 678,
+      "recoveryStage": 6,
+      "retirement": {
+        "stage": 0,
+        "method": "R",
+        "at": 79,
+        "principalLost": 2,
+        "restoredAt": 84
+      }
+    },
+    {
+      "scenario": "remainsScarce",
+      "seq": "TBR",
+      "keep": 937,
+      "keepStage": 6,
+      "recovery": 667,
+      "recoveryStage": 6,
+      "retirement": {
+        "stage": 2,
+        "method": "R",
+        "at": 150,
+        "principalLost": 7,
+        "restoredAt": 175
+      }
+    },
+    {
+      "scenario": "remainsScarce",
+      "seq": "TRB",
+      "keep": 723,
+      "keepStage": 6,
+      "recovery": 571,
+      "recoveryStage": 6,
+      "retirement": {
+        "stage": 2,
+        "method": "B",
+        "at": 149,
+        "principalLost": 1,
+        "restoredAt": 160
+      }
+    },
+    {
+      "scenario": "remainsScarce",
+      "seq": "BTR",
+      "keep": 1197,
+      "keepStage": 6,
+      "recovery": 775,
+      "recoveryStage": 6,
+      "retirement": {
+        "stage": 2,
+        "method": "R",
+        "at": 138,
+        "principalLost": 7,
+        "restoredAt": 171
+      }
+    },
+    {
+      "scenario": "remainsScarce",
+      "seq": "BRT",
+      "keep": 622,
+      "keepStage": 6,
+      "recovery": 580,
+      "recoveryStage": 6,
+      "retirement": {
+        "stage": 0,
+        "method": "B",
+        "at": 88,
+        "principalLost": 1,
+        "restoredAt": 91
+      }
+    },
+    {
+      "scenario": "remainsScarce",
+      "seq": "RTB",
+      "keep": 1157,
+      "keepStage": 6,
+      "recovery": 696,
+      "recoveryStage": 6,
+      "retirement": {
+        "stage": 0,
+        "method": "R",
+        "at": 106,
+        "principalLost": 4,
+        "restoredAt": 110
+      }
+    },
+    {
+      "scenario": "remainsScarce",
+      "seq": "RBT",
+      "keep": 732,
+      "keepStage": 6,
+      "recovery": 555,
+      "recoveryStage": 6,
+      "retirement": {
+        "stage": 0,
+        "method": "R",
+        "at": 81,
+        "principalLost": 4,
+        "restoredAt": 84
+      }
+    },
+    {
+      "scenario": "bothScarce",
+      "seq": "TBR",
+      "keep": 991,
+      "keepStage": 6,
+      "recovery": 781,
+      "recoveryStage": 6,
+      "retirement": {
+        "stage": 1,
+        "method": "B",
+        "at": 144,
+        "principalLost": 3,
+        "restoredAt": 151
+      }
+    },
+    {
+      "scenario": "bothScarce",
+      "seq": "TRB",
+      "keep": 993,
+      "keepStage": 6,
+      "recovery": 776,
+      "recoveryStage": 6,
+      "retirement": {
+        "stage": 1,
+        "method": "R",
+        "at": 141,
+        "principalLost": 7,
+        "restoredAt": 149
+      }
+    },
+    {
+      "scenario": "bothScarce",
+      "seq": "BTR",
+      "keep": 1043,
+      "keepStage": 6,
+      "recovery": 775,
+      "recoveryStage": 6,
+      "retirement": {
+        "stage": 0,
+        "method": "B",
+        "at": 140,
+        "principalLost": 1,
+        "restoredAt": 144
+      }
+    },
+    {
+      "scenario": "bothScarce",
+      "seq": "BRT",
+      "keep": 1416,
+      "keepStage": 6,
+      "recovery": 912,
+      "recoveryStage": 6,
+      "retirement": {
+        "stage": 0,
+        "method": "B",
+        "at": 90,
+        "principalLost": 1,
+        "restoredAt": 96
+      }
+    },
+    {
+      "scenario": "bothScarce",
+      "seq": "RTB",
+      "keep": 1040,
+      "keepStage": 6,
+      "recovery": 762,
+      "recoveryStage": 6,
+      "retirement": {
+        "stage": 0,
+        "method": "R",
+        "at": 122,
+        "principalLost": 6,
+        "restoredAt": 126
+      }
+    },
+    {
+      "scenario": "bothScarce",
+      "seq": "RBT",
+      "keep": 1441,
+      "keepStage": 6,
+      "recovery": 934,
+      "recoveryStage": 6,
+      "retirement": {
+        "stage": 0,
+        "method": "R",
+        "at": 81,
+        "principalLost": 3,
+        "restoredAt": 87
+      }
+    },
+    {
+      "scenario": "manaAbundant",
+      "seq": "TBR",
+      "keep": 612,
+      "keepStage": 6,
+      "recovery": 467,
+      "recoveryStage": 6,
+      "retirement": {
+        "stage": 2,
+        "method": "R",
+        "at": 124,
+        "principalLost": 8,
+        "restoredAt": 138
+      }
+    },
+    {
+      "scenario": "manaAbundant",
+      "seq": "TRB",
+      "keep": 489,
+      "keepStage": 6,
+      "recovery": 363,
+      "recoveryStage": 6,
+      "retirement": {
+        "stage": 2,
+        "method": "B",
+        "at": 95,
+        "principalLost": 4,
+        "restoredAt": 106
+      }
+    },
+    {
+      "scenario": "manaAbundant",
+      "seq": "BTR",
+      "keep": 829,
+      "keepStage": 6,
+      "recovery": 557,
+      "recoveryStage": 6,
+      "retirement": {
+        "stage": 0,
+        "method": "B",
+        "at": 108,
+        "principalLost": 4,
+        "restoredAt": 111
+      }
+    },
+    {
+      "scenario": "manaAbundant",
+      "seq": "BRT",
+      "keep": 485,
+      "keepStage": 6,
+      "recovery": 335,
+      "recoveryStage": 6,
+      "retirement": {
+        "stage": 0,
+        "method": "B",
+        "at": 71,
+        "principalLost": 4,
+        "restoredAt": 74
+      }
+    },
+    {
+      "scenario": "manaAbundant",
+      "seq": "RTB",
+      "keep": 839,
+      "keepStage": 6,
+      "recovery": 502,
+      "recoveryStage": 6,
+      "retirement": {
+        "stage": 0,
+        "method": "R",
+        "at": 67,
+        "principalLost": 3,
+        "restoredAt": 72
+      }
+    },
+    {
+      "scenario": "manaAbundant",
+      "seq": "RBT",
+      "keep": 510,
+      "keepStage": 6,
+      "recovery": 358,
+      "recoveryStage": 6,
+      "retirement": {
+        "stage": 0,
+        "method": "R",
+        "at": 62,
+        "principalLost": 5,
+        "restoredAt": 65
+      }
+    },
+    {
+      "scenario": "remainsAbundant",
+      "seq": "TBR",
+      "keep": 591,
+      "keepStage": 6,
+      "recovery": 564,
+      "recoveryStage": 6,
+      "retirement": {
+        "stage": 2,
+        "method": "R",
+        "at": 124,
+        "principalLost": 8,
+        "restoredAt": 144
+      }
+    },
+    {
+      "scenario": "remainsAbundant",
+      "seq": "TRB",
+      "keep": 523,
+      "keepStage": 6,
+      "recovery": 467,
+      "recoveryStage": 6,
+      "retirement": {
+        "stage": 0,
+        "method": "T",
+        "at": 77,
+        "principalLost": 6,
+        "restoredAt": 80
+      }
+    },
+    {
+      "scenario": "remainsAbundant",
+      "seq": "BTR",
+      "keep": 578,
+      "keepStage": 6,
+      "recovery": 583,
+      "recoveryStage": 6,
+      "retirement": {
+        "stage": 2,
+        "method": "R",
+        "at": 123,
+        "principalLost": 8,
+        "restoredAt": 139
+      }
+    },
+    {
+      "scenario": "remainsAbundant",
+      "seq": "BRT",
+      "keep": 498,
+      "keepStage": 6,
+      "recovery": 486,
+      "recoveryStage": 6,
+      "retirement": {
+        "stage": 0,
+        "method": "B",
+        "at": 83,
+        "principalLost": 8,
+        "restoredAt": 86
+      }
+    },
+    {
+      "scenario": "remainsAbundant",
+      "seq": "RTB",
+      "keep": 680,
+      "keepStage": 6,
+      "recovery": 455,
+      "recoveryStage": 6,
+      "retirement": {
+        "stage": 0,
+        "method": "R",
+        "at": 59,
+        "principalLost": 5,
+        "restoredAt": 62
+      }
+    },
+    {
+      "scenario": "remainsAbundant",
+      "seq": "RBT",
+      "keep": 723,
+      "keepStage": 6,
+      "recovery": 465,
+      "recoveryStage": 6,
+      "retirement": {
+        "stage": 0,
+        "method": "R",
+        "at": 62,
+        "principalLost": 5,
+        "restoredAt": 65
+      }
+    },
+    {
+      "scenario": "parallel",
+      "seq": "TBR",
+      "keep": 491,
+      "keepStage": 6,
+      "recovery": 331,
+      "recoveryStage": 6,
+      "retirement": {
+        "stage": 2,
+        "method": "R",
+        "at": 96,
+        "principalLost": 10,
+        "restoredAt": 106
+      }
+    },
+    {
+      "scenario": "parallel",
+      "seq": "TRB",
+      "keep": 398,
+      "keepStage": 6,
+      "recovery": 285,
+      "recoveryStage": 6,
+      "retirement": {
+        "stage": 2,
+        "method": "B",
+        "at": 68,
+        "principalLost": 7,
+        "restoredAt": 77
+      }
+    },
+    {
+      "scenario": "parallel",
+      "seq": "BTR",
+      "keep": 481,
+      "keepStage": 6,
+      "recovery": 428,
+      "recoveryStage": 6,
+      "retirement": {
+        "stage": 0,
+        "method": "B",
+        "at": 98,
+        "principalLost": 8,
+        "restoredAt": 101
+      }
+    },
+    {
+      "scenario": "parallel",
+      "seq": "BRT",
+      "keep": 416,
+      "keepStage": 6,
+      "recovery": 278,
+      "recoveryStage": 6,
+      "retirement": {
+        "stage": 0,
+        "method": "B",
+        "at": 61,
+        "principalLost": 7,
+        "restoredAt": 63
+      }
+    },
+    {
+      "scenario": "parallel",
+      "seq": "RTB",
+      "keep": 625,
+      "keepStage": 6,
+      "recovery": 387,
+      "recoveryStage": 6,
+      "retirement": {
+        "stage": 0,
+        "method": "R",
+        "at": 49,
+        "principalLost": 6,
+        "restoredAt": 53
+      }
+    },
+    {
+      "scenario": "parallel",
+      "seq": "RBT",
+      "keep": 394,
+      "keepStage": 6,
+      "recovery": 257,
+      "recoveryStage": 6,
+      "retirement": {
+        "stage": 0,
+        "method": "R",
+        "at": 50,
+        "principalLost": 6,
+        "restoredAt": 53
+      }
+    },
+    {
+      "scenario": "asymmetric",
+      "seq": "TBR",
+      "keep": 705,
+      "keepStage": 6,
+      "recovery": 666,
+      "recoveryStage": 6,
+      "retirement": {
+        "stage": 0,
+        "method": "T",
+        "at": 136,
+        "principalLost": 7,
+        "restoredAt": 140
+      }
+    },
+    {
+      "scenario": "asymmetric",
+      "seq": "TRB",
+      "keep": 643,
+      "keepStage": 6,
+      "recovery": 637,
+      "recoveryStage": 6,
+      "retirement": {
+        "stage": 1,
+        "method": "R",
+        "at": 88,
+        "principalLost": 7,
+        "restoredAt": 94
+      }
+    },
+    {
+      "scenario": "asymmetric",
+      "seq": "BTR",
+      "keep": 1036,
+      "keepStage": 6,
+      "recovery": 713,
+      "recoveryStage": 6,
+      "retirement": {
+        "stage": 1,
+        "method": "T",
+        "at": 127,
+        "principalLost": 7,
+        "restoredAt": 132
+      }
+    },
+    {
+      "scenario": "asymmetric",
+      "seq": "BRT",
+      "keep": 828,
+      "keepStage": 6,
+      "recovery": 622,
+      "recoveryStage": 6,
+      "retirement": {
+        "stage": 1,
+        "method": "R",
+        "at": 88,
+        "principalLost": 7,
+        "restoredAt": 94
+      }
+    },
+    {
+      "scenario": "asymmetric",
+      "seq": "RTB",
+      "keep": 887,
+      "keepStage": 6,
+      "recovery": 622,
+      "recoveryStage": 6,
+      "retirement": {
+        "stage": 0,
+        "method": "R",
+        "at": 66,
+        "principalLost": 4,
+        "restoredAt": 70
+      }
+    },
+    {
+      "scenario": "asymmetric",
+      "seq": "RBT",
+      "keep": 935,
+      "keepStage": 6,
+      "recovery": 589,
+      "recoveryStage": 6,
+      "retirement": {
+        "stage": 0,
+        "method": "R",
+        "at": 64,
+        "principalLost": 4,
+        "restoredAt": 69
+      }
+    }
+  ]
+}
