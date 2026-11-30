@@ -1,0 +1,254 @@
+[
+  {
+    "name": "steeper demand",
+    "parameters": {
+      "goals": [
+        12,
+        48,
+        192,
+        768,
+        3072,
+        12288
+      ],
+      "yieldGain": 2,
+      "efficiency": 0.55,
+      "parallelGain": 2,
+      "horizon": 1800,
+      "upgradeScale": 1.42
+    },
+    "summary": {
+      "balanced": [
+        {
+          "families": 1,
+          "finished": 1,
+          "total": 3,
+          "best": 1153,
+          "bestSeq": "TTT",
+          "median": 1153,
+          "thirdReached": 3
+        },
+        {
+          "families": 2,
+          "finished": 6,
+          "total": 18,
+          "best": 1582,
+          "bestSeq": "TTB",
+          "median": 1627,
+          "thirdReached": 18
+        },
+        {
+          "families": 3,
+          "finished": 1,
+          "total": 6,
+          "best": 1643,
+          "bestSeq": "TRB",
+          "median": 1643,
+          "thirdReached": 6
+        }
+      ],
+      "manaScarce": [
+        {
+          "families": 1,
+          "finished": 0,
+          "total": 3,
+          "best": null,
+          "bestSeq": null,
+          "median": null,
+          "thirdReached": 3
+        },
+        {
+          "families": 2,
+          "finished": 0,
+          "total": 18,
+          "best": null,
+          "bestSeq": null,
+          "median": null,
+          "thirdReached": 18
+        },
+        {
+          "families": 3,
+          "finished": 0,
+          "total": 6,
+          "best": null,
+          "bestSeq": null,
+          "median": null,
+          "thirdReached": 6
+        }
+      ],
+      "remainsScarce": [
+        {
+          "families": 1,
+          "finished": 0,
+          "total": 3,
+          "best": null,
+          "bestSeq": null,
+          "median": null,
+          "thirdReached": 3
+        },
+        {
+          "families": 2,
+          "finished": 0,
+          "total": 18,
+          "best": null,
+          "bestSeq": null,
+          "median": null,
+          "thirdReached": 18
+        },
+        {
+          "families": 3,
+          "finished": 0,
+          "total": 6,
+          "best": null,
+          "bestSeq": null,
+          "median": null,
+          "thirdReached": 6
+        }
+      ],
+      "bothScarce": [
+        {
+          "families": 1,
+          "finished": 0,
+          "total": 3,
+          "best": null,
+          "bestSeq": null,
+          "median": null,
+          "thirdReached": 3
+        },
+        {
+          "families": 2,
+          "finished": 0,
+          "total": 18,
+          "best": null,
+          "bestSeq": null,
+          "median": null,
+          "thirdReached": 18
+        },
+        {
+          "families": 3,
+          "finished": 0,
+          "total": 6,
+          "best": null,
+          "bestSeq": null,
+          "median": null,
+          "thirdReached": 6
+        }
+      ],
+      "manaAbundant": [
+        {
+          "families": 1,
+          "finished": 1,
+          "total": 3,
+          "best": 1214,
+          "bestSeq": "TTT",
+          "median": 1214,
+          "thirdReached": 3
+        },
+        {
+          "families": 2,
+          "finished": 8,
+          "total": 18,
+          "best": 1206,
+          "bestSeq": "TRT",
+          "median": 1551,
+          "thirdReached": 18
+        },
+        {
+          "families": 3,
+          "finished": 4,
+          "total": 6,
+          "best": 1495,
+          "bestSeq": "TRB",
+          "median": 1573,
+          "thirdReached": 6
+        }
+      ],
+      "remainsAbundant": [
+        {
+          "families": 1,
+          "finished": 2,
+          "total": 3,
+          "best": 1167,
+          "bestSeq": "BBB",
+          "median": 1194,
+          "thirdReached": 3
+        },
+        {
+          "families": 2,
+          "finished": 11,
+          "total": 18,
+          "best": 1547,
+          "bestSeq": "TBT",
+          "median": 1609,
+          "thirdReached": 18
+        },
+        {
+          "families": 3,
+          "finished": 3,
+          "total": 6,
+          "best": 1632,
+          "bestSeq": "BRT",
+          "median": 1652,
+          "thirdReached": 6
+        }
+      ],
+      "parallel": [
+        {
+          "families": 1,
+          "finished": 2,
+          "total": 3,
+          "best": 792,
+          "bestSeq": "TTT",
+          "median": 938,
+          "thirdReached": 3
+        },
+        {
+          "families": 2,
+          "finished": 15,
+          "total": 18,
+          "best": 777,
+          "bestSeq": "TBT",
+          "median": 1455,
+          "thirdReached": 18
+        },
+        {
+          "families": 3,
+          "finished": 5,
+          "total": 6,
+          "best": 1257,
+          "bestSeq": "RBT",
+          "median": 1333,
+          "thirdReached": 6
+        }
+      ],
+      "asymmetric": [
+        {
+          "families": 1,
+          "finished": 2,
+          "total": 3,
+          "best": 1538,
+          "bestSeq": "TTT",
+          "median": 1660,
+          "thirdReached": 3
+        },
+        {
+          "families": 2,
+          "finished": 1,
+          "total": 18,
+          "best": 1694,
+          "bestSeq": "TTB",
+          "median": 1694,
+          "thirdReached": 18
+        },
+        {
+          "families": 3,
+          "finished": 0,
+          "total": 6,
+          "best": null,
+          "bestSeq": null,
+          "median": null,
+          "thirdReached": 6
+        }
+      ]
+    }
+  }
+]
