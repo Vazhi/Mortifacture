@@ -1,0 +1,26 @@
+name: Native productive capital D2-13
+on:
+  push:
+    branches: [d2-13-capital]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: capital-opening-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  native:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node prototype/thermal-opening-tests.mjs
+      - run: node prototype/architecture-opening-tests.mjs
+      - run: node prototype/feedback-opening-tests.mjs
+      - run: node prototype/conduction-opening-tests.mjs
+      - run: node prototype/assembly-opening-tests.mjs
+      - run: node prototype/capital-opening-tests.mjs
+      - run: node prototype/planning/native-capital-growth-screen.mjs > /tmp/capital-growth.json
+      - run: node -e 'const r=require("/tmp/capital-growth.json");if(r.length!==12||r.some(x=>!x.complete||!x.replay||x.manual!==0||x.births!==70))process.exit(1)'
