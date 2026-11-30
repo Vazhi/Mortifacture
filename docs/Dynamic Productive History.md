@@ -103,6 +103,22 @@ Each viable history strategy needs useful sinks for its associated resources so 
 
 Exact recipes, vectors, capacities, reward curves, and feasible ratio bands remain to be designed and tested. This requirement supersedes any earlier assumption that production-only ratio forecasts establish a viable strategy.
 
+## Owner-approved strategic growth models: tall, wide, deep
+
+The owner accepts three distinct growth models, aligned with the existing two-axis history system and mixed-domain Runic development:
+
+| Strategy | Growth model | Productive reinvestment | Advantage | Principal trade-off |
+|---|---|---|---|---|
+| Thermal | Tall | Mana into empowerment and advanced capabilities | Greater value, efficiency and capacity per form | Concentrated investment and exposure to loss |
+| Binding | Wide | Remains and material into reproduction and parallel infrastructure | More forms and concurrent production | Resource, storage and coordination pressure |
+| Runic | Deep | Complementary resources into renewal, knowledge transmission and continuity | Successive generations retain and build upon selected achievements | Slower initial returns and dependencies on continuity mechanisms |
+
+Deep is an affirmative growth strategy, not merely defense. Successive generations should become more capable through real paid transformations and retained achievements, without requiring population growth or duplicating individual mastery. Civilization-wide knowledge persists separately from physical capabilities; actual lineage and preservation mechanisms determine what individual productive investment survives. Runic requires demonstrated complementary competence, not merely a numerical 50:50 ratio or a third affinity currency.
+
+Each model must have strategy-compatible, useful resource sinks and sources, scalable reinvestment, distinct qualitative breakthroughs and a viable path to later gameplay abstraction. Hybrids combine dimensions and unlock complementary capabilities; extreme specialization can offer exclusive capabilities without making frequent switching universally dominant. All growth and recovery must obey actual resources, capacity, wear, reservations and earned discoveries. No obligatory rotation between models.
+
+Acceptance: compare tall, wide, deep and supported hybrids under matched starts and comparable time/effort. Measure population, capability per form, retained investment across generations, net economic growth, orientation stability, replacement burden and resilience to loss separately. Demonstrate distinct sustained advantages and trade-offs, rather than reskinned multipliers. Exact recipes, history vectors, inheritance limits, costs and breakthrough/scale-transition conditions remain provisional. No gameplay implementation is claimed by this approval.
+
 ## Entity state and action credit
 
 Separate five dimensions: current affinity (adaptive orientation), permanent action history (including unsuccessful attempts), demonstrated competence (successful meaningful work and depth), physical architecture (actual supported operations), and lineage (which achievements survive transformation). Maintain separate lich history from worker history, including origin work. Substantive investigation, preparation and developmental actions may contribute knowledge/history without necessarily modifying Thermal/Binding. Interface clicks, denied commands, idle time and unearned outputs confer no competence. Failed/interrupted/aborted attempts are recorded but do not earn successful mastery, productive affinity credit or outcomes. Delegated labor credits actual worker; player direction credits separately demonstrated planning/development, not duplicated worker service.
