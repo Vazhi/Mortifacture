@@ -78,6 +78,10 @@ Launch with `node prototype/web/serve.mjs` and open http://127.0.0.1:4173/. No h
 
 [D2-05 development contract](D2-05%20Development%20Contract.md) consolidates sticky actions, completion-time consumption with reservations and immediate Stop, automatic basic assignments, work-only wear, study and apprenticeship, and a first consequential history-driven choice. Implement and verify before another owner handoff; D-R remains open. D2-04 is a historical control.
 
+### Civilizational history reconstruction — approved next direction
+
+The owner accepted civilization-wide history as the primary progression authority, with individual simulation as support, and an earned Strategic Direction unlock after the first genuine major historical breakthrough (not a minor threshold). See [civilizational history and strategic direction amendment](Dynamic%20Productive%20History.md#owner-approved-civilizational-history-and-strategic-direction-amendment). Define deterministic history accounting, major/minor breakthrough contracts, useful legal ratio-target policy, recovery and comparative acceptance before a new playtest. D2-05/D2-06 individual-history candidates remain historical controls; no claim that this change is implemented.
+
 ## Deferred campaign design
 
 Genesis Threshold: deliberate adoption of demonstrated self-reproducing biological life irreversibly ends mandatory protection within the civilization, unlocking population-level adaptive inheritance. Living/undead conditional complementarity and economic competition are accepted directions; exact adoption dependencies and biological mechanics remain open. T48–T51 are campaign-level requirements, outside the five-node headless scope. A proxy would not validate biological development. Full historical qualification, legacy access, campaign ending, civilization generation, archaeology, biological simulation and NG+ remain deferred. See GDD v0.7 and review for accepted contracts.
