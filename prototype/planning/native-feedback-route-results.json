@@ -1,0 +1,740 @@
+[
+  {
+    "sequence": [
+      "Thermal",
+      "Thermal",
+      "Thermal"
+    ],
+    "seconds": 487.5,
+    "phase": "expansion",
+    "replay": true,
+    "retained": {
+      "imprintRefine": "Thermal",
+      "imprintChannel": "Thermal",
+      "imprintAssembly": "Thermal"
+    },
+    "spent": {
+      "mana": 270,
+      "remains": 204,
+      "material": 60,
+      "crystal": 0,
+      "compact": 0,
+      "matrix": 0
+    },
+    "first": null
+  },
+  {
+    "sequence": [
+      "Thermal",
+      "Thermal",
+      "Binding"
+    ],
+    "seconds": 508.5,
+    "phase": "expansion",
+    "replay": true,
+    "retained": {
+      "imprintRefine": "Thermal",
+      "imprintChannel": "Thermal",
+      "imprintAssembly": "Binding"
+    },
+    "spent": {
+      "mana": 246,
+      "remains": 214,
+      "material": 64,
+      "crystal": 0,
+      "compact": 0,
+      "matrix": 0
+    },
+    "first": null
+  },
+  {
+    "sequence": [
+      "Thermal",
+      "Thermal",
+      "Runic"
+    ],
+    "seconds": 504.5,
+    "phase": "expansion",
+    "replay": true,
+    "retained": {
+      "imprintRefine": "Thermal",
+      "imprintChannel": "Thermal",
+      "imprintAssembly": "Runic"
+    },
+    "spent": {
+      "mana": 246,
+      "remains": 204,
+      "material": 62,
+      "crystal": 0,
+      "compact": 0,
+      "matrix": 0
+    },
+    "first": null
+  },
+  {
+    "sequence": [
+      "Thermal",
+      "Binding",
+      "Thermal"
+    ],
+    "seconds": 514.5,
+    "phase": "expansion",
+    "replay": true,
+    "retained": {
+      "imprintRefine": "Thermal",
+      "imprintChannel": "Binding",
+      "imprintAssembly": "Thermal"
+    },
+    "spent": {
+      "mana": 263,
+      "remains": 166,
+      "material": 66,
+      "crystal": 0,
+      "compact": 0,
+      "matrix": 0
+    },
+    "first": null
+  },
+  {
+    "sequence": [
+      "Thermal",
+      "Binding",
+      "Binding"
+    ],
+    "seconds": 544.5,
+    "phase": "expansion",
+    "replay": true,
+    "retained": {
+      "imprintRefine": "Thermal",
+      "imprintChannel": "Binding",
+      "imprintAssembly": "Binding"
+    },
+    "spent": {
+      "mana": 238,
+      "remains": 174,
+      "material": 70,
+      "crystal": 0,
+      "compact": 0,
+      "matrix": 0
+    },
+    "first": null
+  },
+  {
+    "sequence": [
+      "Thermal",
+      "Binding",
+      "Runic"
+    ],
+    "seconds": 537.5,
+    "phase": "expansion",
+    "replay": true,
+    "retained": {
+      "imprintRefine": "Thermal",
+      "imprintChannel": "Binding",
+      "imprintAssembly": "Runic"
+    },
+    "spent": {
+      "mana": 238,
+      "remains": 162,
+      "material": 68,
+      "crystal": 0,
+      "compact": 0,
+      "matrix": 0
+    },
+    "first": null
+  },
+  {
+    "sequence": [
+      "Thermal",
+      "Runic",
+      "Thermal"
+    ],
+    "seconds": 518.5,
+    "phase": "expansion",
+    "replay": true,
+    "retained": {
+      "imprintRefine": "Thermal",
+      "imprintChannel": "Runic",
+      "imprintAssembly": "Thermal"
+    },
+    "spent": {
+      "mana": 267,
+      "remains": 164,
+      "material": 64,
+      "crystal": 0,
+      "compact": 0,
+      "matrix": 0
+    },
+    "first": null
+  },
+  {
+    "sequence": [
+      "Thermal",
+      "Runic",
+      "Binding"
+    ],
+    "seconds": 538.5,
+    "phase": "expansion",
+    "replay": true,
+    "retained": {
+      "imprintRefine": "Thermal",
+      "imprintChannel": "Runic",
+      "imprintAssembly": "Binding"
+    },
+    "spent": {
+      "mana": 243,
+      "remains": 174,
+      "material": 68,
+      "crystal": 0,
+      "compact": 0,
+      "matrix": 0
+    },
+    "first": null
+  },
+  {
+    "sequence": [
+      "Thermal",
+      "Runic",
+      "Runic"
+    ],
+    "seconds": 547.5,
+    "phase": "expansion",
+    "replay": true,
+    "retained": {
+      "imprintRefine": "Thermal",
+      "imprintChannel": "Runic",
+      "imprintAssembly": "Runic"
+    },
+    "spent": {
+      "mana": 241,
+      "remains": 160,
+      "material": 66,
+      "crystal": 0,
+      "compact": 0,
+      "matrix": 0
+    },
+    "first": null
+  },
+  {
+    "sequence": [
+      "Binding",
+      "Thermal",
+      "Thermal"
+    ],
+    "seconds": 456,
+    "phase": "expansion",
+    "replay": true,
+    "retained": {
+      "imprintRefine": "Binding",
+      "imprintChannel": "Thermal",
+      "imprintAssembly": "Thermal"
+    },
+    "spent": {
+      "mana": 196,
+      "remains": 290,
+      "material": 61,
+      "crystal": 0,
+      "compact": 0,
+      "matrix": 0
+    },
+    "first": {
+      "qualified": true,
+      "metric": "10/8 coordinated yield; 4 experienced collectors",
+      "coordination": 10,
+      "gen": 0
+    }
+  },
+  {
+    "sequence": [
+      "Binding",
+      "Thermal",
+      "Binding"
+    ],
+    "seconds": 483.5,
+    "phase": "expansion",
+    "replay": true,
+    "retained": {
+      "imprintRefine": "Binding",
+      "imprintChannel": "Thermal",
+      "imprintAssembly": "Binding"
+    },
+    "spent": {
+      "mana": 170,
+      "remains": 302,
+      "material": 65,
+      "crystal": 0,
+      "compact": 0,
+      "matrix": 0
+    },
+    "first": {
+      "qualified": true,
+      "metric": "10/8 coordinated yield; 4 experienced collectors",
+      "coordination": 10,
+      "gen": 0
+    }
+  },
+  {
+    "sequence": [
+      "Binding",
+      "Thermal",
+      "Runic"
+    ],
+    "seconds": 480,
+    "phase": "expansion",
+    "replay": true,
+    "retained": {
+      "imprintRefine": "Binding",
+      "imprintChannel": "Thermal",
+      "imprintAssembly": "Runic"
+    },
+    "spent": {
+      "mana": 170,
+      "remains": 290,
+      "material": 63,
+      "crystal": 0,
+      "compact": 0,
+      "matrix": 0
+    },
+    "first": {
+      "qualified": true,
+      "metric": "10/8 coordinated yield; 4 experienced collectors",
+      "coordination": 10,
+      "gen": 0
+    }
+  },
+  {
+    "sequence": [
+      "Binding",
+      "Binding",
+      "Thermal"
+    ],
+    "seconds": 484,
+    "phase": "expansion",
+    "replay": true,
+    "retained": {
+      "imprintRefine": "Binding",
+      "imprintChannel": "Binding",
+      "imprintAssembly": "Thermal"
+    },
+    "spent": {
+      "mana": 182,
+      "remains": 260,
+      "material": 67,
+      "crystal": 0,
+      "compact": 0,
+      "matrix": 0
+    },
+    "first": {
+      "qualified": true,
+      "metric": "10/8 coordinated yield; 4 experienced collectors",
+      "coordination": 10,
+      "gen": 0
+    }
+  },
+  {
+    "sequence": [
+      "Binding",
+      "Binding",
+      "Binding"
+    ],
+    "seconds": 506,
+    "phase": "expansion",
+    "replay": true,
+    "retained": {
+      "imprintRefine": "Binding",
+      "imprintChannel": "Binding",
+      "imprintAssembly": "Binding"
+    },
+    "spent": {
+      "mana": 156,
+      "remains": 272,
+      "material": 71,
+      "crystal": 0,
+      "compact": 0,
+      "matrix": 0
+    },
+    "first": {
+      "qualified": true,
+      "metric": "10/8 coordinated yield; 4 experienced collectors",
+      "coordination": 10,
+      "gen": 0
+    }
+  },
+  {
+    "sequence": [
+      "Binding",
+      "Binding",
+      "Runic"
+    ],
+    "seconds": 502,
+    "phase": "expansion",
+    "replay": true,
+    "retained": {
+      "imprintRefine": "Binding",
+      "imprintChannel": "Binding",
+      "imprintAssembly": "Runic"
+    },
+    "spent": {
+      "mana": 156,
+      "remains": 256,
+      "material": 69,
+      "crystal": 0,
+      "compact": 0,
+      "matrix": 0
+    },
+    "first": {
+      "qualified": true,
+      "metric": "10/8 coordinated yield; 4 experienced collectors",
+      "coordination": 10,
+      "gen": 0
+    }
+  },
+  {
+    "sequence": [
+      "Binding",
+      "Runic",
+      "Thermal"
+    ],
+    "seconds": 482.5,
+    "phase": "expansion",
+    "replay": true,
+    "retained": {
+      "imprintRefine": "Binding",
+      "imprintChannel": "Runic",
+      "imprintAssembly": "Thermal"
+    },
+    "spent": {
+      "mana": 186,
+      "remains": 254,
+      "material": 65,
+      "crystal": 0,
+      "compact": 0,
+      "matrix": 0
+    },
+    "first": {
+      "qualified": true,
+      "metric": "10/8 coordinated yield; 4 experienced collectors",
+      "coordination": 10,
+      "gen": 0
+    }
+  },
+  {
+    "sequence": [
+      "Binding",
+      "Runic",
+      "Binding"
+    ],
+    "seconds": 506.5,
+    "phase": "expansion",
+    "replay": true,
+    "retained": {
+      "imprintRefine": "Binding",
+      "imprintChannel": "Runic",
+      "imprintAssembly": "Binding"
+    },
+    "spent": {
+      "mana": 160,
+      "remains": 266,
+      "material": 69,
+      "crystal": 0,
+      "compact": 0,
+      "matrix": 0
+    },
+    "first": {
+      "qualified": true,
+      "metric": "10/8 coordinated yield; 4 experienced collectors",
+      "coordination": 10,
+      "gen": 0
+    }
+  },
+  {
+    "sequence": [
+      "Binding",
+      "Runic",
+      "Runic"
+    ],
+    "seconds": 504.5,
+    "phase": "expansion",
+    "replay": true,
+    "retained": {
+      "imprintRefine": "Binding",
+      "imprintChannel": "Runic",
+      "imprintAssembly": "Runic"
+    },
+    "spent": {
+      "mana": 160,
+      "remains": 250,
+      "material": 67,
+      "crystal": 0,
+      "compact": 0,
+      "matrix": 0
+    },
+    "first": {
+      "qualified": true,
+      "metric": "10/8 coordinated yield; 4 experienced collectors",
+      "coordination": 10,
+      "gen": 0
+    }
+  },
+  {
+    "sequence": [
+      "Runic",
+      "Thermal",
+      "Thermal"
+    ],
+    "seconds": 435.5,
+    "phase": "expansion",
+    "replay": true,
+    "retained": {
+      "imprintRefine": "Runic",
+      "imprintChannel": "Thermal",
+      "imprintAssembly": "Thermal"
+    },
+    "spent": {
+      "mana": 193,
+      "remains": 214,
+      "material": 61,
+      "crystal": 0,
+      "compact": 0,
+      "matrix": 0
+    },
+    "first": {
+      "qualified": true,
+      "metric": "9/4 remains per material; lineage 1, productive work 2",
+      "coordination": null,
+      "gen": 1
+    }
+  },
+  {
+    "sequence": [
+      "Runic",
+      "Thermal",
+      "Binding"
+    ],
+    "seconds": 461.5,
+    "phase": "expansion",
+    "replay": true,
+    "retained": {
+      "imprintRefine": "Runic",
+      "imprintChannel": "Thermal",
+      "imprintAssembly": "Binding"
+    },
+    "spent": {
+      "mana": 167,
+      "remains": 221,
+      "material": 65,
+      "crystal": 0,
+      "compact": 0,
+      "matrix": 0
+    },
+    "first": {
+      "qualified": true,
+      "metric": "9/4 remains per material; lineage 1, productive work 2",
+      "coordination": null,
+      "gen": 1
+    }
+  },
+  {
+    "sequence": [
+      "Runic",
+      "Thermal",
+      "Runic"
+    ],
+    "seconds": 459.5,
+    "phase": "expansion",
+    "replay": true,
+    "retained": {
+      "imprintRefine": "Runic",
+      "imprintChannel": "Thermal",
+      "imprintAssembly": "Runic"
+    },
+    "spent": {
+      "mana": 167,
+      "remains": 208,
+      "material": 63,
+      "crystal": 0,
+      "compact": 0,
+      "matrix": 0
+    },
+    "first": {
+      "qualified": true,
+      "metric": "9/4 remains per material; lineage 1, productive work 2",
+      "coordination": null,
+      "gen": 1
+    }
+  },
+  {
+    "sequence": [
+      "Runic",
+      "Binding",
+      "Thermal"
+    ],
+    "seconds": 445,
+    "phase": "expansion",
+    "replay": true,
+    "retained": {
+      "imprintRefine": "Runic",
+      "imprintChannel": "Binding",
+      "imprintAssembly": "Thermal"
+    },
+    "spent": {
+      "mana": 179,
+      "remains": 182,
+      "material": 67,
+      "crystal": 0,
+      "compact": 0,
+      "matrix": 0
+    },
+    "first": {
+      "qualified": true,
+      "metric": "9/4 remains per material; lineage 1, productive work 2",
+      "coordination": null,
+      "gen": 1
+    }
+  },
+  {
+    "sequence": [
+      "Runic",
+      "Binding",
+      "Binding"
+    ],
+    "seconds": 465,
+    "phase": "expansion",
+    "replay": true,
+    "retained": {
+      "imprintRefine": "Runic",
+      "imprintChannel": "Binding",
+      "imprintAssembly": "Binding"
+    },
+    "spent": {
+      "mana": 153,
+      "remains": 191,
+      "material": 71,
+      "crystal": 0,
+      "compact": 0,
+      "matrix": 0
+    },
+    "first": {
+      "qualified": true,
+      "metric": "9/4 remains per material; lineage 1, productive work 2",
+      "coordination": null,
+      "gen": 1
+    }
+  },
+  {
+    "sequence": [
+      "Runic",
+      "Binding",
+      "Runic"
+    ],
+    "seconds": 463,
+    "phase": "expansion",
+    "replay": true,
+    "retained": {
+      "imprintRefine": "Runic",
+      "imprintChannel": "Binding",
+      "imprintAssembly": "Runic"
+    },
+    "spent": {
+      "mana": 153,
+      "remains": 178,
+      "material": 69,
+      "crystal": 0,
+      "compact": 0,
+      "matrix": 0
+    },
+    "first": {
+      "qualified": true,
+      "metric": "9/4 remains per material; lineage 1, productive work 2",
+      "coordination": null,
+      "gen": 1
+    }
+  },
+  {
+    "sequence": [
+      "Runic",
+      "Runic",
+      "Thermal"
+    ],
+    "seconds": 451.5,
+    "phase": "expansion",
+    "replay": true,
+    "retained": {
+      "imprintRefine": "Runic",
+      "imprintChannel": "Runic",
+      "imprintAssembly": "Thermal"
+    },
+    "spent": {
+      "mana": 183,
+      "remains": 175,
+      "material": 65,
+      "crystal": 0,
+      "compact": 0,
+      "matrix": 0
+    },
+    "first": {
+      "qualified": true,
+      "metric": "9/4 remains per material; lineage 1, productive work 2",
+      "coordination": null,
+      "gen": 1
+    }
+  },
+  {
+    "sequence": [
+      "Runic",
+      "Runic",
+      "Binding"
+    ],
+    "seconds": 475.5,
+    "phase": "expansion",
+    "replay": true,
+    "retained": {
+      "imprintRefine": "Runic",
+      "imprintChannel": "Runic",
+      "imprintAssembly": "Binding"
+    },
+    "spent": {
+      "mana": 157,
+      "remains": 184,
+      "material": 69,
+      "crystal": 0,
+      "compact": 0,
+      "matrix": 0
+    },
+    "first": {
+      "qualified": true,
+      "metric": "9/4 remains per material; lineage 1, productive work 2",
+      "coordination": null,
+      "gen": 1
+    }
+  },
+  {
+    "sequence": [
+      "Runic",
+      "Runic",
+      "Runic"
+    ],
+    "seconds": 473.5,
+    "phase": "expansion",
+    "replay": true,
+    "retained": {
+      "imprintRefine": "Runic",
+      "imprintChannel": "Runic",
+      "imprintAssembly": "Runic"
+    },
+    "spent": {
+      "mana": 157,
+      "remains": 172,
+      "material": 67,
+      "crystal": 0,
+      "compact": 0,
+      "matrix": 0
+    },
+    "first": {
+      "qualified": true,
+      "metric": "9/4 remains per material; lineage 1, productive work 2",
+      "coordination": null,
+      "gen": 1
+    }
+  }
+]
