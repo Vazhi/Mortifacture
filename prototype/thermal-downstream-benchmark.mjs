@@ -9,7 +9,8 @@ const metric=(start,v)=>({seconds:(v.now-start.now)/1000,births:v.stats.births-s
 const audit=v=>{for(const k of Object.keys(v.stock))if(v.stock[k]!==v.stats.produced[k]-v.stats.spent[k]-v.stats.lost[k])throw Error("stock "+k);if(api.population(v)!==v.stats.births-v.stats.sacrificed)throw Error("population");if(JSON.stringify(api.load(api.save(v)))!==JSON.stringify(v))throw Error("replay")};
 const prepare=sequence=>{let base=containmentTrainedRoute(api,{sequence});base=req(base,{type:"suspendMask",id:"benchmark",tag:"all",value:true});base=wait(base,120000);base=buy(base,"lattice");let equipped=buy(base,"installCompression");equipped=buy(equipped,"installPressureChamber");equipped=req(equipped,{type:"compressionBatch",batch:3});for(let i=0;i<3;i++)equipped=buy(equipped,"condenseMana");return {base,equipped}};
 const name=sequence=>sequence.map(s=>s[0]).join("");
-const windows=[],managed=[];
+const windows=[],managed=[],alternatives=[];
+const exactAt=(v,at)=>{const s=JSON.parse(api.save(v));s.at=at;s.journal=s.journal.filter(e=>e.at<=at);return api.load(JSON.stringify(s))};
 for(const sequence of [["Thermal","Thermal","Thermal"],["Runic","Runic","Runic"],["Binding","Binding","Binding"],["Thermal","Thermal","Binding"],["Thermal","Runic","Thermal"]]){
  const {base,equipped}=prepare(sequence);
  for(const [route,mode] of [["none","ordinary"],["refine","off"],["refine","burst"],["refine","sustain"],["assemble","burst"],["assemble","sustain"]]){
@@ -33,8 +34,25 @@ for(const sequence of [["Thermal","Thermal","Thermal"],["Runic","Runic","Runic"]
    const births=v.events.filter(e=>e.type==="demandFulfilled"&&e.kind==="refiner"&&e.at>start.now);
    let n=0;for(const e of births){n+=e.count;if(n>=20&&first20At===null)first20At=e.at;if(n>=40&&completedAt===null)completedAt=e.at}
   }
-  audit(v);managed.push({policy,control,preparation:metric(base,pre),operation:metric(start,v),whole:metric(base,v),first20Seconds:first20At===null?null:(first20At-start.now)/1000,completionSeconds:completedAt===null?null:(completedAt-start.now)/1000,wholeCompletionSeconds:completedAt===null?null:(completedAt-base.now)/1000,switches,attemptedCharges});
+  audit(v);managed.push({policy,control,preparation:metric(base,pre),operation:metric(start,v),whole:metric(base,v),first20Seconds:first20At===null?null:(first20At-start.now)/1000,completionSeconds:completedAt===null?null:(completedAt-start.now)/1000,wholeCompletionSeconds:completedAt===null?null:(completedAt-base.now)/1000,switches,attemptedCharges,atCompletion:completedAt===null?null:metric(base,exactAt(v,completedAt))});
  }
 }
-const result={schema:"thermal-downstream-benchmark-1",sourceCommit:"07de1bae83004bb5371afb709d17f232800d9571",windows,managed};
+{
+ const {base}=prepare(["Thermal","Thermal","Thermal"]);
+ for(const policy of ["empower-1","empower-2","empower-3","develop-1","develop-2","parallel-1","parallel-2","ordinary-draw"]){
+  let v=base;
+  if(policy.startsWith("empower")){v=req(v,{type:"modifyTarget",op:"empower",kind:"assembler"});for(let i=0;i<Number(policy.at(-1));i++)v=buy(v,"empower")}
+  if(policy.startsWith("develop"))for(let i=0;i<Number(policy.at(-1));i++)v=buy(v,"developAssembly");
+  if(policy.startsWith("parallel"))for(let i=0;i<Number(policy.at(-1));i++){v=buy(v,"expandWorkshop");v=buy(v,"createAssembler")}
+  const pre=v;v=req(v,{type:"demand",kind:"refiner",count:40});v=req(v,{type:"priority",actor:"assembler",value:2});v=req(v,{type:"suspend",kind:"refiner",value:true});v=req(v,{type:"suspendMask",id:"benchmark",value:false});const start=v;let completedAt=null,switches=0,manualDraws=0;
+  for(let i=0;i<150;i++){
+   const a=api.available(v).material;if(a<=8&&v.suspended.refiner){v=req(v,{type:"suspend",kind:"refiner",value:false});switches++}if(a>=24&&!v.suspended.refiner){v=req(v,{type:"suspend",kind:"refiner",value:true});switches++}
+   if(policy==="ordinary-draw"&&api.queued(v)>0&&api.available(v).mana<32&&!api.lichJob(v)&&api.status(v,"draw").ready){v=req(v,{type:"invoke",op:"draw"});manualDraws++}
+   v=wait(v,2000);
+   const births=v.events.filter(e=>e.type==="demandFulfilled"&&e.kind==="refiner"&&e.at>start.now);let n=0;for(const e of births){n+=e.count;if(n>=40&&completedAt===null)completedAt=e.at}
+  }
+  audit(v);alternatives.push({policy,preparation:metric(base,pre),operation:metric(start,v),whole:metric(base,v),completionSeconds:completedAt===null?null:(completedAt-start.now)/1000,wholeCompletionSeconds:completedAt===null?null:(completedAt-base.now)/1000,switches,manualDraws,atCompletion:completedAt===null?null:metric(base,exactAt(v,completedAt))});
+ }
+}
+const result={schema:"thermal-downstream-benchmark-2",sourceCommit:"07de1bae83004bb5371afb709d17f232800d9571",windows,managed,alternatives};
 console.log(JSON.stringify(result,null,2));
