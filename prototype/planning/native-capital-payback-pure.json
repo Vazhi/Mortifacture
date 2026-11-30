@@ -1,0 +1,1338 @@
+[
+  {
+    "sequence": [
+      "Thermal",
+      "Thermal",
+      "Thermal"
+    ],
+    "develop": false,
+    "complete": false,
+    "blocked": "conduit",
+    "seconds": 482,
+    "installations": [],
+    "rounds": [
+      {
+        "round": 1,
+        "seconds": 82,
+        "births": 14,
+        "stock": {
+          "mana": 75,
+          "remains": 90,
+          "material": 46,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "restoredReserve": true
+      },
+      {
+        "round": 2,
+        "seconds": 54,
+        "births": 14,
+        "stock": {
+          "mana": 78,
+          "remains": 96,
+          "material": 45,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "restoredReserve": true
+      },
+      {
+        "round": 3,
+        "seconds": 54,
+        "births": 14,
+        "stock": {
+          "mana": 90,
+          "remains": 94,
+          "material": 45,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "restoredReserve": true
+      },
+      {
+        "round": 4,
+        "seconds": 38,
+        "births": 14,
+        "stock": {
+          "mana": 85,
+          "remains": 91,
+          "material": 46,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "restoredReserve": true
+      },
+      {
+        "round": 5,
+        "seconds": 46,
+        "births": 14,
+        "stock": {
+          "mana": 85,
+          "remains": 96,
+          "material": 47,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "restoredReserve": true
+      },
+      {
+        "round": 6,
+        "seconds": 38,
+        "births": 14,
+        "stock": {
+          "mana": 96,
+          "remains": 84,
+          "material": 47,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "restoredReserve": true
+      },
+      {
+        "round": 7,
+        "seconds": 38,
+        "births": 14,
+        "stock": {
+          "mana": 92,
+          "remains": 96,
+          "material": 46,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "restoredReserve": true
+      },
+      {
+        "round": 8,
+        "seconds": 38,
+        "births": 14,
+        "stock": {
+          "mana": 96,
+          "remains": 96,
+          "material": 47,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "restoredReserve": true
+      },
+      {
+        "round": 9,
+        "seconds": 38,
+        "births": 14,
+        "stock": {
+          "mana": 89,
+          "remains": 96,
+          "material": 46,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "restoredReserve": true
+      },
+      {
+        "round": 10,
+        "seconds": 38,
+        "births": 14,
+        "stock": {
+          "mana": 95,
+          "remains": 96,
+          "material": 46,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "restoredReserve": true
+      }
+    ],
+    "initialStock": {
+      "mana": 87,
+      "remains": 96,
+      "material": 48,
+      "crystal": 0,
+      "compact": 0,
+      "matrix": 0
+    },
+    "finalStock": {
+      "mana": 29,
+      "remains": 26,
+      "material": 47,
+      "crystal": 0,
+      "compact": 0,
+      "matrix": 0
+    },
+    "births": 140,
+    "spending": {
+      "mana": 1326,
+      "remains": 1170,
+      "material": 291,
+      "crystal": 0,
+      "compact": 0,
+      "matrix": 0
+    },
+    "production": {
+      "mana": 1268,
+      "remains": 1100,
+      "material": 290,
+      "crystal": 0,
+      "compact": 0,
+      "matrix": 0
+    },
+    "manual": 0,
+    "failed": 1485,
+    "replay": true
+  },
+  {
+    "sequence": [
+      "Thermal",
+      "Thermal",
+      "Thermal"
+    ],
+    "develop": true,
+    "complete": false,
+    "blocked": "conduit",
+    "seconds": 492,
+    "installations": [
+      {
+        "op": "developTransmutation",
+        "cost": {
+          "mana": 8,
+          "remains": 2,
+          "material": 4
+        },
+        "at": 10
+      },
+      {
+        "op": "developConduction",
+        "cost": {
+          "mana": 10,
+          "remains": 4,
+          "material": 5
+        },
+        "at": 20
+      },
+      {
+        "op": "developAssembly",
+        "cost": {
+          "mana": 12,
+          "remains": 4,
+          "material": 6
+        },
+        "at": 30
+      }
+    ],
+    "rounds": [
+      {
+        "round": 1,
+        "seconds": 74,
+        "births": 14,
+        "stock": {
+          "mana": 75,
+          "remains": 88,
+          "material": 47,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "restoredReserve": true
+      },
+      {
+        "round": 2,
+        "seconds": 46,
+        "births": 14,
+        "stock": {
+          "mana": 86,
+          "remains": 79,
+          "material": 44,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "restoredReserve": true
+      },
+      {
+        "round": 3,
+        "seconds": 50,
+        "births": 14,
+        "stock": {
+          "mana": 88,
+          "remains": 96,
+          "material": 43,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "restoredReserve": true
+      },
+      {
+        "round": 4,
+        "seconds": 34,
+        "births": 14,
+        "stock": {
+          "mana": 80,
+          "remains": 78,
+          "material": 41,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "restoredReserve": true
+      },
+      {
+        "round": 5,
+        "seconds": 42,
+        "births": 14,
+        "stock": {
+          "mana": 92,
+          "remains": 89,
+          "material": 44,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "restoredReserve": true
+      },
+      {
+        "round": 6,
+        "seconds": 34,
+        "births": 14,
+        "stock": {
+          "mana": 91,
+          "remains": 76,
+          "material": 45,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "restoredReserve": true
+      },
+      {
+        "round": 7,
+        "seconds": 46,
+        "births": 14,
+        "stock": {
+          "mana": 84,
+          "remains": 93,
+          "material": 46,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "restoredReserve": true
+      },
+      {
+        "round": 8,
+        "seconds": 34,
+        "births": 14,
+        "stock": {
+          "mana": 75,
+          "remains": 92,
+          "material": 42,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "restoredReserve": true
+      },
+      {
+        "round": 9,
+        "seconds": 42,
+        "births": 14,
+        "stock": {
+          "mana": 89,
+          "remains": 96,
+          "material": 46,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "restoredReserve": true
+      },
+      {
+        "round": 10,
+        "seconds": 42,
+        "births": 14,
+        "stock": {
+          "mana": 92,
+          "remains": 96,
+          "material": 48,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "restoredReserve": true
+      }
+    ],
+    "initialStock": {
+      "mana": 87,
+      "remains": 96,
+      "material": 48,
+      "crystal": 0,
+      "compact": 0,
+      "matrix": 0
+    },
+    "finalStock": {
+      "mana": 31,
+      "remains": 36,
+      "material": 46,
+      "crystal": 0,
+      "compact": 0,
+      "matrix": 0
+    },
+    "births": 140,
+    "spending": {
+      "mana": 1488,
+      "remains": 1219,
+      "material": 306,
+      "crystal": 0,
+      "compact": 0,
+      "matrix": 0
+    },
+    "production": {
+      "mana": 1432,
+      "remains": 1159,
+      "material": 304,
+      "crystal": 0,
+      "compact": 0,
+      "matrix": 0
+    },
+    "manual": 0,
+    "failed": 1495,
+    "replay": true
+  },
+  {
+    "sequence": [
+      "Binding",
+      "Binding",
+      "Binding"
+    ],
+    "develop": false,
+    "complete": true,
+    "blocked": null,
+    "seconds": 608,
+    "installations": [],
+    "rounds": [
+      {
+        "round": 1,
+        "seconds": 84,
+        "births": 14,
+        "stock": {
+          "mana": 80,
+          "remains": 93,
+          "material": 46,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "restoredReserve": true
+      },
+      {
+        "round": 2,
+        "seconds": 68,
+        "births": 14,
+        "stock": {
+          "mana": 86,
+          "remains": 93,
+          "material": 46,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "restoredReserve": true
+      },
+      {
+        "round": 3,
+        "seconds": 58,
+        "births": 14,
+        "stock": {
+          "mana": 72,
+          "remains": 96,
+          "material": 47,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "restoredReserve": true
+      },
+      {
+        "round": 4,
+        "seconds": 58,
+        "births": 14,
+        "stock": {
+          "mana": 80,
+          "remains": 84,
+          "material": 48,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "restoredReserve": true
+      },
+      {
+        "round": 5,
+        "seconds": 42,
+        "births": 14,
+        "stock": {
+          "mana": 78,
+          "remains": 81,
+          "material": 47,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "restoredReserve": true
+      },
+      {
+        "round": 6,
+        "seconds": 50,
+        "births": 14,
+        "stock": {
+          "mana": 96,
+          "remains": 83,
+          "material": 47,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "restoredReserve": true
+      },
+      {
+        "round": 7,
+        "seconds": 38,
+        "births": 14,
+        "stock": {
+          "mana": 74,
+          "remains": 96,
+          "material": 48,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "restoredReserve": true
+      },
+      {
+        "round": 8,
+        "seconds": 46,
+        "births": 14,
+        "stock": {
+          "mana": 94,
+          "remains": 78,
+          "material": 47,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "restoredReserve": true
+      },
+      {
+        "round": 9,
+        "seconds": 42,
+        "births": 14,
+        "stock": {
+          "mana": 96,
+          "remains": 96,
+          "material": 48,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "restoredReserve": true
+      },
+      {
+        "round": 10,
+        "seconds": 50,
+        "births": 14,
+        "stock": {
+          "mana": 94,
+          "remains": 96,
+          "material": 48,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "restoredReserve": true
+      },
+      {
+        "round": 11,
+        "seconds": 30,
+        "births": 14,
+        "stock": {
+          "mana": 80,
+          "remains": 79,
+          "material": 45,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "restoredReserve": true
+      },
+      {
+        "round": 12,
+        "seconds": 42,
+        "births": 14,
+        "stock": {
+          "mana": 84,
+          "remains": 96,
+          "material": 46,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "restoredReserve": true
+      }
+    ],
+    "initialStock": {
+      "mana": 94,
+      "remains": 96,
+      "material": 47,
+      "crystal": 0,
+      "compact": 0,
+      "matrix": 0
+    },
+    "finalStock": {
+      "mana": 84,
+      "remains": 96,
+      "material": 46,
+      "crystal": 0,
+      "compact": 0,
+      "matrix": 0
+    },
+    "births": 168,
+    "spending": {
+      "mana": 1118,
+      "remains": 1238,
+      "material": 291,
+      "crystal": 0,
+      "compact": 0,
+      "matrix": 0
+    },
+    "production": {
+      "mana": 1108,
+      "remains": 1238,
+      "material": 290,
+      "crystal": 0,
+      "compact": 0,
+      "matrix": 0
+    },
+    "manual": 0,
+    "failed": 2350,
+    "replay": true
+  },
+  {
+    "sequence": [
+      "Binding",
+      "Binding",
+      "Binding"
+    ],
+    "develop": true,
+    "complete": true,
+    "blocked": null,
+    "seconds": 616,
+    "installations": [
+      {
+        "op": "developTransmutation",
+        "cost": {
+          "mana": 4,
+          "remains": 6,
+          "material": 5
+        },
+        "at": 10
+      },
+      {
+        "op": "developConduction",
+        "cost": {
+          "mana": 6,
+          "remains": 8,
+          "material": 6
+        },
+        "at": 20
+      },
+      {
+        "op": "developAssembly",
+        "cost": {
+          "mana": 8,
+          "remains": 10,
+          "material": 7
+        },
+        "at": 30
+      }
+    ],
+    "rounds": [
+      {
+        "round": 1,
+        "seconds": 84,
+        "births": 14,
+        "stock": {
+          "mana": 82,
+          "remains": 90,
+          "material": 44,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "restoredReserve": true
+      },
+      {
+        "round": 2,
+        "seconds": 60,
+        "births": 14,
+        "stock": {
+          "mana": 80,
+          "remains": 96,
+          "material": 44,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "restoredReserve": true
+      },
+      {
+        "round": 3,
+        "seconds": 48,
+        "births": 14,
+        "stock": {
+          "mana": 74,
+          "remains": 88,
+          "material": 47,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "restoredReserve": true
+      },
+      {
+        "round": 4,
+        "seconds": 54,
+        "births": 14,
+        "stock": {
+          "mana": 72,
+          "remains": 88,
+          "material": 44,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "restoredReserve": true
+      },
+      {
+        "round": 5,
+        "seconds": 42,
+        "births": 14,
+        "stock": {
+          "mana": 90,
+          "remains": 83,
+          "material": 45,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "restoredReserve": true
+      },
+      {
+        "round": 6,
+        "seconds": 50,
+        "births": 14,
+        "stock": {
+          "mana": 90,
+          "remains": 85,
+          "material": 46,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "restoredReserve": true
+      },
+      {
+        "round": 7,
+        "seconds": 34,
+        "births": 14,
+        "stock": {
+          "mana": 76,
+          "remains": 76,
+          "material": 43,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "restoredReserve": true
+      },
+      {
+        "round": 8,
+        "seconds": 42,
+        "births": 14,
+        "stock": {
+          "mana": 74,
+          "remains": 86,
+          "material": 42,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "restoredReserve": true
+      },
+      {
+        "round": 9,
+        "seconds": 42,
+        "births": 14,
+        "stock": {
+          "mana": 96,
+          "remains": 96,
+          "material": 47,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "restoredReserve": true
+      },
+      {
+        "round": 10,
+        "seconds": 50,
+        "births": 14,
+        "stock": {
+          "mana": 92,
+          "remains": 96,
+          "material": 47,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "restoredReserve": true
+      },
+      {
+        "round": 11,
+        "seconds": 30,
+        "births": 14,
+        "stock": {
+          "mana": 78,
+          "remains": 75,
+          "material": 45,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "restoredReserve": true
+      },
+      {
+        "round": 12,
+        "seconds": 50,
+        "births": 14,
+        "stock": {
+          "mana": 96,
+          "remains": 96,
+          "material": 46,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "restoredReserve": true
+      }
+    ],
+    "initialStock": {
+      "mana": 94,
+      "remains": 96,
+      "material": 47,
+      "crystal": 0,
+      "compact": 0,
+      "matrix": 0
+    },
+    "finalStock": {
+      "mana": 96,
+      "remains": 96,
+      "material": 46,
+      "crystal": 0,
+      "compact": 0,
+      "matrix": 0
+    },
+    "births": 168,
+    "spending": {
+      "mana": 1050,
+      "remains": 1186,
+      "material": 277,
+      "crystal": 0,
+      "compact": 0,
+      "matrix": 0
+    },
+    "production": {
+      "mana": 1052,
+      "remains": 1186,
+      "material": 276,
+      "crystal": 0,
+      "compact": 0,
+      "matrix": 0
+    },
+    "manual": 0,
+    "failed": 2374,
+    "replay": true
+  },
+  {
+    "sequence": [
+      "Runic",
+      "Runic",
+      "Runic"
+    ],
+    "develop": false,
+    "complete": true,
+    "blocked": null,
+    "seconds": 596,
+    "installations": [],
+    "rounds": [
+      {
+        "round": 1,
+        "seconds": 102,
+        "births": 14,
+        "stock": {
+          "mana": 88,
+          "remains": 94,
+          "material": 46,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "restoredReserve": true
+      },
+      {
+        "round": 2,
+        "seconds": 70,
+        "births": 14,
+        "stock": {
+          "mana": 90,
+          "remains": 96,
+          "material": 48,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "restoredReserve": true
+      },
+      {
+        "round": 3,
+        "seconds": 66,
+        "births": 14,
+        "stock": {
+          "mana": 88,
+          "remains": 96,
+          "material": 47,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "restoredReserve": true
+      },
+      {
+        "round": 4,
+        "seconds": 46,
+        "births": 14,
+        "stock": {
+          "mana": 90,
+          "remains": 95,
+          "material": 46,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "restoredReserve": true
+      },
+      {
+        "round": 5,
+        "seconds": 50,
+        "births": 14,
+        "stock": {
+          "mana": 86,
+          "remains": 94,
+          "material": 45,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "restoredReserve": true
+      },
+      {
+        "round": 6,
+        "seconds": 42,
+        "births": 14,
+        "stock": {
+          "mana": 92,
+          "remains": 96,
+          "material": 47,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "restoredReserve": true
+      },
+      {
+        "round": 7,
+        "seconds": 42,
+        "births": 14,
+        "stock": {
+          "mana": 88,
+          "remains": 96,
+          "material": 44,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "restoredReserve": true
+      },
+      {
+        "round": 8,
+        "seconds": 34,
+        "births": 14,
+        "stock": {
+          "mana": 92,
+          "remains": 96,
+          "material": 48,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "restoredReserve": true
+      },
+      {
+        "round": 9,
+        "seconds": 42,
+        "births": 14,
+        "stock": {
+          "mana": 90,
+          "remains": 94,
+          "material": 48,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "restoredReserve": true
+      },
+      {
+        "round": 10,
+        "seconds": 30,
+        "births": 14,
+        "stock": {
+          "mana": 88,
+          "remains": 92,
+          "material": 44,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "restoredReserve": true
+      },
+      {
+        "round": 11,
+        "seconds": 42,
+        "births": 14,
+        "stock": {
+          "mana": 90,
+          "remains": 77,
+          "material": 45,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "restoredReserve": true
+      },
+      {
+        "round": 12,
+        "seconds": 30,
+        "births": 14,
+        "stock": {
+          "mana": 90,
+          "remains": 91,
+          "material": 46,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "restoredReserve": true
+      }
+    ],
+    "initialStock": {
+      "mana": 90,
+      "remains": 96,
+      "material": 47,
+      "crystal": 0,
+      "compact": 0,
+      "matrix": 0
+    },
+    "finalStock": {
+      "mana": 90,
+      "remains": 91,
+      "material": 46,
+      "crystal": 0,
+      "compact": 0,
+      "matrix": 0
+    },
+    "births": 168,
+    "spending": {
+      "mana": 834,
+      "remains": 883,
+      "material": 345,
+      "crystal": 0,
+      "compact": 0,
+      "matrix": 0
+    },
+    "production": {
+      "mana": 834,
+      "remains": 878,
+      "material": 344,
+      "crystal": 0,
+      "compact": 0,
+      "matrix": 0
+    },
+    "manual": 0,
+    "failed": 2088,
+    "replay": true
+  },
+  {
+    "sequence": [
+      "Runic",
+      "Runic",
+      "Runic"
+    ],
+    "develop": true,
+    "complete": true,
+    "blocked": null,
+    "seconds": 598,
+    "installations": [
+      {
+        "op": "developTransmutation",
+        "cost": {
+          "mana": 6,
+          "remains": 4,
+          "material": 4
+        },
+        "at": 10
+      },
+      {
+        "op": "developConduction",
+        "cost": {
+          "mana": 8,
+          "remains": 4,
+          "material": 5
+        },
+        "at": 20
+      },
+      {
+        "op": "developAssembly",
+        "cost": {
+          "mana": 10,
+          "remains": 6,
+          "material": 6
+        },
+        "at": 30
+      }
+    ],
+    "rounds": [
+      {
+        "round": 1,
+        "seconds": 94,
+        "births": 14,
+        "stock": {
+          "mana": 87,
+          "remains": 93,
+          "material": 46,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "restoredReserve": true
+      },
+      {
+        "round": 2,
+        "seconds": 66,
+        "births": 14,
+        "stock": {
+          "mana": 92,
+          "remains": 95,
+          "material": 47,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "restoredReserve": true
+      },
+      {
+        "round": 3,
+        "seconds": 62,
+        "births": 14,
+        "stock": {
+          "mana": 93,
+          "remains": 96,
+          "material": 46,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "restoredReserve": true
+      },
+      {
+        "round": 4,
+        "seconds": 46,
+        "births": 14,
+        "stock": {
+          "mana": 92,
+          "remains": 96,
+          "material": 47,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "restoredReserve": true
+      },
+      {
+        "round": 5,
+        "seconds": 50,
+        "births": 14,
+        "stock": {
+          "mana": 93,
+          "remains": 96,
+          "material": 47,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "restoredReserve": true
+      },
+      {
+        "round": 6,
+        "seconds": 38,
+        "births": 14,
+        "stock": {
+          "mana": 86,
+          "remains": 95,
+          "material": 46,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "restoredReserve": true
+      },
+      {
+        "round": 7,
+        "seconds": 42,
+        "births": 14,
+        "stock": {
+          "mana": 90,
+          "remains": 94,
+          "material": 47,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "restoredReserve": true
+      },
+      {
+        "round": 8,
+        "seconds": 34,
+        "births": 14,
+        "stock": {
+          "mana": 87,
+          "remains": 94,
+          "material": 48,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "restoredReserve": true
+      },
+      {
+        "round": 9,
+        "seconds": 38,
+        "births": 14,
+        "stock": {
+          "mana": 83,
+          "remains": 79,
+          "material": 43,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "restoredReserve": true
+      },
+      {
+        "round": 10,
+        "seconds": 30,
+        "births": 14,
+        "stock": {
+          "mana": 85,
+          "remains": 91,
+          "material": 43,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "restoredReserve": true
+      },
+      {
+        "round": 11,
+        "seconds": 38,
+        "births": 14,
+        "stock": {
+          "mana": 90,
+          "remains": 78,
+          "material": 45,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "restoredReserve": true
+      },
+      {
+        "round": 12,
+        "seconds": 30,
+        "births": 14,
+        "stock": {
+          "mana": 89,
+          "remains": 94,
+          "material": 45,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "restoredReserve": true
+      }
+    ],
+    "initialStock": {
+      "mana": 90,
+      "remains": 96,
+      "material": 47,
+      "crystal": 0,
+      "compact": 0,
+      "matrix": 0
+    },
+    "finalStock": {
+      "mana": 89,
+      "remains": 94,
+      "material": 45,
+      "crystal": 0,
+      "compact": 0,
+      "matrix": 0
+    },
+    "births": 168,
+    "spending": {
+      "mana": 858,
+      "remains": 809,
+      "material": 336,
+      "crystal": 0,
+      "compact": 0,
+      "matrix": 0
+    },
+    "production": {
+      "mana": 857,
+      "remains": 807,
+      "material": 334,
+      "crystal": 0,
+      "compact": 0,
+      "matrix": 0
+    },
+    "manual": 0,
+    "failed": 2296,
+    "replay": true
+  }
+]
