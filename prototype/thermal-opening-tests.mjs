@@ -1,5 +1,6 @@
 import {thermalOpening as api} from "./thermal-opening.mjs";
 import {schedulerRoute} from "./scheduler-fixtures.mjs";
+import {thermalRoute} from "./thermal-fixtures.mjs";
 export function thermalSuite(){
  const checks=[],ok=(v,m="assertion failed")=>{if(!v)throw Error(m)},eq=(a,b,m)=>ok(JSON.stringify(a)===JSON.stringify(b),m??"expected "+JSON.stringify(b)+" got "+JSON.stringify(a));
  const test=(name,f)=>{try{checks.push({name,pass:true,result:f()})}catch(e){checks.push({name,pass:false,error:e.message})}};
@@ -20,6 +21,7 @@ export function thermalSuite(){
  test("all recurring masks exempt finite burn and one-shot preservation; default restored",()=>{let v=setup(1);v=req(v,{type:"default",op:"draw"});v=mask(v,"all","all",true);v=burn(v);eq(v.thermal.lots.length,1);eq(api.lichJob(v),undefined);v=once(v,"imprintRefine");ok(v.discoveries.imprintRefine);ok(!api.lichJob(v));v=mask(v,"all","all",false);eq(api.lichJob(v)?.op,"draw");account(v);replay(v)});
  test("native elapsed partition equivalence",()=>{let v=start(setup(2));let a=advance(v,30000),b=v;for(let i=0;i<300;i++)b=advance(b,100);eq(a,b);replay(a)});
  test("Binding and Runic legacy routes retain full reachability",()=>["Binding","Runic"].map(method=>{let v=schedulerRoute(api,{method});ok(api.macro(v));eq(v.thermal.lots.length,0);account(v);replay(v);return {method,ms:v.now}}));
+ test("new native Thermal route reaches Foundry through existing Conduction and Assembly",()=>{let v=thermalRoute(api,{method:"Thermal"});ok(api.macro(v));eq(Object.values(v.activeTraits),["Thermal","Thermal","Thermal"]);eq(v.thermal.preserved,3);eq(v.events.filter(e=>e.type==="thermalConverted").length,1);ok(v.demonstration.channel>=1&&v.demonstration.assemble>=8);account(v);replay(v);return {ms:v.now,population:api.population(v),failed:v.stats.failed,independentMana:v.demonstration.channel,delegated:v.demonstration.assemble}});
  return {passed:checks.filter(c=>c.pass).length,total:checks.length,checks};
 }
 const result=thermalSuite();console.log(JSON.stringify(result,null,2));if(result.passed!==result.total&&typeof process!=="undefined")process.exitCode=1;
