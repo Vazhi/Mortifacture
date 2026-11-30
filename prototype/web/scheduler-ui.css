@@ -1,0 +1,10 @@
+/* Scheduler-only layout additions. Keep the activity bar and primary tabs in the viewport. */
+.header-actions{display:flex;align-items:center;gap:4px}
+#tasks-open{font-size:.78rem;min-height:30px;padding:4px 7px}
+#activity{grid-template-columns:minmax(0,1fr) auto auto}
+#mana-pause,#stop{font-size:.73rem;white-space:nowrap;min-height:31px;padding:3px 6px}
+#mana-pause[aria-pressed=true]{border-color:var(--gold);color:var(--gold)}
+#tasks{width:min(94vw,460px)}
+.task-line{display:flex;align-items:center;gap:5px;justify-content:space-between;margin:5px 0;border-top:1px solid var(--border);padding-top:5px}
+.task-line>div{flex:1;min-width:0}.task-line small{display:block;font-size:.73rem}.task-line select,.task-line button{min-height:30px;font-size:.73rem;padding:3px 5px}
+@media(max-width:380px){#activity{gap:3px}#mana-pause,#stop{font-size:.69rem;padding:3px 4px}}
