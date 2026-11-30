@@ -1,0 +1,2378 @@
+[
+  {
+    "sequence": [
+      "Thermal",
+      "Thermal",
+      "Thermal"
+    ],
+    "complete": true,
+    "seconds": 142,
+    "initialPopulation": 21,
+    "finalPopulation": 51,
+    "rounds": [
+      {
+        "round": 1,
+        "complete": true,
+        "seconds": 58,
+        "population": 31,
+        "births": 10,
+        "assemblers": 2,
+        "stock": {
+          "mana": 82,
+          "remains": 93,
+          "material": 47,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "queued": 0,
+        "delegated": 0
+      },
+      {
+        "round": 2,
+        "complete": true,
+        "seconds": 46,
+        "population": 41,
+        "births": 10,
+        "assemblers": 3,
+        "stock": {
+          "mana": 80,
+          "remains": 96,
+          "material": 47,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "queued": 0,
+        "delegated": 0
+      },
+      {
+        "round": 3,
+        "complete": true,
+        "seconds": 38,
+        "population": 51,
+        "births": 10,
+        "assemblers": 4,
+        "stock": {
+          "mana": 61,
+          "remains": 93,
+          "material": 45,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "queued": 0,
+        "delegated": 0
+      }
+    ],
+    "delta": {
+      "mana": {
+        "produced": 184,
+        "spent": 210
+      },
+      "remains": {
+        "produced": 174,
+        "spent": 177
+      },
+      "material": {
+        "produced": 39,
+        "spent": 42
+      },
+      "crystal": {
+        "produced": 0,
+        "spent": 0
+      },
+      "compact": {
+        "produced": 0,
+        "spent": 0
+      },
+      "matrix": {
+        "produced": 0,
+        "spent": 0
+      }
+    },
+    "manualIncome": [
+      0,
+      0,
+      10
+    ],
+    "replay": true
+  },
+  {
+    "sequence": [
+      "Thermal",
+      "Thermal",
+      "Binding"
+    ],
+    "complete": true,
+    "seconds": 158,
+    "initialPopulation": 22,
+    "finalPopulation": 52,
+    "rounds": [
+      {
+        "round": 1,
+        "complete": true,
+        "seconds": 64,
+        "population": 32,
+        "births": 10,
+        "assemblers": 2,
+        "stock": {
+          "mana": 86,
+          "remains": 93,
+          "material": 45,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "queued": 0,
+        "delegated": 0
+      },
+      {
+        "round": 2,
+        "complete": true,
+        "seconds": 48,
+        "population": 42,
+        "births": 10,
+        "assemblers": 3,
+        "stock": {
+          "mana": 95,
+          "remains": 90,
+          "material": 45,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "queued": 0,
+        "delegated": 0
+      },
+      {
+        "round": 3,
+        "complete": true,
+        "seconds": 46,
+        "population": 52,
+        "births": 10,
+        "assemblers": 4,
+        "stock": {
+          "mana": 84,
+          "remains": 96,
+          "material": 44,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "queued": 0,
+        "delegated": 0
+      }
+    ],
+    "delta": {
+      "mana": {
+        "produced": 138,
+        "spent": 144
+      },
+      "remains": {
+        "produced": 125,
+        "spent": 125
+      },
+      "material": {
+        "produced": 23,
+        "spent": 24
+      },
+      "crystal": {
+        "produced": 0,
+        "spent": 0
+      },
+      "compact": {
+        "produced": 0,
+        "spent": 0
+      },
+      "matrix": {
+        "produced": 0,
+        "spent": 0
+      }
+    },
+    "manualIncome": [
+      0,
+      0,
+      6
+    ],
+    "replay": true
+  },
+  {
+    "sequence": [
+      "Thermal",
+      "Thermal",
+      "Runic"
+    ],
+    "complete": true,
+    "seconds": 178,
+    "initialPopulation": 21,
+    "finalPopulation": 51,
+    "rounds": [
+      {
+        "round": 1,
+        "complete": true,
+        "seconds": 74,
+        "population": 31,
+        "births": 10,
+        "assemblers": 2,
+        "stock": {
+          "mana": 74,
+          "remains": 89,
+          "material": 47,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "queued": 0,
+        "delegated": 0
+      },
+      {
+        "round": 2,
+        "complete": true,
+        "seconds": 58,
+        "population": 41,
+        "births": 10,
+        "assemblers": 3,
+        "stock": {
+          "mana": 96,
+          "remains": 93,
+          "material": 47,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "queued": 0,
+        "delegated": 0
+      },
+      {
+        "round": 3,
+        "complete": true,
+        "seconds": 46,
+        "population": 51,
+        "births": 10,
+        "assemblers": 4,
+        "stock": {
+          "mana": 77,
+          "remains": 96,
+          "material": 45,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "queued": 0,
+        "delegated": 0
+      }
+    ],
+    "delta": {
+      "mana": {
+        "produced": 138,
+        "spent": 150
+      },
+      "remains": {
+        "produced": 137,
+        "spent": 137
+      },
+      "material": {
+        "produced": 39,
+        "spent": 42
+      },
+      "crystal": {
+        "produced": 0,
+        "spent": 0
+      },
+      "compact": {
+        "produced": 0,
+        "spent": 0
+      },
+      "matrix": {
+        "produced": 0,
+        "spent": 0
+      }
+    },
+    "manualIncome": [
+      0,
+      0,
+      10
+    ],
+    "replay": true
+  },
+  {
+    "sequence": [
+      "Thermal",
+      "Binding",
+      "Binding"
+    ],
+    "complete": true,
+    "seconds": 158,
+    "initialPopulation": 22,
+    "finalPopulation": 52,
+    "rounds": [
+      {
+        "round": 1,
+        "complete": true,
+        "seconds": 64,
+        "population": 32,
+        "births": 10,
+        "assemblers": 2,
+        "stock": {
+          "mana": 90,
+          "remains": 93,
+          "material": 45,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "queued": 0,
+        "delegated": 0
+      },
+      {
+        "round": 2,
+        "complete": true,
+        "seconds": 48,
+        "population": 42,
+        "births": 10,
+        "assemblers": 3,
+        "stock": {
+          "mana": 69,
+          "remains": 96,
+          "material": 45,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "queued": 0,
+        "delegated": 0
+      },
+      {
+        "round": 3,
+        "complete": true,
+        "seconds": 46,
+        "population": 52,
+        "births": 10,
+        "assemblers": 4,
+        "stock": {
+          "mana": 78,
+          "remains": 96,
+          "material": 44,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "queued": 0,
+        "delegated": 0
+      }
+    ],
+    "delta": {
+      "mana": {
+        "produced": 136,
+        "spent": 144
+      },
+      "remains": {
+        "produced": 99,
+        "spent": 99
+      },
+      "material": {
+        "produced": 23,
+        "spent": 24
+      },
+      "crystal": {
+        "produced": 0,
+        "spent": 0
+      },
+      "compact": {
+        "produced": 0,
+        "spent": 0
+      },
+      "matrix": {
+        "produced": 0,
+        "spent": 0
+      }
+    },
+    "manualIncome": [
+      0,
+      0,
+      6
+    ],
+    "replay": true
+  },
+  {
+    "sequence": [
+      "Thermal",
+      "Binding",
+      "Runic"
+    ],
+    "complete": true,
+    "seconds": 178,
+    "initialPopulation": 21,
+    "finalPopulation": 51,
+    "rounds": [
+      {
+        "round": 1,
+        "complete": true,
+        "seconds": 74,
+        "population": 31,
+        "births": 10,
+        "assemblers": 2,
+        "stock": {
+          "mana": 76,
+          "remains": 94,
+          "material": 45,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "queued": 0,
+        "delegated": 0
+      },
+      {
+        "round": 2,
+        "complete": true,
+        "seconds": 58,
+        "population": 41,
+        "births": 10,
+        "assemblers": 3,
+        "stock": {
+          "mana": 81,
+          "remains": 96,
+          "material": 45,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "queued": 0,
+        "delegated": 0
+      },
+      {
+        "round": 3,
+        "complete": true,
+        "seconds": 46,
+        "population": 51,
+        "births": 10,
+        "assemblers": 4,
+        "stock": {
+          "mana": 73,
+          "remains": 96,
+          "material": 45,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "queued": 0,
+        "delegated": 0
+      }
+    ],
+    "delta": {
+      "mana": {
+        "produced": 128,
+        "spent": 151
+      },
+      "remains": {
+        "produced": 113,
+        "spent": 113
+      },
+      "material": {
+        "produced": 39,
+        "spent": 42
+      },
+      "crystal": {
+        "produced": 0,
+        "spent": 0
+      },
+      "compact": {
+        "produced": 0,
+        "spent": 0
+      },
+      "matrix": {
+        "produced": 0,
+        "spent": 0
+      }
+    },
+    "manualIncome": [
+      0,
+      0,
+      10
+    ],
+    "replay": true
+  },
+  {
+    "sequence": [
+      "Thermal",
+      "Runic",
+      "Thermal"
+    ],
+    "complete": true,
+    "seconds": 142,
+    "initialPopulation": 20,
+    "finalPopulation": 50,
+    "rounds": [
+      {
+        "round": 1,
+        "complete": true,
+        "seconds": 58,
+        "population": 30,
+        "births": 10,
+        "assemblers": 2,
+        "stock": {
+          "mana": 78,
+          "remains": 96,
+          "material": 45,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "queued": 0,
+        "delegated": 0
+      },
+      {
+        "round": 2,
+        "complete": true,
+        "seconds": 46,
+        "population": 40,
+        "births": 10,
+        "assemblers": 3,
+        "stock": {
+          "mana": 72,
+          "remains": 94,
+          "material": 45,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "queued": 0,
+        "delegated": 0
+      },
+      {
+        "round": 3,
+        "complete": true,
+        "seconds": 38,
+        "population": 50,
+        "births": 10,
+        "assemblers": 4,
+        "stock": {
+          "mana": 66,
+          "remains": 95,
+          "material": 45,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "queued": 0,
+        "delegated": 0
+      }
+    ],
+    "delta": {
+      "mana": {
+        "produced": 176,
+        "spent": 200
+      },
+      "remains": {
+        "produced": 128,
+        "spent": 129
+      },
+      "material": {
+        "produced": 41,
+        "spent": 42
+      },
+      "crystal": {
+        "produced": 0,
+        "spent": 0
+      },
+      "compact": {
+        "produced": 0,
+        "spent": 0
+      },
+      "matrix": {
+        "produced": 0,
+        "spent": 0
+      }
+    },
+    "manualIncome": [
+      0,
+      0,
+      10
+    ],
+    "replay": true
+  },
+  {
+    "sequence": [
+      "Thermal",
+      "Runic",
+      "Binding"
+    ],
+    "complete": true,
+    "seconds": 158,
+    "initialPopulation": 22,
+    "finalPopulation": 52,
+    "rounds": [
+      {
+        "round": 1,
+        "complete": true,
+        "seconds": 64,
+        "population": 32,
+        "births": 10,
+        "assemblers": 2,
+        "stock": {
+          "mana": 75,
+          "remains": 93,
+          "material": 47,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "queued": 0,
+        "delegated": 0
+      },
+      {
+        "round": 2,
+        "complete": true,
+        "seconds": 48,
+        "population": 42,
+        "births": 10,
+        "assemblers": 3,
+        "stock": {
+          "mana": 83,
+          "remains": 95,
+          "material": 45,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "queued": 0,
+        "delegated": 0
+      },
+      {
+        "round": 3,
+        "complete": true,
+        "seconds": 46,
+        "population": 52,
+        "births": 10,
+        "assemblers": 4,
+        "stock": {
+          "mana": 77,
+          "remains": 96,
+          "material": 46,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "queued": 0,
+        "delegated": 0
+      }
+    ],
+    "delta": {
+      "mana": {
+        "produced": 118,
+        "spent": 136
+      },
+      "remains": {
+        "produced": 88,
+        "spent": 88
+      },
+      "material": {
+        "produced": 24,
+        "spent": 24
+      },
+      "crystal": {
+        "produced": 0,
+        "spent": 0
+      },
+      "compact": {
+        "produced": 0,
+        "spent": 0
+      },
+      "matrix": {
+        "produced": 0,
+        "spent": 0
+      }
+    },
+    "manualIncome": [
+      0,
+      0,
+      7
+    ],
+    "replay": true
+  },
+  {
+    "sequence": [
+      "Thermal",
+      "Runic",
+      "Runic"
+    ],
+    "complete": true,
+    "seconds": 178,
+    "initialPopulation": 20,
+    "finalPopulation": 50,
+    "rounds": [
+      {
+        "round": 1,
+        "complete": true,
+        "seconds": 74,
+        "population": 30,
+        "births": 10,
+        "assemblers": 2,
+        "stock": {
+          "mana": 80,
+          "remains": 95,
+          "material": 45,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "queued": 0,
+        "delegated": 0
+      },
+      {
+        "round": 2,
+        "complete": true,
+        "seconds": 58,
+        "population": 40,
+        "births": 10,
+        "assemblers": 3,
+        "stock": {
+          "mana": 90,
+          "remains": 96,
+          "material": 45,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "queued": 0,
+        "delegated": 0
+      },
+      {
+        "round": 3,
+        "complete": true,
+        "seconds": 46,
+        "population": 50,
+        "births": 10,
+        "assemblers": 4,
+        "stock": {
+          "mana": 84,
+          "remains": 96,
+          "material": 45,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "queued": 0,
+        "delegated": 0
+      }
+    ],
+    "delta": {
+      "mana": {
+        "produced": 128,
+        "spent": 140
+      },
+      "remains": {
+        "produced": 99,
+        "spent": 99
+      },
+      "material": {
+        "produced": 41,
+        "spent": 42
+      },
+      "crystal": {
+        "produced": 0,
+        "spent": 0
+      },
+      "compact": {
+        "produced": 0,
+        "spent": 0
+      },
+      "matrix": {
+        "produced": 0,
+        "spent": 0
+      }
+    },
+    "manualIncome": [
+      0,
+      0,
+      10
+    ],
+    "replay": true
+  },
+  {
+    "sequence": [
+      "Binding",
+      "Thermal",
+      "Thermal"
+    ],
+    "complete": true,
+    "seconds": 142,
+    "initialPopulation": 21,
+    "finalPopulation": 51,
+    "rounds": [
+      {
+        "round": 1,
+        "complete": true,
+        "seconds": 58,
+        "population": 31,
+        "births": 10,
+        "assemblers": 2,
+        "stock": {
+          "mana": 87,
+          "remains": 94,
+          "material": 45,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "queued": 0,
+        "delegated": 0
+      },
+      {
+        "round": 2,
+        "complete": true,
+        "seconds": 46,
+        "population": 41,
+        "births": 10,
+        "assemblers": 3,
+        "stock": {
+          "mana": 66,
+          "remains": 89,
+          "material": 47,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "queued": 0,
+        "delegated": 0
+      },
+      {
+        "round": 3,
+        "complete": true,
+        "seconds": 38,
+        "population": 51,
+        "births": 10,
+        "assemblers": 4,
+        "stock": {
+          "mana": 81,
+          "remains": 94,
+          "material": 45,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "queued": 0,
+        "delegated": 0
+      }
+    ],
+    "delta": {
+      "mana": {
+        "produced": 184,
+        "spent": 191
+      },
+      "remains": {
+        "produced": 200,
+        "spent": 202
+      },
+      "material": {
+        "produced": 42,
+        "spent": 42
+      },
+      "crystal": {
+        "produced": 0,
+        "spent": 0
+      },
+      "compact": {
+        "produced": 0,
+        "spent": 0
+      },
+      "matrix": {
+        "produced": 0,
+        "spent": 0
+      }
+    },
+    "manualIncome": [
+      0,
+      0,
+      11
+    ],
+    "replay": true
+  },
+  {
+    "sequence": [
+      "Binding",
+      "Thermal",
+      "Binding"
+    ],
+    "complete": true,
+    "seconds": 158,
+    "initialPopulation": 22,
+    "finalPopulation": 52,
+    "rounds": [
+      {
+        "round": 1,
+        "complete": true,
+        "seconds": 64,
+        "population": 32,
+        "births": 10,
+        "assemblers": 2,
+        "stock": {
+          "mana": 75,
+          "remains": 89,
+          "material": 46,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "queued": 0,
+        "delegated": 0
+      },
+      {
+        "round": 2,
+        "complete": true,
+        "seconds": 48,
+        "population": 42,
+        "births": 10,
+        "assemblers": 3,
+        "stock": {
+          "mana": 94,
+          "remains": 92,
+          "material": 48,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "queued": 0,
+        "delegated": 0
+      },
+      {
+        "round": 3,
+        "complete": true,
+        "seconds": 46,
+        "population": 52,
+        "births": 10,
+        "assemblers": 4,
+        "stock": {
+          "mana": 87,
+          "remains": 85,
+          "material": 48,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "queued": 0,
+        "delegated": 0
+      }
+    ],
+    "delta": {
+      "mana": {
+        "produced": 122,
+        "spent": 131
+      },
+      "remains": {
+        "produced": 136,
+        "spent": 147
+      },
+      "material": {
+        "produced": 24,
+        "spent": 24
+      },
+      "crystal": {
+        "produced": 0,
+        "spent": 0
+      },
+      "compact": {
+        "produced": 0,
+        "spent": 0
+      },
+      "matrix": {
+        "produced": 0,
+        "spent": 0
+      }
+    },
+    "manualIncome": [
+      0,
+      0,
+      9
+    ],
+    "replay": true
+  },
+  {
+    "sequence": [
+      "Binding",
+      "Thermal",
+      "Runic"
+    ],
+    "complete": true,
+    "seconds": 178,
+    "initialPopulation": 21,
+    "finalPopulation": 51,
+    "rounds": [
+      {
+        "round": 1,
+        "complete": true,
+        "seconds": 74,
+        "population": 31,
+        "births": 10,
+        "assemblers": 2,
+        "stock": {
+          "mana": 75,
+          "remains": 91,
+          "material": 45,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "queued": 0,
+        "delegated": 0
+      },
+      {
+        "round": 2,
+        "complete": true,
+        "seconds": 58,
+        "population": 41,
+        "births": 10,
+        "assemblers": 3,
+        "stock": {
+          "mana": 88,
+          "remains": 96,
+          "material": 47,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "queued": 0,
+        "delegated": 0
+      },
+      {
+        "round": 3,
+        "complete": true,
+        "seconds": 46,
+        "population": 51,
+        "births": 10,
+        "assemblers": 4,
+        "stock": {
+          "mana": 73,
+          "remains": 96,
+          "material": 45,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "queued": 0,
+        "delegated": 0
+      }
+    ],
+    "delta": {
+      "mana": {
+        "produced": 110,
+        "spent": 131
+      },
+      "remains": {
+        "produced": 157,
+        "spent": 157
+      },
+      "material": {
+        "produced": 42,
+        "spent": 42
+      },
+      "crystal": {
+        "produced": 0,
+        "spent": 0
+      },
+      "compact": {
+        "produced": 0,
+        "spent": 0
+      },
+      "matrix": {
+        "produced": 0,
+        "spent": 0
+      }
+    },
+    "manualIncome": [
+      0,
+      0,
+      11
+    ],
+    "replay": true
+  },
+  {
+    "sequence": [
+      "Binding",
+      "Binding",
+      "Binding"
+    ],
+    "complete": true,
+    "seconds": 158,
+    "initialPopulation": 23,
+    "finalPopulation": 53,
+    "rounds": [
+      {
+        "round": 1,
+        "complete": true,
+        "seconds": 64,
+        "population": 33,
+        "births": 10,
+        "assemblers": 2,
+        "stock": {
+          "mana": 89,
+          "remains": 93,
+          "material": 45,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "queued": 0,
+        "delegated": 0
+      },
+      {
+        "round": 2,
+        "complete": true,
+        "seconds": 48,
+        "population": 43,
+        "births": 10,
+        "assemblers": 3,
+        "stock": {
+          "mana": 72,
+          "remains": 96,
+          "material": 47,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "queued": 0,
+        "delegated": 0
+      },
+      {
+        "round": 3,
+        "complete": true,
+        "seconds": 46,
+        "population": 53,
+        "births": 10,
+        "assemblers": 4,
+        "stock": {
+          "mana": 71,
+          "remains": 95,
+          "material": 45,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "queued": 0,
+        "delegated": 0
+      }
+    ],
+    "delta": {
+      "mana": {
+        "produced": 108,
+        "spent": 131
+      },
+      "remains": {
+        "produced": 110,
+        "spent": 111
+      },
+      "material": {
+        "produced": 22,
+        "spent": 24
+      },
+      "crystal": {
+        "produced": 0,
+        "spent": 0
+      },
+      "compact": {
+        "produced": 0,
+        "spent": 0
+      },
+      "matrix": {
+        "produced": 0,
+        "spent": 0
+      }
+    },
+    "manualIncome": [
+      0,
+      0,
+      6
+    ],
+    "replay": true
+  },
+  {
+    "sequence": [
+      "Binding",
+      "Binding",
+      "Runic"
+    ],
+    "complete": true,
+    "seconds": 178,
+    "initialPopulation": 22,
+    "finalPopulation": 52,
+    "rounds": [
+      {
+        "round": 1,
+        "complete": true,
+        "seconds": 74,
+        "population": 32,
+        "births": 10,
+        "assemblers": 2,
+        "stock": {
+          "mana": 77,
+          "remains": 94,
+          "material": 45,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "queued": 0,
+        "delegated": 0
+      },
+      {
+        "round": 2,
+        "complete": true,
+        "seconds": 58,
+        "population": 42,
+        "births": 10,
+        "assemblers": 3,
+        "stock": {
+          "mana": 82,
+          "remains": 96,
+          "material": 47,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "queued": 0,
+        "delegated": 0
+      },
+      {
+        "round": 3,
+        "complete": true,
+        "seconds": 46,
+        "population": 52,
+        "births": 10,
+        "assemblers": 4,
+        "stock": {
+          "mana": 79,
+          "remains": 96,
+          "material": 45,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "queued": 0,
+        "delegated": 0
+      }
+    ],
+    "delta": {
+      "mana": {
+        "produced": 116,
+        "spent": 129
+      },
+      "remains": {
+        "produced": 137,
+        "spent": 137
+      },
+      "material": {
+        "produced": 40,
+        "spent": 42
+      },
+      "crystal": {
+        "produced": 0,
+        "spent": 0
+      },
+      "compact": {
+        "produced": 0,
+        "spent": 0
+      },
+      "matrix": {
+        "produced": 0,
+        "spent": 0
+      }
+    },
+    "manualIncome": [
+      0,
+      0,
+      11
+    ],
+    "replay": true
+  },
+  {
+    "sequence": [
+      "Binding",
+      "Runic",
+      "Thermal"
+    ],
+    "complete": true,
+    "seconds": 142,
+    "initialPopulation": 20,
+    "finalPopulation": 50,
+    "rounds": [
+      {
+        "round": 1,
+        "complete": true,
+        "seconds": 58,
+        "population": 30,
+        "births": 10,
+        "assemblers": 2,
+        "stock": {
+          "mana": 87,
+          "remains": 96,
+          "material": 46,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "queued": 0,
+        "delegated": 0
+      },
+      {
+        "round": 2,
+        "complete": true,
+        "seconds": 46,
+        "population": 40,
+        "births": 10,
+        "assemblers": 3,
+        "stock": {
+          "mana": 75,
+          "remains": 91,
+          "material": 48,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "queued": 0,
+        "delegated": 0
+      },
+      {
+        "round": 3,
+        "complete": true,
+        "seconds": 38,
+        "population": 50,
+        "births": 10,
+        "assemblers": 4,
+        "stock": {
+          "mana": 79,
+          "remains": 96,
+          "material": 48,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "queued": 0,
+        "delegated": 0
+      }
+    ],
+    "delta": {
+      "mana": {
+        "produced": 164,
+        "spent": 180
+      },
+      "remains": {
+        "produced": 146,
+        "spent": 146
+      },
+      "material": {
+        "produced": 42,
+        "spent": 42
+      },
+      "crystal": {
+        "produced": 0,
+        "spent": 0
+      },
+      "compact": {
+        "produced": 0,
+        "spent": 0
+      },
+      "matrix": {
+        "produced": 0,
+        "spent": 0
+      }
+    },
+    "manualIncome": [
+      0,
+      0,
+      13
+    ],
+    "replay": true
+  },
+  {
+    "sequence": [
+      "Binding",
+      "Runic",
+      "Binding"
+    ],
+    "complete": true,
+    "seconds": 158,
+    "initialPopulation": 22,
+    "finalPopulation": 52,
+    "rounds": [
+      {
+        "round": 1,
+        "complete": true,
+        "seconds": 64,
+        "population": 32,
+        "births": 10,
+        "assemblers": 2,
+        "stock": {
+          "mana": 86,
+          "remains": 92,
+          "material": 46,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "queued": 0,
+        "delegated": 0
+      },
+      {
+        "round": 2,
+        "complete": true,
+        "seconds": 48,
+        "population": 42,
+        "births": 10,
+        "assemblers": 3,
+        "stock": {
+          "mana": 96,
+          "remains": 93,
+          "material": 48,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "queued": 0,
+        "delegated": 0
+      },
+      {
+        "round": 3,
+        "complete": true,
+        "seconds": 46,
+        "population": 52,
+        "births": 10,
+        "assemblers": 4,
+        "stock": {
+          "mana": 82,
+          "remains": 96,
+          "material": 48,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "queued": 0,
+        "delegated": 0
+      }
+    ],
+    "delta": {
+      "mana": {
+        "produced": 108,
+        "spent": 122
+      },
+      "remains": {
+        "produced": 100,
+        "spent": 100
+      },
+      "material": {
+        "produced": 26,
+        "spent": 24
+      },
+      "crystal": {
+        "produced": 0,
+        "spent": 0
+      },
+      "compact": {
+        "produced": 0,
+        "spent": 0
+      },
+      "matrix": {
+        "produced": 0,
+        "spent": 0
+      }
+    },
+    "manualIncome": [
+      0,
+      0,
+      10
+    ],
+    "replay": true
+  },
+  {
+    "sequence": [
+      "Binding",
+      "Runic",
+      "Runic"
+    ],
+    "complete": true,
+    "seconds": 178,
+    "initialPopulation": 20,
+    "finalPopulation": 50,
+    "rounds": [
+      {
+        "round": 1,
+        "complete": true,
+        "seconds": 74,
+        "population": 30,
+        "births": 10,
+        "assemblers": 2,
+        "stock": {
+          "mana": 87,
+          "remains": 91,
+          "material": 46,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "queued": 0,
+        "delegated": 0
+      },
+      {
+        "round": 2,
+        "complete": true,
+        "seconds": 58,
+        "population": 40,
+        "births": 10,
+        "assemblers": 3,
+        "stock": {
+          "mana": 95,
+          "remains": 96,
+          "material": 48,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "queued": 0,
+        "delegated": 0
+      },
+      {
+        "round": 3,
+        "complete": true,
+        "seconds": 46,
+        "population": 50,
+        "births": 10,
+        "assemblers": 4,
+        "stock": {
+          "mana": 83,
+          "remains": 93,
+          "material": 48,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "queued": 0,
+        "delegated": 0
+      }
+    ],
+    "delta": {
+      "mana": {
+        "produced": 112,
+        "spent": 120
+      },
+      "remains": {
+        "produced": 113,
+        "spent": 116
+      },
+      "material": {
+        "produced": 42,
+        "spent": 42
+      },
+      "crystal": {
+        "produced": 0,
+        "spent": 0
+      },
+      "compact": {
+        "produced": 0,
+        "spent": 0
+      },
+      "matrix": {
+        "produced": 0,
+        "spent": 0
+      }
+    },
+    "manualIncome": [
+      0,
+      0,
+      13
+    ],
+    "replay": true
+  },
+  {
+    "sequence": [
+      "Runic",
+      "Thermal",
+      "Thermal"
+    ],
+    "complete": true,
+    "seconds": 142,
+    "initialPopulation": 21,
+    "finalPopulation": 51,
+    "rounds": [
+      {
+        "round": 1,
+        "complete": true,
+        "seconds": 58,
+        "population": 31,
+        "births": 10,
+        "assemblers": 2,
+        "stock": {
+          "mana": 89,
+          "remains": 95,
+          "material": 48,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "queued": 0,
+        "delegated": 0
+      },
+      {
+        "round": 2,
+        "complete": true,
+        "seconds": 46,
+        "population": 41,
+        "births": 10,
+        "assemblers": 3,
+        "stock": {
+          "mana": 86,
+          "remains": 93,
+          "material": 47,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "queued": 0,
+        "delegated": 0
+      },
+      {
+        "round": 3,
+        "complete": true,
+        "seconds": 38,
+        "population": 51,
+        "births": 10,
+        "assemblers": 4,
+        "stock": {
+          "mana": 83,
+          "remains": 80,
+          "material": 48,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "queued": 0,
+        "delegated": 0
+      }
+    ],
+    "delta": {
+      "mana": {
+        "produced": 156,
+        "spent": 164
+      },
+      "remains": {
+        "produced": 157,
+        "spent": 173
+      },
+      "material": {
+        "produced": 42,
+        "spent": 42
+      },
+      "crystal": {
+        "produced": 0,
+        "spent": 0
+      },
+      "compact": {
+        "produced": 0,
+        "spent": 0
+      },
+      "matrix": {
+        "produced": 0,
+        "spent": 0
+      }
+    },
+    "manualIncome": [
+      0,
+      0,
+      20
+    ],
+    "replay": true
+  },
+  {
+    "sequence": [
+      "Runic",
+      "Thermal",
+      "Binding"
+    ],
+    "complete": true,
+    "seconds": 158,
+    "initialPopulation": 22,
+    "finalPopulation": 52,
+    "rounds": [
+      {
+        "round": 1,
+        "complete": true,
+        "seconds": 64,
+        "population": 32,
+        "births": 10,
+        "assemblers": 2,
+        "stock": {
+          "mana": 83,
+          "remains": 92,
+          "material": 47,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "queued": 0,
+        "delegated": 0
+      },
+      {
+        "round": 2,
+        "complete": true,
+        "seconds": 48,
+        "population": 42,
+        "births": 10,
+        "assemblers": 3,
+        "stock": {
+          "mana": 91,
+          "remains": 96,
+          "material": 47,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "queued": 0,
+        "delegated": 0
+      },
+      {
+        "round": 3,
+        "complete": true,
+        "seconds": 46,
+        "population": 52,
+        "births": 10,
+        "assemblers": 4,
+        "stock": {
+          "mana": 90,
+          "remains": 96,
+          "material": 47,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "queued": 0,
+        "delegated": 0
+      }
+    ],
+    "delta": {
+      "mana": {
+        "produced": 100,
+        "spent": 105
+      },
+      "remains": {
+        "produced": 121,
+        "spent": 121
+      },
+      "material": {
+        "produced": 23,
+        "spent": 24
+      },
+      "crystal": {
+        "produced": 0,
+        "spent": 0
+      },
+      "compact": {
+        "produced": 0,
+        "spent": 0
+      },
+      "matrix": {
+        "produced": 0,
+        "spent": 0
+      }
+    },
+    "manualIncome": [
+      0,
+      0,
+      14
+    ],
+    "replay": true
+  },
+  {
+    "sequence": [
+      "Runic",
+      "Thermal",
+      "Runic"
+    ],
+    "complete": true,
+    "seconds": 178,
+    "initialPopulation": 21,
+    "finalPopulation": 51,
+    "rounds": [
+      {
+        "round": 1,
+        "complete": true,
+        "seconds": 74,
+        "population": 31,
+        "births": 10,
+        "assemblers": 2,
+        "stock": {
+          "mana": 83,
+          "remains": 93,
+          "material": 47,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "queued": 0,
+        "delegated": 0
+      },
+      {
+        "round": 2,
+        "complete": true,
+        "seconds": 58,
+        "population": 41,
+        "births": 10,
+        "assemblers": 3,
+        "stock": {
+          "mana": 90,
+          "remains": 96,
+          "material": 47,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "queued": 0,
+        "delegated": 0
+      },
+      {
+        "round": 3,
+        "complete": true,
+        "seconds": 46,
+        "population": 51,
+        "births": 10,
+        "assemblers": 4,
+        "stock": {
+          "mana": 87,
+          "remains": 96,
+          "material": 47,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "queued": 0,
+        "delegated": 0
+      }
+    ],
+    "delta": {
+      "mana": {
+        "produced": 98,
+        "spent": 104
+      },
+      "remains": {
+        "produced": 130,
+        "spent": 130
+      },
+      "material": {
+        "produced": 41,
+        "spent": 42
+      },
+      "crystal": {
+        "produced": 0,
+        "spent": 0
+      },
+      "compact": {
+        "produced": 0,
+        "spent": 0
+      },
+      "matrix": {
+        "produced": 0,
+        "spent": 0
+      }
+    },
+    "manualIncome": [
+      0,
+      0,
+      19
+    ],
+    "replay": true
+  },
+  {
+    "sequence": [
+      "Runic",
+      "Binding",
+      "Binding"
+    ],
+    "complete": true,
+    "seconds": 158,
+    "initialPopulation": 24,
+    "finalPopulation": 54,
+    "rounds": [
+      {
+        "round": 1,
+        "complete": true,
+        "seconds": 64,
+        "population": 34,
+        "births": 10,
+        "assemblers": 2,
+        "stock": {
+          "mana": 76,
+          "remains": 92,
+          "material": 47,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "queued": 0,
+        "delegated": 0
+      },
+      {
+        "round": 2,
+        "complete": true,
+        "seconds": 48,
+        "population": 44,
+        "births": 10,
+        "assemblers": 3,
+        "stock": {
+          "mana": 80,
+          "remains": 96,
+          "material": 47,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "queued": 0,
+        "delegated": 0
+      },
+      {
+        "round": 3,
+        "complete": true,
+        "seconds": 46,
+        "population": 54,
+        "births": 10,
+        "assemblers": 4,
+        "stock": {
+          "mana": 88,
+          "remains": 96,
+          "material": 47,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "queued": 0,
+        "delegated": 0
+      }
+    ],
+    "delta": {
+      "mana": {
+        "produced": 96,
+        "spent": 104
+      },
+      "remains": {
+        "produced": 102,
+        "spent": 102
+      },
+      "material": {
+        "produced": 23,
+        "spent": 24
+      },
+      "crystal": {
+        "produced": 0,
+        "spent": 0
+      },
+      "compact": {
+        "produced": 0,
+        "spent": 0
+      },
+      "matrix": {
+        "produced": 0,
+        "spent": 0
+      }
+    },
+    "manualIncome": [
+      0,
+      0,
+      15
+    ],
+    "replay": true
+  },
+  {
+    "sequence": [
+      "Runic",
+      "Binding",
+      "Runic"
+    ],
+    "complete": true,
+    "seconds": 178,
+    "initialPopulation": 23,
+    "finalPopulation": 53,
+    "rounds": [
+      {
+        "round": 1,
+        "complete": true,
+        "seconds": 74,
+        "population": 33,
+        "births": 10,
+        "assemblers": 2,
+        "stock": {
+          "mana": 76,
+          "remains": 93,
+          "material": 47,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "queued": 0,
+        "delegated": 0
+      },
+      {
+        "round": 2,
+        "complete": true,
+        "seconds": 58,
+        "population": 43,
+        "births": 10,
+        "assemblers": 3,
+        "stock": {
+          "mana": 78,
+          "remains": 96,
+          "material": 47,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "queued": 0,
+        "delegated": 0
+      },
+      {
+        "round": 3,
+        "complete": true,
+        "seconds": 46,
+        "population": 53,
+        "births": 10,
+        "assemblers": 4,
+        "stock": {
+          "mana": 80,
+          "remains": 96,
+          "material": 47,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "queued": 0,
+        "delegated": 0
+      }
+    ],
+    "delta": {
+      "mana": {
+        "produced": 88,
+        "spent": 102
+      },
+      "remains": {
+        "produced": 117,
+        "spent": 117
+      },
+      "material": {
+        "produced": 41,
+        "spent": 42
+      },
+      "crystal": {
+        "produced": 0,
+        "spent": 0
+      },
+      "compact": {
+        "produced": 0,
+        "spent": 0
+      },
+      "matrix": {
+        "produced": 0,
+        "spent": 0
+      }
+    },
+    "manualIncome": [
+      0,
+      0,
+      24
+    ],
+    "replay": true
+  },
+  {
+    "sequence": [
+      "Runic",
+      "Runic",
+      "Thermal"
+    ],
+    "complete": true,
+    "seconds": 142,
+    "initialPopulation": 20,
+    "finalPopulation": 50,
+    "rounds": [
+      {
+        "round": 1,
+        "complete": true,
+        "seconds": 58,
+        "population": 30,
+        "births": 10,
+        "assemblers": 2,
+        "stock": {
+          "mana": 81,
+          "remains": 93,
+          "material": 48,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "queued": 0,
+        "delegated": 0
+      },
+      {
+        "round": 2,
+        "complete": true,
+        "seconds": 46,
+        "population": 40,
+        "births": 10,
+        "assemblers": 3,
+        "stock": {
+          "mana": 90,
+          "remains": 94,
+          "material": 47,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "queued": 0,
+        "delegated": 0
+      },
+      {
+        "round": 3,
+        "complete": true,
+        "seconds": 38,
+        "population": 50,
+        "births": 10,
+        "assemblers": 4,
+        "stock": {
+          "mana": 75,
+          "remains": 94,
+          "material": 48,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "queued": 0,
+        "delegated": 0
+      }
+    ],
+    "delta": {
+      "mana": {
+        "produced": 136,
+        "spent": 153
+      },
+      "remains": {
+        "produced": 136,
+        "spent": 138
+      },
+      "material": {
+        "produced": 42,
+        "spent": 42
+      },
+      "crystal": {
+        "produced": 0,
+        "spent": 0
+      },
+      "compact": {
+        "produced": 0,
+        "spent": 0
+      },
+      "matrix": {
+        "produced": 0,
+        "spent": 0
+      }
+    },
+    "manualIncome": [
+      0,
+      0,
+      24
+    ],
+    "replay": true
+  },
+  {
+    "sequence": [
+      "Runic",
+      "Runic",
+      "Binding"
+    ],
+    "complete": true,
+    "seconds": 158,
+    "initialPopulation": 22,
+    "finalPopulation": 52,
+    "rounds": [
+      {
+        "round": 1,
+        "complete": true,
+        "seconds": 64,
+        "population": 32,
+        "births": 10,
+        "assemblers": 2,
+        "stock": {
+          "mana": 90,
+          "remains": 93,
+          "material": 47,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "queued": 0,
+        "delegated": 0
+      },
+      {
+        "round": 2,
+        "complete": true,
+        "seconds": 48,
+        "population": 42,
+        "births": 10,
+        "assemblers": 3,
+        "stock": {
+          "mana": 83,
+          "remains": 95,
+          "material": 47,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "queued": 0,
+        "delegated": 0
+      },
+      {
+        "round": 3,
+        "complete": true,
+        "seconds": 46,
+        "population": 52,
+        "births": 10,
+        "assemblers": 4,
+        "stock": {
+          "mana": 94,
+          "remains": 95,
+          "material": 47,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "queued": 0,
+        "delegated": 0
+      }
+    ],
+    "delta": {
+      "mana": {
+        "produced": 98,
+        "spent": 95
+      },
+      "remains": {
+        "produced": 91,
+        "spent": 92
+      },
+      "material": {
+        "produced": 23,
+        "spent": 24
+      },
+      "crystal": {
+        "produced": 0,
+        "spent": 0
+      },
+      "compact": {
+        "produced": 0,
+        "spent": 0
+      },
+      "matrix": {
+        "produced": 0,
+        "spent": 0
+      }
+    },
+    "manualIncome": [
+      0,
+      0,
+      14
+    ],
+    "replay": true
+  },
+  {
+    "sequence": [
+      "Runic",
+      "Runic",
+      "Runic"
+    ],
+    "complete": true,
+    "seconds": 178,
+    "initialPopulation": 21,
+    "finalPopulation": 51,
+    "rounds": [
+      {
+        "round": 1,
+        "complete": true,
+        "seconds": 74,
+        "population": 31,
+        "births": 10,
+        "assemblers": 2,
+        "stock": {
+          "mana": 87,
+          "remains": 94,
+          "material": 47,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "queued": 0,
+        "delegated": 0
+      },
+      {
+        "round": 2,
+        "complete": true,
+        "seconds": 58,
+        "population": 41,
+        "births": 10,
+        "assemblers": 3,
+        "stock": {
+          "mana": 88,
+          "remains": 96,
+          "material": 47,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "queued": 0,
+        "delegated": 0
+      },
+      {
+        "round": 3,
+        "complete": true,
+        "seconds": 46,
+        "population": 51,
+        "births": 10,
+        "assemblers": 4,
+        "stock": {
+          "mana": 85,
+          "remains": 96,
+          "material": 47,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "queued": 0,
+        "delegated": 0
+      }
+    ],
+    "delta": {
+      "mana": {
+        "produced": 88,
+        "spent": 93
+      },
+      "remains": {
+        "produced": 108,
+        "spent": 108
+      },
+      "material": {
+        "produced": 42,
+        "spent": 42
+      },
+      "crystal": {
+        "produced": 0,
+        "spent": 0
+      },
+      "compact": {
+        "produced": 0,
+        "spent": 0
+      },
+      "matrix": {
+        "produced": 0,
+        "spent": 0
+      }
+    },
+    "manualIncome": [
+      0,
+      0,
+      24
+    ],
+    "replay": true
+  }
+]
