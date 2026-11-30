@@ -41,3 +41,7 @@ Final revised [scoped CI](https://github.com/Vazhi/Mortifacture/actions/runs/463
 ## Remaining scope
 
 Full campaign, world reconstruction, epoch continuity, demand-aware automatic ratio policy, specialization breakpoints and voluntary extraordinary risk remain separate design/implementation work. This candidate tests the current playtest blockers, not the entire planned game. Exact economy rates, cost multipliers, label relevance, functional prerequisites and pacing require human review. Do not close the parent issues merely because a scoped candidate passes.
+
+## Compact-layout follow-up
+
+The first revised CI run at f86974c passed all 15 headless checks, the full native regression and legacy interface regression. Six of eight scoped browser configurations passed; both 360×560 browsers reproduced a 3px overflow on Work/recover after concentration unlock. Revision [16f6767](https://github.com/Vazhi/Mortifacture/commit/16f6767b9d49d51e78b9f4137eee12b9a86cfd5c) reduces compact spacing and preserves worker blockage reasons in Details. No kernel changes. [Scoped rerun](https://github.com/Vazhi/Mortifacture/actions/runs/46361352123), [headless regression](https://github.com/Vazhi/Mortifacture/actions/runs/46361352120), [legacy interface regression](https://github.com/Vazhi/Mortifacture/actions/runs/46361352127). Status pending at this entry.
