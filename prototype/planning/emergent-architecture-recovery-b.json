@@ -1,0 +1,530 @@
+[
+  {
+    "scenario": "manaAbundant",
+    "seq": "TBR",
+    "checkpoint": 124,
+    "initialPolicy": {
+      "reinvest": 0.15,
+      "focus": 8
+    },
+    "keep": 612,
+    "keepStage": 6,
+    "recovery": 467,
+    "recoveryStage": 6,
+    "retirement": {
+      "stage": 2,
+      "method": "R",
+      "at": 124,
+      "principalLost": 8,
+      "restoredAt": 138
+    },
+    "remainingKeep": 488,
+    "remainingRecovery": 343
+  },
+  {
+    "scenario": "manaAbundant",
+    "seq": "TRB",
+    "checkpoint": 92,
+    "initialPolicy": {
+      "reinvest": 0.15,
+      "focus": 8
+    },
+    "keep": 489,
+    "keepStage": 6,
+    "recovery": 363,
+    "recoveryStage": 6,
+    "retirement": {
+      "stage": 2,
+      "method": "B",
+      "at": 92,
+      "principalLost": 4,
+      "restoredAt": 102
+    },
+    "remainingKeep": 397,
+    "remainingRecovery": 271
+  },
+  {
+    "scenario": "manaAbundant",
+    "seq": "BTR",
+    "checkpoint": 108,
+    "initialPolicy": {
+      "reinvest": 0.15,
+      "focus": 8
+    },
+    "keep": 829,
+    "keepStage": 6,
+    "recovery": 557,
+    "recoveryStage": 6,
+    "retirement": {
+      "stage": 0,
+      "method": "B",
+      "at": 108,
+      "principalLost": 4,
+      "restoredAt": 111
+    },
+    "remainingKeep": 721,
+    "remainingRecovery": 449
+  },
+  {
+    "scenario": "manaAbundant",
+    "seq": "BRT",
+    "checkpoint": 71,
+    "initialPolicy": {
+      "reinvest": 0.15,
+      "focus": 8
+    },
+    "keep": 485,
+    "keepStage": 6,
+    "recovery": 335,
+    "recoveryStage": 6,
+    "retirement": {
+      "stage": 0,
+      "method": "B",
+      "at": 71,
+      "principalLost": 4,
+      "restoredAt": 74
+    },
+    "remainingKeep": 414,
+    "remainingRecovery": 264
+  },
+  {
+    "scenario": "manaAbundant",
+    "seq": "RTB",
+    "checkpoint": 67,
+    "initialPolicy": {
+      "reinvest": 0.15,
+      "focus": 8
+    },
+    "keep": 839,
+    "keepStage": 6,
+    "recovery": 502,
+    "recoveryStage": 6,
+    "retirement": {
+      "stage": 0,
+      "method": "R",
+      "at": 67,
+      "principalLost": 3,
+      "restoredAt": 72
+    },
+    "remainingKeep": 772,
+    "remainingRecovery": 435
+  },
+  {
+    "scenario": "manaAbundant",
+    "seq": "RBT",
+    "checkpoint": 62,
+    "initialPolicy": {
+      "reinvest": 0.15,
+      "focus": 8
+    },
+    "keep": 510,
+    "keepStage": 6,
+    "recovery": 358,
+    "recoveryStage": 6,
+    "retirement": {
+      "stage": 0,
+      "method": "R",
+      "at": 62,
+      "principalLost": 5,
+      "restoredAt": 65
+    },
+    "remainingKeep": 448,
+    "remainingRecovery": 296
+  },
+  {
+    "scenario": "remainsAbundant",
+    "seq": "TBR",
+    "checkpoint": 126,
+    "initialPolicy": {
+      "reinvest": 0.15,
+      "focus": 1
+    },
+    "keep": 591,
+    "keepStage": 6,
+    "recovery": 580,
+    "recoveryStage": 6,
+    "retirement": {
+      "stage": 2,
+      "method": "R",
+      "at": 126,
+      "principalLost": 8,
+      "restoredAt": 143
+    },
+    "remainingKeep": 465,
+    "remainingRecovery": 454
+  },
+  {
+    "scenario": "remainsAbundant",
+    "seq": "TRB",
+    "checkpoint": 77,
+    "initialPolicy": {
+      "reinvest": 0.15,
+      "focus": 1
+    },
+    "keep": 523,
+    "keepStage": 6,
+    "recovery": 467,
+    "recoveryStage": 6,
+    "retirement": {
+      "stage": 0,
+      "method": "T",
+      "at": 77,
+      "principalLost": 6,
+      "restoredAt": 80
+    },
+    "remainingKeep": 446,
+    "remainingRecovery": 390
+  },
+  {
+    "scenario": "remainsAbundant",
+    "seq": "BTR",
+    "checkpoint": 123,
+    "initialPolicy": {
+      "reinvest": 0.15,
+      "focus": 8
+    },
+    "keep": 578,
+    "keepStage": 6,
+    "recovery": 583,
+    "recoveryStage": 6,
+    "retirement": {
+      "stage": 2,
+      "method": "R",
+      "at": 123,
+      "principalLost": 8,
+      "restoredAt": 139
+    },
+    "remainingKeep": 455,
+    "remainingRecovery": 460
+  },
+  {
+    "scenario": "remainsAbundant",
+    "seq": "BRT",
+    "checkpoint": 83,
+    "initialPolicy": {
+      "reinvest": 0.15,
+      "focus": 8
+    },
+    "keep": 498,
+    "keepStage": 6,
+    "recovery": 480,
+    "recoveryStage": 6,
+    "retirement": {
+      "stage": 0,
+      "method": "B",
+      "at": 83,
+      "principalLost": 8,
+      "restoredAt": 86
+    },
+    "remainingKeep": 415,
+    "remainingRecovery": 397
+  },
+  {
+    "scenario": "remainsAbundant",
+    "seq": "RTB",
+    "checkpoint": 59,
+    "initialPolicy": {
+      "reinvest": 0.15,
+      "focus": 2
+    },
+    "keep": 680,
+    "keepStage": 6,
+    "recovery": 455,
+    "recoveryStage": 6,
+    "retirement": {
+      "stage": 0,
+      "method": "R",
+      "at": 59,
+      "principalLost": 5,
+      "restoredAt": 62
+    },
+    "remainingKeep": 621,
+    "remainingRecovery": 396
+  },
+  {
+    "scenario": "remainsAbundant",
+    "seq": "RBT",
+    "checkpoint": 61,
+    "initialPolicy": {
+      "reinvest": 0.15,
+      "focus": 1
+    },
+    "keep": 723,
+    "keepStage": 6,
+    "recovery": 472,
+    "recoveryStage": 6,
+    "retirement": {
+      "stage": 0,
+      "method": "R",
+      "at": 61,
+      "principalLost": 5,
+      "restoredAt": 65
+    },
+    "remainingKeep": 662,
+    "remainingRecovery": 411
+  },
+  {
+    "scenario": "parallel",
+    "seq": "TBR",
+    "checkpoint": 95,
+    "initialPolicy": {
+      "reinvest": 0.15,
+      "focus": 8
+    },
+    "keep": 491,
+    "keepStage": 6,
+    "recovery": 331,
+    "recoveryStage": 6,
+    "retirement": {
+      "stage": 2,
+      "method": "R",
+      "at": 95,
+      "principalLost": 10,
+      "restoredAt": 105
+    },
+    "remainingKeep": 396,
+    "remainingRecovery": 236
+  },
+  {
+    "scenario": "parallel",
+    "seq": "TRB",
+    "checkpoint": 66,
+    "initialPolicy": {
+      "reinvest": 0.15,
+      "focus": 2
+    },
+    "keep": 398,
+    "keepStage": 6,
+    "recovery": 289,
+    "recoveryStage": 6,
+    "retirement": {
+      "stage": 2,
+      "method": "B",
+      "at": 66,
+      "principalLost": 8,
+      "restoredAt": 76
+    },
+    "remainingKeep": 332,
+    "remainingRecovery": 223
+  },
+  {
+    "scenario": "parallel",
+    "seq": "BTR",
+    "checkpoint": 98,
+    "initialPolicy": {
+      "reinvest": 0.15,
+      "focus": 8
+    },
+    "keep": 481,
+    "keepStage": 6,
+    "recovery": 428,
+    "recoveryStage": 6,
+    "retirement": {
+      "stage": 0,
+      "method": "B",
+      "at": 98,
+      "principalLost": 8,
+      "restoredAt": 101
+    },
+    "remainingKeep": 383,
+    "remainingRecovery": 330
+  },
+  {
+    "scenario": "parallel",
+    "seq": "BRT",
+    "checkpoint": 61,
+    "initialPolicy": {
+      "reinvest": 0.15,
+      "focus": 1
+    },
+    "keep": 416,
+    "keepStage": 6,
+    "recovery": 278,
+    "recoveryStage": 6,
+    "retirement": {
+      "stage": 0,
+      "method": "B",
+      "at": 61,
+      "principalLost": 7,
+      "restoredAt": 63
+    },
+    "remainingKeep": 355,
+    "remainingRecovery": 217
+  },
+  {
+    "scenario": "parallel",
+    "seq": "RTB",
+    "checkpoint": 49,
+    "initialPolicy": {
+      "reinvest": 0.15,
+      "focus": 8
+    },
+    "keep": 625,
+    "keepStage": 6,
+    "recovery": 387,
+    "recoveryStage": 6,
+    "retirement": {
+      "stage": 0,
+      "method": "R",
+      "at": 49,
+      "principalLost": 6,
+      "restoredAt": 53
+    },
+    "remainingKeep": 576,
+    "remainingRecovery": 338
+  },
+  {
+    "scenario": "parallel",
+    "seq": "RBT",
+    "checkpoint": 50,
+    "initialPolicy": {
+      "reinvest": 0.15,
+      "focus": 1
+    },
+    "keep": 394,
+    "keepStage": 6,
+    "recovery": 257,
+    "recoveryStage": 6,
+    "retirement": {
+      "stage": 0,
+      "method": "R",
+      "at": 50,
+      "principalLost": 6,
+      "restoredAt": 53
+    },
+    "remainingKeep": 344,
+    "remainingRecovery": 207
+  },
+  {
+    "scenario": "asymmetric",
+    "seq": "TBR",
+    "checkpoint": 135,
+    "initialPolicy": {
+      "reinvest": 0.15,
+      "focus": 2
+    },
+    "keep": 705,
+    "keepStage": 6,
+    "recovery": 675,
+    "recoveryStage": 6,
+    "retirement": {
+      "stage": 0,
+      "method": "T",
+      "at": 135,
+      "principalLost": 7,
+      "restoredAt": 139
+    },
+    "remainingKeep": 570,
+    "remainingRecovery": 540
+  },
+  {
+    "scenario": "asymmetric",
+    "seq": "TRB",
+    "checkpoint": 88,
+    "initialPolicy": {
+      "reinvest": 0.15,
+      "focus": 1
+    },
+    "keep": 643,
+    "keepStage": 6,
+    "recovery": 637,
+    "recoveryStage": 6,
+    "retirement": {
+      "stage": 1,
+      "method": "R",
+      "at": 88,
+      "principalLost": 7,
+      "restoredAt": 94
+    },
+    "remainingKeep": 555,
+    "remainingRecovery": 549
+  },
+  {
+    "scenario": "asymmetric",
+    "seq": "BTR",
+    "checkpoint": 126,
+    "initialPolicy": {
+      "reinvest": 0.15,
+      "focus": 8
+    },
+    "keep": 1036,
+    "keepStage": 6,
+    "recovery": 714,
+    "recoveryStage": 6,
+    "retirement": {
+      "stage": 1,
+      "method": "T",
+      "at": 126,
+      "principalLost": 7,
+      "restoredAt": 131
+    },
+    "remainingKeep": 910,
+    "remainingRecovery": 588
+  },
+  {
+    "scenario": "asymmetric",
+    "seq": "BRT",
+    "checkpoint": 88,
+    "initialPolicy": {
+      "reinvest": 0.15,
+      "focus": 8
+    },
+    "keep": 828,
+    "keepStage": 6,
+    "recovery": 622,
+    "recoveryStage": 6,
+    "retirement": {
+      "stage": 1,
+      "method": "R",
+      "at": 88,
+      "principalLost": 7,
+      "restoredAt": 94
+    },
+    "remainingKeep": 740,
+    "remainingRecovery": 534
+  },
+  {
+    "scenario": "asymmetric",
+    "seq": "RTB",
+    "checkpoint": 63,
+    "initialPolicy": {
+      "reinvest": 0.15,
+      "focus": 8
+    },
+    "keep": 887,
+    "keepStage": 6,
+    "recovery": 622,
+    "recoveryStage": 6,
+    "retirement": {
+      "stage": 0,
+      "method": "R",
+      "at": 63,
+      "principalLost": 4,
+      "restoredAt": 68
+    },
+    "remainingKeep": 824,
+    "remainingRecovery": 559
+  },
+  {
+    "scenario": "asymmetric",
+    "seq": "RBT",
+    "checkpoint": 64,
+    "initialPolicy": {
+      "reinvest": 0.15,
+      "focus": 1
+    },
+    "keep": 935,
+    "keepStage": 6,
+    "recovery": 590,
+    "recoveryStage": 6,
+    "retirement": {
+      "stage": 0,
+      "method": "R",
+      "at": 64,
+      "principalLost": 4,
+      "restoredAt": 69
+    },
+    "remainingKeep": 871,
+    "remainingRecovery": 526
+  }
+]
