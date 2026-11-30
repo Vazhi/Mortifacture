@@ -90,6 +90,10 @@ The owner accepted civilization-wide history as the primary progression authorit
 
 [Development candidate](D2-08%20Founding%20Pacing%20Candidate.md) responds to owner pacing and clarity feedback. Six scoped direct tests passed; browser/native acceptance pending. Magic Research 2 capacity inspiration is recorded as a proposed extension, not implemented storage caps. Preserve prior candidate and do not mark phase complete.
 
+### D2-09 direction — permanent capabilities and dedicated workers
+
+[D2-08 owner feedback amendment](Dynamic%20Productive%20History.md#owner-d2-08-feedback--permanent-imprint-discoveries-dedicated-forms-positive-progression) supersedes recurring imprint consumption, generalist reassignment and ordinary deterioration. Rework the kernel and mobile interaction model together, including positive Runic advancement, explicit objectives, dedicated-role macro policies and viewport-based action tabs. D2-08 remains a historical control. Define and test next candidate against the new acceptance gates; do not merely patch the durable-work prerequisite or lengthen timers. No D2-09 implementation claimed.
+
 ## Deferred campaign design
 
 Genesis Threshold: deliberate adoption of demonstrated self-reproducing biological life irreversibly ends mandatory protection within the civilization, unlocking population-level adaptive inheritance. Living/undead conditional complementarity and economic competition are accepted directions; exact adoption dependencies and biological mechanics remain open. T48–T51 are campaign-level requirements, outside the five-node headless scope. A proxy would not validate biological development. Full historical qualification, legacy access, campaign ending, civilization generation, archaeology, biological simulation and NG+ remain deferred. See GDD v0.7 and review for accepted contracts.
