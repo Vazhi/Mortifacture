@@ -5,6 +5,58 @@
       "Thermal",
       "Thermal"
     ],
+    "blocker": {
+      "id": "expandConduit",
+      "category": "Build",
+      "title": "Expand mana conduit",
+      "benefit": "Add two paid channeler stations",
+      "strategy": "Binding",
+      "guidance": [],
+      "choices": [],
+      "visible": true,
+      "facts": [
+        {
+          "label": "Mana conduit installed",
+          "actual": 1,
+          "required": 1,
+          "met": true
+        }
+      ],
+      "complete": false,
+      "current": false,
+      "selected": false,
+      "failedCycles": 1,
+      "ready": false,
+      "missing": [
+        "Need 13 more mana"
+      ],
+      "cost": {
+        "mana": 42,
+        "remains": 14,
+        "material": 8
+      },
+      "target": null,
+      "duration": 8000,
+      "targetKind": null,
+      "recurringSuspended": false
+    },
+    "failedEvents": [
+      {
+        "at": 948500,
+        "type": "failed",
+        "op": "expandConduit",
+        "actor": "lich",
+        "count": 1,
+        "jobId": 2215,
+        "cost": {
+          "mana": 42,
+          "remains": 14,
+          "material": 8
+        },
+        "reason": "Completion requirements unavailable",
+        "firstMember": null
+      }
+    ],
     "develop": false,
     "complete": false,
     "blocked": "conduit",
@@ -194,6 +246,58 @@
       "Thermal",
       "Thermal",
       "Thermal"
+    ],
+    "blocker": {
+      "id": "expandConduit",
+      "category": "Build",
+      "title": "Expand mana conduit",
+      "benefit": "Add two paid channeler stations",
+      "strategy": "Binding",
+      "guidance": [],
+      "choices": [],
+      "visible": true,
+      "facts": [
+        {
+          "label": "Mana conduit installed",
+          "actual": 1,
+          "required": 1,
+          "met": true
+        }
+      ],
+      "complete": false,
+      "current": false,
+      "selected": false,
+      "failedCycles": 1,
+      "ready": false,
+      "missing": [
+        "Need 11 more mana"
+      ],
+      "cost": {
+        "mana": 42,
+        "remains": 14,
+        "material": 8
+      },
+      "target": null,
+      "duration": 8000,
+      "targetKind": null,
+      "recurringSuspended": false
+    },
+    "failedEvents": [
+      {
+        "at": 958500,
+        "type": "failed",
+        "op": "expandConduit",
+        "actor": "lich",
+        "count": 1,
+        "jobId": 2143,
+        "cost": {
+          "mana": 42,
+          "remains": 14,
+          "material": 8
+        },
+        "reason": "Completion requirements unavailable",
+        "firstMember": null
+      }
     ],
     "develop": true,
     "complete": false,
@@ -623,7 +727,9 @@
     },
     "manual": 0,
     "failed": 2350,
-    "replay": true
+    "replay": true,
+    "blocker": null,
+    "failedEvents": []
   },
   {
     "sequence": [
@@ -869,7 +975,9 @@
     },
     "manual": 0,
     "failed": 2374,
-    "replay": true
+    "replay": true,
+    "blocker": null,
+    "failedEvents": []
   },
   {
     "sequence": [
@@ -1087,7 +1195,9 @@
     },
     "manual": 0,
     "failed": 2088,
-    "replay": true
+    "replay": true,
+    "blocker": null,
+    "failedEvents": []
   },
   {
     "sequence": [
@@ -1333,6 +1443,8 @@
     },
     "manual": 0,
     "failed": 2296,
-    "replay": true
+    "replay": true,
+    "blocker": null,
+    "failedEvents": []
   }
 ]
