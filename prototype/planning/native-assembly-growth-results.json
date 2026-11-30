@@ -8,7 +8,23 @@
     "complete": true,
     "seconds": 142,
     "initialPopulation": 21,
+    "initialStock": {
+      "mana": 87,
+      "remains": 96,
+      "material": 48,
+      "crystal": 0,
+      "compact": 0,
+      "matrix": 0
+    },
     "finalPopulation": 51,
+    "finalStock": {
+      "mana": 61,
+      "remains": 93,
+      "material": 45,
+      "crystal": 0,
+      "compact": 0,
+      "matrix": 0
+    },
     "rounds": [
       {
         "round": 1,
@@ -91,11 +107,11 @@
         "spent": 0
       }
     },
-    "manualIncome": [
-      0,
-      0,
-      10
-    ],
+    "manualIncome": {
+      "draw": 0,
+      "recover": 0,
+      "refine": 0
+    },
     "replay": true
   },
   {
@@ -107,7 +123,23 @@
     "complete": true,
     "seconds": 158,
     "initialPopulation": 22,
+    "initialStock": {
+      "mana": 90,
+      "remains": 96,
+      "material": 45,
+      "crystal": 0,
+      "compact": 0,
+      "matrix": 0
+    },
     "finalPopulation": 52,
+    "finalStock": {
+      "mana": 84,
+      "remains": 96,
+      "material": 44,
+      "crystal": 0,
+      "compact": 0,
+      "matrix": 0
+    },
     "rounds": [
       {
         "round": 1,
@@ -190,11 +222,11 @@
         "spent": 0
       }
     },
-    "manualIncome": [
-      0,
-      0,
-      6
-    ],
+    "manualIncome": {
+      "draw": 0,
+      "recover": 0,
+      "refine": 0
+    },
     "replay": true
   },
   {
@@ -206,7 +238,23 @@
     "complete": true,
     "seconds": 178,
     "initialPopulation": 21,
+    "initialStock": {
+      "mana": 89,
+      "remains": 96,
+      "material": 48,
+      "crystal": 0,
+      "compact": 0,
+      "matrix": 0
+    },
     "finalPopulation": 51,
+    "finalStock": {
+      "mana": 77,
+      "remains": 96,
+      "material": 45,
+      "crystal": 0,
+      "compact": 0,
+      "matrix": 0
+    },
     "rounds": [
       {
         "round": 1,
@@ -289,11 +337,11 @@
         "spent": 0
       }
     },
-    "manualIncome": [
-      0,
-      0,
-      10
-    ],
+    "manualIncome": {
+      "draw": 0,
+      "recover": 0,
+      "refine": 0
+    },
     "replay": true
   },
   {
@@ -305,7 +353,23 @@
     "complete": true,
     "seconds": 158,
     "initialPopulation": 22,
+    "initialStock": {
+      "mana": 86,
+      "remains": 96,
+      "material": 45,
+      "crystal": 0,
+      "compact": 0,
+      "matrix": 0
+    },
     "finalPopulation": 52,
+    "finalStock": {
+      "mana": 78,
+      "remains": 96,
+      "material": 44,
+      "crystal": 0,
+      "compact": 0,
+      "matrix": 0
+    },
     "rounds": [
       {
         "round": 1,
@@ -388,11 +452,11 @@
         "spent": 0
       }
     },
-    "manualIncome": [
-      0,
-      0,
-      6
-    ],
+    "manualIncome": {
+      "draw": 0,
+      "recover": 0,
+      "refine": 0
+    },
     "replay": true
   },
   {
@@ -404,7 +468,23 @@
     "complete": true,
     "seconds": 178,
     "initialPopulation": 21,
+    "initialStock": {
+      "mana": 96,
+      "remains": 96,
+      "material": 48,
+      "crystal": 0,
+      "compact": 0,
+      "matrix": 0
+    },
     "finalPopulation": 51,
+    "finalStock": {
+      "mana": 73,
+      "remains": 96,
+      "material": 45,
+      "crystal": 0,
+      "compact": 0,
+      "matrix": 0
+    },
     "rounds": [
       {
         "round": 1,
@@ -487,11 +567,11 @@
         "spent": 0
       }
     },
-    "manualIncome": [
-      0,
-      0,
-      10
-    ],
+    "manualIncome": {
+      "draw": 0,
+      "recover": 0,
+      "refine": 0
+    },
     "replay": true
   },
   {
@@ -503,7 +583,23 @@
     "complete": true,
     "seconds": 142,
     "initialPopulation": 20,
+    "initialStock": {
+      "mana": 90,
+      "remains": 96,
+      "material": 46,
+      "crystal": 0,
+      "compact": 0,
+      "matrix": 0
+    },
     "finalPopulation": 50,
+    "finalStock": {
+      "mana": 66,
+      "remains": 95,
+      "material": 45,
+      "crystal": 0,
+      "compact": 0,
+      "matrix": 0
+    },
     "rounds": [
       {
         "round": 1,
@@ -586,11 +682,11 @@
         "spent": 0
       }
     },
-    "manualIncome": [
-      0,
-      0,
-      10
-    ],
+    "manualIncome": {
+      "draw": 0,
+      "recover": 0,
+      "refine": 0
+    },
     "replay": true
   },
   {
@@ -602,7 +698,23 @@
     "complete": true,
     "seconds": 158,
     "initialPopulation": 22,
+    "initialStock": {
+      "mana": 95,
+      "remains": 96,
+      "material": 46,
+      "crystal": 0,
+      "compact": 0,
+      "matrix": 0
+    },
     "finalPopulation": 52,
+    "finalStock": {
+      "mana": 77,
+      "remains": 96,
+      "material": 46,
+      "crystal": 0,
+      "compact": 0,
+      "matrix": 0
+    },
     "rounds": [
       {
         "round": 1,
@@ -685,11 +797,11 @@
         "spent": 0
       }
     },
-    "manualIncome": [
-      0,
-      0,
-      7
-    ],
+    "manualIncome": {
+      "draw": 0,
+      "recover": 0,
+      "refine": 0
+    },
     "replay": true
   },
   {
@@ -701,7 +813,23 @@
     "complete": true,
     "seconds": 178,
     "initialPopulation": 20,
+    "initialStock": {
+      "mana": 96,
+      "remains": 96,
+      "material": 46,
+      "crystal": 0,
+      "compact": 0,
+      "matrix": 0
+    },
     "finalPopulation": 50,
+    "finalStock": {
+      "mana": 84,
+      "remains": 96,
+      "material": 45,
+      "crystal": 0,
+      "compact": 0,
+      "matrix": 0
+    },
     "rounds": [
       {
         "round": 1,
@@ -784,11 +912,11 @@
         "spent": 0
       }
     },
-    "manualIncome": [
-      0,
-      0,
-      10
-    ],
+    "manualIncome": {
+      "draw": 0,
+      "recover": 0,
+      "refine": 0
+    },
     "replay": true
   },
   {
@@ -800,7 +928,23 @@
     "complete": true,
     "seconds": 142,
     "initialPopulation": 21,
+    "initialStock": {
+      "mana": 88,
+      "remains": 96,
+      "material": 45,
+      "crystal": 0,
+      "compact": 0,
+      "matrix": 0
+    },
     "finalPopulation": 51,
+    "finalStock": {
+      "mana": 81,
+      "remains": 94,
+      "material": 45,
+      "crystal": 0,
+      "compact": 0,
+      "matrix": 0
+    },
     "rounds": [
       {
         "round": 1,
@@ -883,11 +1027,11 @@
         "spent": 0
       }
     },
-    "manualIncome": [
-      0,
-      0,
-      11
-    ],
+    "manualIncome": {
+      "draw": 0,
+      "recover": 0,
+      "refine": 0
+    },
     "replay": true
   },
   {
@@ -899,7 +1043,23 @@
     "complete": true,
     "seconds": 158,
     "initialPopulation": 22,
+    "initialStock": {
+      "mana": 96,
+      "remains": 96,
+      "material": 48,
+      "crystal": 0,
+      "compact": 0,
+      "matrix": 0
+    },
     "finalPopulation": 52,
+    "finalStock": {
+      "mana": 87,
+      "remains": 85,
+      "material": 48,
+      "crystal": 0,
+      "compact": 0,
+      "matrix": 0
+    },
     "rounds": [
       {
         "round": 1,
@@ -982,11 +1142,11 @@
         "spent": 0
       }
     },
-    "manualIncome": [
-      0,
-      0,
-      9
-    ],
+    "manualIncome": {
+      "draw": 0,
+      "recover": 0,
+      "refine": 0
+    },
     "replay": true
   },
   {
@@ -998,7 +1158,23 @@
     "complete": true,
     "seconds": 178,
     "initialPopulation": 21,
+    "initialStock": {
+      "mana": 94,
+      "remains": 96,
+      "material": 45,
+      "crystal": 0,
+      "compact": 0,
+      "matrix": 0
+    },
     "finalPopulation": 51,
+    "finalStock": {
+      "mana": 73,
+      "remains": 96,
+      "material": 45,
+      "crystal": 0,
+      "compact": 0,
+      "matrix": 0
+    },
     "rounds": [
       {
         "round": 1,
@@ -1081,11 +1257,11 @@
         "spent": 0
       }
     },
-    "manualIncome": [
-      0,
-      0,
-      11
-    ],
+    "manualIncome": {
+      "draw": 0,
+      "recover": 0,
+      "refine": 0
+    },
     "replay": true
   },
   {
@@ -1097,7 +1273,23 @@
     "complete": true,
     "seconds": 158,
     "initialPopulation": 23,
+    "initialStock": {
+      "mana": 94,
+      "remains": 96,
+      "material": 47,
+      "crystal": 0,
+      "compact": 0,
+      "matrix": 0
+    },
     "finalPopulation": 53,
+    "finalStock": {
+      "mana": 71,
+      "remains": 95,
+      "material": 45,
+      "crystal": 0,
+      "compact": 0,
+      "matrix": 0
+    },
     "rounds": [
       {
         "round": 1,
@@ -1180,11 +1372,11 @@
         "spent": 0
       }
     },
-    "manualIncome": [
-      0,
-      0,
-      6
-    ],
+    "manualIncome": {
+      "draw": 0,
+      "recover": 0,
+      "refine": 0
+    },
     "replay": true
   },
   {
@@ -1196,7 +1388,23 @@
     "complete": true,
     "seconds": 178,
     "initialPopulation": 22,
+    "initialStock": {
+      "mana": 92,
+      "remains": 96,
+      "material": 47,
+      "crystal": 0,
+      "compact": 0,
+      "matrix": 0
+    },
     "finalPopulation": 52,
+    "finalStock": {
+      "mana": 79,
+      "remains": 96,
+      "material": 45,
+      "crystal": 0,
+      "compact": 0,
+      "matrix": 0
+    },
     "rounds": [
       {
         "round": 1,
@@ -1279,11 +1487,11 @@
         "spent": 0
       }
     },
-    "manualIncome": [
-      0,
-      0,
-      11
-    ],
+    "manualIncome": {
+      "draw": 0,
+      "recover": 0,
+      "refine": 0
+    },
     "replay": true
   },
   {
@@ -1295,7 +1503,23 @@
     "complete": true,
     "seconds": 142,
     "initialPopulation": 20,
+    "initialStock": {
+      "mana": 95,
+      "remains": 96,
+      "material": 48,
+      "crystal": 0,
+      "compact": 0,
+      "matrix": 0
+    },
     "finalPopulation": 50,
+    "finalStock": {
+      "mana": 79,
+      "remains": 96,
+      "material": 48,
+      "crystal": 0,
+      "compact": 0,
+      "matrix": 0
+    },
     "rounds": [
       {
         "round": 1,
@@ -1378,11 +1602,11 @@
         "spent": 0
       }
     },
-    "manualIncome": [
-      0,
-      0,
-      13
-    ],
+    "manualIncome": {
+      "draw": 0,
+      "recover": 0,
+      "refine": 0
+    },
     "replay": true
   },
   {
@@ -1394,7 +1618,23 @@
     "complete": true,
     "seconds": 158,
     "initialPopulation": 22,
+    "initialStock": {
+      "mana": 96,
+      "remains": 96,
+      "material": 46,
+      "crystal": 0,
+      "compact": 0,
+      "matrix": 0
+    },
     "finalPopulation": 52,
+    "finalStock": {
+      "mana": 82,
+      "remains": 96,
+      "material": 48,
+      "crystal": 0,
+      "compact": 0,
+      "matrix": 0
+    },
     "rounds": [
       {
         "round": 1,
@@ -1477,11 +1717,11 @@
         "spent": 0
       }
     },
-    "manualIncome": [
-      0,
-      0,
-      10
-    ],
+    "manualIncome": {
+      "draw": 0,
+      "recover": 0,
+      "refine": 0
+    },
     "replay": true
   },
   {
@@ -1493,7 +1733,23 @@
     "complete": true,
     "seconds": 178,
     "initialPopulation": 20,
+    "initialStock": {
+      "mana": 91,
+      "remains": 96,
+      "material": 48,
+      "crystal": 0,
+      "compact": 0,
+      "matrix": 0
+    },
     "finalPopulation": 50,
+    "finalStock": {
+      "mana": 83,
+      "remains": 93,
+      "material": 48,
+      "crystal": 0,
+      "compact": 0,
+      "matrix": 0
+    },
     "rounds": [
       {
         "round": 1,
@@ -1576,11 +1832,11 @@
         "spent": 0
       }
     },
-    "manualIncome": [
-      0,
-      0,
-      13
-    ],
+    "manualIncome": {
+      "draw": 0,
+      "recover": 0,
+      "refine": 0
+    },
     "replay": true
   },
   {
@@ -1592,7 +1848,23 @@
     "complete": true,
     "seconds": 142,
     "initialPopulation": 21,
+    "initialStock": {
+      "mana": 91,
+      "remains": 96,
+      "material": 48,
+      "crystal": 0,
+      "compact": 0,
+      "matrix": 0
+    },
     "finalPopulation": 51,
+    "finalStock": {
+      "mana": 83,
+      "remains": 80,
+      "material": 48,
+      "crystal": 0,
+      "compact": 0,
+      "matrix": 0
+    },
     "rounds": [
       {
         "round": 1,
@@ -1675,11 +1947,11 @@
         "spent": 0
       }
     },
-    "manualIncome": [
-      0,
-      0,
-      20
-    ],
+    "manualIncome": {
+      "draw": 0,
+      "recover": 0,
+      "refine": 0
+    },
     "replay": true
   },
   {
@@ -1691,7 +1963,23 @@
     "complete": true,
     "seconds": 158,
     "initialPopulation": 22,
+    "initialStock": {
+      "mana": 95,
+      "remains": 96,
+      "material": 48,
+      "crystal": 0,
+      "compact": 0,
+      "matrix": 0
+    },
     "finalPopulation": 52,
+    "finalStock": {
+      "mana": 90,
+      "remains": 96,
+      "material": 47,
+      "crystal": 0,
+      "compact": 0,
+      "matrix": 0
+    },
     "rounds": [
       {
         "round": 1,
@@ -1774,11 +2062,11 @@
         "spent": 0
       }
     },
-    "manualIncome": [
-      0,
-      0,
-      14
-    ],
+    "manualIncome": {
+      "draw": 0,
+      "recover": 0,
+      "refine": 0
+    },
     "replay": true
   },
   {
@@ -1790,7 +2078,23 @@
     "complete": true,
     "seconds": 178,
     "initialPopulation": 21,
+    "initialStock": {
+      "mana": 93,
+      "remains": 96,
+      "material": 48,
+      "crystal": 0,
+      "compact": 0,
+      "matrix": 0
+    },
     "finalPopulation": 51,
+    "finalStock": {
+      "mana": 87,
+      "remains": 96,
+      "material": 47,
+      "crystal": 0,
+      "compact": 0,
+      "matrix": 0
+    },
     "rounds": [
       {
         "round": 1,
@@ -1873,11 +2177,11 @@
         "spent": 0
       }
     },
-    "manualIncome": [
-      0,
-      0,
-      19
-    ],
+    "manualIncome": {
+      "draw": 0,
+      "recover": 0,
+      "refine": 0
+    },
     "replay": true
   },
   {
@@ -1889,7 +2193,23 @@
     "complete": true,
     "seconds": 158,
     "initialPopulation": 24,
+    "initialStock": {
+      "mana": 96,
+      "remains": 96,
+      "material": 48,
+      "crystal": 0,
+      "compact": 0,
+      "matrix": 0
+    },
     "finalPopulation": 54,
+    "finalStock": {
+      "mana": 88,
+      "remains": 96,
+      "material": 47,
+      "crystal": 0,
+      "compact": 0,
+      "matrix": 0
+    },
     "rounds": [
       {
         "round": 1,
@@ -1972,11 +2292,11 @@
         "spent": 0
       }
     },
-    "manualIncome": [
-      0,
-      0,
-      15
-    ],
+    "manualIncome": {
+      "draw": 0,
+      "recover": 0,
+      "refine": 0
+    },
     "replay": true
   },
   {
@@ -1988,7 +2308,23 @@
     "complete": true,
     "seconds": 178,
     "initialPopulation": 23,
+    "initialStock": {
+      "mana": 94,
+      "remains": 96,
+      "material": 48,
+      "crystal": 0,
+      "compact": 0,
+      "matrix": 0
+    },
     "finalPopulation": 53,
+    "finalStock": {
+      "mana": 80,
+      "remains": 96,
+      "material": 47,
+      "crystal": 0,
+      "compact": 0,
+      "matrix": 0
+    },
     "rounds": [
       {
         "round": 1,
@@ -2071,11 +2407,11 @@
         "spent": 0
       }
     },
-    "manualIncome": [
-      0,
-      0,
-      24
-    ],
+    "manualIncome": {
+      "draw": 0,
+      "recover": 0,
+      "refine": 0
+    },
     "replay": true
   },
   {
@@ -2087,7 +2423,23 @@
     "complete": true,
     "seconds": 142,
     "initialPopulation": 20,
+    "initialStock": {
+      "mana": 92,
+      "remains": 96,
+      "material": 48,
+      "crystal": 0,
+      "compact": 0,
+      "matrix": 0
+    },
     "finalPopulation": 50,
+    "finalStock": {
+      "mana": 75,
+      "remains": 94,
+      "material": 48,
+      "crystal": 0,
+      "compact": 0,
+      "matrix": 0
+    },
     "rounds": [
       {
         "round": 1,
@@ -2170,11 +2522,11 @@
         "spent": 0
       }
     },
-    "manualIncome": [
-      0,
-      0,
-      24
-    ],
+    "manualIncome": {
+      "draw": 0,
+      "recover": 0,
+      "refine": 0
+    },
     "replay": true
   },
   {
@@ -2186,7 +2538,23 @@
     "complete": true,
     "seconds": 158,
     "initialPopulation": 22,
+    "initialStock": {
+      "mana": 91,
+      "remains": 96,
+      "material": 48,
+      "crystal": 0,
+      "compact": 0,
+      "matrix": 0
+    },
     "finalPopulation": 52,
+    "finalStock": {
+      "mana": 94,
+      "remains": 95,
+      "material": 47,
+      "crystal": 0,
+      "compact": 0,
+      "matrix": 0
+    },
     "rounds": [
       {
         "round": 1,
@@ -2269,11 +2637,11 @@
         "spent": 0
       }
     },
-    "manualIncome": [
-      0,
-      0,
-      14
-    ],
+    "manualIncome": {
+      "draw": 0,
+      "recover": 0,
+      "refine": 0
+    },
     "replay": true
   },
   {
@@ -2285,7 +2653,23 @@
     "complete": true,
     "seconds": 178,
     "initialPopulation": 21,
+    "initialStock": {
+      "mana": 90,
+      "remains": 96,
+      "material": 47,
+      "crystal": 0,
+      "compact": 0,
+      "matrix": 0
+    },
     "finalPopulation": 51,
+    "finalStock": {
+      "mana": 85,
+      "remains": 96,
+      "material": 47,
+      "crystal": 0,
+      "compact": 0,
+      "matrix": 0
+    },
     "rounds": [
       {
         "round": 1,
@@ -2368,11 +2752,11 @@
         "spent": 0
       }
     },
-    "manualIncome": [
-      0,
-      0,
-      24
-    ],
+    "manualIncome": {
+      "draw": 0,
+      "recover": 0,
+      "refine": 0
+    },
     "replay": true
   }
 ]
