@@ -1,0 +1,1620 @@
+[
+  {
+    "seq": "RTT",
+    "policy": "aggressive",
+    "prep": 0,
+    "preparationBirths": 0,
+    "initialStock": {
+      "mana": 94,
+      "remains": 96,
+      "material": 48,
+      "crystal": 0,
+      "compact": 0,
+      "matrix": 0
+    },
+    "finalStock": {
+      "mana": 70,
+      "remains": 91,
+      "material": 48,
+      "crystal": 0,
+      "compact": 0,
+      "matrix": 0
+    },
+    "success": false,
+    "common": {
+      "births": true,
+      "refiners": true,
+      "material": true,
+      "energy": false,
+      "remains": true,
+      "stock": true,
+      "manual": true
+    },
+    "alternatives": {
+      "intensity": true,
+      "network": true,
+      "efficiency": false
+    },
+    "net": {
+      "mana": -24,
+      "remains": -5,
+      "material": 0
+    },
+    "peak": 4,
+    "metrics": {
+      "births": 24,
+      "refiners": 8,
+      "refined": 8,
+      "channelPeak": 16,
+      "fastestAssembly": 5000,
+      "manual": 0,
+      "cost": {
+        "mana": 136,
+        "remains": 84,
+        "material": 8,
+        "crystal": 0,
+        "compact": 0,
+        "matrix": 0
+      },
+      "output": {
+        "mana": 112,
+        "remains": 79,
+        "material": 8,
+        "crystal": 0,
+        "compact": 0,
+        "matrix": 0
+      },
+      "assemblyCost": {
+        "mana": 136,
+        "remains": 56,
+        "material": 8,
+        "crystal": 0,
+        "compact": 0,
+        "matrix": 0
+      },
+      "intervals": [
+        {
+          "start": 554500,
+          "end": 559500,
+          "count": 1
+        },
+        {
+          "start": 554500,
+          "end": 561500,
+          "count": 1
+        },
+        {
+          "start": 554500,
+          "end": 561500,
+          "count": 2
+        },
+        {
+          "start": 559500,
+          "end": 564500,
+          "count": 1
+        },
+        {
+          "start": 561500,
+          "end": 568500,
+          "count": 1
+        },
+        {
+          "start": 561500,
+          "end": 568500,
+          "count": 2
+        },
+        {
+          "start": 564500,
+          "end": 569500,
+          "count": 1
+        },
+        {
+          "start": 568500,
+          "end": 574500,
+          "count": 1
+        },
+        {
+          "start": 569500,
+          "end": 574500,
+          "count": 1
+        },
+        {
+          "start": 568500,
+          "end": 575500,
+          "count": 2
+        },
+        {
+          "start": 574500,
+          "end": 579500,
+          "count": 1
+        },
+        {
+          "start": 574500,
+          "end": 580500,
+          "count": 1
+        },
+        {
+          "start": 575500,
+          "end": 581500,
+          "count": 2
+        },
+        {
+          "start": 579500,
+          "end": 584500,
+          "count": 1
+        },
+        {
+          "start": 580500,
+          "end": 586500,
+          "count": 1
+        },
+        {
+          "start": 581500,
+          "end": 587500,
+          "count": 2
+        },
+        {
+          "start": 584500,
+          "end": 589500,
+          "count": 1
+        },
+        {
+          "start": 586500,
+          "end": 592500,
+          "count": 1
+        },
+        {
+          "start": 587500,
+          "end": 593500,
+          "count": 1
+        }
+      ]
+    },
+    "lost": null,
+    "retained": {
+      "imprintRefine": "Runic",
+      "imprintChannel": "Thermal",
+      "imprintAssembly": "Thermal"
+    },
+    "history": true,
+    "manual": 0,
+    "replay": true
+  },
+  {
+    "seq": "RTT",
+    "policy": "retain",
+    "prep": 0,
+    "preparationBirths": 0,
+    "initialStock": {
+      "mana": 94,
+      "remains": 96,
+      "material": 48,
+      "crystal": 0,
+      "compact": 0,
+      "matrix": 0
+    },
+    "finalStock": {
+      "mana": 90,
+      "remains": 96,
+      "material": 48,
+      "crystal": 0,
+      "compact": 0,
+      "matrix": 0
+    },
+    "success": true,
+    "common": {
+      "births": true,
+      "refiners": true,
+      "material": true,
+      "energy": true,
+      "remains": true,
+      "stock": true,
+      "manual": true
+    },
+    "alternatives": {
+      "intensity": true,
+      "network": true,
+      "efficiency": false
+    },
+    "net": {
+      "mana": -4,
+      "remains": 0,
+      "material": 0
+    },
+    "peak": 4,
+    "metrics": {
+      "births": 12,
+      "refiners": 8,
+      "refined": 8,
+      "channelPeak": 16,
+      "fastestAssembly": 5000,
+      "manual": 0,
+      "cost": {
+        "mana": 76,
+        "remains": 53,
+        "material": 8,
+        "crystal": 0,
+        "compact": 0,
+        "matrix": 0
+      },
+      "output": {
+        "mana": 72,
+        "remains": 53,
+        "material": 8,
+        "crystal": 0,
+        "compact": 0,
+        "matrix": 0
+      },
+      "assemblyCost": {
+        "mana": 76,
+        "remains": 32,
+        "material": 8,
+        "crystal": 0,
+        "compact": 0,
+        "matrix": 0
+      },
+      "intervals": [
+        {
+          "start": 554500,
+          "end": 559500,
+          "count": 1
+        },
+        {
+          "start": 554500,
+          "end": 561500,
+          "count": 1
+        },
+        {
+          "start": 554500,
+          "end": 561500,
+          "count": 2
+        },
+        {
+          "start": 559500,
+          "end": 564500,
+          "count": 1
+        },
+        {
+          "start": 561500,
+          "end": 568500,
+          "count": 1
+        },
+        {
+          "start": 561500,
+          "end": 568500,
+          "count": 2
+        },
+        {
+          "start": 564500,
+          "end": 569500,
+          "count": 1
+        },
+        {
+          "start": 568500,
+          "end": 574500,
+          "count": 1
+        },
+        {
+          "start": 568500,
+          "end": 575500,
+          "count": 2
+        }
+      ]
+    },
+    "lost": null,
+    "retained": {
+      "imprintRefine": "Runic",
+      "imprintChannel": "Thermal",
+      "imprintAssembly": "Thermal"
+    },
+    "history": true,
+    "manual": 0,
+    "replay": true
+  },
+  {
+    "seq": "RTT",
+    "policy": "selective",
+    "prep": 40,
+    "preparationBirths": 6,
+    "initialStock": {
+      "mana": 41,
+      "remains": 90,
+      "material": 46,
+      "crystal": 0,
+      "compact": 0,
+      "matrix": 0
+    },
+    "finalStock": {
+      "mana": 89,
+      "remains": 96,
+      "material": 48,
+      "crystal": 0,
+      "compact": 0,
+      "matrix": 0
+    },
+    "success": true,
+    "common": {
+      "births": true,
+      "refiners": true,
+      "material": true,
+      "energy": true,
+      "remains": true,
+      "stock": true,
+      "manual": true
+    },
+    "alternatives": {
+      "intensity": true,
+      "network": true,
+      "efficiency": false
+    },
+    "net": {
+      "mana": 48,
+      "remains": 6,
+      "material": 2
+    },
+    "peak": 4,
+    "metrics": {
+      "births": 12,
+      "refiners": 8,
+      "refined": 8,
+      "channelPeak": 16,
+      "fastestAssembly": 5000,
+      "manual": 0,
+      "cost": {
+        "mana": 76,
+        "remains": 71,
+        "material": 8,
+        "crystal": 0,
+        "compact": 0,
+        "matrix": 0
+      },
+      "output": {
+        "mana": 124,
+        "remains": 77,
+        "material": 10,
+        "crystal": 0,
+        "compact": 0,
+        "matrix": 0
+      },
+      "assemblyCost": {
+        "mana": 76,
+        "remains": 32,
+        "material": 8,
+        "crystal": 0,
+        "compact": 0,
+        "matrix": 0
+      },
+      "intervals": [
+        {
+          "start": 594500,
+          "end": 599500,
+          "count": 1
+        },
+        {
+          "start": 594500,
+          "end": 600500,
+          "count": 1
+        },
+        {
+          "start": 594500,
+          "end": 601500,
+          "count": 2
+        },
+        {
+          "start": 599500,
+          "end": 604500,
+          "count": 1
+        },
+        {
+          "start": 600500,
+          "end": 606500,
+          "count": 1
+        },
+        {
+          "start": 601500,
+          "end": 608500,
+          "count": 2
+        },
+        {
+          "start": 604500,
+          "end": 609500,
+          "count": 1
+        },
+        {
+          "start": 606500,
+          "end": 612500,
+          "count": 1
+        },
+        {
+          "start": 608500,
+          "end": 614500,
+          "count": 2
+        }
+      ]
+    },
+    "lost": null,
+    "retained": {
+      "imprintRefine": "Runic",
+      "imprintChannel": "Thermal",
+      "imprintAssembly": "Thermal"
+    },
+    "history": true,
+    "manual": 0,
+    "replay": true
+  },
+  {
+    "seq": "RTT",
+    "policy": "switch",
+    "prep": 68,
+    "preparationBirths": 6,
+    "initialStock": {
+      "mana": 90,
+      "remains": 91,
+      "material": 40,
+      "crystal": 0,
+      "compact": 0,
+      "matrix": 0
+    },
+    "finalStock": {
+      "mana": 90,
+      "remains": 96,
+      "material": 48,
+      "crystal": 0,
+      "compact": 0,
+      "matrix": 0
+    },
+    "success": true,
+    "common": {
+      "births": true,
+      "refiners": true,
+      "material": true,
+      "energy": true,
+      "remains": true,
+      "stock": true,
+      "manual": true
+    },
+    "alternatives": {
+      "intensity": false,
+      "network": true,
+      "efficiency": false
+    },
+    "net": {
+      "mana": 0,
+      "remains": 5,
+      "material": 8
+    },
+    "peak": 4,
+    "metrics": {
+      "births": 12,
+      "refiners": 8,
+      "refined": 16,
+      "channelPeak": 16,
+      "fastestAssembly": 10000,
+      "manual": 0,
+      "cost": {
+        "mana": 28,
+        "remains": 38,
+        "material": 8,
+        "crystal": 0,
+        "compact": 0,
+        "matrix": 0
+      },
+      "output": {
+        "mana": 28,
+        "remains": 43,
+        "material": 16,
+        "crystal": 0,
+        "compact": 0,
+        "matrix": 0
+      },
+      "assemblyCost": {
+        "mana": 28,
+        "remains": 20,
+        "material": 8,
+        "crystal": 0,
+        "compact": 0,
+        "matrix": 0
+      },
+      "intervals": [
+        {
+          "start": 622500,
+          "end": 632500,
+          "count": 1
+        },
+        {
+          "start": 622500,
+          "end": 634500,
+          "count": 1
+        },
+        {
+          "start": 622500,
+          "end": 634500,
+          "count": 2
+        },
+        {
+          "start": 632500,
+          "end": 642500,
+          "count": 1
+        },
+        {
+          "start": 634500,
+          "end": 646500,
+          "count": 1
+        },
+        {
+          "start": 634500,
+          "end": 646500,
+          "count": 2
+        },
+        {
+          "start": 642500,
+          "end": 652500,
+          "count": 1
+        },
+        {
+          "start": 646500,
+          "end": 657500,
+          "count": 1
+        },
+        {
+          "start": 646500,
+          "end": 658500,
+          "count": 2
+        }
+      ]
+    },
+    "lost": {
+      "stage": "imprintAssembly",
+      "method": "Thermal",
+      "assetId": 3,
+      "bonusStationsLost": 0,
+      "developmentLost": 2,
+      "principalLost": {
+        "mana": 36,
+        "remains": 12,
+        "material": 18,
+        "crystal": 0,
+        "compact": 0,
+        "matrix": 0
+      },
+      "effectsLost": [
+        "1s shorter construction (2s floor), +1 mana per cycle",
+        "1s shorter construction (2s floor), +1 mana per cycle"
+      ],
+      "dormantAfter": 0,
+      "affectedKind": "assembler",
+      "ready": true
+    },
+    "retained": {
+      "imprintRefine": "Runic",
+      "imprintChannel": "Thermal",
+      "imprintAssembly": "Runic"
+    },
+    "history": true,
+    "manual": 0,
+    "replay": true
+  },
+  {
+    "seq": "RTB",
+    "policy": "aggressive",
+    "prep": 0,
+    "preparationBirths": 0,
+    "initialStock": {
+      "mana": 93,
+      "remains": 96,
+      "material": 48,
+      "crystal": 0,
+      "compact": 0,
+      "matrix": 0
+    },
+    "finalStock": {
+      "mana": 77,
+      "remains": 94,
+      "material": 48,
+      "crystal": 0,
+      "compact": 0,
+      "matrix": 0
+    },
+    "success": false,
+    "common": {
+      "births": true,
+      "refiners": true,
+      "material": true,
+      "energy": false,
+      "remains": true,
+      "stock": true,
+      "manual": true
+    },
+    "alternatives": {
+      "intensity": false,
+      "network": true,
+      "efficiency": false
+    },
+    "net": {
+      "mana": -16,
+      "remains": -2,
+      "material": 0
+    },
+    "peak": 4,
+    "metrics": {
+      "births": 21,
+      "refiners": 8,
+      "refined": 8,
+      "channelPeak": 12,
+      "fastestAssembly": 10000,
+      "manual": 0,
+      "cost": {
+        "mana": 58,
+        "remains": 66,
+        "material": 8,
+        "crystal": 0,
+        "compact": 0,
+        "matrix": 0
+      },
+      "output": {
+        "mana": 42,
+        "remains": 64,
+        "material": 8,
+        "crystal": 0,
+        "compact": 0,
+        "matrix": 0
+      },
+      "assemblyCost": {
+        "mana": 58,
+        "remains": 50,
+        "material": 8,
+        "crystal": 0,
+        "compact": 0,
+        "matrix": 0
+      },
+      "intervals": [
+        {
+          "start": 598500,
+          "end": 608500,
+          "count": 1
+        },
+        {
+          "start": 598500,
+          "end": 610500,
+          "count": 1
+        },
+        {
+          "start": 598500,
+          "end": 610500,
+          "count": 2
+        },
+        {
+          "start": 608500,
+          "end": 618500,
+          "count": 1
+        },
+        {
+          "start": 610500,
+          "end": 622500,
+          "count": 1
+        },
+        {
+          "start": 610500,
+          "end": 622500,
+          "count": 2
+        },
+        {
+          "start": 618500,
+          "end": 628500,
+          "count": 1
+        },
+        {
+          "start": 622500,
+          "end": 633500,
+          "count": 1
+        },
+        {
+          "start": 622500,
+          "end": 634500,
+          "count": 2
+        },
+        {
+          "start": 628500,
+          "end": 638500,
+          "count": 1
+        },
+        {
+          "start": 633500,
+          "end": 644500,
+          "count": 1
+        },
+        {
+          "start": 634500,
+          "end": 645500,
+          "count": 2
+        },
+        {
+          "start": 638500,
+          "end": 648500,
+          "count": 1
+        },
+        {
+          "start": 644500,
+          "end": 655500,
+          "count": 1
+        },
+        {
+          "start": 645500,
+          "end": 656500,
+          "count": 2
+        },
+        {
+          "start": 648500,
+          "end": 658500,
+          "count": 1
+        }
+      ]
+    },
+    "lost": null,
+    "retained": {
+      "imprintRefine": "Runic",
+      "imprintChannel": "Thermal",
+      "imprintAssembly": "Binding"
+    },
+    "history": true,
+    "manual": 0,
+    "replay": true
+  },
+  {
+    "seq": "RTB",
+    "policy": "retain",
+    "prep": 0,
+    "preparationBirths": 0,
+    "initialStock": {
+      "mana": 93,
+      "remains": 96,
+      "material": 48,
+      "crystal": 0,
+      "compact": 0,
+      "matrix": 0
+    },
+    "finalStock": {
+      "mana": 95,
+      "remains": 96,
+      "material": 48,
+      "crystal": 0,
+      "compact": 0,
+      "matrix": 0
+    },
+    "success": true,
+    "common": {
+      "births": true,
+      "refiners": true,
+      "material": true,
+      "energy": true,
+      "remains": true,
+      "stock": true,
+      "manual": true
+    },
+    "alternatives": {
+      "intensity": false,
+      "network": true,
+      "efficiency": false
+    },
+    "net": {
+      "mana": 2,
+      "remains": 0,
+      "material": 0
+    },
+    "peak": 4,
+    "metrics": {
+      "births": 12,
+      "refiners": 8,
+      "refined": 8,
+      "channelPeak": 12,
+      "fastestAssembly": 10000,
+      "manual": 0,
+      "cost": {
+        "mana": 40,
+        "remains": 48,
+        "material": 8,
+        "crystal": 0,
+        "compact": 0,
+        "matrix": 0
+      },
+      "output": {
+        "mana": 42,
+        "remains": 48,
+        "material": 8,
+        "crystal": 0,
+        "compact": 0,
+        "matrix": 0
+      },
+      "assemblyCost": {
+        "mana": 40,
+        "remains": 32,
+        "material": 8,
+        "crystal": 0,
+        "compact": 0,
+        "matrix": 0
+      },
+      "intervals": [
+        {
+          "start": 598500,
+          "end": 608500,
+          "count": 1
+        },
+        {
+          "start": 598500,
+          "end": 610500,
+          "count": 1
+        },
+        {
+          "start": 598500,
+          "end": 610500,
+          "count": 2
+        },
+        {
+          "start": 608500,
+          "end": 618500,
+          "count": 1
+        },
+        {
+          "start": 610500,
+          "end": 622500,
+          "count": 1
+        },
+        {
+          "start": 610500,
+          "end": 622500,
+          "count": 2
+        },
+        {
+          "start": 618500,
+          "end": 628500,
+          "count": 1
+        },
+        {
+          "start": 622500,
+          "end": 633500,
+          "count": 1
+        },
+        {
+          "start": 622500,
+          "end": 634500,
+          "count": 2
+        }
+      ]
+    },
+    "lost": null,
+    "retained": {
+      "imprintRefine": "Runic",
+      "imprintChannel": "Thermal",
+      "imprintAssembly": "Binding"
+    },
+    "history": true,
+    "manual": 0,
+    "replay": true
+  },
+  {
+    "seq": "RTB",
+    "policy": "selective",
+    "prep": 36,
+    "preparationBirths": 5,
+    "initialStock": {
+      "mana": 86,
+      "remains": 69,
+      "material": 46,
+      "crystal": 0,
+      "compact": 0,
+      "matrix": 0
+    },
+    "finalStock": {
+      "mana": 96,
+      "remains": 96,
+      "material": 48,
+      "crystal": 0,
+      "compact": 0,
+      "matrix": 0
+    },
+    "success": true,
+    "common": {
+      "births": true,
+      "refiners": true,
+      "material": true,
+      "energy": true,
+      "remains": true,
+      "stock": true,
+      "manual": true
+    },
+    "alternatives": {
+      "intensity": false,
+      "network": true,
+      "efficiency": false
+    },
+    "net": {
+      "mana": 10,
+      "remains": 27,
+      "material": 2
+    },
+    "peak": 4,
+    "metrics": {
+      "births": 12,
+      "refiners": 8,
+      "refined": 10,
+      "channelPeak": 10,
+      "fastestAssembly": 10000,
+      "manual": 0,
+      "cost": {
+        "mana": 40,
+        "remains": 54,
+        "material": 8,
+        "crystal": 0,
+        "compact": 0,
+        "matrix": 0
+      },
+      "output": {
+        "mana": 50,
+        "remains": 81,
+        "material": 10,
+        "crystal": 0,
+        "compact": 0,
+        "matrix": 0
+      },
+      "assemblyCost": {
+        "mana": 40,
+        "remains": 32,
+        "material": 8,
+        "crystal": 0,
+        "compact": 0,
+        "matrix": 0
+      },
+      "intervals": [
+        {
+          "start": 634500,
+          "end": 644500,
+          "count": 1
+        },
+        {
+          "start": 634500,
+          "end": 646500,
+          "count": 1
+        },
+        {
+          "start": 634500,
+          "end": 646500,
+          "count": 2
+        },
+        {
+          "start": 644500,
+          "end": 654500,
+          "count": 1
+        },
+        {
+          "start": 646500,
+          "end": 657500,
+          "count": 1
+        },
+        {
+          "start": 646500,
+          "end": 658500,
+          "count": 2
+        },
+        {
+          "start": 654500,
+          "end": 664500,
+          "count": 1
+        },
+        {
+          "start": 657500,
+          "end": 668500,
+          "count": 1
+        },
+        {
+          "start": 658500,
+          "end": 669500,
+          "count": 2
+        }
+      ]
+    },
+    "lost": null,
+    "retained": {
+      "imprintRefine": "Runic",
+      "imprintChannel": "Thermal",
+      "imprintAssembly": "Binding"
+    },
+    "history": true,
+    "manual": 0,
+    "replay": true
+  },
+  {
+    "seq": "RTB",
+    "policy": "switch",
+    "prep": 98,
+    "preparationBirths": 6,
+    "initialStock": {
+      "mana": 70,
+      "remains": 76,
+      "material": 38,
+      "crystal": 0,
+      "compact": 0,
+      "matrix": 0
+    },
+    "finalStock": {
+      "mana": 88,
+      "remains": 96,
+      "material": 48,
+      "crystal": 0,
+      "compact": 0,
+      "matrix": 0
+    },
+    "success": true,
+    "common": {
+      "births": true,
+      "refiners": true,
+      "material": true,
+      "energy": true,
+      "remains": true,
+      "stock": true,
+      "manual": true
+    },
+    "alternatives": {
+      "intensity": false,
+      "network": true,
+      "efficiency": false
+    },
+    "net": {
+      "mana": 18,
+      "remains": 20,
+      "material": 10
+    },
+    "peak": 4,
+    "metrics": {
+      "births": 12,
+      "refiners": 8,
+      "refined": 18,
+      "channelPeak": 12,
+      "fastestAssembly": 10000,
+      "manual": 0,
+      "cost": {
+        "mana": 28,
+        "remains": 42,
+        "material": 8,
+        "crystal": 0,
+        "compact": 0,
+        "matrix": 0
+      },
+      "output": {
+        "mana": 46,
+        "remains": 62,
+        "material": 18,
+        "crystal": 0,
+        "compact": 0,
+        "matrix": 0
+      },
+      "assemblyCost": {
+        "mana": 28,
+        "remains": 20,
+        "material": 8,
+        "crystal": 0,
+        "compact": 0,
+        "matrix": 0
+      },
+      "intervals": [
+        {
+          "start": 696500,
+          "end": 706500,
+          "count": 1
+        },
+        {
+          "start": 696500,
+          "end": 708500,
+          "count": 1
+        },
+        {
+          "start": 696500,
+          "end": 708500,
+          "count": 2
+        },
+        {
+          "start": 706500,
+          "end": 716500,
+          "count": 1
+        },
+        {
+          "start": 708500,
+          "end": 720500,
+          "count": 1
+        },
+        {
+          "start": 708500,
+          "end": 720500,
+          "count": 2
+        },
+        {
+          "start": 716500,
+          "end": 726500,
+          "count": 1
+        },
+        {
+          "start": 720500,
+          "end": 731500,
+          "count": 1
+        },
+        {
+          "start": 720500,
+          "end": 732500,
+          "count": 2
+        }
+      ]
+    },
+    "lost": {
+      "stage": "imprintAssembly",
+      "method": "Binding",
+      "assetId": 3,
+      "bonusStationsLost": 4,
+      "developmentLost": 2,
+      "principalLost": {
+        "mana": 24,
+        "remains": 30,
+        "material": 21,
+        "crystal": 0,
+        "compact": 0,
+        "matrix": 0
+      },
+      "effectsLost": [
+        "+1 dependent workshop station",
+        "+1 dependent workshop station"
+      ],
+      "dormantAfter": 3,
+      "affectedKind": "assembler",
+      "ready": true
+    },
+    "retained": {
+      "imprintRefine": "Runic",
+      "imprintChannel": "Thermal",
+      "imprintAssembly": "Runic"
+    },
+    "history": true,
+    "manual": 0,
+    "replay": true
+  },
+  {
+    "seq": "TBR",
+    "policy": "aggressive",
+    "prep": 0,
+    "preparationBirths": 0,
+    "initialStock": {
+      "mana": 81,
+      "remains": 96,
+      "material": 48,
+      "crystal": 0,
+      "compact": 0,
+      "matrix": 0
+    },
+    "finalStock": {
+      "mana": 77,
+      "remains": 96,
+      "material": 48,
+      "crystal": 0,
+      "compact": 0,
+      "matrix": 0
+    },
+    "success": true,
+    "common": {
+      "births": true,
+      "refiners": true,
+      "material": true,
+      "energy": true,
+      "remains": true,
+      "stock": true,
+      "manual": true
+    },
+    "alternatives": {
+      "intensity": false,
+      "network": true,
+      "efficiency": false
+    },
+    "net": {
+      "mana": -4,
+      "remains": 0,
+      "material": 0
+    },
+    "peak": 4,
+    "metrics": {
+      "births": 24,
+      "refiners": 8,
+      "refined": 8,
+      "channelPeak": 16,
+      "fastestAssembly": 8000,
+      "manual": 0,
+      "cost": {
+        "mana": 68,
+        "remains": 36,
+        "material": 8,
+        "crystal": 0,
+        "compact": 0,
+        "matrix": 0
+      },
+      "output": {
+        "mana": 64,
+        "remains": 36,
+        "material": 8,
+        "crystal": 0,
+        "compact": 0,
+        "matrix": 0
+      },
+      "assemblyCost": {
+        "mana": 64,
+        "remains": 32,
+        "material": 8,
+        "crystal": 0,
+        "compact": 0,
+        "matrix": 0
+      },
+      "intervals": [
+        {
+          "start": 651500,
+          "end": 659500,
+          "count": 1
+        },
+        {
+          "start": 651500,
+          "end": 661500,
+          "count": 1
+        },
+        {
+          "start": 651500,
+          "end": 661500,
+          "count": 2
+        },
+        {
+          "start": 659500,
+          "end": 667500,
+          "count": 1
+        },
+        {
+          "start": 661500,
+          "end": 671500,
+          "count": 1
+        },
+        {
+          "start": 661500,
+          "end": 671500,
+          "count": 2
+        },
+        {
+          "start": 667500,
+          "end": 675500,
+          "count": 1
+        },
+        {
+          "start": 671500,
+          "end": 680500,
+          "count": 1
+        },
+        {
+          "start": 671500,
+          "end": 681500,
+          "count": 2
+        },
+        {
+          "start": 675500,
+          "end": 683500,
+          "count": 1
+        },
+        {
+          "start": 680500,
+          "end": 689500,
+          "count": 1
+        },
+        {
+          "start": 681500,
+          "end": 690500,
+          "count": 2
+        },
+        {
+          "start": 683500,
+          "end": 691500,
+          "count": 1
+        },
+        {
+          "start": 689500,
+          "end": 698500,
+          "count": 1
+        },
+        {
+          "start": 690500,
+          "end": 699500,
+          "count": 2
+        },
+        {
+          "start": 691500,
+          "end": 699500,
+          "count": 1
+        },
+        {
+          "start": 698500,
+          "end": 707500,
+          "count": 1
+        },
+        {
+          "start": 699500,
+          "end": 707500,
+          "count": 1
+        },
+        {
+          "start": 699500,
+          "end": 708500,
+          "count": 1
+        }
+      ]
+    },
+    "lost": null,
+    "retained": {
+      "imprintRefine": "Thermal",
+      "imprintChannel": "Binding",
+      "imprintAssembly": "Runic"
+    },
+    "history": true,
+    "manual": 0,
+    "replay": true
+  },
+  {
+    "seq": "TBR",
+    "policy": "retain",
+    "prep": 0,
+    "preparationBirths": 0,
+    "initialStock": {
+      "mana": 81,
+      "remains": 96,
+      "material": 48,
+      "crystal": 0,
+      "compact": 0,
+      "matrix": 0
+    },
+    "finalStock": {
+      "mana": 85,
+      "remains": 96,
+      "material": 48,
+      "crystal": 0,
+      "compact": 0,
+      "matrix": 0
+    },
+    "success": true,
+    "common": {
+      "births": true,
+      "refiners": true,
+      "material": true,
+      "energy": true,
+      "remains": true,
+      "stock": true,
+      "manual": true
+    },
+    "alternatives": {
+      "intensity": false,
+      "network": true,
+      "efficiency": false
+    },
+    "net": {
+      "mana": 4,
+      "remains": 0,
+      "material": 0
+    },
+    "peak": 4,
+    "metrics": {
+      "births": 12,
+      "refiners": 8,
+      "refined": 8,
+      "channelPeak": 16,
+      "fastestAssembly": 8000,
+      "manual": 0,
+      "cost": {
+        "mana": 44,
+        "remains": 24,
+        "material": 8,
+        "crystal": 0,
+        "compact": 0,
+        "matrix": 0
+      },
+      "output": {
+        "mana": 48,
+        "remains": 24,
+        "material": 8,
+        "crystal": 0,
+        "compact": 0,
+        "matrix": 0
+      },
+      "assemblyCost": {
+        "mana": 40,
+        "remains": 20,
+        "material": 8,
+        "crystal": 0,
+        "compact": 0,
+        "matrix": 0
+      },
+      "intervals": [
+        {
+          "start": 651500,
+          "end": 659500,
+          "count": 1
+        },
+        {
+          "start": 651500,
+          "end": 661500,
+          "count": 1
+        },
+        {
+          "start": 651500,
+          "end": 661500,
+          "count": 2
+        },
+        {
+          "start": 659500,
+          "end": 667500,
+          "count": 1
+        },
+        {
+          "start": 661500,
+          "end": 671500,
+          "count": 1
+        },
+        {
+          "start": 661500,
+          "end": 671500,
+          "count": 2
+        },
+        {
+          "start": 667500,
+          "end": 675500,
+          "count": 1
+        },
+        {
+          "start": 671500,
+          "end": 680500,
+          "count": 1
+        },
+        {
+          "start": 671500,
+          "end": 681500,
+          "count": 2
+        }
+      ]
+    },
+    "lost": null,
+    "retained": {
+      "imprintRefine": "Thermal",
+      "imprintChannel": "Binding",
+      "imprintAssembly": "Runic"
+    },
+    "history": true,
+    "manual": 0,
+    "replay": true
+  },
+  {
+    "seq": "TBR",
+    "policy": "selective",
+    "prep": 36,
+    "preparationBirths": 6,
+    "initialStock": {
+      "mana": 53,
+      "remains": 96,
+      "material": 46,
+      "crystal": 0,
+      "compact": 0,
+      "matrix": 0
+    },
+    "finalStock": {
+      "mana": 95,
+      "remains": 96,
+      "material": 48,
+      "crystal": 0,
+      "compact": 0,
+      "matrix": 0
+    },
+    "success": true,
+    "common": {
+      "births": true,
+      "refiners": true,
+      "material": true,
+      "energy": true,
+      "remains": true,
+      "stock": true,
+      "manual": true
+    },
+    "alternatives": {
+      "intensity": false,
+      "network": true,
+      "efficiency": false
+    },
+    "net": {
+      "mana": 42,
+      "remains": 0,
+      "material": 2
+    },
+    "peak": 4,
+    "metrics": {
+      "births": 12,
+      "refiners": 8,
+      "refined": 10,
+      "channelPeak": 8,
+      "fastestAssembly": 8000,
+      "manual": 0,
+      "cost": {
+        "mana": 46,
+        "remains": 26,
+        "material": 8,
+        "crystal": 0,
+        "compact": 0,
+        "matrix": 0
+      },
+      "output": {
+        "mana": 88,
+        "remains": 26,
+        "material": 10,
+        "crystal": 0,
+        "compact": 0,
+        "matrix": 0
+      },
+      "assemblyCost": {
+        "mana": 40,
+        "remains": 20,
+        "material": 8,
+        "crystal": 0,
+        "compact": 0,
+        "matrix": 0
+      },
+      "intervals": [
+        {
+          "start": 687500,
+          "end": 695500,
+          "count": 1
+        },
+        {
+          "start": 687500,
+          "end": 696500,
+          "count": 1
+        },
+        {
+          "start": 687500,
+          "end": 697500,
+          "count": 2
+        },
+        {
+          "start": 695500,
+          "end": 703500,
+          "count": 1
+        },
+        {
+          "start": 696500,
+          "end": 705500,
+          "count": 1
+        },
+        {
+          "start": 697500,
+          "end": 707500,
+          "count": 2
+        },
+        {
+          "start": 703500,
+          "end": 711500,
+          "count": 1
+        },
+        {
+          "start": 705500,
+          "end": 714500,
+          "count": 1
+        },
+        {
+          "start": 707500,
+          "end": 716500,
+          "count": 2
+        }
+      ]
+    },
+    "lost": null,
+    "retained": {
+      "imprintRefine": "Thermal",
+      "imprintChannel": "Binding",
+      "imprintAssembly": "Runic"
+    },
+    "history": true,
+    "manual": 0,
+    "replay": true
+  }
+]
