@@ -1,0 +1,1772 @@
+[
+  {
+    "sequence": [
+      "Binding",
+      "Binding",
+      "Binding"
+    ],
+    "policy": "keep",
+    "target": "Runic",
+    "old": "Binding",
+    "complete": true,
+    "blocked": null,
+    "seconds": 250,
+    "transitionSeconds": 0,
+    "transitionBirths": 0,
+    "lost": null,
+    "costs": [],
+    "rounds": [
+      {
+        "complete": true,
+        "reason": null,
+        "seconds": 44,
+        "births": 14,
+        "stock": {
+          "mana": 72,
+          "remains": 83,
+          "material": 47,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        }
+      },
+      {
+        "complete": true,
+        "reason": null,
+        "seconds": 42,
+        "births": 14,
+        "stock": {
+          "mana": 78,
+          "remains": 89,
+          "material": 44,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        }
+      },
+      {
+        "complete": true,
+        "reason": null,
+        "seconds": 50,
+        "births": 14,
+        "stock": {
+          "mana": 88,
+          "remains": 83,
+          "material": 48,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        }
+      },
+      {
+        "complete": true,
+        "reason": null,
+        "seconds": 34,
+        "births": 14,
+        "stock": {
+          "mana": 74,
+          "remains": 74,
+          "material": 43,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        }
+      },
+      {
+        "complete": true,
+        "reason": null,
+        "seconds": 42,
+        "births": 14,
+        "stock": {
+          "mana": 78,
+          "remains": 86,
+          "material": 44,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        }
+      },
+      {
+        "complete": true,
+        "reason": null,
+        "seconds": 38,
+        "births": 14,
+        "stock": {
+          "mana": 96,
+          "remains": 72,
+          "material": 47,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        }
+      }
+    ],
+    "births": 84,
+    "initialStock": {
+      "mana": 84,
+      "remains": 86,
+      "material": 48,
+      "crystal": 0,
+      "compact": 0,
+      "matrix": 0
+    },
+    "finalStock": {
+      "mana": 96,
+      "remains": 72,
+      "material": 47,
+      "crystal": 0,
+      "compact": 0,
+      "matrix": 0
+    },
+    "history": true,
+    "finalMethod": "Binding",
+    "development": 2,
+    "manual": 0,
+    "replay": true,
+    "failedLich": []
+  },
+  {
+    "sequence": [
+      "Binding",
+      "Binding",
+      "Binding"
+    ],
+    "policy": "develop",
+    "target": "Runic",
+    "old": "Binding",
+    "complete": true,
+    "blocked": null,
+    "seconds": 266,
+    "transitionSeconds": 18,
+    "transitionBirths": 0,
+    "lost": null,
+    "costs": [
+      {
+        "op": "developAssembly",
+        "cost": {
+          "mana": 32,
+          "remains": 40,
+          "material": 28
+        },
+        "at": 18000
+      }
+    ],
+    "rounds": [
+      {
+        "complete": true,
+        "reason": null,
+        "seconds": 44,
+        "births": 14,
+        "stock": {
+          "mana": 72,
+          "remains": 84,
+          "material": 47,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        }
+      },
+      {
+        "complete": true,
+        "reason": null,
+        "seconds": 32,
+        "births": 14,
+        "stock": {
+          "mana": 86,
+          "remains": 90,
+          "material": 44,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        }
+      },
+      {
+        "complete": true,
+        "reason": null,
+        "seconds": 50,
+        "births": 14,
+        "stock": {
+          "mana": 96,
+          "remains": 83,
+          "material": 48,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        }
+      },
+      {
+        "complete": true,
+        "reason": null,
+        "seconds": 38,
+        "births": 14,
+        "stock": {
+          "mana": 90,
+          "remains": 96,
+          "material": 47,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        }
+      },
+      {
+        "complete": true,
+        "reason": null,
+        "seconds": 46,
+        "births": 14,
+        "stock": {
+          "mana": 78,
+          "remains": 78,
+          "material": 48,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        }
+      },
+      {
+        "complete": true,
+        "reason": null,
+        "seconds": 38,
+        "births": 14,
+        "stock": {
+          "mana": 96,
+          "remains": 72,
+          "material": 47,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        }
+      }
+    ],
+    "births": 84,
+    "initialStock": {
+      "mana": 84,
+      "remains": 86,
+      "material": 48,
+      "crystal": 0,
+      "compact": 0,
+      "matrix": 0
+    },
+    "finalStock": {
+      "mana": 96,
+      "remains": 72,
+      "material": 47,
+      "crystal": 0,
+      "compact": 0,
+      "matrix": 0
+    },
+    "history": true,
+    "finalMethod": "Binding",
+    "development": 3,
+    "manual": 0,
+    "replay": true,
+    "failedLich": []
+  },
+  {
+    "sequence": [
+      "Binding",
+      "Binding",
+      "Binding"
+    ],
+    "policy": "switch",
+    "target": "Runic",
+    "old": "Binding",
+    "complete": true,
+    "blocked": null,
+    "seconds": 366,
+    "transitionSeconds": 80,
+    "transitionBirths": 6,
+    "lost": {
+      "principal": {
+        "mana": 24,
+        "remains": 30,
+        "material": 21,
+        "crystal": 0,
+        "compact": 0,
+        "matrix": 0
+      },
+      "stations": 4,
+      "levels": 2
+    },
+    "costs": [
+      {
+        "op": "advance",
+        "cost": {
+          "mana": 8,
+          "remains": 6
+        },
+        "at": 8000
+      },
+      {
+        "op": "trialAssemblyRunic",
+        "cost": {
+          "mana": 2,
+          "remains": 6,
+          "material": 5
+        },
+        "at": 56000
+      },
+      {
+        "op": "trialAssemblyRunic",
+        "cost": {
+          "mana": 5,
+          "remains": 6,
+          "material": 8
+        },
+        "at": 80000
+      }
+    ],
+    "rounds": [
+      {
+        "complete": true,
+        "reason": null,
+        "seconds": 80,
+        "births": 8,
+        "stock": {
+          "mana": 96,
+          "remains": 88,
+          "material": 48,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        }
+      },
+      {
+        "complete": true,
+        "reason": null,
+        "seconds": 46,
+        "births": 14,
+        "stock": {
+          "mana": 77,
+          "remains": 89,
+          "material": 47,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        }
+      },
+      {
+        "complete": true,
+        "reason": null,
+        "seconds": 50,
+        "births": 14,
+        "stock": {
+          "mana": 82,
+          "remains": 96,
+          "material": 47,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        }
+      },
+      {
+        "complete": true,
+        "reason": null,
+        "seconds": 34,
+        "births": 14,
+        "stock": {
+          "mana": 87,
+          "remains": 75,
+          "material": 44,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        }
+      },
+      {
+        "complete": true,
+        "reason": null,
+        "seconds": 42,
+        "births": 14,
+        "stock": {
+          "mana": 74,
+          "remains": 92,
+          "material": 43,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        }
+      },
+      {
+        "complete": true,
+        "reason": null,
+        "seconds": 34,
+        "births": 14,
+        "stock": {
+          "mana": 87,
+          "remains": 85,
+          "material": 44,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        }
+      }
+    ],
+    "births": 84,
+    "initialStock": {
+      "mana": 84,
+      "remains": 86,
+      "material": 48,
+      "crystal": 0,
+      "compact": 0,
+      "matrix": 0
+    },
+    "finalStock": {
+      "mana": 87,
+      "remains": 85,
+      "material": 44,
+      "crystal": 0,
+      "compact": 0,
+      "matrix": 0
+    },
+    "history": true,
+    "finalMethod": "Runic",
+    "development": 0,
+    "manual": 0,
+    "replay": true,
+    "failedLich": []
+  },
+  {
+    "sequence": [
+      "Binding",
+      "Binding",
+      "Binding"
+    ],
+    "policy": "switch-rebuild",
+    "target": "Runic",
+    "old": "Binding",
+    "complete": true,
+    "blocked": null,
+    "seconds": 358,
+    "transitionSeconds": 104,
+    "transitionBirths": 6,
+    "lost": {
+      "principal": {
+        "mana": 24,
+        "remains": 30,
+        "material": 21,
+        "crystal": 0,
+        "compact": 0,
+        "matrix": 0
+      },
+      "stations": 4,
+      "levels": 2
+    },
+    "costs": [
+      {
+        "op": "advance",
+        "cost": {
+          "mana": 8,
+          "remains": 6
+        },
+        "at": 8000
+      },
+      {
+        "op": "trialAssemblyRunic",
+        "cost": {
+          "mana": 2,
+          "remains": 6,
+          "material": 5
+        },
+        "at": 56000
+      },
+      {
+        "op": "trialAssemblyRunic",
+        "cost": {
+          "mana": 5,
+          "remains": 6,
+          "material": 8
+        },
+        "at": 80000
+      },
+      {
+        "op": "developAssembly",
+        "cost": {
+          "mana": 10,
+          "remains": 6,
+          "material": 6
+        },
+        "at": 90000
+      },
+      {
+        "op": "developAssembly",
+        "cost": {
+          "mana": 20,
+          "remains": 12,
+          "material": 12
+        },
+        "at": 104000
+      }
+    ],
+    "rounds": [
+      {
+        "complete": true,
+        "reason": null,
+        "seconds": 68,
+        "births": 8,
+        "stock": {
+          "mana": 78,
+          "remains": 95,
+          "material": 43,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        }
+      },
+      {
+        "complete": true,
+        "reason": null,
+        "seconds": 38,
+        "births": 14,
+        "stock": {
+          "mana": 87,
+          "remains": 83,
+          "material": 47,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        }
+      },
+      {
+        "complete": true,
+        "reason": null,
+        "seconds": 42,
+        "births": 14,
+        "stock": {
+          "mana": 76,
+          "remains": 92,
+          "material": 44,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        }
+      },
+      {
+        "complete": true,
+        "reason": null,
+        "seconds": 34,
+        "births": 14,
+        "stock": {
+          "mana": 77,
+          "remains": 81,
+          "material": 48,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        }
+      },
+      {
+        "complete": true,
+        "reason": null,
+        "seconds": 38,
+        "births": 14,
+        "stock": {
+          "mana": 76,
+          "remains": 96,
+          "material": 44,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        }
+      },
+      {
+        "complete": true,
+        "reason": null,
+        "seconds": 34,
+        "births": 14,
+        "stock": {
+          "mana": 93,
+          "remains": 91,
+          "material": 48,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        }
+      }
+    ],
+    "births": 84,
+    "initialStock": {
+      "mana": 84,
+      "remains": 86,
+      "material": 48,
+      "crystal": 0,
+      "compact": 0,
+      "matrix": 0
+    },
+    "finalStock": {
+      "mana": 93,
+      "remains": 91,
+      "material": 48,
+      "crystal": 0,
+      "compact": 0,
+      "matrix": 0
+    },
+    "history": true,
+    "finalMethod": "Runic",
+    "development": 2,
+    "manual": 0,
+    "replay": true,
+    "failedLich": []
+  },
+  {
+    "sequence": [
+      "Runic",
+      "Thermal",
+      "Binding"
+    ],
+    "policy": "keep",
+    "target": "Thermal",
+    "old": "Binding",
+    "complete": true,
+    "blocked": null,
+    "seconds": 246,
+    "transitionSeconds": 0,
+    "transitionBirths": 0,
+    "lost": null,
+    "costs": [],
+    "rounds": [
+      {
+        "complete": true,
+        "reason": null,
+        "seconds": 44,
+        "births": 14,
+        "stock": {
+          "mana": 72,
+          "remains": 86,
+          "material": 46,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        }
+      },
+      {
+        "complete": true,
+        "reason": null,
+        "seconds": 42,
+        "births": 14,
+        "stock": {
+          "mana": 90,
+          "remains": 84,
+          "material": 45,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        }
+      },
+      {
+        "complete": true,
+        "reason": null,
+        "seconds": 50,
+        "births": 14,
+        "stock": {
+          "mana": 79,
+          "remains": 96,
+          "material": 47,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        }
+      },
+      {
+        "complete": true,
+        "reason": null,
+        "seconds": 34,
+        "births": 14,
+        "stock": {
+          "mana": 76,
+          "remains": 81,
+          "material": 44,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        }
+      },
+      {
+        "complete": true,
+        "reason": null,
+        "seconds": 42,
+        "births": 14,
+        "stock": {
+          "mana": 88,
+          "remains": 92,
+          "material": 48,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        }
+      },
+      {
+        "complete": true,
+        "reason": null,
+        "seconds": 34,
+        "births": 14,
+        "stock": {
+          "mana": 87,
+          "remains": 85,
+          "material": 48,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        }
+      }
+    ],
+    "births": 84,
+    "initialStock": {
+      "mana": 85,
+      "remains": 91,
+      "material": 47,
+      "crystal": 0,
+      "compact": 0,
+      "matrix": 0
+    },
+    "finalStock": {
+      "mana": 87,
+      "remains": 85,
+      "material": 48,
+      "crystal": 0,
+      "compact": 0,
+      "matrix": 0
+    },
+    "history": true,
+    "finalMethod": "Binding",
+    "development": 2,
+    "manual": 0,
+    "replay": true,
+    "failedLich": []
+  },
+  {
+    "sequence": [
+      "Runic",
+      "Thermal",
+      "Binding"
+    ],
+    "policy": "develop",
+    "target": "Thermal",
+    "old": "Binding",
+    "complete": true,
+    "blocked": null,
+    "seconds": 254,
+    "transitionSeconds": 18,
+    "transitionBirths": 0,
+    "lost": null,
+    "costs": [
+      {
+        "op": "developAssembly",
+        "cost": {
+          "mana": 32,
+          "remains": 40,
+          "material": 28
+        },
+        "at": 18000
+      }
+    ],
+    "rounds": [
+      {
+        "complete": true,
+        "reason": null,
+        "seconds": 44,
+        "births": 14,
+        "stock": {
+          "mana": 81,
+          "remains": 95,
+          "material": 46,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        }
+      },
+      {
+        "complete": true,
+        "reason": null,
+        "seconds": 32,
+        "births": 14,
+        "stock": {
+          "mana": 89,
+          "remains": 85,
+          "material": 45,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        }
+      },
+      {
+        "complete": true,
+        "reason": null,
+        "seconds": 50,
+        "births": 14,
+        "stock": {
+          "mana": 84,
+          "remains": 95,
+          "material": 47,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        }
+      },
+      {
+        "complete": true,
+        "reason": null,
+        "seconds": 34,
+        "births": 14,
+        "stock": {
+          "mana": 80,
+          "remains": 77,
+          "material": 44,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        }
+      },
+      {
+        "complete": true,
+        "reason": null,
+        "seconds": 42,
+        "births": 14,
+        "stock": {
+          "mana": 83,
+          "remains": 93,
+          "material": 48,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        }
+      },
+      {
+        "complete": true,
+        "reason": null,
+        "seconds": 34,
+        "births": 14,
+        "stock": {
+          "mana": 73,
+          "remains": 89,
+          "material": 48,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        }
+      }
+    ],
+    "births": 84,
+    "initialStock": {
+      "mana": 85,
+      "remains": 91,
+      "material": 47,
+      "crystal": 0,
+      "compact": 0,
+      "matrix": 0
+    },
+    "finalStock": {
+      "mana": 73,
+      "remains": 89,
+      "material": 48,
+      "crystal": 0,
+      "compact": 0,
+      "matrix": 0
+    },
+    "history": true,
+    "finalMethod": "Binding",
+    "development": 3,
+    "manual": 0,
+    "replay": true,
+    "failedLich": []
+  },
+  {
+    "sequence": [
+      "Runic",
+      "Thermal",
+      "Binding"
+    ],
+    "policy": "switch",
+    "target": "Thermal",
+    "old": "Binding",
+    "complete": true,
+    "blocked": null,
+    "seconds": 277,
+    "transitionSeconds": 23,
+    "transitionBirths": 3,
+    "lost": {
+      "principal": {
+        "mana": 24,
+        "remains": 30,
+        "material": 21,
+        "crystal": 0,
+        "compact": 0,
+        "matrix": 0
+      },
+      "stations": 4,
+      "levels": 2
+    },
+    "costs": [
+      {
+        "op": "empower",
+        "cost": {
+          "mana": 8
+        },
+        "at": 6000
+      },
+      {
+        "op": "trialAssemblyThermal",
+        "cost": {
+          "mana": 5,
+          "remains": 9,
+          "material": 8
+        },
+        "at": 23000
+      }
+    ],
+    "rounds": [
+      {
+        "complete": true,
+        "reason": null,
+        "seconds": 72,
+        "births": 11,
+        "stock": {
+          "mana": 83,
+          "remains": 95,
+          "material": 48,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        }
+      },
+      {
+        "complete": true,
+        "reason": null,
+        "seconds": 38,
+        "births": 14,
+        "stock": {
+          "mana": 92,
+          "remains": 96,
+          "material": 48,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        }
+      },
+      {
+        "complete": true,
+        "reason": null,
+        "seconds": 42,
+        "births": 14,
+        "stock": {
+          "mana": 85,
+          "remains": 90,
+          "material": 48,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        }
+      },
+      {
+        "complete": true,
+        "reason": null,
+        "seconds": 30,
+        "births": 14,
+        "stock": {
+          "mana": 74,
+          "remains": 78,
+          "material": 48,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        }
+      },
+      {
+        "complete": true,
+        "reason": null,
+        "seconds": 38,
+        "births": 14,
+        "stock": {
+          "mana": 95,
+          "remains": 96,
+          "material": 48,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        }
+      },
+      {
+        "complete": true,
+        "reason": null,
+        "seconds": 34,
+        "births": 14,
+        "stock": {
+          "mana": 78,
+          "remains": 78,
+          "material": 48,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        }
+      }
+    ],
+    "births": 84,
+    "initialStock": {
+      "mana": 85,
+      "remains": 91,
+      "material": 47,
+      "crystal": 0,
+      "compact": 0,
+      "matrix": 0
+    },
+    "finalStock": {
+      "mana": 78,
+      "remains": 78,
+      "material": 48,
+      "crystal": 0,
+      "compact": 0,
+      "matrix": 0
+    },
+    "history": true,
+    "finalMethod": "Thermal",
+    "development": 0,
+    "manual": 0,
+    "replay": true,
+    "failedLich": []
+  },
+  {
+    "sequence": [
+      "Runic",
+      "Thermal",
+      "Binding"
+    ],
+    "policy": "switch-rebuild",
+    "target": "Thermal",
+    "old": "Binding",
+    "complete": true,
+    "blocked": null,
+    "seconds": 305,
+    "transitionSeconds": 47,
+    "transitionBirths": 3,
+    "lost": {
+      "principal": {
+        "mana": 24,
+        "remains": 30,
+        "material": 21,
+        "crystal": 0,
+        "compact": 0,
+        "matrix": 0
+      },
+      "stations": 4,
+      "levels": 2
+    },
+    "costs": [
+      {
+        "op": "empower",
+        "cost": {
+          "mana": 8
+        },
+        "at": 6000
+      },
+      {
+        "op": "trialAssemblyThermal",
+        "cost": {
+          "mana": 5,
+          "remains": 9,
+          "material": 8
+        },
+        "at": 23000
+      },
+      {
+        "op": "developAssembly",
+        "cost": {
+          "mana": 12,
+          "remains": 4,
+          "material": 6
+        },
+        "at": 33000
+      },
+      {
+        "op": "developAssembly",
+        "cost": {
+          "mana": 24,
+          "remains": 8,
+          "material": 12
+        },
+        "at": 47000
+      }
+    ],
+    "rounds": [
+      {
+        "complete": true,
+        "reason": null,
+        "seconds": 76,
+        "births": 11,
+        "stock": {
+          "mana": 96,
+          "remains": 96,
+          "material": 48,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        }
+      },
+      {
+        "complete": true,
+        "reason": null,
+        "seconds": 38,
+        "births": 14,
+        "stock": {
+          "mana": 95,
+          "remains": 96,
+          "material": 48,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        }
+      },
+      {
+        "complete": true,
+        "reason": null,
+        "seconds": 38,
+        "births": 14,
+        "stock": {
+          "mana": 94,
+          "remains": 94,
+          "material": 48,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        }
+      },
+      {
+        "complete": true,
+        "reason": null,
+        "seconds": 34,
+        "births": 14,
+        "stock": {
+          "mana": 89,
+          "remains": 91,
+          "material": 48,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        }
+      },
+      {
+        "complete": true,
+        "reason": null,
+        "seconds": 38,
+        "births": 14,
+        "stock": {
+          "mana": 94,
+          "remains": 85,
+          "material": 48,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        }
+      },
+      {
+        "complete": true,
+        "reason": null,
+        "seconds": 34,
+        "births": 14,
+        "stock": {
+          "mana": 91,
+          "remains": 78,
+          "material": 48,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        }
+      }
+    ],
+    "births": 84,
+    "initialStock": {
+      "mana": 85,
+      "remains": 91,
+      "material": 47,
+      "crystal": 0,
+      "compact": 0,
+      "matrix": 0
+    },
+    "finalStock": {
+      "mana": 91,
+      "remains": 78,
+      "material": 48,
+      "crystal": 0,
+      "compact": 0,
+      "matrix": 0
+    },
+    "history": true,
+    "finalMethod": "Thermal",
+    "development": 2,
+    "manual": 0,
+    "replay": true,
+    "failedLich": []
+  },
+  {
+    "sequence": [
+      "Thermal",
+      "Binding",
+      "Runic"
+    ],
+    "policy": "keep",
+    "target": "Binding",
+    "old": "Runic",
+    "complete": true,
+    "blocked": null,
+    "seconds": 236,
+    "transitionSeconds": 0,
+    "transitionBirths": 0,
+    "lost": null,
+    "costs": [],
+    "rounds": [
+      {
+        "complete": true,
+        "reason": null,
+        "seconds": 42,
+        "births": 14,
+        "stock": {
+          "mana": 83,
+          "remains": 91,
+          "material": 44,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        }
+      },
+      {
+        "complete": true,
+        "reason": null,
+        "seconds": 46,
+        "births": 14,
+        "stock": {
+          "mana": 94,
+          "remains": 90,
+          "material": 46,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        }
+      },
+      {
+        "complete": true,
+        "reason": null,
+        "seconds": 34,
+        "births": 14,
+        "stock": {
+          "mana": 85,
+          "remains": 89,
+          "material": 46,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        }
+      },
+      {
+        "complete": true,
+        "reason": null,
+        "seconds": 46,
+        "births": 14,
+        "stock": {
+          "mana": 73,
+          "remains": 96,
+          "material": 47,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        }
+      },
+      {
+        "complete": true,
+        "reason": null,
+        "seconds": 30,
+        "births": 14,
+        "stock": {
+          "mana": 84,
+          "remains": 85,
+          "material": 48,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        }
+      },
+      {
+        "complete": true,
+        "reason": null,
+        "seconds": 38,
+        "births": 14,
+        "stock": {
+          "mana": 85,
+          "remains": 96,
+          "material": 48,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        }
+      }
+    ],
+    "births": 84,
+    "initialStock": {
+      "mana": 79,
+      "remains": 96,
+      "material": 45,
+      "crystal": 0,
+      "compact": 0,
+      "matrix": 0
+    },
+    "finalStock": {
+      "mana": 85,
+      "remains": 96,
+      "material": 48,
+      "crystal": 0,
+      "compact": 0,
+      "matrix": 0
+    },
+    "history": true,
+    "finalMethod": "Runic",
+    "development": 2,
+    "manual": 0,
+    "replay": true,
+    "failedLich": []
+  },
+  {
+    "sequence": [
+      "Thermal",
+      "Binding",
+      "Runic"
+    ],
+    "policy": "develop",
+    "target": "Binding",
+    "old": "Runic",
+    "complete": true,
+    "blocked": null,
+    "seconds": 254,
+    "transitionSeconds": 18,
+    "transitionBirths": 0,
+    "lost": null,
+    "costs": [
+      {
+        "op": "developAssembly",
+        "cost": {
+          "mana": 40,
+          "remains": 24,
+          "material": 24
+        },
+        "at": 18000
+      }
+    ],
+    "rounds": [
+      {
+        "complete": true,
+        "reason": null,
+        "seconds": 38,
+        "births": 14,
+        "stock": {
+          "mana": 83,
+          "remains": 96,
+          "material": 46,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        }
+      },
+      {
+        "complete": true,
+        "reason": null,
+        "seconds": 42,
+        "births": 14,
+        "stock": {
+          "mana": 84,
+          "remains": 91,
+          "material": 44,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        }
+      },
+      {
+        "complete": true,
+        "reason": null,
+        "seconds": 34,
+        "births": 14,
+        "stock": {
+          "mana": 88,
+          "remains": 91,
+          "material": 46,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        }
+      },
+      {
+        "complete": true,
+        "reason": null,
+        "seconds": 38,
+        "births": 14,
+        "stock": {
+          "mana": 81,
+          "remains": 94,
+          "material": 48,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        }
+      },
+      {
+        "complete": true,
+        "reason": null,
+        "seconds": 30,
+        "births": 14,
+        "stock": {
+          "mana": 94,
+          "remains": 96,
+          "material": 46,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        }
+      },
+      {
+        "complete": true,
+        "reason": null,
+        "seconds": 54,
+        "births": 14,
+        "stock": {
+          "mana": 96,
+          "remains": 96,
+          "material": 48,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        }
+      }
+    ],
+    "births": 84,
+    "initialStock": {
+      "mana": 79,
+      "remains": 96,
+      "material": 45,
+      "crystal": 0,
+      "compact": 0,
+      "matrix": 0
+    },
+    "finalStock": {
+      "mana": 96,
+      "remains": 96,
+      "material": 48,
+      "crystal": 0,
+      "compact": 0,
+      "matrix": 0
+    },
+    "history": true,
+    "finalMethod": "Runic",
+    "development": 3,
+    "manual": 0,
+    "replay": true,
+    "failedLich": []
+  },
+  {
+    "sequence": [
+      "Thermal",
+      "Binding",
+      "Runic"
+    ],
+    "policy": "switch",
+    "target": "Binding",
+    "old": "Runic",
+    "complete": true,
+    "blocked": null,
+    "seconds": 266,
+    "transitionSeconds": 24,
+    "transitionBirths": 5,
+    "lost": {
+      "principal": {
+        "mana": 30,
+        "remains": 18,
+        "material": 18,
+        "crystal": 0,
+        "compact": 0,
+        "matrix": 0
+      },
+      "stations": 0,
+      "levels": 2
+    },
+    "costs": [
+      {
+        "op": "trialAssemblyBinding",
+        "cost": {
+          "mana": 5,
+          "remains": 10,
+          "material": 10
+        },
+        "at": 24000
+      }
+    ],
+    "rounds": [
+      {
+        "complete": true,
+        "reason": null,
+        "seconds": 28,
+        "births": 9,
+        "stock": {
+          "mana": 73,
+          "remains": 96,
+          "material": 46,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        }
+      },
+      {
+        "complete": true,
+        "reason": null,
+        "seconds": 44,
+        "births": 14,
+        "stock": {
+          "mana": 78,
+          "remains": 95,
+          "material": 47,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        }
+      },
+      {
+        "complete": true,
+        "reason": null,
+        "seconds": 32,
+        "births": 14,
+        "stock": {
+          "mana": 95,
+          "remains": 86,
+          "material": 47,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        }
+      },
+      {
+        "complete": true,
+        "reason": null,
+        "seconds": 50,
+        "births": 14,
+        "stock": {
+          "mana": 86,
+          "remains": 95,
+          "material": 46,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        }
+      },
+      {
+        "complete": true,
+        "reason": null,
+        "seconds": 38,
+        "births": 14,
+        "stock": {
+          "mana": 94,
+          "remains": 96,
+          "material": 48,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        }
+      },
+      {
+        "complete": true,
+        "reason": null,
+        "seconds": 50,
+        "births": 14,
+        "stock": {
+          "mana": 93,
+          "remains": 96,
+          "material": 46,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        }
+      }
+    ],
+    "births": 84,
+    "initialStock": {
+      "mana": 79,
+      "remains": 96,
+      "material": 45,
+      "crystal": 0,
+      "compact": 0,
+      "matrix": 0
+    },
+    "finalStock": {
+      "mana": 93,
+      "remains": 96,
+      "material": 46,
+      "crystal": 0,
+      "compact": 0,
+      "matrix": 0
+    },
+    "history": true,
+    "finalMethod": "Binding",
+    "development": 0,
+    "manual": 0,
+    "replay": true,
+    "failedLich": []
+  },
+  {
+    "sequence": [
+      "Thermal",
+      "Binding",
+      "Runic"
+    ],
+    "policy": "switch-rebuild",
+    "target": "Binding",
+    "old": "Runic",
+    "complete": true,
+    "blocked": null,
+    "seconds": 286,
+    "transitionSeconds": 48,
+    "transitionBirths": 5,
+    "lost": {
+      "principal": {
+        "mana": 30,
+        "remains": 18,
+        "material": 18,
+        "crystal": 0,
+        "compact": 0,
+        "matrix": 0
+      },
+      "stations": 0,
+      "levels": 2
+    },
+    "costs": [
+      {
+        "op": "trialAssemblyBinding",
+        "cost": {
+          "mana": 5,
+          "remains": 10,
+          "material": 10
+        },
+        "at": 24000
+      },
+      {
+        "op": "developAssembly",
+        "cost": {
+          "mana": 8,
+          "remains": 10,
+          "material": 7
+        },
+        "at": 34000
+      },
+      {
+        "op": "developAssembly",
+        "cost": {
+          "mana": 16,
+          "remains": 20,
+          "material": 14
+        },
+        "at": 48000
+      }
+    ],
+    "rounds": [
+      {
+        "complete": true,
+        "reason": null,
+        "seconds": 40,
+        "births": 9,
+        "stock": {
+          "mana": 91,
+          "remains": 96,
+          "material": 48,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        }
+      },
+      {
+        "complete": true,
+        "reason": null,
+        "seconds": 48,
+        "births": 14,
+        "stock": {
+          "mana": 88,
+          "remains": 91,
+          "material": 47,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        }
+      },
+      {
+        "complete": true,
+        "reason": null,
+        "seconds": 32,
+        "births": 14,
+        "stock": {
+          "mana": 89,
+          "remains": 86,
+          "material": 47,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        }
+      },
+      {
+        "complete": true,
+        "reason": null,
+        "seconds": 36,
+        "births": 14,
+        "stock": {
+          "mana": 77,
+          "remains": 94,
+          "material": 47,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        }
+      },
+      {
+        "complete": true,
+        "reason": null,
+        "seconds": 32,
+        "births": 14,
+        "stock": {
+          "mana": 90,
+          "remains": 96,
+          "material": 47,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        }
+      },
+      {
+        "complete": true,
+        "reason": null,
+        "seconds": 50,
+        "births": 14,
+        "stock": {
+          "mana": 95,
+          "remains": 96,
+          "material": 46,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        }
+      }
+    ],
+    "births": 84,
+    "initialStock": {
+      "mana": 79,
+      "remains": 96,
+      "material": 45,
+      "crystal": 0,
+      "compact": 0,
+      "matrix": 0
+    },
+    "finalStock": {
+      "mana": 95,
+      "remains": 96,
+      "material": 46,
+      "crystal": 0,
+      "compact": 0,
+      "matrix": 0
+    },
+    "history": true,
+    "finalMethod": "Binding",
+    "development": 2,
+    "manual": 0,
+    "replay": true,
+    "failedLich": []
+  }
+]
