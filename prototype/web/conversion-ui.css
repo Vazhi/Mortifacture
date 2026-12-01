@@ -19,3 +19,5 @@
 .experiment-lead{color:var(--gold);font-size:.9rem}.experiment-lead.ready{color:var(--ready)}.experiment-key{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:baseline}.experiment-key b{font-size:1.12rem}.experiment-key span{font-size:.82rem;color:var(--muted)}.experiment-calculations{display:grid;gap:4px}.repeat-stopped{color:var(--gold)}
 
 .earned-effect{display:grid;gap:3px;border-top:1px solid var(--border);padding-top:6px}.earned-effect b{color:var(--ready);font-size:.82rem}
+
+.construction-overview,.construction-orders{display:grid;gap:6px}.construction-overview{padding:7px;border:1px solid var(--border);border-radius:7px}.construction-orders h3{font-size:.87rem;color:var(--accent)}.construction-order{display:flex;gap:6px;align-items:center;justify-content:space-between}.construction-order button{flex:1;text-align:left}.construction-order small{color:var(--muted)}
