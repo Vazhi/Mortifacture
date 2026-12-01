@@ -12,7 +12,7 @@ Historical legacy regression only (not a routine current gate):
 ```sh
 node prototype/run-tests.mjs
 ```
-On the latest active branch, see [Verification Policy](../docs/Verification%20Policy.md). Routine local checks:
+On the latest active branch, see [Development Cycle](../docs/Development%20Cycle.md) and [Verification Policy](../docs/Verification%20Policy.md). Routine local checks:
 ```sh
 node prototype/web/build-conversion-opening.mjs --check
 node prototype/containment-opening-tests.mjs
