@@ -34,9 +34,23 @@ function correction(v,r,end){const before=v;let q;try{q=r.type==="workforceOrder
 function measure(v,origin,overbuilt,scenario,policy,first,deadline){
  const initial=snap(v);let steps=[],targets=exactTargets(v,first,"refiner");
  if(scenario==="refiners"){
-  if(policy==="mothball"){for(const t of targets)v=req(v,{type:"suspendCohort",id:t.id,value:true});steps.push({status:"suspended",count:targets.reduce((n,t)=>n+t.quantity,0)})}
+  if(policy==="mothball"){
+   const total=targets.reduce((n,t)=>n+t.quantity,0);assert.equal(total,6,"six genuinely new refiners");
+   // Suspension can split/merge cohorts. Refresh exact current interval after
+   // each command, and require monotonic progress, rather than reusing IDs.
+   for(let i=0;i<total;i++){
+    const current=api.cohortStatus(v).find(w=>w.kind==="refiner"&&w.firstMember>=first&&!w.savedSuspended);
+    if(!current)break;
+    const before=api.cohortStatus(v).filter(w=>w.kind==="refiner"&&w.firstMember>=first&&w.savedSuspended).reduce((n,w)=>n+w.count,0);
+    v=req(v,{type:"suspendCohort",id:current.id,firstMember:current.firstMember,count:current.count,value:true});
+    const after=api.cohortStatus(v).filter(w=>w.kind==="refiner"&&w.firstMember>=first&&w.savedSuspended).reduce((n,w)=>n+w.count,0);
+    assert(after>before,"targeted mothball made no progress");
+   }
+   assert.equal(api.cohortStatus(v).filter(w=>w.kind==="refiner"&&w.firstMember>=first&&w.savedSuspended).reduce((n,w)=>n+w.count,0),total,"exact suspended excess");
+   steps.push({status:"suspended",count:total});
+  }
   if(policy==="reclaim"||policy==="repurpose"){
-   assert(targets.length,"actual overbuilt refiner intervals");const r={type:"workforceOrder",targets,mode:policy,...(policy==="repurpose"?{to:"collector"}:{})};const x=correction(v,r,deadline);v=x.v;steps.push({status:x.status,quote:x.quote,seconds:x.seconds});
+   assert.equal(targets.reduce((n,t)=>n+t.quantity,0),6,"actual overbuilt refiner intervals");const r={type:"workforceOrder",targets,mode:policy,...(policy==="repurpose"?{to:"collector"}:{})};const x=correction(v,r,deadline);v=x.v;steps.push({status:x.status,quote:x.quote,seconds:x.seconds});
   }
  }
  if(scenario==="equipment"&&policy==="reclaim"){
@@ -48,10 +62,12 @@ function measure(v,origin,overbuilt,scenario,policy,first,deadline){
   }
  }
  const afterCorrection=snap(v);
+ assert.equal(Object.keys(v.masks).length,0,"no fixture mask during production");
  // Identical finite useful construction demand; no manual fresh supply after prep.
  v=req(v,{type:"demand",kind:"collector",count:12});
  if(v.now<deadline)v=api.advanceTo(v,deadline);
  account(v);const terminal=snap(v);
+ assert(!v.events.some(e=>e.at>initial.at&&e.type==="completed"&&["draw","recover","refine"].includes(e.op)&&e.actor==="lich"),"unexpected fresh manual supply during observation");
  return {policy,initial,steps,afterCorrection,terminal,fromOrigin:delta(origin,terminal),fromOverbuilt:delta(initial,terminal),duringProduction:delta(afterCorrection,terminal),queued:api.queued(v,"collector"),committed:api.delegated(v,"collector")};
 }
 const rows=[];
