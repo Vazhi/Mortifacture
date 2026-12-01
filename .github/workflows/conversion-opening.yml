@@ -41,6 +41,9 @@ jobs:
         run: |
           mkdir -p prototype/planning/f2-output
           node prototype/unmanaged-progression.mjs | tee prototype/planning/f2-output/unmanaged-progression.json
+      - name: Audit actual paid capital provenance
+        shell: bash
+        run: node prototype/capital-provenance-audit.mjs | tee prototype/planning/f2-output/capital-provenance-audit.json
       - uses: actions/upload-artifact@v4
         if: always()
         with:
