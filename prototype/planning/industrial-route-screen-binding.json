@@ -1,0 +1,2464 @@
+{
+  "schema": "industrial-route-screen-1",
+  "description": "All legal paid opening choices in each first-family slice; 120s actual stabilization and two continuous 120s operation windows, 40 requested refiners, fixed material band and assembly priority, no manual supply, no forced replacement. Opening blocks retained, exact replay/conservation. This is a baseline policy, not optimized route search.",
+  "rows": [
+    {
+      "sequence": [
+        "Binding",
+        "Thermal",
+        "Thermal"
+      ],
+      "status": "executed",
+      "retained": {
+        "imprintRefine": "Binding",
+        "imprintChannel": "Thermal",
+        "imprintAssembly": "Thermal"
+      },
+      "openingSeconds": 738,
+      "preparation": {
+        "seconds": 120,
+        "births": 0,
+        "refiners": 0,
+        "queued": 0,
+        "delegated": 0,
+        "stock": {
+          "mana": 96,
+          "remains": 16,
+          "material": 48,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "produced": {
+          "mana": 0,
+          "remains": 0,
+          "material": 0,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "spent": {
+          "mana": 0,
+          "remains": 0,
+          "material": 0,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "lost": {
+          "mana": 7,
+          "remains": 0,
+          "material": 29,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "charged": 0,
+        "failed": 0,
+        "interrupted": 20,
+        "population": 21,
+        "workers": {
+          "collector": 15,
+          "refiner": 3,
+          "channeler": 2,
+          "assembler": 1
+        },
+        "stations": {
+          "channeler": 2,
+          "assembler": 1
+        },
+        "nominal": {
+          "mana": 96,
+          "remains": 96,
+          "material": 48,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "work": {},
+        "stockChange": {
+          "mana": -7,
+          "remains": 0,
+          "material": -29,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        }
+      },
+      "first": {
+        "seconds": 120,
+        "births": 16,
+        "refiners": 16,
+        "queued": 23,
+        "delegated": 1,
+        "stock": {
+          "mana": 132,
+          "remains": 149,
+          "material": 32,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "produced": {
+          "mana": 274,
+          "remains": 386,
+          "material": 0,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "spent": {
+          "mana": 96,
+          "remains": 98,
+          "material": 16,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "lost": {
+          "mana": 142,
+          "remains": 155,
+          "material": 0,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "charged": 0,
+        "failed": 0,
+        "interrupted": 0,
+        "population": 37,
+        "workers": {
+          "collector": 15,
+          "refiner": 19,
+          "channeler": 2,
+          "assembler": 1
+        },
+        "stations": {
+          "channeler": 2,
+          "assembler": 1
+        },
+        "nominal": {
+          "mana": 96,
+          "remains": 96,
+          "material": 48,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "work": {
+          "assemble": 16,
+          "collect": 150,
+          "channel": 20
+        },
+        "stockChange": {
+          "mana": 36,
+          "remains": 133,
+          "material": -16,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        }
+      },
+      "second": {
+        "seconds": 120,
+        "births": 17,
+        "refiners": 17,
+        "queued": 6,
+        "delegated": 1,
+        "stock": {
+          "mana": 133,
+          "remains": 151,
+          "material": 15,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "produced": {
+          "mana": 280,
+          "remains": 450,
+          "material": 0,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "spent": {
+          "mana": 102,
+          "remains": 101,
+          "material": 17,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "lost": {
+          "mana": 177,
+          "remains": 347,
+          "material": 0,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "charged": 0,
+        "failed": 0,
+        "interrupted": 0,
+        "population": 54,
+        "workers": {
+          "collector": 15,
+          "refiner": 36,
+          "channeler": 2,
+          "assembler": 1
+        },
+        "stations": {
+          "channeler": 2,
+          "assembler": 1
+        },
+        "nominal": {
+          "mana": 96,
+          "remains": 96,
+          "material": 48,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "work": {
+          "assemble": 17,
+          "collect": 150,
+          "channel": 20
+        },
+        "stockChange": {
+          "mana": 1,
+          "remains": 2,
+          "material": -17,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        }
+      },
+      "total": {
+        "seconds": 240,
+        "births": 33,
+        "refiners": 33,
+        "queued": 6,
+        "delegated": 1,
+        "stock": {
+          "mana": 133,
+          "remains": 151,
+          "material": 15,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "produced": {
+          "mana": 554,
+          "remains": 836,
+          "material": 0,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "spent": {
+          "mana": 198,
+          "remains": 199,
+          "material": 33,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "lost": {
+          "mana": 319,
+          "remains": 502,
+          "material": 0,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "charged": 0,
+        "failed": 0,
+        "interrupted": 0,
+        "population": 54,
+        "workers": {
+          "collector": 15,
+          "refiner": 36,
+          "channeler": 2,
+          "assembler": 1
+        },
+        "stations": {
+          "channeler": 2,
+          "assembler": 1
+        },
+        "nominal": {
+          "mana": 96,
+          "remains": 96,
+          "material": 48,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "work": {
+          "assemble": 33,
+          "collect": 300,
+          "channel": 40
+        },
+        "stockChange": {
+          "mana": 37,
+          "remains": 135,
+          "material": -33,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        }
+      }
+    },
+    {
+      "sequence": [
+        "Binding",
+        "Thermal",
+        "Binding"
+      ],
+      "status": "executed",
+      "retained": {
+        "imprintRefine": "Binding",
+        "imprintChannel": "Thermal",
+        "imprintAssembly": "Binding"
+      },
+      "openingSeconds": 879.5,
+      "preparation": {
+        "seconds": 120,
+        "births": 0,
+        "refiners": 0,
+        "queued": 0,
+        "delegated": 0,
+        "stock": {
+          "mana": 96,
+          "remains": 23,
+          "material": 48,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "produced": {
+          "mana": 0,
+          "remains": 0,
+          "material": 0,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "spent": {
+          "mana": 0,
+          "remains": 0,
+          "material": 0,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "lost": {
+          "mana": 17,
+          "remains": 0,
+          "material": 29,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "charged": 0,
+        "failed": 0,
+        "interrupted": 21,
+        "population": 22,
+        "workers": {
+          "collector": 15,
+          "refiner": 3,
+          "channeler": 3,
+          "assembler": 1
+        },
+        "stations": {
+          "channeler": 4,
+          "assembler": 3
+        },
+        "nominal": {
+          "mana": 96,
+          "remains": 96,
+          "material": 48,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "work": {},
+        "stockChange": {
+          "mana": -17,
+          "remains": 0,
+          "material": -29,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        }
+      },
+      "first": {
+        "seconds": 120,
+        "births": 11,
+        "refiners": 11,
+        "queued": 28,
+        "delegated": 1,
+        "stock": {
+          "mana": 145,
+          "remains": 149,
+          "material": 37,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "produced": {
+          "mana": 360,
+          "remains": 396,
+          "material": 0,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "spent": {
+          "mana": 55,
+          "remains": 93,
+          "material": 11,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "lost": {
+          "mana": 256,
+          "remains": 177,
+          "material": 0,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "charged": 0,
+        "failed": 0,
+        "interrupted": 0,
+        "population": 33,
+        "workers": {
+          "collector": 15,
+          "refiner": 14,
+          "channeler": 3,
+          "assembler": 1
+        },
+        "stations": {
+          "channeler": 4,
+          "assembler": 3
+        },
+        "nominal": {
+          "mana": 96,
+          "remains": 96,
+          "material": 48,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "work": {
+          "assemble": 11,
+          "collect": 150,
+          "channel": 30
+        },
+        "stockChange": {
+          "mana": 49,
+          "remains": 126,
+          "material": -11,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        }
+      },
+      "second": {
+        "seconds": 120,
+        "births": 12,
+        "refiners": 12,
+        "queued": 16,
+        "delegated": 1,
+        "stock": {
+          "mana": 145,
+          "remains": 150,
+          "material": 25,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "produced": {
+          "mana": 360,
+          "remains": 450,
+          "material": 0,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "spent": {
+          "mana": 60,
+          "remains": 96,
+          "material": 12,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "lost": {
+          "mana": 300,
+          "remains": 353,
+          "material": 0,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "charged": 0,
+        "failed": 0,
+        "interrupted": 0,
+        "population": 45,
+        "workers": {
+          "collector": 15,
+          "refiner": 26,
+          "channeler": 3,
+          "assembler": 1
+        },
+        "stations": {
+          "channeler": 4,
+          "assembler": 3
+        },
+        "nominal": {
+          "mana": 96,
+          "remains": 96,
+          "material": 48,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "work": {
+          "assemble": 12,
+          "collect": 150,
+          "channel": 30
+        },
+        "stockChange": {
+          "mana": 0,
+          "remains": 1,
+          "material": -12,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        }
+      },
+      "total": {
+        "seconds": 240,
+        "births": 23,
+        "refiners": 23,
+        "queued": 16,
+        "delegated": 1,
+        "stock": {
+          "mana": 145,
+          "remains": 150,
+          "material": 25,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "produced": {
+          "mana": 720,
+          "remains": 846,
+          "material": 0,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "spent": {
+          "mana": 115,
+          "remains": 189,
+          "material": 23,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "lost": {
+          "mana": 556,
+          "remains": 530,
+          "material": 0,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "charged": 0,
+        "failed": 0,
+        "interrupted": 0,
+        "population": 45,
+        "workers": {
+          "collector": 15,
+          "refiner": 26,
+          "channeler": 3,
+          "assembler": 1
+        },
+        "stations": {
+          "channeler": 4,
+          "assembler": 3
+        },
+        "nominal": {
+          "mana": 96,
+          "remains": 96,
+          "material": 48,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "work": {
+          "assemble": 23,
+          "collect": 300,
+          "channel": 60
+        },
+        "stockChange": {
+          "mana": 49,
+          "remains": 127,
+          "material": -23,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        }
+      }
+    },
+    {
+      "sequence": [
+        "Binding",
+        "Thermal",
+        "Runic"
+      ],
+      "status": "executed",
+      "retained": {
+        "imprintRefine": "Binding",
+        "imprintChannel": "Thermal",
+        "imprintAssembly": "Runic"
+      },
+      "openingSeconds": 816,
+      "preparation": {
+        "seconds": 120,
+        "births": 0,
+        "refiners": 0,
+        "queued": 0,
+        "delegated": 0,
+        "stock": {
+          "mana": 96,
+          "remains": 15,
+          "material": 48,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "produced": {
+          "mana": 0,
+          "remains": 0,
+          "material": 0,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "spent": {
+          "mana": 0,
+          "remains": 0,
+          "material": 0,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "lost": {
+          "mana": 6,
+          "remains": 0,
+          "material": 29,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "charged": 0,
+        "failed": 0,
+        "interrupted": 20,
+        "population": 21,
+        "workers": {
+          "collector": 15,
+          "refiner": 3,
+          "channeler": 2,
+          "assembler": 1
+        },
+        "stations": {
+          "channeler": 2,
+          "assembler": 1
+        },
+        "nominal": {
+          "mana": 96,
+          "remains": 96,
+          "material": 48,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "work": {},
+        "stockChange": {
+          "mana": -6,
+          "remains": 0,
+          "material": -29,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        }
+      },
+      "first": {
+        "seconds": 120,
+        "births": 11,
+        "refiners": 11,
+        "queued": 28,
+        "delegated": 1,
+        "stock": {
+          "mana": 131,
+          "remains": 150,
+          "material": 37,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "produced": {
+          "mana": 240,
+          "remains": 371,
+          "material": 0,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "spent": {
+          "mana": 44,
+          "remains": 62,
+          "material": 11,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "lost": {
+          "mana": 161,
+          "remains": 174,
+          "material": 0,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "charged": 0,
+        "failed": 0,
+        "interrupted": 0,
+        "population": 32,
+        "workers": {
+          "collector": 15,
+          "refiner": 14,
+          "channeler": 2,
+          "assembler": 1
+        },
+        "stations": {
+          "channeler": 2,
+          "assembler": 1
+        },
+        "nominal": {
+          "mana": 96,
+          "remains": 96,
+          "material": 48,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "work": {
+          "assemble": 11,
+          "collect": 150,
+          "channel": 20
+        },
+        "stockChange": {
+          "mana": 35,
+          "remains": 135,
+          "material": -11,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        }
+      },
+      "second": {
+        "seconds": 120,
+        "births": 12,
+        "refiners": 12,
+        "queued": 16,
+        "delegated": 1,
+        "stock": {
+          "mana": 131,
+          "remains": 153,
+          "material": 25,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "produced": {
+          "mana": 240,
+          "remains": 450,
+          "material": 0,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "spent": {
+          "mana": 48,
+          "remains": 64,
+          "material": 12,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "lost": {
+          "mana": 192,
+          "remains": 383,
+          "material": 0,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "charged": 0,
+        "failed": 0,
+        "interrupted": 0,
+        "population": 44,
+        "workers": {
+          "collector": 15,
+          "refiner": 26,
+          "channeler": 2,
+          "assembler": 1
+        },
+        "stations": {
+          "channeler": 2,
+          "assembler": 1
+        },
+        "nominal": {
+          "mana": 96,
+          "remains": 96,
+          "material": 48,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "work": {
+          "assemble": 12,
+          "collect": 150,
+          "channel": 20
+        },
+        "stockChange": {
+          "mana": 0,
+          "remains": 3,
+          "material": -12,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        }
+      },
+      "total": {
+        "seconds": 240,
+        "births": 23,
+        "refiners": 23,
+        "queued": 16,
+        "delegated": 1,
+        "stock": {
+          "mana": 131,
+          "remains": 153,
+          "material": 25,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "produced": {
+          "mana": 480,
+          "remains": 821,
+          "material": 0,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "spent": {
+          "mana": 92,
+          "remains": 126,
+          "material": 23,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "lost": {
+          "mana": 353,
+          "remains": 557,
+          "material": 0,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "charged": 0,
+        "failed": 0,
+        "interrupted": 0,
+        "population": 44,
+        "workers": {
+          "collector": 15,
+          "refiner": 26,
+          "channeler": 2,
+          "assembler": 1
+        },
+        "stations": {
+          "channeler": 2,
+          "assembler": 1
+        },
+        "nominal": {
+          "mana": 96,
+          "remains": 96,
+          "material": 48,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "work": {
+          "assemble": 23,
+          "collect": 300,
+          "channel": 40
+        },
+        "stockChange": {
+          "mana": 35,
+          "remains": 138,
+          "material": -23,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        }
+      }
+    },
+    {
+      "sequence": [
+        "Binding",
+        "Binding",
+        "Thermal"
+      ],
+      "status": "opening-blocked",
+      "reason": "Assembly underprepared: 3/2 forms within 20s; 21s, power 3"
+    },
+    {
+      "sequence": [
+        "Binding",
+        "Binding",
+        "Binding"
+      ],
+      "status": "executed",
+      "retained": {
+        "imprintRefine": "Binding",
+        "imprintChannel": "Binding",
+        "imprintAssembly": "Binding"
+      },
+      "openingSeconds": 910,
+      "preparation": {
+        "seconds": 120,
+        "births": 0,
+        "refiners": 0,
+        "queued": 0,
+        "delegated": 0,
+        "stock": {
+          "mana": 96,
+          "remains": 11,
+          "material": 48,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "produced": {
+          "mana": 0,
+          "remains": 0,
+          "material": 0,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "spent": {
+          "mana": 0,
+          "remains": 0,
+          "material": 0,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "lost": {
+          "mana": 13,
+          "remains": 0,
+          "material": 31,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "charged": 0,
+        "failed": 0,
+        "interrupted": 22,
+        "population": 23,
+        "workers": {
+          "collector": 15,
+          "refiner": 4,
+          "channeler": 3,
+          "assembler": 1
+        },
+        "stations": {
+          "channeler": 4,
+          "assembler": 3
+        },
+        "nominal": {
+          "mana": 96,
+          "remains": 96,
+          "material": 48,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "work": {},
+        "stockChange": {
+          "mana": -13,
+          "remains": 0,
+          "material": -31,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        }
+      },
+      "first": {
+        "seconds": 120,
+        "births": 11,
+        "refiners": 11,
+        "queued": 28,
+        "delegated": 1,
+        "stock": {
+          "mana": 110,
+          "remains": 155,
+          "material": 37,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "produced": {
+          "mana": 260,
+          "remains": 388,
+          "material": 0,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "spent": {
+          "mana": 55,
+          "remains": 33,
+          "material": 11,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "lost": {
+          "mana": 191,
+          "remains": 211,
+          "material": 0,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "charged": 0,
+        "failed": 0,
+        "interrupted": 0,
+        "population": 34,
+        "workers": {
+          "collector": 15,
+          "refiner": 15,
+          "channeler": 3,
+          "assembler": 1
+        },
+        "stations": {
+          "channeler": 4,
+          "assembler": 3
+        },
+        "nominal": {
+          "mana": 96,
+          "remains": 96,
+          "material": 48,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "work": {
+          "assemble": 11,
+          "collect": 150,
+          "channel": 18
+        },
+        "stockChange": {
+          "mana": 14,
+          "remains": 144,
+          "material": -11,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        }
+      },
+      "second": {
+        "seconds": 120,
+        "births": 12,
+        "refiners": 12,
+        "queued": 16,
+        "delegated": 1,
+        "stock": {
+          "mana": 121,
+          "remains": 156,
+          "material": 25,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "produced": {
+          "mana": 336,
+          "remains": 450,
+          "material": 0,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "spent": {
+          "mana": 60,
+          "remains": 36,
+          "material": 12,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "lost": {
+          "mana": 265,
+          "remains": 413,
+          "material": 0,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "charged": 0,
+        "failed": 0,
+        "interrupted": 0,
+        "population": 46,
+        "workers": {
+          "collector": 15,
+          "refiner": 27,
+          "channeler": 3,
+          "assembler": 1
+        },
+        "stations": {
+          "channeler": 4,
+          "assembler": 3
+        },
+        "nominal": {
+          "mana": 96,
+          "remains": 96,
+          "material": 48,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "work": {
+          "assemble": 12,
+          "channel": 21,
+          "collect": 150
+        },
+        "stockChange": {
+          "mana": 11,
+          "remains": 1,
+          "material": -12,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        }
+      },
+      "total": {
+        "seconds": 240,
+        "births": 23,
+        "refiners": 23,
+        "queued": 16,
+        "delegated": 1,
+        "stock": {
+          "mana": 121,
+          "remains": 156,
+          "material": 25,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "produced": {
+          "mana": 596,
+          "remains": 838,
+          "material": 0,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "spent": {
+          "mana": 115,
+          "remains": 69,
+          "material": 23,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "lost": {
+          "mana": 456,
+          "remains": 624,
+          "material": 0,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "charged": 0,
+        "failed": 0,
+        "interrupted": 0,
+        "population": 46,
+        "workers": {
+          "collector": 15,
+          "refiner": 27,
+          "channeler": 3,
+          "assembler": 1
+        },
+        "stations": {
+          "channeler": 4,
+          "assembler": 3
+        },
+        "nominal": {
+          "mana": 96,
+          "remains": 96,
+          "material": 48,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "work": {
+          "assemble": 23,
+          "collect": 300,
+          "channel": 39
+        },
+        "stockChange": {
+          "mana": 25,
+          "remains": 145,
+          "material": -23,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        }
+      }
+    },
+    {
+      "sequence": [
+        "Binding",
+        "Binding",
+        "Runic"
+      ],
+      "status": "executed",
+      "retained": {
+        "imprintRefine": "Binding",
+        "imprintChannel": "Binding",
+        "imprintAssembly": "Runic"
+      },
+      "openingSeconds": 918.5,
+      "preparation": {
+        "seconds": 120,
+        "births": 0,
+        "refiners": 0,
+        "queued": 0,
+        "delegated": 0,
+        "stock": {
+          "mana": 96,
+          "remains": 9,
+          "material": 48,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "produced": {
+          "mana": 0,
+          "remains": 0,
+          "material": 0,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "spent": {
+          "mana": 0,
+          "remains": 0,
+          "material": 0,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "lost": {
+          "mana": 9,
+          "remains": 0,
+          "material": 31,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "charged": 0,
+        "failed": 0,
+        "interrupted": 21,
+        "population": 22,
+        "workers": {
+          "collector": 15,
+          "refiner": 4,
+          "channeler": 2,
+          "assembler": 1
+        },
+        "stations": {
+          "channeler": 4,
+          "assembler": 1
+        },
+        "nominal": {
+          "mana": 96,
+          "remains": 96,
+          "material": 48,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "work": {},
+        "stockChange": {
+          "mana": -9,
+          "remains": 0,
+          "material": -31,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        }
+      },
+      "first": {
+        "seconds": 120,
+        "births": 11,
+        "refiners": 11,
+        "queued": 28,
+        "delegated": 1,
+        "stock": {
+          "mana": 108,
+          "remains": 156,
+          "material": 37,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "produced": {
+          "mana": 172,
+          "remains": 385,
+          "material": 0,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "spent": {
+          "mana": 44,
+          "remains": 22,
+          "material": 11,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "lost": {
+          "mana": 116,
+          "remains": 216,
+          "material": 0,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "charged": 0,
+        "failed": 0,
+        "interrupted": 0,
+        "population": 33,
+        "workers": {
+          "collector": 15,
+          "refiner": 15,
+          "channeler": 2,
+          "assembler": 1
+        },
+        "stations": {
+          "channeler": 4,
+          "assembler": 1
+        },
+        "nominal": {
+          "mana": 96,
+          "remains": 96,
+          "material": 48,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "work": {
+          "assemble": 11,
+          "collect": 150,
+          "channel": 12
+        },
+        "stockChange": {
+          "mana": 12,
+          "remains": 147,
+          "material": -11,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        }
+      },
+      "second": {
+        "seconds": 120,
+        "births": 12,
+        "refiners": 12,
+        "queued": 16,
+        "delegated": 1,
+        "stock": {
+          "mana": 117,
+          "remains": 157,
+          "material": 25,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "produced": {
+          "mana": 224,
+          "remains": 450,
+          "material": 0,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "spent": {
+          "mana": 48,
+          "remains": 24,
+          "material": 12,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "lost": {
+          "mana": 167,
+          "remains": 425,
+          "material": 0,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "charged": 0,
+        "failed": 0,
+        "interrupted": 0,
+        "population": 45,
+        "workers": {
+          "collector": 15,
+          "refiner": 27,
+          "channeler": 2,
+          "assembler": 1
+        },
+        "stations": {
+          "channeler": 4,
+          "assembler": 1
+        },
+        "nominal": {
+          "mana": 96,
+          "remains": 96,
+          "material": 48,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "work": {
+          "assemble": 12,
+          "channel": 14,
+          "collect": 150
+        },
+        "stockChange": {
+          "mana": 9,
+          "remains": 1,
+          "material": -12,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        }
+      },
+      "total": {
+        "seconds": 240,
+        "births": 23,
+        "refiners": 23,
+        "queued": 16,
+        "delegated": 1,
+        "stock": {
+          "mana": 117,
+          "remains": 157,
+          "material": 25,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "produced": {
+          "mana": 396,
+          "remains": 835,
+          "material": 0,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "spent": {
+          "mana": 92,
+          "remains": 46,
+          "material": 23,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "lost": {
+          "mana": 283,
+          "remains": 641,
+          "material": 0,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "charged": 0,
+        "failed": 0,
+        "interrupted": 0,
+        "population": 45,
+        "workers": {
+          "collector": 15,
+          "refiner": 27,
+          "channeler": 2,
+          "assembler": 1
+        },
+        "stations": {
+          "channeler": 4,
+          "assembler": 1
+        },
+        "nominal": {
+          "mana": 96,
+          "remains": 96,
+          "material": 48,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "work": {
+          "assemble": 23,
+          "collect": 300,
+          "channel": 26
+        },
+        "stockChange": {
+          "mana": 21,
+          "remains": 148,
+          "material": -23,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        }
+      }
+    },
+    {
+      "sequence": [
+        "Binding",
+        "Runic",
+        "Thermal"
+      ],
+      "status": "executed",
+      "retained": {
+        "imprintRefine": "Binding",
+        "imprintChannel": "Runic",
+        "imprintAssembly": "Thermal"
+      },
+      "openingSeconds": 783.5,
+      "preparation": {
+        "seconds": 120,
+        "births": 0,
+        "refiners": 0,
+        "queued": 0,
+        "delegated": 0,
+        "stock": {
+          "mana": 96,
+          "remains": 21,
+          "material": 48,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "produced": {
+          "mana": 0,
+          "remains": 0,
+          "material": 0,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "spent": {
+          "mana": 0,
+          "remains": 0,
+          "material": 0,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "lost": {
+          "mana": 17,
+          "remains": 0,
+          "material": 25,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "charged": 0,
+        "failed": 0,
+        "interrupted": 19,
+        "population": 20,
+        "workers": {
+          "collector": 14,
+          "refiner": 3,
+          "channeler": 2,
+          "assembler": 1
+        },
+        "stations": {
+          "channeler": 2,
+          "assembler": 1
+        },
+        "nominal": {
+          "mana": 96,
+          "remains": 96,
+          "material": 48,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "work": {},
+        "stockChange": {
+          "mana": -17,
+          "remains": 0,
+          "material": -25,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        }
+      },
+      "first": {
+        "seconds": 120,
+        "births": 16,
+        "refiners": 16,
+        "queued": 23,
+        "delegated": 1,
+        "stock": {
+          "mana": 122,
+          "remains": 151,
+          "material": 32,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "produced": {
+          "mana": 200,
+          "remains": 343,
+          "material": 0,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "spent": {
+          "mana": 80,
+          "remains": 32,
+          "material": 16,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "lost": {
+          "mana": 94,
+          "remains": 181,
+          "material": 0,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "charged": 0,
+        "failed": 0,
+        "interrupted": 0,
+        "population": 36,
+        "workers": {
+          "collector": 14,
+          "refiner": 19,
+          "channeler": 2,
+          "assembler": 1
+        },
+        "stations": {
+          "channeler": 2,
+          "assembler": 1
+        },
+        "nominal": {
+          "mana": 96,
+          "remains": 96,
+          "material": 48,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "work": {
+          "assemble": 16,
+          "collect": 140,
+          "channel": 20
+        },
+        "stockChange": {
+          "mana": 26,
+          "remains": 130,
+          "material": -16,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        }
+      },
+      "second": {
+        "seconds": 120,
+        "births": 17,
+        "refiners": 17,
+        "queued": 6,
+        "delegated": 1,
+        "stock": {
+          "mana": 123,
+          "remains": 154,
+          "material": 15,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "produced": {
+          "mana": 200,
+          "remains": 420,
+          "material": 0,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "spent": {
+          "mana": 85,
+          "remains": 34,
+          "material": 17,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "lost": {
+          "mana": 114,
+          "remains": 383,
+          "material": 0,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "charged": 0,
+        "failed": 0,
+        "interrupted": 0,
+        "population": 53,
+        "workers": {
+          "collector": 14,
+          "refiner": 36,
+          "channeler": 2,
+          "assembler": 1
+        },
+        "stations": {
+          "channeler": 2,
+          "assembler": 1
+        },
+        "nominal": {
+          "mana": 96,
+          "remains": 96,
+          "material": 48,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "work": {
+          "assemble": 17,
+          "collect": 140,
+          "channel": 20
+        },
+        "stockChange": {
+          "mana": 1,
+          "remains": 3,
+          "material": -17,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        }
+      },
+      "total": {
+        "seconds": 240,
+        "births": 33,
+        "refiners": 33,
+        "queued": 6,
+        "delegated": 1,
+        "stock": {
+          "mana": 123,
+          "remains": 154,
+          "material": 15,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "produced": {
+          "mana": 400,
+          "remains": 763,
+          "material": 0,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "spent": {
+          "mana": 165,
+          "remains": 66,
+          "material": 33,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "lost": {
+          "mana": 208,
+          "remains": 564,
+          "material": 0,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "charged": 0,
+        "failed": 0,
+        "interrupted": 0,
+        "population": 53,
+        "workers": {
+          "collector": 14,
+          "refiner": 36,
+          "channeler": 2,
+          "assembler": 1
+        },
+        "stations": {
+          "channeler": 2,
+          "assembler": 1
+        },
+        "nominal": {
+          "mana": 96,
+          "remains": 96,
+          "material": 48,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "work": {
+          "assemble": 33,
+          "collect": 280,
+          "channel": 40
+        },
+        "stockChange": {
+          "mana": 27,
+          "remains": 133,
+          "material": -33,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        }
+      }
+    },
+    {
+      "sequence": [
+        "Binding",
+        "Runic",
+        "Binding"
+      ],
+      "status": "executed",
+      "retained": {
+        "imprintRefine": "Binding",
+        "imprintChannel": "Runic",
+        "imprintAssembly": "Binding"
+      },
+      "openingSeconds": 824.5,
+      "preparation": {
+        "seconds": 120,
+        "births": 0,
+        "refiners": 0,
+        "queued": 0,
+        "delegated": 0,
+        "stock": {
+          "mana": 96,
+          "remains": 27,
+          "material": 48,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "produced": {
+          "mana": 0,
+          "remains": 0,
+          "material": 0,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "spent": {
+          "mana": 0,
+          "remains": 0,
+          "material": 0,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "lost": {
+          "mana": 20,
+          "remains": 0,
+          "material": 25,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "charged": 0,
+        "failed": 0,
+        "interrupted": 21,
+        "population": 22,
+        "workers": {
+          "collector": 15,
+          "refiner": 3,
+          "channeler": 3,
+          "assembler": 1
+        },
+        "stations": {
+          "channeler": 4,
+          "assembler": 3
+        },
+        "nominal": {
+          "mana": 96,
+          "remains": 96,
+          "material": 48,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "work": {},
+        "stockChange": {
+          "mana": -20,
+          "remains": 0,
+          "material": -25,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        }
+      },
+      "first": {
+        "seconds": 120,
+        "births": 11,
+        "refiners": 11,
+        "queued": 28,
+        "delegated": 1,
+        "stock": {
+          "mana": 131,
+          "remains": 156,
+          "material": 37,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "produced": {
+          "mana": 240,
+          "remains": 382,
+          "material": 0,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "spent": {
+          "mana": 44,
+          "remains": 22,
+          "material": 11,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "lost": {
+          "mana": 161,
+          "remains": 231,
+          "material": 0,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "charged": 0,
+        "failed": 0,
+        "interrupted": 0,
+        "population": 33,
+        "workers": {
+          "collector": 15,
+          "refiner": 14,
+          "channeler": 3,
+          "assembler": 1
+        },
+        "stations": {
+          "channeler": 4,
+          "assembler": 3
+        },
+        "nominal": {
+          "mana": 96,
+          "remains": 96,
+          "material": 48,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "work": {
+          "assemble": 11,
+          "collect": 150,
+          "channel": 30
+        },
+        "stockChange": {
+          "mana": 35,
+          "remains": 129,
+          "material": -11,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        }
+      },
+      "second": {
+        "seconds": 120,
+        "births": 12,
+        "refiners": 12,
+        "queued": 16,
+        "delegated": 1,
+        "stock": {
+          "mana": 131,
+          "remains": 157,
+          "material": 25,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "produced": {
+          "mana": 240,
+          "remains": 450,
+          "material": 0,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "spent": {
+          "mana": 48,
+          "remains": 24,
+          "material": 12,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "lost": {
+          "mana": 192,
+          "remains": 425,
+          "material": 0,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "charged": 0,
+        "failed": 0,
+        "interrupted": 0,
+        "population": 45,
+        "workers": {
+          "collector": 15,
+          "refiner": 26,
+          "channeler": 3,
+          "assembler": 1
+        },
+        "stations": {
+          "channeler": 4,
+          "assembler": 3
+        },
+        "nominal": {
+          "mana": 96,
+          "remains": 96,
+          "material": 48,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "work": {
+          "assemble": 12,
+          "collect": 150,
+          "channel": 30
+        },
+        "stockChange": {
+          "mana": 0,
+          "remains": 1,
+          "material": -12,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        }
+      },
+      "total": {
+        "seconds": 240,
+        "births": 23,
+        "refiners": 23,
+        "queued": 16,
+        "delegated": 1,
+        "stock": {
+          "mana": 131,
+          "remains": 157,
+          "material": 25,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "produced": {
+          "mana": 480,
+          "remains": 832,
+          "material": 0,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "spent": {
+          "mana": 92,
+          "remains": 46,
+          "material": 23,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "lost": {
+          "mana": 353,
+          "remains": 656,
+          "material": 0,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "charged": 0,
+        "failed": 0,
+        "interrupted": 0,
+        "population": 45,
+        "workers": {
+          "collector": 15,
+          "refiner": 26,
+          "channeler": 3,
+          "assembler": 1
+        },
+        "stations": {
+          "channeler": 4,
+          "assembler": 3
+        },
+        "nominal": {
+          "mana": 96,
+          "remains": 96,
+          "material": 48,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "work": {
+          "assemble": 23,
+          "collect": 300,
+          "channel": 60
+        },
+        "stockChange": {
+          "mana": 35,
+          "remains": 130,
+          "material": -23,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        }
+      }
+    },
+    {
+      "sequence": [
+        "Binding",
+        "Runic",
+        "Runic"
+      ],
+      "status": "executed",
+      "retained": {
+        "imprintRefine": "Binding",
+        "imprintChannel": "Runic",
+        "imprintAssembly": "Runic"
+      },
+      "openingSeconds": 813,
+      "preparation": {
+        "seconds": 120,
+        "births": 0,
+        "refiners": 0,
+        "queued": 0,
+        "delegated": 0,
+        "stock": {
+          "mana": 96,
+          "remains": 23,
+          "material": 48,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "produced": {
+          "mana": 0,
+          "remains": 0,
+          "material": 0,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "spent": {
+          "mana": 0,
+          "remains": 0,
+          "material": 0,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "lost": {
+          "mana": 14,
+          "remains": 0,
+          "material": 25,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "charged": 0,
+        "failed": 0,
+        "interrupted": 19,
+        "population": 20,
+        "workers": {
+          "collector": 14,
+          "refiner": 3,
+          "channeler": 2,
+          "assembler": 1
+        },
+        "stations": {
+          "channeler": 2,
+          "assembler": 1
+        },
+        "nominal": {
+          "mana": 96,
+          "remains": 96,
+          "material": 48,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "work": {},
+        "stockChange": {
+          "mana": -14,
+          "remains": 0,
+          "material": -25,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        }
+      },
+      "first": {
+        "seconds": 120,
+        "births": 11,
+        "refiners": 11,
+        "queued": 28,
+        "delegated": 1,
+        "stock": {
+          "mana": 121,
+          "remains": 153,
+          "material": 37,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "produced": {
+          "mana": 160,
+          "remains": 354,
+          "material": 0,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "spent": {
+          "mana": 33,
+          "remains": 11,
+          "material": 11,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "lost": {
+          "mana": 102,
+          "remains": 213,
+          "material": 0,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "charged": 0,
+        "failed": 0,
+        "interrupted": 0,
+        "population": 31,
+        "workers": {
+          "collector": 14,
+          "refiner": 14,
+          "channeler": 2,
+          "assembler": 1
+        },
+        "stations": {
+          "channeler": 2,
+          "assembler": 1
+        },
+        "nominal": {
+          "mana": 96,
+          "remains": 96,
+          "material": 48,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "work": {
+          "assemble": 11,
+          "collect": 140,
+          "channel": 20
+        },
+        "stockChange": {
+          "mana": 25,
+          "remains": 130,
+          "material": -11,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        }
+      },
+      "second": {
+        "seconds": 120,
+        "births": 12,
+        "refiners": 12,
+        "queued": 16,
+        "delegated": 1,
+        "stock": {
+          "mana": 121,
+          "remains": 154,
+          "material": 25,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "produced": {
+          "mana": 160,
+          "remains": 420,
+          "material": 0,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "spent": {
+          "mana": 36,
+          "remains": 12,
+          "material": 12,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "lost": {
+          "mana": 124,
+          "remains": 407,
+          "material": 0,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "charged": 0,
+        "failed": 0,
+        "interrupted": 0,
+        "population": 43,
+        "workers": {
+          "collector": 14,
+          "refiner": 26,
+          "channeler": 2,
+          "assembler": 1
+        },
+        "stations": {
+          "channeler": 2,
+          "assembler": 1
+        },
+        "nominal": {
+          "mana": 96,
+          "remains": 96,
+          "material": 48,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "work": {
+          "assemble": 12,
+          "collect": 140,
+          "channel": 20
+        },
+        "stockChange": {
+          "mana": 0,
+          "remains": 1,
+          "material": -12,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        }
+      },
+      "total": {
+        "seconds": 240,
+        "births": 23,
+        "refiners": 23,
+        "queued": 16,
+        "delegated": 1,
+        "stock": {
+          "mana": 121,
+          "remains": 154,
+          "material": 25,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "produced": {
+          "mana": 320,
+          "remains": 774,
+          "material": 0,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "spent": {
+          "mana": 69,
+          "remains": 23,
+          "material": 23,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "lost": {
+          "mana": 226,
+          "remains": 620,
+          "material": 0,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "charged": 0,
+        "failed": 0,
+        "interrupted": 0,
+        "population": 43,
+        "workers": {
+          "collector": 14,
+          "refiner": 26,
+          "channeler": 2,
+          "assembler": 1
+        },
+        "stations": {
+          "channeler": 2,
+          "assembler": 1
+        },
+        "nominal": {
+          "mana": 96,
+          "remains": 96,
+          "material": 48,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "work": {
+          "assemble": 23,
+          "collect": 280,
+          "channel": 40
+        },
+        "stockChange": {
+          "mana": 25,
+          "remains": 131,
+          "material": -23,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        }
+      }
+    }
+  ],
+  "source": "c8d74a915c913b112d152a72f0dae486b1846841"
+}
