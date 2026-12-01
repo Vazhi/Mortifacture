@@ -13,18 +13,18 @@ const sequences=[["Thermal","Thermal","Thermal"],["Binding","Binding","Binding"]
 const relay=(v,id,kind,resource,target)=>req(v,{type:"relayRoute",id,kind,resource,target,enabled:true,direction:"deliver"});
 for(const sequence of sequences){
  let base=containmentTrainedRoute(api,{sequence});base=req(base,{type:"suspendMask",id:"benchmark",tag:"all",value:true});base=wait(base,120000);base=buy(base,"lattice");
- for(const policy of ["band","basic","relay-one","relay-two","pressure-instant","pressure-linked"]){
-  let v=base;const pressure=policy.startsWith("pressure"),linked=policy==="pressure-linked";
+ for(const policy of ["band","basic","relay-one","relay-two","pressure-instant","pressure-linked","pressure-condense"]){
+  let v=base;const pressure=policy.startsWith("pressure"),condense=policy==="pressure-condense",linked=policy==="pressure-linked"||condense;
   if(policy==="basic"||policy.startsWith("relay")||linked)v=buy(v,"installCirculation");
   if(policy==="basic")v=req(v,{type:"circulationRoute",kind:"assembler",resource:"mana",target:12,mode:"auto",direction:"deliver"});
   if(policy.startsWith("relay")){v=buy(v,"installRelay");v=relay(v,1,"assembler","mana",12);if(policy==="relay-two"){v=buy(v,"installRelay");v=relay(v,2,"assembler","remains",12)}}
-  if(pressure){v=buy(v,"installCompression");v=buy(v,"installPressureChamber");v=req(v,{type:"compressionBatch",batch:3});for(let i=0;i<3;i++)v=buy(v,"condenseMana");v=req(v,{type:"chamberRoute",operation:"assemble",materialTarget:null});v=req(v,{type:"chamberPolicy",mode:linked?"linked":"sustain",target:4});if(linked){v=buy(v,"installRelay");v=relay(v,1,"chamber","crystal",4)}}
+  if(pressure){v=buy(v,"installCompression");v=buy(v,"installPressureChamber");v=req(v,{type:"compressionBatch",batch:3});if(!condense)for(let i=0;i<3;i++)v=buy(v,"condenseMana");v=req(v,{type:"chamberRoute",operation:"assemble",materialTarget:null});v=req(v,{type:"chamberPolicy",mode:linked?"linked":"sustain",target:4});if(linked){v=buy(v,"installRelay");v=condense?req(v,{type:"relayRoute",id:1,kind:"chamber",resource:"crystal",target:4,enabled:true,direction:"condense"}):relay(v,1,"chamber","crystal",4)}}
   v=req(v,{type:"productionPolicy",kind:"refiner",output:{resource:"material",low:8,high:24},inputs:{}});v=req(v,{type:"priority",actor:"assembler",value:2});const prep=metric(base,v),start=v;
   v=req(v,{type:"demand",kind:"refiner",count:40});v=req(v,{type:"suspendMask",id:"benchmark",value:false});let chargeAttempts=0;
-  for(let i=0;i<150;i++){if(pressure&&api.queued(v)>0&&v.stock.crystal<=4&&api.available(v).mana>=32&&!api.lichJob(v)&&api.status(v,"condenseMana").ready){v=req(v,{type:"invoke",op:"condenseMana"});chargeAttempts++}v=wait(v,2000)}
+  for(let i=0;i<150;i++){if(pressure&&!condense&&api.queued(v)>0&&v.stock.crystal<=4&&api.available(v).mana>=32&&!api.lichJob(v)&&api.status(v,"condenseMana").ready){v=req(v,{type:"invoke",op:"condenseMana"});chargeAttempts++}v=wait(v,2000)}
   audit(v);const relays=api.relayStatus(v);for(const r of relays)if(r.kind!=="chamber"&&r.stored!==r.delivered-r.returned-r.consumed-r.lost)throw Error("relay ledger");
   const births=v.events.filter(e=>e.type==="demandFulfilled"&&e.kind==="refiner"&&e.at>start.now);let n=0,at=null;for(const e of births){n+=e.count;if(n>=40&&at===null)at=e.at}
   rows.push({sequence:sequence.map(s=>s[0]).join(""),policy,preparation:prep,operation:metric(start,v),whole:metric(base,v),completionSeconds:at===null?null:(at-base.now)/1000,relays,chargeAttempts,chamber:api.chamberStatus(v)});
  }
 }
-const result={schema:"binding-relay-benchmark-1",sourceCommit:"33508a5e9712e8f93fbaa79cef737ff38a28bc16",rows};console.log(JSON.stringify(result,null,2));
+const result={schema:"binding-relay-benchmark-2",sourceCommit:"f248a98fddc7bd5e8bf46f2630274a1bb7a9fb7b",rows};console.log(JSON.stringify(result,null,2));
