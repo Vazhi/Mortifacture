@@ -1,0 +1,4822 @@
+{
+  "schema": "continuity-preparation-2",
+  "description": "Matched post-expansion states from three actual pure routes. Baseline, optional production bands, paid vault+crypt and dense reserve allocation plus bands. No manual fresh supply inside proofs; costs, losses, exact replay and demand accounting retained.",
+  "rows": [
+    {
+      "method": "Thermal",
+      "mode": "baseline",
+      "prep": {
+        "seconds": 0,
+        "births": 0,
+        "refiners": 0,
+        "queued": 0,
+        "delegated": 0,
+        "stock": {
+          "mana": 138,
+          "remains": 171,
+          "material": 11,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 9
+        },
+        "produced": {
+          "mana": 0,
+          "remains": 0,
+          "material": 0,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "spent": {
+          "mana": 0,
+          "remains": 0,
+          "material": 0,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "lost": {
+          "mana": 0,
+          "remains": 0,
+          "material": 0,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "charged": 0,
+        "failed": 0,
+        "interrupted": 0
+      },
+      "operating": {
+        "seconds": 240,
+        "births": 34,
+        "refiners": 34,
+        "queued": 5,
+        "delegated": 1,
+        "stock": {
+          "mana": 130,
+          "remains": 208,
+          "material": 14,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 9
+        },
+        "produced": {
+          "mana": 560,
+          "remains": 2194,
+          "material": 37,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "spent": {
+          "mana": 224,
+          "remains": 220,
+          "material": 34,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "lost": {
+          "mana": 344,
+          "remains": 1937,
+          "material": 0,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "charged": 0,
+        "failed": 0,
+        "interrupted": 0
+      },
+      "record": {
+        "id": 3,
+        "profile": "continuity",
+        "start": 1209000,
+        "end": 1449000,
+        "spec": {
+          "title": "Sustained operation",
+          "duration": 120000,
+          "windows": 2,
+          "bodies": 8,
+          "material": 16,
+          "mana": 48,
+          "replenish": true,
+          "reserve": {
+            "mana": 8,
+            "remains": 8,
+            "material": 4
+          }
+        },
+        "windows": [
+          {
+            "start": 1209000,
+            "end": 1329000,
+            "opening": {
+              "stock": {
+                "mana": 138,
+                "remains": 171,
+                "material": 11,
+                "crystal": 0,
+                "compact": 0,
+                "matrix": 9
+              },
+              "produced": {
+                "mana": 1189,
+                "remains": 1730,
+                "material": 632,
+                "crystal": 0,
+                "compact": 0,
+                "matrix": 9
+              },
+              "spent": {
+                "mana": 673,
+                "remains": 625,
+                "material": 108,
+                "crystal": 0,
+                "compact": 0,
+                "matrix": 0
+              },
+              "lost": {
+                "mana": 378,
+                "remains": 934,
+                "material": 513,
+                "crystal": 0,
+                "compact": 0,
+                "matrix": 0
+              },
+              "failed": 15,
+              "interrupted": 227,
+              "population": 61,
+              "substrate": 0,
+              "substrateLost": 0
+            },
+            "closing": {
+              "stock": {
+                "mana": 129,
+                "remains": 212,
+                "material": 13,
+                "crystal": 0,
+                "compact": 0,
+                "matrix": 9
+              },
+              "produced": {
+                "mana": 1469,
+                "remains": 2756,
+                "material": 651,
+                "crystal": 0,
+                "compact": 0,
+                "matrix": 9
+              },
+              "spent": {
+                "mana": 783,
+                "remains": 732,
+                "material": 125,
+                "crystal": 0,
+                "compact": 0,
+                "matrix": 0
+              },
+              "lost": {
+                "mana": 557,
+                "remains": 1812,
+                "material": 513,
+                "crystal": 0,
+                "compact": 0,
+                "matrix": 0
+              },
+              "failed": 15,
+              "interrupted": 227,
+              "population": 78,
+              "substrate": 0,
+              "substrateLost": 0
+            },
+            "work": {
+              "births": 17,
+              "material": 19,
+              "mana": 280,
+              "manualSupply": 0,
+              "manualPaid": 0
+            },
+            "productive": 0,
+            "flows": {
+              "produced": {
+                "mana": 280,
+                "remains": 1026,
+                "material": 19,
+                "crystal": 0,
+                "compact": 0,
+                "matrix": 0
+              },
+              "spent": {
+                "mana": 110,
+                "remains": 107,
+                "material": 17,
+                "crystal": 0,
+                "compact": 0,
+                "matrix": 0
+              },
+              "lost": {
+                "mana": 179,
+                "remains": 878,
+                "material": 0,
+                "crystal": 0,
+                "compact": 0,
+                "matrix": 0
+              }
+            },
+            "net": {
+              "mana": -9,
+              "remains": 41,
+              "material": 2
+            },
+            "substrateLoss": 0,
+            "failed": 0,
+            "interrupted": 0,
+            "facts": [
+              {
+                "label": "Independent bodies constructed",
+                "actual": 17,
+                "required": 8,
+                "met": true,
+                "action": "animate"
+              },
+              {
+                "label": "No manual fresh supply",
+                "actual": 0,
+                "required": 0,
+                "met": true,
+                "action": "stop"
+              },
+              {
+                "label": "Closing raw mana reserve",
+                "actual": 129,
+                "required": 8,
+                "met": true,
+                "action": "createChanneler"
+              },
+              {
+                "label": "Closing raw remains reserve",
+                "actual": 212,
+                "required": 8,
+                "met": true,
+                "action": "animate"
+              },
+              {
+                "label": "Closing raw material reserve",
+                "actual": 13,
+                "required": 4,
+                "met": true,
+                "action": "forge"
+              }
+            ],
+            "success": true
+          },
+          {
+            "start": 1329000,
+            "end": 1449000,
+            "opening": {
+              "stock": {
+                "mana": 129,
+                "remains": 212,
+                "material": 13,
+                "crystal": 0,
+                "compact": 0,
+                "matrix": 9
+              },
+              "produced": {
+                "mana": 1469,
+                "remains": 2756,
+                "material": 651,
+                "crystal": 0,
+                "compact": 0,
+                "matrix": 9
+              },
+              "spent": {
+                "mana": 783,
+                "remains": 732,
+                "material": 125,
+                "crystal": 0,
+                "compact": 0,
+                "matrix": 0
+              },
+              "lost": {
+                "mana": 557,
+                "remains": 1812,
+                "material": 513,
+                "crystal": 0,
+                "compact": 0,
+                "matrix": 0
+              },
+              "failed": 15,
+              "interrupted": 227,
+              "population": 78,
+              "substrate": 0,
+              "substrateLost": 0
+            },
+            "closing": {
+              "stock": {
+                "mana": 130,
+                "remains": 208,
+                "material": 14,
+                "crystal": 0,
+                "compact": 0,
+                "matrix": 9
+              },
+              "produced": {
+                "mana": 1749,
+                "remains": 3924,
+                "material": 669,
+                "crystal": 0,
+                "compact": 0,
+                "matrix": 9
+              },
+              "spent": {
+                "mana": 897,
+                "remains": 845,
+                "material": 142,
+                "crystal": 0,
+                "compact": 0,
+                "matrix": 0
+              },
+              "lost": {
+                "mana": 722,
+                "remains": 2871,
+                "material": 513,
+                "crystal": 0,
+                "compact": 0,
+                "matrix": 0
+              },
+              "failed": 15,
+              "interrupted": 227,
+              "population": 95,
+              "substrate": 0,
+              "substrateLost": 0
+            },
+            "work": {
+              "births": 16,
+              "material": 18,
+              "mana": 280,
+              "manualSupply": 0,
+              "manualPaid": 0
+            },
+            "productive": 0,
+            "flows": {
+              "produced": {
+                "mana": 280,
+                "remains": 1168,
+                "material": 18,
+                "crystal": 0,
+                "compact": 0,
+                "matrix": 0
+              },
+              "spent": {
+                "mana": 114,
+                "remains": 113,
+                "material": 17,
+                "crystal": 0,
+                "compact": 0,
+                "matrix": 0
+              },
+              "lost": {
+                "mana": 165,
+                "remains": 1059,
+                "material": 0,
+                "crystal": 0,
+                "compact": 0,
+                "matrix": 0
+              }
+            },
+            "net": {
+              "mana": 1,
+              "remains": -4,
+              "material": 1
+            },
+            "substrateLoss": 0,
+            "failed": 0,
+            "interrupted": 0,
+            "facts": [
+              {
+                "label": "Independent bodies constructed",
+                "actual": 16,
+                "required": 8,
+                "met": true,
+                "action": "animate"
+              },
+              {
+                "label": "No manual fresh supply",
+                "actual": 0,
+                "required": 0,
+                "met": true,
+                "action": "stop"
+              },
+              {
+                "label": "Closing raw mana reserve",
+                "actual": 130,
+                "required": 8,
+                "met": true,
+                "action": "createChanneler"
+              },
+              {
+                "label": "Closing raw remains reserve",
+                "actual": 208,
+                "required": 8,
+                "met": true,
+                "action": "animate"
+              },
+              {
+                "label": "Closing raw material reserve",
+                "actual": 14,
+                "required": 4,
+                "met": true,
+                "action": "forge"
+              }
+            ],
+            "success": true
+          }
+        ],
+        "canceled": false,
+        "success": false,
+        "aggregate": {
+          "work": {
+            "births": 33,
+            "material": 37,
+            "mana": 560,
+            "manualSupply": 0,
+            "manualPaid": 0
+          },
+          "net": {
+            "mana": -8,
+            "remains": 37,
+            "material": 3
+          },
+          "facts": [
+            {
+              "label": "Horizon independent material produced",
+              "actual": 37,
+              "required": 16,
+              "met": true,
+              "action": "refine"
+            },
+            {
+              "label": "Horizon independent mana produced",
+              "actual": 560,
+              "required": 48,
+              "met": true,
+              "action": "createChanneler"
+            },
+            {
+              "label": "Horizon net mana equivalent after losses",
+              "actual": -8,
+              "required": 0,
+              "met": false,
+              "action": "createChanneler"
+            },
+            {
+              "label": "Horizon net remains equivalent after losses",
+              "actual": 37,
+              "required": 0,
+              "met": true,
+              "action": "animate"
+            },
+            {
+              "label": "Horizon net material equivalent after losses",
+              "actual": 3,
+              "required": 0,
+              "met": true,
+              "action": "forge"
+            }
+          ],
+          "success": false
+        }
+      },
+      "total": {
+        "seconds": 240,
+        "births": 34,
+        "refiners": 34,
+        "queued": 0,
+        "delegated": 0,
+        "stock": {
+          "mana": 130,
+          "remains": 208,
+          "material": 14,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 9
+        },
+        "produced": {
+          "mana": 560,
+          "remains": 2194,
+          "material": 37,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "spent": {
+          "mana": 224,
+          "remains": 220,
+          "material": 34,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "lost": {
+          "mana": 344,
+          "remains": 1937,
+          "material": 0,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "charged": 0,
+        "failed": 0,
+        "interrupted": 42
+      },
+      "retained": {
+        "imprintRefine": "Thermal",
+        "imprintChannel": "Thermal",
+        "imprintAssembly": "Thermal"
+      }
+    },
+    {
+      "method": "Thermal",
+      "mode": "bands",
+      "prep": {
+        "seconds": 0,
+        "births": 0,
+        "refiners": 0,
+        "queued": 0,
+        "delegated": 0,
+        "stock": {
+          "mana": 138,
+          "remains": 171,
+          "material": 11,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 9
+        },
+        "produced": {
+          "mana": 0,
+          "remains": 0,
+          "material": 0,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "spent": {
+          "mana": 0,
+          "remains": 0,
+          "material": 0,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "lost": {
+          "mana": 0,
+          "remains": 0,
+          "material": 0,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "charged": 0,
+        "failed": 0,
+        "interrupted": 0
+      },
+      "operating": {
+        "seconds": 240,
+        "births": 34,
+        "refiners": 34,
+        "queued": 5,
+        "delegated": 1,
+        "stock": {
+          "mana": 63,
+          "remains": 68,
+          "material": 14,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 9
+        },
+        "produced": {
+          "mana": 176,
+          "remains": 112,
+          "material": 37,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "spent": {
+          "mana": 224,
+          "remains": 152,
+          "material": 34,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "lost": {
+          "mana": 27,
+          "remains": 63,
+          "material": 0,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "charged": 0,
+        "failed": 0,
+        "interrupted": 0
+      },
+      "record": {
+        "id": 3,
+        "profile": "continuity",
+        "start": 1209000,
+        "end": 1449000,
+        "spec": {
+          "title": "Sustained operation",
+          "duration": 120000,
+          "windows": 2,
+          "bodies": 8,
+          "material": 16,
+          "mana": 48,
+          "replenish": true,
+          "reserve": {
+            "mana": 8,
+            "remains": 8,
+            "material": 4
+          }
+        },
+        "windows": [
+          {
+            "start": 1209000,
+            "end": 1329000,
+            "opening": {
+              "stock": {
+                "mana": 138,
+                "remains": 171,
+                "material": 11,
+                "crystal": 0,
+                "compact": 0,
+                "matrix": 9
+              },
+              "produced": {
+                "mana": 1189,
+                "remains": 1730,
+                "material": 632,
+                "crystal": 0,
+                "compact": 0,
+                "matrix": 9
+              },
+              "spent": {
+                "mana": 673,
+                "remains": 625,
+                "material": 108,
+                "crystal": 0,
+                "compact": 0,
+                "matrix": 0
+              },
+              "lost": {
+                "mana": 378,
+                "remains": 934,
+                "material": 513,
+                "crystal": 0,
+                "compact": 0,
+                "matrix": 0
+              },
+              "failed": 15,
+              "interrupted": 227,
+              "population": 61,
+              "substrate": 0,
+              "substrateLost": 0
+            },
+            "closing": {
+              "stock": {
+                "mana": 45,
+                "remains": 43,
+                "material": 13,
+                "crystal": 0,
+                "compact": 0,
+                "matrix": 9
+              },
+              "produced": {
+                "mana": 1233,
+                "remains": 1730,
+                "material": 651,
+                "crystal": 0,
+                "compact": 0,
+                "matrix": 9
+              },
+              "spent": {
+                "mana": 783,
+                "remains": 690,
+                "material": 125,
+                "crystal": 0,
+                "compact": 0,
+                "matrix": 0
+              },
+              "lost": {
+                "mana": 405,
+                "remains": 997,
+                "material": 513,
+                "crystal": 0,
+                "compact": 0,
+                "matrix": 0
+              },
+              "failed": 15,
+              "interrupted": 227,
+              "population": 78,
+              "substrate": 0,
+              "substrateLost": 0
+            },
+            "work": {
+              "births": 17,
+              "material": 19,
+              "mana": 44,
+              "manualSupply": 0,
+              "manualPaid": 0
+            },
+            "productive": 0,
+            "flows": {
+              "produced": {
+                "mana": 44,
+                "remains": 0,
+                "material": 19,
+                "crystal": 0,
+                "compact": 0,
+                "matrix": 0
+              },
+              "spent": {
+                "mana": 110,
+                "remains": 65,
+                "material": 17,
+                "crystal": 0,
+                "compact": 0,
+                "matrix": 0
+              },
+              "lost": {
+                "mana": 27,
+                "remains": 63,
+                "material": 0,
+                "crystal": 0,
+                "compact": 0,
+                "matrix": 0
+              }
+            },
+            "net": {
+              "mana": -93,
+              "remains": -128,
+              "material": 2
+            },
+            "substrateLoss": 0,
+            "failed": 0,
+            "interrupted": 0,
+            "facts": [
+              {
+                "label": "Independent bodies constructed",
+                "actual": 17,
+                "required": 8,
+                "met": true,
+                "action": "animate"
+              },
+              {
+                "label": "No manual fresh supply",
+                "actual": 0,
+                "required": 0,
+                "met": true,
+                "action": "stop"
+              },
+              {
+                "label": "Closing raw mana reserve",
+                "actual": 45,
+                "required": 8,
+                "met": true,
+                "action": "createChanneler"
+              },
+              {
+                "label": "Closing raw remains reserve",
+                "actual": 43,
+                "required": 8,
+                "met": true,
+                "action": "animate"
+              },
+              {
+                "label": "Closing raw material reserve",
+                "actual": 13,
+                "required": 4,
+                "met": true,
+                "action": "forge"
+              }
+            ],
+            "success": true
+          },
+          {
+            "start": 1329000,
+            "end": 1449000,
+            "opening": {
+              "stock": {
+                "mana": 45,
+                "remains": 43,
+                "material": 13,
+                "crystal": 0,
+                "compact": 0,
+                "matrix": 9
+              },
+              "produced": {
+                "mana": 1233,
+                "remains": 1730,
+                "material": 651,
+                "crystal": 0,
+                "compact": 0,
+                "matrix": 9
+              },
+              "spent": {
+                "mana": 783,
+                "remains": 690,
+                "material": 125,
+                "crystal": 0,
+                "compact": 0,
+                "matrix": 0
+              },
+              "lost": {
+                "mana": 405,
+                "remains": 997,
+                "material": 513,
+                "crystal": 0,
+                "compact": 0,
+                "matrix": 0
+              },
+              "failed": 15,
+              "interrupted": 227,
+              "population": 78,
+              "substrate": 0,
+              "substrateLost": 0
+            },
+            "closing": {
+              "stock": {
+                "mana": 63,
+                "remains": 68,
+                "material": 14,
+                "crystal": 0,
+                "compact": 0,
+                "matrix": 9
+              },
+              "produced": {
+                "mana": 1365,
+                "remains": 1842,
+                "material": 669,
+                "crystal": 0,
+                "compact": 0,
+                "matrix": 9
+              },
+              "spent": {
+                "mana": 897,
+                "remains": 777,
+                "material": 142,
+                "crystal": 0,
+                "compact": 0,
+                "matrix": 0
+              },
+              "lost": {
+                "mana": 405,
+                "remains": 997,
+                "material": 513,
+                "crystal": 0,
+                "compact": 0,
+                "matrix": 0
+              },
+              "failed": 15,
+              "interrupted": 227,
+              "population": 95,
+              "substrate": 0,
+              "substrateLost": 0
+            },
+            "work": {
+              "births": 16,
+              "material": 18,
+              "mana": 104,
+              "manualSupply": 0,
+              "manualPaid": 0
+            },
+            "productive": 0,
+            "flows": {
+              "produced": {
+                "mana": 132,
+                "remains": 112,
+                "material": 18,
+                "crystal": 0,
+                "compact": 0,
+                "matrix": 0
+              },
+              "spent": {
+                "mana": 114,
+                "remains": 87,
+                "material": 17,
+                "crystal": 0,
+                "compact": 0,
+                "matrix": 0
+              },
+              "lost": {
+                "mana": 0,
+                "remains": 0,
+                "material": 0,
+                "crystal": 0,
+                "compact": 0,
+                "matrix": 0
+              }
+            },
+            "net": {
+              "mana": 18,
+              "remains": 25,
+              "material": 1
+            },
+            "substrateLoss": 0,
+            "failed": 0,
+            "interrupted": 0,
+            "facts": [
+              {
+                "label": "Independent bodies constructed",
+                "actual": 16,
+                "required": 8,
+                "met": true,
+                "action": "animate"
+              },
+              {
+                "label": "No manual fresh supply",
+                "actual": 0,
+                "required": 0,
+                "met": true,
+                "action": "stop"
+              },
+              {
+                "label": "Closing raw mana reserve",
+                "actual": 63,
+                "required": 8,
+                "met": true,
+                "action": "createChanneler"
+              },
+              {
+                "label": "Closing raw remains reserve",
+                "actual": 68,
+                "required": 8,
+                "met": true,
+                "action": "animate"
+              },
+              {
+                "label": "Closing raw material reserve",
+                "actual": 14,
+                "required": 4,
+                "met": true,
+                "action": "forge"
+              }
+            ],
+            "success": true
+          }
+        ],
+        "canceled": false,
+        "success": false,
+        "aggregate": {
+          "work": {
+            "births": 33,
+            "material": 37,
+            "mana": 148,
+            "manualSupply": 0,
+            "manualPaid": 0
+          },
+          "net": {
+            "mana": -75,
+            "remains": -103,
+            "material": 3
+          },
+          "facts": [
+            {
+              "label": "Horizon independent material produced",
+              "actual": 37,
+              "required": 16,
+              "met": true,
+              "action": "refine"
+            },
+            {
+              "label": "Horizon independent mana produced",
+              "actual": 148,
+              "required": 48,
+              "met": true,
+              "action": "createChanneler"
+            },
+            {
+              "label": "Horizon net mana equivalent after losses",
+              "actual": -75,
+              "required": 0,
+              "met": false,
+              "action": "createChanneler"
+            },
+            {
+              "label": "Horizon net remains equivalent after losses",
+              "actual": -103,
+              "required": 0,
+              "met": false,
+              "action": "animate"
+            },
+            {
+              "label": "Horizon net material equivalent after losses",
+              "actual": 3,
+              "required": 0,
+              "met": true,
+              "action": "forge"
+            }
+          ],
+          "success": false
+        }
+      },
+      "total": {
+        "seconds": 240,
+        "births": 34,
+        "refiners": 34,
+        "queued": 0,
+        "delegated": 0,
+        "stock": {
+          "mana": 63,
+          "remains": 68,
+          "material": 14,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 9
+        },
+        "produced": {
+          "mana": 176,
+          "remains": 112,
+          "material": 37,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "spent": {
+          "mana": 224,
+          "remains": 152,
+          "material": 34,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "lost": {
+          "mana": 27,
+          "remains": 63,
+          "material": 0,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "charged": 0,
+        "failed": 0,
+        "interrupted": 1
+      },
+      "retained": {
+        "imprintRefine": "Thermal",
+        "imprintChannel": "Thermal",
+        "imprintAssembly": "Thermal"
+      }
+    },
+    {
+      "method": "Thermal",
+      "mode": "capital-reserves",
+      "prep": {
+        "seconds": 116,
+        "births": 0,
+        "refiners": 0,
+        "queued": 0,
+        "delegated": 0,
+        "stock": {
+          "mana": 42,
+          "remains": 44,
+          "material": 8,
+          "crystal": 14,
+          "compact": 12,
+          "matrix": 9
+        },
+        "produced": {
+          "mana": 0,
+          "remains": 0,
+          "material": 0,
+          "crystal": 14,
+          "compact": 12,
+          "matrix": 0
+        },
+        "spent": {
+          "mana": 77,
+          "remains": 69,
+          "material": 3,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "lost": {
+          "mana": 19,
+          "remains": 58,
+          "material": 0,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "charged": 0,
+        "failed": 0,
+        "interrupted": 0
+      },
+      "operating": {
+        "seconds": 240,
+        "births": 34,
+        "refiners": 34,
+        "queued": 5,
+        "delegated": 1,
+        "stock": {
+          "mana": 86,
+          "remains": 90,
+          "material": 11,
+          "crystal": 14,
+          "compact": 12,
+          "matrix": 9
+        },
+        "produced": {
+          "mana": 268,
+          "remains": 214,
+          "material": 37,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "spent": {
+          "mana": 224,
+          "remains": 168,
+          "material": 34,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "lost": {
+          "mana": 0,
+          "remains": 0,
+          "material": 0,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "charged": 0,
+        "failed": 0,
+        "interrupted": 0
+      },
+      "record": {
+        "id": 3,
+        "profile": "continuity",
+        "start": 1325000,
+        "end": 1565000,
+        "spec": {
+          "title": "Sustained operation",
+          "duration": 120000,
+          "windows": 2,
+          "bodies": 8,
+          "material": 16,
+          "mana": 48,
+          "replenish": true,
+          "reserve": {
+            "mana": 8,
+            "remains": 8,
+            "material": 4
+          }
+        },
+        "windows": [
+          {
+            "start": 1325000,
+            "end": 1445000,
+            "opening": {
+              "stock": {
+                "mana": 42,
+                "remains": 44,
+                "material": 8,
+                "crystal": 14,
+                "compact": 12,
+                "matrix": 9
+              },
+              "produced": {
+                "mana": 1189,
+                "remains": 1730,
+                "material": 632,
+                "crystal": 14,
+                "compact": 12,
+                "matrix": 9
+              },
+              "spent": {
+                "mana": 750,
+                "remains": 694,
+                "material": 111,
+                "crystal": 0,
+                "compact": 0,
+                "matrix": 0
+              },
+              "lost": {
+                "mana": 397,
+                "remains": 992,
+                "material": 513,
+                "crystal": 0,
+                "compact": 0,
+                "matrix": 0
+              },
+              "failed": 15,
+              "interrupted": 227,
+              "population": 61,
+              "substrate": 0,
+              "substrateLost": 0
+            },
+            "closing": {
+              "stock": {
+                "mana": 88,
+                "remains": 69,
+                "material": 10,
+                "crystal": 14,
+                "compact": 12,
+                "matrix": 9
+              },
+              "produced": {
+                "mana": 1345,
+                "remains": 1840,
+                "material": 651,
+                "crystal": 14,
+                "compact": 12,
+                "matrix": 9
+              },
+              "spent": {
+                "mana": 860,
+                "remains": 779,
+                "material": 128,
+                "crystal": 0,
+                "compact": 0,
+                "matrix": 0
+              },
+              "lost": {
+                "mana": 397,
+                "remains": 992,
+                "material": 513,
+                "crystal": 0,
+                "compact": 0,
+                "matrix": 0
+              },
+              "failed": 15,
+              "interrupted": 227,
+              "population": 78,
+              "substrate": 0,
+              "substrateLost": 0
+            },
+            "work": {
+              "births": 17,
+              "material": 19,
+              "mana": 156,
+              "manualSupply": 0,
+              "manualPaid": 0
+            },
+            "productive": 0,
+            "flows": {
+              "produced": {
+                "mana": 156,
+                "remains": 110,
+                "material": 19,
+                "crystal": 0,
+                "compact": 0,
+                "matrix": 0
+              },
+              "spent": {
+                "mana": 110,
+                "remains": 85,
+                "material": 17,
+                "crystal": 0,
+                "compact": 0,
+                "matrix": 0
+              },
+              "lost": {
+                "mana": 0,
+                "remains": 0,
+                "material": 0,
+                "crystal": 0,
+                "compact": 0,
+                "matrix": 0
+              }
+            },
+            "net": {
+              "mana": 46,
+              "remains": 25,
+              "material": 2
+            },
+            "substrateLoss": 0,
+            "failed": 0,
+            "interrupted": 0,
+            "facts": [
+              {
+                "label": "Independent bodies constructed",
+                "actual": 17,
+                "required": 8,
+                "met": true,
+                "action": "animate"
+              },
+              {
+                "label": "No manual fresh supply",
+                "actual": 0,
+                "required": 0,
+                "met": true,
+                "action": "stop"
+              },
+              {
+                "label": "Closing raw mana reserve",
+                "actual": 88,
+                "required": 8,
+                "met": true,
+                "action": "createChanneler"
+              },
+              {
+                "label": "Closing raw remains reserve",
+                "actual": 69,
+                "required": 8,
+                "met": true,
+                "action": "animate"
+              },
+              {
+                "label": "Closing raw material reserve",
+                "actual": 10,
+                "required": 4,
+                "met": true,
+                "action": "forge"
+              }
+            ],
+            "success": true
+          },
+          {
+            "start": 1445000,
+            "end": 1565000,
+            "opening": {
+              "stock": {
+                "mana": 88,
+                "remains": 69,
+                "material": 10,
+                "crystal": 14,
+                "compact": 12,
+                "matrix": 9
+              },
+              "produced": {
+                "mana": 1345,
+                "remains": 1840,
+                "material": 651,
+                "crystal": 14,
+                "compact": 12,
+                "matrix": 9
+              },
+              "spent": {
+                "mana": 860,
+                "remains": 779,
+                "material": 128,
+                "crystal": 0,
+                "compact": 0,
+                "matrix": 0
+              },
+              "lost": {
+                "mana": 397,
+                "remains": 992,
+                "material": 513,
+                "crystal": 0,
+                "compact": 0,
+                "matrix": 0
+              },
+              "failed": 15,
+              "interrupted": 227,
+              "population": 78,
+              "substrate": 0,
+              "substrateLost": 0
+            },
+            "closing": {
+              "stock": {
+                "mana": 86,
+                "remains": 90,
+                "material": 11,
+                "crystal": 14,
+                "compact": 12,
+                "matrix": 9
+              },
+              "produced": {
+                "mana": 1457,
+                "remains": 1944,
+                "material": 669,
+                "crystal": 14,
+                "compact": 12,
+                "matrix": 9
+              },
+              "spent": {
+                "mana": 974,
+                "remains": 862,
+                "material": 145,
+                "crystal": 0,
+                "compact": 0,
+                "matrix": 0
+              },
+              "lost": {
+                "mana": 397,
+                "remains": 992,
+                "material": 513,
+                "crystal": 0,
+                "compact": 0,
+                "matrix": 0
+              },
+              "failed": 15,
+              "interrupted": 227,
+              "population": 95,
+              "substrate": 0,
+              "substrateLost": 0
+            },
+            "work": {
+              "births": 16,
+              "material": 18,
+              "mana": 112,
+              "manualSupply": 0,
+              "manualPaid": 0
+            },
+            "productive": 0,
+            "flows": {
+              "produced": {
+                "mana": 112,
+                "remains": 104,
+                "material": 18,
+                "crystal": 0,
+                "compact": 0,
+                "matrix": 0
+              },
+              "spent": {
+                "mana": 114,
+                "remains": 83,
+                "material": 17,
+                "crystal": 0,
+                "compact": 0,
+                "matrix": 0
+              },
+              "lost": {
+                "mana": 0,
+                "remains": 0,
+                "material": 0,
+                "crystal": 0,
+                "compact": 0,
+                "matrix": 0
+              }
+            },
+            "net": {
+              "mana": -2,
+              "remains": 21,
+              "material": 1
+            },
+            "substrateLoss": 0,
+            "failed": 0,
+            "interrupted": 0,
+            "facts": [
+              {
+                "label": "Independent bodies constructed",
+                "actual": 16,
+                "required": 8,
+                "met": true,
+                "action": "animate"
+              },
+              {
+                "label": "No manual fresh supply",
+                "actual": 0,
+                "required": 0,
+                "met": true,
+                "action": "stop"
+              },
+              {
+                "label": "Closing raw mana reserve",
+                "actual": 86,
+                "required": 8,
+                "met": true,
+                "action": "createChanneler"
+              },
+              {
+                "label": "Closing raw remains reserve",
+                "actual": 90,
+                "required": 8,
+                "met": true,
+                "action": "animate"
+              },
+              {
+                "label": "Closing raw material reserve",
+                "actual": 11,
+                "required": 4,
+                "met": true,
+                "action": "forge"
+              }
+            ],
+            "success": true
+          }
+        ],
+        "canceled": false,
+        "success": true,
+        "aggregate": {
+          "work": {
+            "births": 33,
+            "material": 37,
+            "mana": 268,
+            "manualSupply": 0,
+            "manualPaid": 0
+          },
+          "net": {
+            "mana": 44,
+            "remains": 46,
+            "material": 3
+          },
+          "facts": [
+            {
+              "label": "Horizon independent material produced",
+              "actual": 37,
+              "required": 16,
+              "met": true,
+              "action": "refine"
+            },
+            {
+              "label": "Horizon independent mana produced",
+              "actual": 268,
+              "required": 48,
+              "met": true,
+              "action": "createChanneler"
+            },
+            {
+              "label": "Horizon net mana equivalent after losses",
+              "actual": 44,
+              "required": 0,
+              "met": true,
+              "action": "createChanneler"
+            },
+            {
+              "label": "Horizon net remains equivalent after losses",
+              "actual": 46,
+              "required": 0,
+              "met": true,
+              "action": "animate"
+            },
+            {
+              "label": "Horizon net material equivalent after losses",
+              "actual": 3,
+              "required": 0,
+              "met": true,
+              "action": "forge"
+            }
+          ],
+          "success": true
+        }
+      },
+      "total": {
+        "seconds": 356,
+        "births": 34,
+        "refiners": 34,
+        "queued": 0,
+        "delegated": 0,
+        "stock": {
+          "mana": 86,
+          "remains": 90,
+          "material": 11,
+          "crystal": 14,
+          "compact": 12,
+          "matrix": 9
+        },
+        "produced": {
+          "mana": 268,
+          "remains": 214,
+          "material": 37,
+          "crystal": 14,
+          "compact": 12,
+          "matrix": 0
+        },
+        "spent": {
+          "mana": 301,
+          "remains": 237,
+          "material": 37,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "lost": {
+          "mana": 19,
+          "remains": 58,
+          "material": 0,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "charged": 0,
+        "failed": 0,
+        "interrupted": 1
+      },
+      "retained": {
+        "imprintRefine": "Thermal",
+        "imprintChannel": "Thermal",
+        "imprintAssembly": "Thermal"
+      }
+    },
+    {
+      "method": "Binding",
+      "mode": "baseline",
+      "prep": {
+        "seconds": 0,
+        "births": 0,
+        "refiners": 0,
+        "queued": 0,
+        "delegated": 0,
+        "stock": {
+          "mana": 151,
+          "remains": 170,
+          "material": 22,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 9
+        },
+        "produced": {
+          "mana": 0,
+          "remains": 0,
+          "material": 0,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "spent": {
+          "mana": 0,
+          "remains": 0,
+          "material": 0,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "lost": {
+          "mana": 0,
+          "remains": 0,
+          "material": 0,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "charged": 0,
+        "failed": 0,
+        "interrupted": 0
+      },
+      "operating": {
+        "seconds": 240,
+        "births": 24,
+        "refiners": 24,
+        "queued": 15,
+        "delegated": 1,
+        "stock": {
+          "mana": 117,
+          "remains": 205,
+          "material": 14,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 9
+        },
+        "produced": {
+          "mana": 624,
+          "remains": 1853,
+          "material": 16,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "spent": {
+          "mana": 120,
+          "remains": 96,
+          "material": 24,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "lost": {
+          "mana": 538,
+          "remains": 1722,
+          "material": 0,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "charged": 0,
+        "failed": 0,
+        "interrupted": 0
+      },
+      "record": {
+        "id": 3,
+        "profile": "continuity",
+        "start": 1374000,
+        "end": 1614000,
+        "spec": {
+          "title": "Sustained operation",
+          "duration": 120000,
+          "windows": 2,
+          "bodies": 8,
+          "material": 16,
+          "mana": 48,
+          "replenish": true,
+          "reserve": {
+            "mana": 8,
+            "remains": 8,
+            "material": 4
+          }
+        },
+        "windows": [
+          {
+            "start": 1374000,
+            "end": 1494000,
+            "opening": {
+              "stock": {
+                "mana": 151,
+                "remains": 170,
+                "material": 22,
+                "crystal": 0,
+                "compact": 0,
+                "matrix": 9
+              },
+              "produced": {
+                "mana": 1118,
+                "remains": 1763,
+                "material": 474,
+                "crystal": 0,
+                "compact": 0,
+                "matrix": 9
+              },
+              "spent": {
+                "mana": 258,
+                "remains": 614,
+                "material": 107,
+                "crystal": 0,
+                "compact": 0,
+                "matrix": 0
+              },
+              "lost": {
+                "mana": 709,
+                "remains": 979,
+                "material": 345,
+                "crystal": 0,
+                "compact": 0,
+                "matrix": 0
+              },
+              "failed": 13,
+              "interrupted": 230,
+              "population": 51,
+              "substrate": 0,
+              "substrateLost": 0
+            },
+            "closing": {
+              "stock": {
+                "mana": 107,
+                "remains": 198,
+                "material": 10,
+                "crystal": 0,
+                "compact": 0,
+                "matrix": 9
+              },
+              "produced": {
+                "mana": 1406,
+                "remains": 2631,
+                "material": 474,
+                "crystal": 0,
+                "compact": 0,
+                "matrix": 9
+              },
+              "spent": {
+                "mana": 318,
+                "remains": 650,
+                "material": 119,
+                "crystal": 0,
+                "compact": 0,
+                "matrix": 0
+              },
+              "lost": {
+                "mana": 981,
+                "remains": 1783,
+                "material": 345,
+                "crystal": 0,
+                "compact": 0,
+                "matrix": 0
+              },
+              "failed": 13,
+              "interrupted": 230,
+              "population": 63,
+              "substrate": 0,
+              "substrateLost": 0
+            },
+            "work": {
+              "births": 12,
+              "material": 0,
+              "mana": 288,
+              "manualSupply": 0,
+              "manualPaid": 0
+            },
+            "productive": 0,
+            "flows": {
+              "produced": {
+                "mana": 288,
+                "remains": 868,
+                "material": 0,
+                "crystal": 0,
+                "compact": 0,
+                "matrix": 0
+              },
+              "spent": {
+                "mana": 60,
+                "remains": 36,
+                "material": 12,
+                "crystal": 0,
+                "compact": 0,
+                "matrix": 0
+              },
+              "lost": {
+                "mana": 272,
+                "remains": 804,
+                "material": 0,
+                "crystal": 0,
+                "compact": 0,
+                "matrix": 0
+              }
+            },
+            "net": {
+              "mana": -44,
+              "remains": 28,
+              "material": -12
+            },
+            "substrateLoss": 0,
+            "failed": 0,
+            "interrupted": 0,
+            "facts": [
+              {
+                "label": "Independent bodies constructed",
+                "actual": 12,
+                "required": 8,
+                "met": true,
+                "action": "animate"
+              },
+              {
+                "label": "No manual fresh supply",
+                "actual": 0,
+                "required": 0,
+                "met": true,
+                "action": "stop"
+              },
+              {
+                "label": "Closing raw mana reserve",
+                "actual": 107,
+                "required": 8,
+                "met": true,
+                "action": "createChanneler"
+              },
+              {
+                "label": "Closing raw remains reserve",
+                "actual": 198,
+                "required": 8,
+                "met": true,
+                "action": "animate"
+              },
+              {
+                "label": "Closing raw material reserve",
+                "actual": 10,
+                "required": 4,
+                "met": true,
+                "action": "forge"
+              }
+            ],
+            "success": true
+          },
+          {
+            "start": 1494000,
+            "end": 1614000,
+            "opening": {
+              "stock": {
+                "mana": 107,
+                "remains": 198,
+                "material": 10,
+                "crystal": 0,
+                "compact": 0,
+                "matrix": 9
+              },
+              "produced": {
+                "mana": 1406,
+                "remains": 2631,
+                "material": 474,
+                "crystal": 0,
+                "compact": 0,
+                "matrix": 9
+              },
+              "spent": {
+                "mana": 318,
+                "remains": 650,
+                "material": 119,
+                "crystal": 0,
+                "compact": 0,
+                "matrix": 0
+              },
+              "lost": {
+                "mana": 981,
+                "remains": 1783,
+                "material": 345,
+                "crystal": 0,
+                "compact": 0,
+                "matrix": 0
+              },
+              "failed": 13,
+              "interrupted": 230,
+              "population": 63,
+              "substrate": 0,
+              "substrateLost": 0
+            },
+            "closing": {
+              "stock": {
+                "mana": 117,
+                "remains": 205,
+                "material": 14,
+                "crystal": 0,
+                "compact": 0,
+                "matrix": 9
+              },
+              "produced": {
+                "mana": 1742,
+                "remains": 3616,
+                "material": 490,
+                "crystal": 0,
+                "compact": 0,
+                "matrix": 9
+              },
+              "spent": {
+                "mana": 378,
+                "remains": 710,
+                "material": 131,
+                "crystal": 0,
+                "compact": 0,
+                "matrix": 0
+              },
+              "lost": {
+                "mana": 1247,
+                "remains": 2701,
+                "material": 345,
+                "crystal": 0,
+                "compact": 0,
+                "matrix": 0
+              },
+              "failed": 13,
+              "interrupted": 230,
+              "population": 75,
+              "substrate": 0,
+              "substrateLost": 0
+            },
+            "work": {
+              "births": 12,
+              "material": 16,
+              "mana": 288,
+              "manualSupply": 0,
+              "manualPaid": 0
+            },
+            "productive": 0,
+            "flows": {
+              "produced": {
+                "mana": 336,
+                "remains": 985,
+                "material": 16,
+                "crystal": 0,
+                "compact": 0,
+                "matrix": 0
+              },
+              "spent": {
+                "mana": 60,
+                "remains": 60,
+                "material": 12,
+                "crystal": 0,
+                "compact": 0,
+                "matrix": 0
+              },
+              "lost": {
+                "mana": 266,
+                "remains": 918,
+                "material": 0,
+                "crystal": 0,
+                "compact": 0,
+                "matrix": 0
+              }
+            },
+            "net": {
+              "mana": 10,
+              "remains": 7,
+              "material": 4
+            },
+            "substrateLoss": 0,
+            "failed": 0,
+            "interrupted": 0,
+            "facts": [
+              {
+                "label": "Independent bodies constructed",
+                "actual": 12,
+                "required": 8,
+                "met": true,
+                "action": "animate"
+              },
+              {
+                "label": "No manual fresh supply",
+                "actual": 0,
+                "required": 0,
+                "met": true,
+                "action": "stop"
+              },
+              {
+                "label": "Closing raw mana reserve",
+                "actual": 117,
+                "required": 8,
+                "met": true,
+                "action": "createChanneler"
+              },
+              {
+                "label": "Closing raw remains reserve",
+                "actual": 205,
+                "required": 8,
+                "met": true,
+                "action": "animate"
+              },
+              {
+                "label": "Closing raw material reserve",
+                "actual": 14,
+                "required": 4,
+                "met": true,
+                "action": "forge"
+              }
+            ],
+            "success": true
+          }
+        ],
+        "canceled": false,
+        "success": false,
+        "aggregate": {
+          "work": {
+            "births": 24,
+            "material": 16,
+            "mana": 576,
+            "manualSupply": 0,
+            "manualPaid": 0
+          },
+          "net": {
+            "mana": -34,
+            "remains": 35,
+            "material": -8
+          },
+          "facts": [
+            {
+              "label": "Horizon independent material produced",
+              "actual": 16,
+              "required": 16,
+              "met": true,
+              "action": "refine"
+            },
+            {
+              "label": "Horizon independent mana produced",
+              "actual": 576,
+              "required": 48,
+              "met": true,
+              "action": "createChanneler"
+            },
+            {
+              "label": "Horizon net mana equivalent after losses",
+              "actual": -34,
+              "required": 0,
+              "met": false,
+              "action": "createChanneler"
+            },
+            {
+              "label": "Horizon net remains equivalent after losses",
+              "actual": 35,
+              "required": 0,
+              "met": true,
+              "action": "animate"
+            },
+            {
+              "label": "Horizon net material equivalent after losses",
+              "actual": -8,
+              "required": 0,
+              "met": false,
+              "action": "forge"
+            }
+          ],
+          "success": false
+        }
+      },
+      "total": {
+        "seconds": 240,
+        "births": 24,
+        "refiners": 24,
+        "queued": 0,
+        "delegated": 0,
+        "stock": {
+          "mana": 117,
+          "remains": 205,
+          "material": 14,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 9
+        },
+        "produced": {
+          "mana": 624,
+          "remains": 1853,
+          "material": 16,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "spent": {
+          "mana": 120,
+          "remains": 96,
+          "material": 24,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "lost": {
+          "mana": 538,
+          "remains": 1722,
+          "material": 0,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "charged": 0,
+        "failed": 0,
+        "interrupted": 37
+      },
+      "retained": {
+        "imprintRefine": "Binding",
+        "imprintChannel": "Binding",
+        "imprintAssembly": "Binding"
+      }
+    },
+    {
+      "method": "Binding",
+      "mode": "bands",
+      "prep": {
+        "seconds": 0,
+        "births": 0,
+        "refiners": 0,
+        "queued": 0,
+        "delegated": 0,
+        "stock": {
+          "mana": 151,
+          "remains": 170,
+          "material": 22,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 9
+        },
+        "produced": {
+          "mana": 0,
+          "remains": 0,
+          "material": 0,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "spent": {
+          "mana": 0,
+          "remains": 0,
+          "material": 0,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "lost": {
+          "mana": 0,
+          "remains": 0,
+          "material": 0,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "charged": 0,
+        "failed": 0,
+        "interrupted": 0
+      },
+      "operating": {
+        "seconds": 240,
+        "births": 24,
+        "refiners": 24,
+        "queued": 15,
+        "delegated": 1,
+        "stock": {
+          "mana": 68,
+          "remains": 51,
+          "material": 14,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 9
+        },
+        "produced": {
+          "mana": 80,
+          "remains": 42,
+          "material": 16,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "spent": {
+          "mana": 120,
+          "remains": 96,
+          "material": 24,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "lost": {
+          "mana": 43,
+          "remains": 65,
+          "material": 0,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "charged": 0,
+        "failed": 0,
+        "interrupted": 0
+      },
+      "record": {
+        "id": 3,
+        "profile": "continuity",
+        "start": 1374000,
+        "end": 1614000,
+        "spec": {
+          "title": "Sustained operation",
+          "duration": 120000,
+          "windows": 2,
+          "bodies": 8,
+          "material": 16,
+          "mana": 48,
+          "replenish": true,
+          "reserve": {
+            "mana": 8,
+            "remains": 8,
+            "material": 4
+          }
+        },
+        "windows": [
+          {
+            "start": 1374000,
+            "end": 1494000,
+            "opening": {
+              "stock": {
+                "mana": 151,
+                "remains": 170,
+                "material": 22,
+                "crystal": 0,
+                "compact": 0,
+                "matrix": 9
+              },
+              "produced": {
+                "mana": 1118,
+                "remains": 1763,
+                "material": 474,
+                "crystal": 0,
+                "compact": 0,
+                "matrix": 9
+              },
+              "spent": {
+                "mana": 258,
+                "remains": 614,
+                "material": 107,
+                "crystal": 0,
+                "compact": 0,
+                "matrix": 0
+              },
+              "lost": {
+                "mana": 709,
+                "remains": 979,
+                "material": 345,
+                "crystal": 0,
+                "compact": 0,
+                "matrix": 0
+              },
+              "failed": 13,
+              "interrupted": 230,
+              "population": 51,
+              "substrate": 0,
+              "substrateLost": 0
+            },
+            "closing": {
+              "stock": {
+                "mana": 48,
+                "remains": 69,
+                "material": 10,
+                "crystal": 0,
+                "compact": 0,
+                "matrix": 9
+              },
+              "produced": {
+                "mana": 1118,
+                "remains": 1763,
+                "material": 474,
+                "crystal": 0,
+                "compact": 0,
+                "matrix": 9
+              },
+              "spent": {
+                "mana": 318,
+                "remains": 650,
+                "material": 119,
+                "crystal": 0,
+                "compact": 0,
+                "matrix": 0
+              },
+              "lost": {
+                "mana": 752,
+                "remains": 1044,
+                "material": 345,
+                "crystal": 0,
+                "compact": 0,
+                "matrix": 0
+              },
+              "failed": 13,
+              "interrupted": 230,
+              "population": 63,
+              "substrate": 0,
+              "substrateLost": 0
+            },
+            "work": {
+              "births": 12,
+              "material": 0,
+              "mana": 0,
+              "manualSupply": 0,
+              "manualPaid": 0
+            },
+            "productive": 0,
+            "flows": {
+              "produced": {
+                "mana": 0,
+                "remains": 0,
+                "material": 0,
+                "crystal": 0,
+                "compact": 0,
+                "matrix": 0
+              },
+              "spent": {
+                "mana": 60,
+                "remains": 36,
+                "material": 12,
+                "crystal": 0,
+                "compact": 0,
+                "matrix": 0
+              },
+              "lost": {
+                "mana": 43,
+                "remains": 65,
+                "material": 0,
+                "crystal": 0,
+                "compact": 0,
+                "matrix": 0
+              }
+            },
+            "net": {
+              "mana": -103,
+              "remains": -101,
+              "material": -12
+            },
+            "substrateLoss": 0,
+            "failed": 0,
+            "interrupted": 0,
+            "facts": [
+              {
+                "label": "Independent bodies constructed",
+                "actual": 12,
+                "required": 8,
+                "met": true,
+                "action": "animate"
+              },
+              {
+                "label": "No manual fresh supply",
+                "actual": 0,
+                "required": 0,
+                "met": true,
+                "action": "stop"
+              },
+              {
+                "label": "Closing raw mana reserve",
+                "actual": 48,
+                "required": 8,
+                "met": true,
+                "action": "createChanneler"
+              },
+              {
+                "label": "Closing raw remains reserve",
+                "actual": 69,
+                "required": 8,
+                "met": true,
+                "action": "animate"
+              },
+              {
+                "label": "Closing raw material reserve",
+                "actual": 10,
+                "required": 4,
+                "met": true,
+                "action": "forge"
+              }
+            ],
+            "success": true
+          },
+          {
+            "start": 1494000,
+            "end": 1614000,
+            "opening": {
+              "stock": {
+                "mana": 48,
+                "remains": 69,
+                "material": 10,
+                "crystal": 0,
+                "compact": 0,
+                "matrix": 9
+              },
+              "produced": {
+                "mana": 1118,
+                "remains": 1763,
+                "material": 474,
+                "crystal": 0,
+                "compact": 0,
+                "matrix": 9
+              },
+              "spent": {
+                "mana": 318,
+                "remains": 650,
+                "material": 119,
+                "crystal": 0,
+                "compact": 0,
+                "matrix": 0
+              },
+              "lost": {
+                "mana": 752,
+                "remains": 1044,
+                "material": 345,
+                "crystal": 0,
+                "compact": 0,
+                "matrix": 0
+              },
+              "failed": 13,
+              "interrupted": 230,
+              "population": 63,
+              "substrate": 0,
+              "substrateLost": 0
+            },
+            "closing": {
+              "stock": {
+                "mana": 68,
+                "remains": 51,
+                "material": 14,
+                "crystal": 0,
+                "compact": 0,
+                "matrix": 9
+              },
+              "produced": {
+                "mana": 1198,
+                "remains": 1805,
+                "material": 490,
+                "crystal": 0,
+                "compact": 0,
+                "matrix": 9
+              },
+              "spent": {
+                "mana": 378,
+                "remains": 710,
+                "material": 131,
+                "crystal": 0,
+                "compact": 0,
+                "matrix": 0
+              },
+              "lost": {
+                "mana": 752,
+                "remains": 1044,
+                "material": 345,
+                "crystal": 0,
+                "compact": 0,
+                "matrix": 0
+              },
+              "failed": 13,
+              "interrupted": 230,
+              "population": 75,
+              "substrate": 0,
+              "substrateLost": 0
+            },
+            "work": {
+              "births": 12,
+              "material": 16,
+              "mana": 80,
+              "manualSupply": 0,
+              "manualPaid": 0
+            },
+            "productive": 0,
+            "flows": {
+              "produced": {
+                "mana": 80,
+                "remains": 42,
+                "material": 16,
+                "crystal": 0,
+                "compact": 0,
+                "matrix": 0
+              },
+              "spent": {
+                "mana": 60,
+                "remains": 60,
+                "material": 12,
+                "crystal": 0,
+                "compact": 0,
+                "matrix": 0
+              },
+              "lost": {
+                "mana": 0,
+                "remains": 0,
+                "material": 0,
+                "crystal": 0,
+                "compact": 0,
+                "matrix": 0
+              }
+            },
+            "net": {
+              "mana": 20,
+              "remains": -18,
+              "material": 4
+            },
+            "substrateLoss": 0,
+            "failed": 0,
+            "interrupted": 0,
+            "facts": [
+              {
+                "label": "Independent bodies constructed",
+                "actual": 12,
+                "required": 8,
+                "met": true,
+                "action": "animate"
+              },
+              {
+                "label": "No manual fresh supply",
+                "actual": 0,
+                "required": 0,
+                "met": true,
+                "action": "stop"
+              },
+              {
+                "label": "Closing raw mana reserve",
+                "actual": 68,
+                "required": 8,
+                "met": true,
+                "action": "createChanneler"
+              },
+              {
+                "label": "Closing raw remains reserve",
+                "actual": 51,
+                "required": 8,
+                "met": true,
+                "action": "animate"
+              },
+              {
+                "label": "Closing raw material reserve",
+                "actual": 14,
+                "required": 4,
+                "met": true,
+                "action": "forge"
+              }
+            ],
+            "success": true
+          }
+        ],
+        "canceled": false,
+        "success": false,
+        "aggregate": {
+          "work": {
+            "births": 24,
+            "material": 16,
+            "mana": 80,
+            "manualSupply": 0,
+            "manualPaid": 0
+          },
+          "net": {
+            "mana": -83,
+            "remains": -119,
+            "material": -8
+          },
+          "facts": [
+            {
+              "label": "Horizon independent material produced",
+              "actual": 16,
+              "required": 16,
+              "met": true,
+              "action": "refine"
+            },
+            {
+              "label": "Horizon independent mana produced",
+              "actual": 80,
+              "required": 48,
+              "met": true,
+              "action": "createChanneler"
+            },
+            {
+              "label": "Horizon net mana equivalent after losses",
+              "actual": -83,
+              "required": 0,
+              "met": false,
+              "action": "createChanneler"
+            },
+            {
+              "label": "Horizon net remains equivalent after losses",
+              "actual": -119,
+              "required": 0,
+              "met": false,
+              "action": "animate"
+            },
+            {
+              "label": "Horizon net material equivalent after losses",
+              "actual": -8,
+              "required": 0,
+              "met": false,
+              "action": "forge"
+            }
+          ],
+          "success": false
+        }
+      },
+      "total": {
+        "seconds": 240,
+        "births": 24,
+        "refiners": 24,
+        "queued": 0,
+        "delegated": 0,
+        "stock": {
+          "mana": 68,
+          "remains": 51,
+          "material": 14,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 9
+        },
+        "produced": {
+          "mana": 80,
+          "remains": 42,
+          "material": 16,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "spent": {
+          "mana": 120,
+          "remains": 96,
+          "material": 24,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "lost": {
+          "mana": 43,
+          "remains": 65,
+          "material": 0,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "charged": 0,
+        "failed": 0,
+        "interrupted": 2
+      },
+      "retained": {
+        "imprintRefine": "Binding",
+        "imprintChannel": "Binding",
+        "imprintAssembly": "Binding"
+      }
+    },
+    {
+      "method": "Binding",
+      "mode": "capital-reserves",
+      "prep": {
+        "seconds": 124,
+        "births": 0,
+        "refiners": 0,
+        "queued": 0,
+        "delegated": 0,
+        "stock": {
+          "mana": 45,
+          "remains": 44,
+          "material": 11,
+          "crystal": 14,
+          "compact": 12,
+          "matrix": 11
+        },
+        "produced": {
+          "mana": 0,
+          "remains": 0,
+          "material": 0,
+          "crystal": 14,
+          "compact": 12,
+          "matrix": 2
+        },
+        "spent": {
+          "mana": 77,
+          "remains": 69,
+          "material": 11,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "lost": {
+          "mana": 29,
+          "remains": 57,
+          "material": 0,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "charged": 0,
+        "failed": 0,
+        "interrupted": 0
+      },
+      "operating": {
+        "seconds": 240,
+        "births": 24,
+        "refiners": 24,
+        "queued": 15,
+        "delegated": 1,
+        "stock": {
+          "mana": 85,
+          "remains": 91,
+          "material": 23,
+          "crystal": 14,
+          "compact": 12,
+          "matrix": 11
+        },
+        "produced": {
+          "mana": 160,
+          "remains": 159,
+          "material": 36,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "spent": {
+          "mana": 120,
+          "remains": 112,
+          "material": 24,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "lost": {
+          "mana": 0,
+          "remains": 0,
+          "material": 0,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "charged": 0,
+        "failed": 0,
+        "interrupted": 0
+      },
+      "record": {
+        "id": 3,
+        "profile": "continuity",
+        "start": 1498000,
+        "end": 1738000,
+        "spec": {
+          "title": "Sustained operation",
+          "duration": 120000,
+          "windows": 2,
+          "bodies": 8,
+          "material": 16,
+          "mana": 48,
+          "replenish": true,
+          "reserve": {
+            "mana": 8,
+            "remains": 8,
+            "material": 4
+          }
+        },
+        "windows": [
+          {
+            "start": 1498000,
+            "end": 1618000,
+            "opening": {
+              "stock": {
+                "mana": 45,
+                "remains": 44,
+                "material": 11,
+                "crystal": 14,
+                "compact": 12,
+                "matrix": 11
+              },
+              "produced": {
+                "mana": 1118,
+                "remains": 1763,
+                "material": 474,
+                "crystal": 14,
+                "compact": 12,
+                "matrix": 11
+              },
+              "spent": {
+                "mana": 335,
+                "remains": 683,
+                "material": 118,
+                "crystal": 0,
+                "compact": 0,
+                "matrix": 0
+              },
+              "lost": {
+                "mana": 738,
+                "remains": 1036,
+                "material": 345,
+                "crystal": 0,
+                "compact": 0,
+                "matrix": 0
+              },
+              "failed": 13,
+              "interrupted": 230,
+              "population": 51,
+              "substrate": 0,
+              "substrateLost": 0
+            },
+            "closing": {
+              "stock": {
+                "mana": 97,
+                "remains": 90,
+                "material": 15,
+                "crystal": 14,
+                "compact": 12,
+                "matrix": 11
+              },
+              "produced": {
+                "mana": 1230,
+                "remains": 1869,
+                "material": 490,
+                "crystal": 14,
+                "compact": 12,
+                "matrix": 11
+              },
+              "spent": {
+                "mana": 395,
+                "remains": 743,
+                "material": 130,
+                "crystal": 0,
+                "compact": 0,
+                "matrix": 0
+              },
+              "lost": {
+                "mana": 738,
+                "remains": 1036,
+                "material": 345,
+                "crystal": 0,
+                "compact": 0,
+                "matrix": 0
+              },
+              "failed": 13,
+              "interrupted": 230,
+              "population": 63,
+              "substrate": 0,
+              "substrateLost": 0
+            },
+            "work": {
+              "births": 12,
+              "material": 16,
+              "mana": 112,
+              "manualSupply": 0,
+              "manualPaid": 0
+            },
+            "productive": 0,
+            "flows": {
+              "produced": {
+                "mana": 112,
+                "remains": 106,
+                "material": 16,
+                "crystal": 0,
+                "compact": 0,
+                "matrix": 0
+              },
+              "spent": {
+                "mana": 60,
+                "remains": 60,
+                "material": 12,
+                "crystal": 0,
+                "compact": 0,
+                "matrix": 0
+              },
+              "lost": {
+                "mana": 0,
+                "remains": 0,
+                "material": 0,
+                "crystal": 0,
+                "compact": 0,
+                "matrix": 0
+              }
+            },
+            "net": {
+              "mana": 52,
+              "remains": 46,
+              "material": 4
+            },
+            "substrateLoss": 0,
+            "failed": 0,
+            "interrupted": 0,
+            "facts": [
+              {
+                "label": "Independent bodies constructed",
+                "actual": 12,
+                "required": 8,
+                "met": true,
+                "action": "animate"
+              },
+              {
+                "label": "No manual fresh supply",
+                "actual": 0,
+                "required": 0,
+                "met": true,
+                "action": "stop"
+              },
+              {
+                "label": "Closing raw mana reserve",
+                "actual": 97,
+                "required": 8,
+                "met": true,
+                "action": "createChanneler"
+              },
+              {
+                "label": "Closing raw remains reserve",
+                "actual": 90,
+                "required": 8,
+                "met": true,
+                "action": "animate"
+              },
+              {
+                "label": "Closing raw material reserve",
+                "actual": 15,
+                "required": 4,
+                "met": true,
+                "action": "forge"
+              }
+            ],
+            "success": true
+          },
+          {
+            "start": 1618000,
+            "end": 1738000,
+            "opening": {
+              "stock": {
+                "mana": 97,
+                "remains": 90,
+                "material": 15,
+                "crystal": 14,
+                "compact": 12,
+                "matrix": 11
+              },
+              "produced": {
+                "mana": 1230,
+                "remains": 1869,
+                "material": 490,
+                "crystal": 14,
+                "compact": 12,
+                "matrix": 11
+              },
+              "spent": {
+                "mana": 395,
+                "remains": 743,
+                "material": 130,
+                "crystal": 0,
+                "compact": 0,
+                "matrix": 0
+              },
+              "lost": {
+                "mana": 738,
+                "remains": 1036,
+                "material": 345,
+                "crystal": 0,
+                "compact": 0,
+                "matrix": 0
+              },
+              "failed": 13,
+              "interrupted": 230,
+              "population": 63,
+              "substrate": 0,
+              "substrateLost": 0
+            },
+            "closing": {
+              "stock": {
+                "mana": 85,
+                "remains": 91,
+                "material": 23,
+                "crystal": 14,
+                "compact": 12,
+                "matrix": 11
+              },
+              "produced": {
+                "mana": 1278,
+                "remains": 1922,
+                "material": 510,
+                "crystal": 14,
+                "compact": 12,
+                "matrix": 11
+              },
+              "spent": {
+                "mana": 455,
+                "remains": 795,
+                "material": 142,
+                "crystal": 0,
+                "compact": 0,
+                "matrix": 0
+              },
+              "lost": {
+                "mana": 738,
+                "remains": 1036,
+                "material": 345,
+                "crystal": 0,
+                "compact": 0,
+                "matrix": 0
+              },
+              "failed": 13,
+              "interrupted": 230,
+              "population": 75,
+              "substrate": 0,
+              "substrateLost": 0
+            },
+            "work": {
+              "births": 12,
+              "material": 20,
+              "mana": 48,
+              "manualSupply": 0,
+              "manualPaid": 0
+            },
+            "productive": 0,
+            "flows": {
+              "produced": {
+                "mana": 48,
+                "remains": 53,
+                "material": 20,
+                "crystal": 0,
+                "compact": 0,
+                "matrix": 0
+              },
+              "spent": {
+                "mana": 60,
+                "remains": 52,
+                "material": 12,
+                "crystal": 0,
+                "compact": 0,
+                "matrix": 0
+              },
+              "lost": {
+                "mana": 0,
+                "remains": 0,
+                "material": 0,
+                "crystal": 0,
+                "compact": 0,
+                "matrix": 0
+              }
+            },
+            "net": {
+              "mana": -12,
+              "remains": 1,
+              "material": 8
+            },
+            "substrateLoss": 0,
+            "failed": 0,
+            "interrupted": 0,
+            "facts": [
+              {
+                "label": "Independent bodies constructed",
+                "actual": 12,
+                "required": 8,
+                "met": true,
+                "action": "animate"
+              },
+              {
+                "label": "No manual fresh supply",
+                "actual": 0,
+                "required": 0,
+                "met": true,
+                "action": "stop"
+              },
+              {
+                "label": "Closing raw mana reserve",
+                "actual": 85,
+                "required": 8,
+                "met": true,
+                "action": "createChanneler"
+              },
+              {
+                "label": "Closing raw remains reserve",
+                "actual": 91,
+                "required": 8,
+                "met": true,
+                "action": "animate"
+              },
+              {
+                "label": "Closing raw material reserve",
+                "actual": 23,
+                "required": 4,
+                "met": true,
+                "action": "forge"
+              }
+            ],
+            "success": true
+          }
+        ],
+        "canceled": false,
+        "success": true,
+        "aggregate": {
+          "work": {
+            "births": 24,
+            "material": 36,
+            "mana": 160,
+            "manualSupply": 0,
+            "manualPaid": 0
+          },
+          "net": {
+            "mana": 40,
+            "remains": 47,
+            "material": 12
+          },
+          "facts": [
+            {
+              "label": "Horizon independent material produced",
+              "actual": 36,
+              "required": 16,
+              "met": true,
+              "action": "refine"
+            },
+            {
+              "label": "Horizon independent mana produced",
+              "actual": 160,
+              "required": 48,
+              "met": true,
+              "action": "createChanneler"
+            },
+            {
+              "label": "Horizon net mana equivalent after losses",
+              "actual": 40,
+              "required": 0,
+              "met": true,
+              "action": "createChanneler"
+            },
+            {
+              "label": "Horizon net remains equivalent after losses",
+              "actual": 47,
+              "required": 0,
+              "met": true,
+              "action": "animate"
+            },
+            {
+              "label": "Horizon net material equivalent after losses",
+              "actual": 12,
+              "required": 0,
+              "met": true,
+              "action": "forge"
+            }
+          ],
+          "success": true
+        }
+      },
+      "total": {
+        "seconds": 364,
+        "births": 24,
+        "refiners": 24,
+        "queued": 0,
+        "delegated": 0,
+        "stock": {
+          "mana": 85,
+          "remains": 91,
+          "material": 23,
+          "crystal": 14,
+          "compact": 12,
+          "matrix": 11
+        },
+        "produced": {
+          "mana": 160,
+          "remains": 159,
+          "material": 36,
+          "crystal": 14,
+          "compact": 12,
+          "matrix": 2
+        },
+        "spent": {
+          "mana": 197,
+          "remains": 181,
+          "material": 35,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "lost": {
+          "mana": 29,
+          "remains": 57,
+          "material": 0,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "charged": 0,
+        "failed": 0,
+        "interrupted": 1
+      },
+      "retained": {
+        "imprintRefine": "Binding",
+        "imprintChannel": "Binding",
+        "imprintAssembly": "Binding"
+      }
+    },
+    {
+      "method": "Runic",
+      "mode": "baseline",
+      "prep": {
+        "seconds": 0,
+        "births": 0,
+        "refiners": 0,
+        "queued": 0,
+        "delegated": 0,
+        "stock": {
+          "mana": 122,
+          "remains": 171,
+          "material": 15,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 9
+        },
+        "produced": {
+          "mana": 0,
+          "remains": 0,
+          "material": 0,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "spent": {
+          "mana": 0,
+          "remains": 0,
+          "material": 0,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "lost": {
+          "mana": 0,
+          "remains": 0,
+          "material": 0,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "charged": 0,
+        "failed": 0,
+        "interrupted": 0
+      },
+      "operating": {
+        "seconds": 240,
+        "births": 24,
+        "refiners": 24,
+        "queued": 15,
+        "delegated": 1,
+        "stock": {
+          "mana": 121,
+          "remains": 198,
+          "material": 24,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 9
+        },
+        "produced": {
+          "mana": 320,
+          "remains": 1853,
+          "material": 33,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "spent": {
+          "mana": 48,
+          "remains": 47,
+          "material": 24,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "lost": {
+          "mana": 273,
+          "remains": 1779,
+          "material": 0,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "charged": 0,
+        "failed": 0,
+        "interrupted": 0
+      },
+      "record": {
+        "id": 3,
+        "profile": "continuity",
+        "start": 1223000,
+        "end": 1463000,
+        "spec": {
+          "title": "Sustained operation",
+          "duration": 120000,
+          "windows": 2,
+          "bodies": 8,
+          "material": 16,
+          "mana": 48,
+          "replenish": true,
+          "reserve": {
+            "mana": 8,
+            "remains": 8,
+            "material": 4
+          }
+        },
+        "windows": [
+          {
+            "start": 1223000,
+            "end": 1343000,
+            "opening": {
+              "stock": {
+                "mana": 122,
+                "remains": 171,
+                "material": 15,
+                "crystal": 0,
+                "compact": 0,
+                "matrix": 9
+              },
+              "produced": {
+                "mana": 708,
+                "remains": 1604,
+                "material": 425,
+                "crystal": 0,
+                "compact": 0,
+                "matrix": 9
+              },
+              "spent": {
+                "mana": 199,
+                "remains": 321,
+                "material": 112,
+                "crystal": 0,
+                "compact": 0,
+                "matrix": 0
+              },
+              "lost": {
+                "mana": 387,
+                "remains": 1112,
+                "material": 298,
+                "crystal": 0,
+                "compact": 0,
+                "matrix": 0
+              },
+              "failed": 0,
+              "interrupted": 246,
+              "population": 50,
+              "substrate": 0,
+              "substrateLost": 0
+            },
+            "closing": {
+              "stock": {
+                "mana": 121,
+                "remains": 203,
+                "material": 19,
+                "crystal": 0,
+                "compact": 0,
+                "matrix": 9
+              },
+              "produced": {
+                "mana": 868,
+                "remains": 2472,
+                "material": 441,
+                "crystal": 0,
+                "compact": 0,
+                "matrix": 9
+              },
+              "spent": {
+                "mana": 223,
+                "remains": 343,
+                "material": 124,
+                "crystal": 0,
+                "compact": 0,
+                "matrix": 0
+              },
+              "lost": {
+                "mana": 524,
+                "remains": 1926,
+                "material": 298,
+                "crystal": 0,
+                "compact": 0,
+                "matrix": 0
+              },
+              "failed": 0,
+              "interrupted": 246,
+              "population": 62,
+              "substrate": 0,
+              "substrateLost": 0
+            },
+            "work": {
+              "births": 12,
+              "material": 16,
+              "mana": 160,
+              "manualSupply": 0,
+              "manualPaid": 0
+            },
+            "productive": 0,
+            "flows": {
+              "produced": {
+                "mana": 160,
+                "remains": 868,
+                "material": 16,
+                "crystal": 0,
+                "compact": 0,
+                "matrix": 0
+              },
+              "spent": {
+                "mana": 24,
+                "remains": 22,
+                "material": 12,
+                "crystal": 0,
+                "compact": 0,
+                "matrix": 0
+              },
+              "lost": {
+                "mana": 137,
+                "remains": 814,
+                "material": 0,
+                "crystal": 0,
+                "compact": 0,
+                "matrix": 0
+              }
+            },
+            "net": {
+              "mana": -1,
+              "remains": 32,
+              "material": 4
+            },
+            "substrateLoss": 0,
+            "failed": 0,
+            "interrupted": 0,
+            "facts": [
+              {
+                "label": "Independent bodies constructed",
+                "actual": 12,
+                "required": 8,
+                "met": true,
+                "action": "animate"
+              },
+              {
+                "label": "No manual fresh supply",
+                "actual": 0,
+                "required": 0,
+                "met": true,
+                "action": "stop"
+              },
+              {
+                "label": "Closing raw mana reserve",
+                "actual": 121,
+                "required": 8,
+                "met": true,
+                "action": "createChanneler"
+              },
+              {
+                "label": "Closing raw remains reserve",
+                "actual": 203,
+                "required": 8,
+                "met": true,
+                "action": "animate"
+              },
+              {
+                "label": "Closing raw material reserve",
+                "actual": 19,
+                "required": 4,
+                "met": true,
+                "action": "forge"
+              }
+            ],
+            "success": true
+          },
+          {
+            "start": 1343000,
+            "end": 1463000,
+            "opening": {
+              "stock": {
+                "mana": 121,
+                "remains": 203,
+                "material": 19,
+                "crystal": 0,
+                "compact": 0,
+                "matrix": 9
+              },
+              "produced": {
+                "mana": 868,
+                "remains": 2472,
+                "material": 441,
+                "crystal": 0,
+                "compact": 0,
+                "matrix": 9
+              },
+              "spent": {
+                "mana": 223,
+                "remains": 343,
+                "material": 124,
+                "crystal": 0,
+                "compact": 0,
+                "matrix": 0
+              },
+              "lost": {
+                "mana": 524,
+                "remains": 1926,
+                "material": 298,
+                "crystal": 0,
+                "compact": 0,
+                "matrix": 0
+              },
+              "failed": 0,
+              "interrupted": 246,
+              "population": 62,
+              "substrate": 0,
+              "substrateLost": 0
+            },
+            "closing": {
+              "stock": {
+                "mana": 121,
+                "remains": 198,
+                "material": 24,
+                "crystal": 0,
+                "compact": 0,
+                "matrix": 9
+              },
+              "produced": {
+                "mana": 1028,
+                "remains": 3457,
+                "material": 458,
+                "crystal": 0,
+                "compact": 0,
+                "matrix": 9
+              },
+              "spent": {
+                "mana": 247,
+                "remains": 368,
+                "material": 136,
+                "crystal": 0,
+                "compact": 0,
+                "matrix": 0
+              },
+              "lost": {
+                "mana": 660,
+                "remains": 2891,
+                "material": 298,
+                "crystal": 0,
+                "compact": 0,
+                "matrix": 0
+              },
+              "failed": 0,
+              "interrupted": 246,
+              "population": 74,
+              "substrate": 0,
+              "substrateLost": 0
+            },
+            "work": {
+              "births": 12,
+              "material": 17,
+              "mana": 160,
+              "manualSupply": 0,
+              "manualPaid": 0
+            },
+            "productive": 0,
+            "flows": {
+              "produced": {
+                "mana": 160,
+                "remains": 985,
+                "material": 17,
+                "crystal": 0,
+                "compact": 0,
+                "matrix": 0
+              },
+              "spent": {
+                "mana": 24,
+                "remains": 25,
+                "material": 12,
+                "crystal": 0,
+                "compact": 0,
+                "matrix": 0
+              },
+              "lost": {
+                "mana": 136,
+                "remains": 965,
+                "material": 0,
+                "crystal": 0,
+                "compact": 0,
+                "matrix": 0
+              }
+            },
+            "net": {
+              "mana": 0,
+              "remains": -5,
+              "material": 5
+            },
+            "substrateLoss": 0,
+            "failed": 0,
+            "interrupted": 0,
+            "facts": [
+              {
+                "label": "Independent bodies constructed",
+                "actual": 12,
+                "required": 8,
+                "met": true,
+                "action": "animate"
+              },
+              {
+                "label": "No manual fresh supply",
+                "actual": 0,
+                "required": 0,
+                "met": true,
+                "action": "stop"
+              },
+              {
+                "label": "Closing raw mana reserve",
+                "actual": 121,
+                "required": 8,
+                "met": true,
+                "action": "createChanneler"
+              },
+              {
+                "label": "Closing raw remains reserve",
+                "actual": 198,
+                "required": 8,
+                "met": true,
+                "action": "animate"
+              },
+              {
+                "label": "Closing raw material reserve",
+                "actual": 24,
+                "required": 4,
+                "met": true,
+                "action": "forge"
+              }
+            ],
+            "success": true
+          }
+        ],
+        "canceled": false,
+        "success": false,
+        "aggregate": {
+          "work": {
+            "births": 24,
+            "material": 33,
+            "mana": 320,
+            "manualSupply": 0,
+            "manualPaid": 0
+          },
+          "net": {
+            "mana": -1,
+            "remains": 27,
+            "material": 9
+          },
+          "facts": [
+            {
+              "label": "Horizon independent material produced",
+              "actual": 33,
+              "required": 16,
+              "met": true,
+              "action": "refine"
+            },
+            {
+              "label": "Horizon independent mana produced",
+              "actual": 320,
+              "required": 48,
+              "met": true,
+              "action": "createChanneler"
+            },
+            {
+              "label": "Horizon net mana equivalent after losses",
+              "actual": -1,
+              "required": 0,
+              "met": false,
+              "action": "createChanneler"
+            },
+            {
+              "label": "Horizon net remains equivalent after losses",
+              "actual": 27,
+              "required": 0,
+              "met": true,
+              "action": "animate"
+            },
+            {
+              "label": "Horizon net material equivalent after losses",
+              "actual": 9,
+              "required": 0,
+              "met": true,
+              "action": "forge"
+            }
+          ],
+          "success": false
+        }
+      },
+      "total": {
+        "seconds": 240,
+        "births": 24,
+        "refiners": 24,
+        "queued": 0,
+        "delegated": 0,
+        "stock": {
+          "mana": 121,
+          "remains": 198,
+          "material": 24,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 9
+        },
+        "produced": {
+          "mana": 320,
+          "remains": 1853,
+          "material": 33,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "spent": {
+          "mana": 48,
+          "remains": 47,
+          "material": 24,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "lost": {
+          "mana": 273,
+          "remains": 1779,
+          "material": 0,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "charged": 0,
+        "failed": 0,
+        "interrupted": 36
+      },
+      "retained": {
+        "imprintRefine": "Runic",
+        "imprintChannel": "Runic",
+        "imprintAssembly": "Runic"
+      }
+    },
+    {
+      "method": "Runic",
+      "mode": "bands",
+      "prep": {
+        "seconds": 0,
+        "births": 0,
+        "refiners": 0,
+        "queued": 0,
+        "delegated": 0,
+        "stock": {
+          "mana": 122,
+          "remains": 171,
+          "material": 15,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 9
+        },
+        "produced": {
+          "mana": 0,
+          "remains": 0,
+          "material": 0,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "spent": {
+          "mana": 0,
+          "remains": 0,
+          "material": 0,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "lost": {
+          "mana": 0,
+          "remains": 0,
+          "material": 0,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "charged": 0,
+        "failed": 0,
+        "interrupted": 0
+      },
+      "operating": {
+        "seconds": 240,
+        "births": 24,
+        "refiners": 24,
+        "queued": 15,
+        "delegated": 1,
+        "stock": {
+          "mana": 54,
+          "remains": 54,
+          "material": 24,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 9
+        },
+        "produced": {
+          "mana": 0,
+          "remains": 0,
+          "material": 33,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "spent": {
+          "mana": 48,
+          "remains": 47,
+          "material": 24,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "lost": {
+          "mana": 20,
+          "remains": 70,
+          "material": 0,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "charged": 0,
+        "failed": 0,
+        "interrupted": 0
+      },
+      "record": {
+        "id": 3,
+        "profile": "continuity",
+        "start": 1223000,
+        "end": 1463000,
+        "spec": {
+          "title": "Sustained operation",
+          "duration": 120000,
+          "windows": 2,
+          "bodies": 8,
+          "material": 16,
+          "mana": 48,
+          "replenish": true,
+          "reserve": {
+            "mana": 8,
+            "remains": 8,
+            "material": 4
+          }
+        },
+        "windows": [
+          {
+            "start": 1223000,
+            "end": 1343000,
+            "opening": {
+              "stock": {
+                "mana": 122,
+                "remains": 171,
+                "material": 15,
+                "crystal": 0,
+                "compact": 0,
+                "matrix": 9
+              },
+              "produced": {
+                "mana": 708,
+                "remains": 1604,
+                "material": 425,
+                "crystal": 0,
+                "compact": 0,
+                "matrix": 9
+              },
+              "spent": {
+                "mana": 199,
+                "remains": 321,
+                "material": 112,
+                "crystal": 0,
+                "compact": 0,
+                "matrix": 0
+              },
+              "lost": {
+                "mana": 387,
+                "remains": 1112,
+                "material": 298,
+                "crystal": 0,
+                "compact": 0,
+                "matrix": 0
+              },
+              "failed": 0,
+              "interrupted": 246,
+              "population": 50,
+              "substrate": 0,
+              "substrateLost": 0
+            },
+            "closing": {
+              "stock": {
+                "mana": 78,
+                "remains": 79,
+                "material": 19,
+                "crystal": 0,
+                "compact": 0,
+                "matrix": 9
+              },
+              "produced": {
+                "mana": 708,
+                "remains": 1604,
+                "material": 441,
+                "crystal": 0,
+                "compact": 0,
+                "matrix": 9
+              },
+              "spent": {
+                "mana": 223,
+                "remains": 343,
+                "material": 124,
+                "crystal": 0,
+                "compact": 0,
+                "matrix": 0
+              },
+              "lost": {
+                "mana": 407,
+                "remains": 1182,
+                "material": 298,
+                "crystal": 0,
+                "compact": 0,
+                "matrix": 0
+              },
+              "failed": 0,
+              "interrupted": 246,
+              "population": 62,
+              "substrate": 0,
+              "substrateLost": 0
+            },
+            "work": {
+              "births": 12,
+              "material": 16,
+              "mana": 0,
+              "manualSupply": 0,
+              "manualPaid": 0
+            },
+            "productive": 0,
+            "flows": {
+              "produced": {
+                "mana": 0,
+                "remains": 0,
+                "material": 16,
+                "crystal": 0,
+                "compact": 0,
+                "matrix": 0
+              },
+              "spent": {
+                "mana": 24,
+                "remains": 22,
+                "material": 12,
+                "crystal": 0,
+                "compact": 0,
+                "matrix": 0
+              },
+              "lost": {
+                "mana": 20,
+                "remains": 70,
+                "material": 0,
+                "crystal": 0,
+                "compact": 0,
+                "matrix": 0
+              }
+            },
+            "net": {
+              "mana": -44,
+              "remains": -92,
+              "material": 4
+            },
+            "substrateLoss": 0,
+            "failed": 0,
+            "interrupted": 0,
+            "facts": [
+              {
+                "label": "Independent bodies constructed",
+                "actual": 12,
+                "required": 8,
+                "met": true,
+                "action": "animate"
+              },
+              {
+                "label": "No manual fresh supply",
+                "actual": 0,
+                "required": 0,
+                "met": true,
+                "action": "stop"
+              },
+              {
+                "label": "Closing raw mana reserve",
+                "actual": 78,
+                "required": 8,
+                "met": true,
+                "action": "createChanneler"
+              },
+              {
+                "label": "Closing raw remains reserve",
+                "actual": 79,
+                "required": 8,
+                "met": true,
+                "action": "animate"
+              },
+              {
+                "label": "Closing raw material reserve",
+                "actual": 19,
+                "required": 4,
+                "met": true,
+                "action": "forge"
+              }
+            ],
+            "success": true
+          },
+          {
+            "start": 1343000,
+            "end": 1463000,
+            "opening": {
+              "stock": {
+                "mana": 78,
+                "remains": 79,
+                "material": 19,
+                "crystal": 0,
+                "compact": 0,
+                "matrix": 9
+              },
+              "produced": {
+                "mana": 708,
+                "remains": 1604,
+                "material": 441,
+                "crystal": 0,
+                "compact": 0,
+                "matrix": 9
+              },
+              "spent": {
+                "mana": 223,
+                "remains": 343,
+                "material": 124,
+                "crystal": 0,
+                "compact": 0,
+                "matrix": 0
+              },
+              "lost": {
+                "mana": 407,
+                "remains": 1182,
+                "material": 298,
+                "crystal": 0,
+                "compact": 0,
+                "matrix": 0
+              },
+              "failed": 0,
+              "interrupted": 246,
+              "population": 62,
+              "substrate": 0,
+              "substrateLost": 0
+            },
+            "closing": {
+              "stock": {
+                "mana": 54,
+                "remains": 54,
+                "material": 24,
+                "crystal": 0,
+                "compact": 0,
+                "matrix": 9
+              },
+              "produced": {
+                "mana": 708,
+                "remains": 1604,
+                "material": 458,
+                "crystal": 0,
+                "compact": 0,
+                "matrix": 9
+              },
+              "spent": {
+                "mana": 247,
+                "remains": 368,
+                "material": 136,
+                "crystal": 0,
+                "compact": 0,
+                "matrix": 0
+              },
+              "lost": {
+                "mana": 407,
+                "remains": 1182,
+                "material": 298,
+                "crystal": 0,
+                "compact": 0,
+                "matrix": 0
+              },
+              "failed": 0,
+              "interrupted": 246,
+              "population": 74,
+              "substrate": 0,
+              "substrateLost": 0
+            },
+            "work": {
+              "births": 12,
+              "material": 17,
+              "mana": 0,
+              "manualSupply": 0,
+              "manualPaid": 0
+            },
+            "productive": 0,
+            "flows": {
+              "produced": {
+                "mana": 0,
+                "remains": 0,
+                "material": 17,
+                "crystal": 0,
+                "compact": 0,
+                "matrix": 0
+              },
+              "spent": {
+                "mana": 24,
+                "remains": 25,
+                "material": 12,
+                "crystal": 0,
+                "compact": 0,
+                "matrix": 0
+              },
+              "lost": {
+                "mana": 0,
+                "remains": 0,
+                "material": 0,
+                "crystal": 0,
+                "compact": 0,
+                "matrix": 0
+              }
+            },
+            "net": {
+              "mana": -24,
+              "remains": -25,
+              "material": 5
+            },
+            "substrateLoss": 0,
+            "failed": 0,
+            "interrupted": 0,
+            "facts": [
+              {
+                "label": "Independent bodies constructed",
+                "actual": 12,
+                "required": 8,
+                "met": true,
+                "action": "animate"
+              },
+              {
+                "label": "No manual fresh supply",
+                "actual": 0,
+                "required": 0,
+                "met": true,
+                "action": "stop"
+              },
+              {
+                "label": "Closing raw mana reserve",
+                "actual": 54,
+                "required": 8,
+                "met": true,
+                "action": "createChanneler"
+              },
+              {
+                "label": "Closing raw remains reserve",
+                "actual": 54,
+                "required": 8,
+                "met": true,
+                "action": "animate"
+              },
+              {
+                "label": "Closing raw material reserve",
+                "actual": 24,
+                "required": 4,
+                "met": true,
+                "action": "forge"
+              }
+            ],
+            "success": true
+          }
+        ],
+        "canceled": false,
+        "success": false,
+        "aggregate": {
+          "work": {
+            "births": 24,
+            "material": 33,
+            "mana": 0,
+            "manualSupply": 0,
+            "manualPaid": 0
+          },
+          "net": {
+            "mana": -68,
+            "remains": -117,
+            "material": 9
+          },
+          "facts": [
+            {
+              "label": "Horizon independent material produced",
+              "actual": 33,
+              "required": 16,
+              "met": true,
+              "action": "refine"
+            },
+            {
+              "label": "Horizon independent mana produced",
+              "actual": 0,
+              "required": 48,
+              "met": false,
+              "action": "createChanneler"
+            },
+            {
+              "label": "Horizon net mana equivalent after losses",
+              "actual": -68,
+              "required": 0,
+              "met": false,
+              "action": "createChanneler"
+            },
+            {
+              "label": "Horizon net remains equivalent after losses",
+              "actual": -117,
+              "required": 0,
+              "met": false,
+              "action": "animate"
+            },
+            {
+              "label": "Horizon net material equivalent after losses",
+              "actual": 9,
+              "required": 0,
+              "met": true,
+              "action": "forge"
+            }
+          ],
+          "success": false
+        }
+      },
+      "total": {
+        "seconds": 240,
+        "births": 24,
+        "refiners": 24,
+        "queued": 0,
+        "delegated": 0,
+        "stock": {
+          "mana": 54,
+          "remains": 54,
+          "material": 24,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 9
+        },
+        "produced": {
+          "mana": 0,
+          "remains": 0,
+          "material": 33,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "spent": {
+          "mana": 48,
+          "remains": 47,
+          "material": 24,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "lost": {
+          "mana": 20,
+          "remains": 70,
+          "material": 0,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "charged": 0,
+        "failed": 0,
+        "interrupted": 1
+      },
+      "retained": {
+        "imprintRefine": "Runic",
+        "imprintChannel": "Runic",
+        "imprintAssembly": "Runic"
+      }
+    },
+    {
+      "method": "Runic",
+      "mode": "capital-reserves",
+      "prep": {
+        "seconds": 112,
+        "births": 0,
+        "refiners": 0,
+        "queued": 0,
+        "delegated": 0,
+        "stock": {
+          "mana": 44,
+          "remains": 44,
+          "material": 8,
+          "crystal": 12,
+          "compact": 12,
+          "matrix": 10
+        },
+        "produced": {
+          "mana": 0,
+          "remains": 0,
+          "material": 0,
+          "crystal": 12,
+          "compact": 12,
+          "matrix": 1
+        },
+        "spent": {
+          "mana": 69,
+          "remains": 69,
+          "material": 7,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "lost": {
+          "mana": 9,
+          "remains": 58,
+          "material": 0,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "charged": 0,
+        "failed": 0,
+        "interrupted": 0
+      },
+      "operating": {
+        "seconds": 240,
+        "births": 24,
+        "refiners": 24,
+        "queued": 15,
+        "delegated": 1,
+        "stock": {
+          "mana": 76,
+          "remains": 69,
+          "material": 16,
+          "crystal": 12,
+          "compact": 12,
+          "matrix": 10
+        },
+        "produced": {
+          "mana": 80,
+          "remains": 69,
+          "material": 32,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "spent": {
+          "mana": 48,
+          "remains": 44,
+          "material": 24,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "lost": {
+          "mana": 0,
+          "remains": 0,
+          "material": 0,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "charged": 0,
+        "failed": 0,
+        "interrupted": 0
+      },
+      "record": {
+        "id": 3,
+        "profile": "continuity",
+        "start": 1335000,
+        "end": 1575000,
+        "spec": {
+          "title": "Sustained operation",
+          "duration": 120000,
+          "windows": 2,
+          "bodies": 8,
+          "material": 16,
+          "mana": 48,
+          "replenish": true,
+          "reserve": {
+            "mana": 8,
+            "remains": 8,
+            "material": 4
+          }
+        },
+        "windows": [
+          {
+            "start": 1335000,
+            "end": 1455000,
+            "opening": {
+              "stock": {
+                "mana": 44,
+                "remains": 44,
+                "material": 8,
+                "crystal": 12,
+                "compact": 12,
+                "matrix": 10
+              },
+              "produced": {
+                "mana": 708,
+                "remains": 1604,
+                "material": 425,
+                "crystal": 12,
+                "compact": 12,
+                "matrix": 10
+              },
+              "spent": {
+                "mana": 268,
+                "remains": 390,
+                "material": 119,
+                "crystal": 0,
+                "compact": 0,
+                "matrix": 0
+              },
+              "lost": {
+                "mana": 396,
+                "remains": 1170,
+                "material": 298,
+                "crystal": 0,
+                "compact": 0,
+                "matrix": 0
+              },
+              "failed": 0,
+              "interrupted": 246,
+              "population": 50,
+              "substrate": 0,
+              "substrateLost": 0
+            },
+            "closing": {
+              "stock": {
+                "mana": 84,
+                "remains": 91,
+                "material": 12,
+                "crystal": 12,
+                "compact": 12,
+                "matrix": 10
+              },
+              "produced": {
+                "mana": 772,
+                "remains": 1673,
+                "material": 441,
+                "crystal": 12,
+                "compact": 12,
+                "matrix": 10
+              },
+              "spent": {
+                "mana": 292,
+                "remains": 412,
+                "material": 131,
+                "crystal": 0,
+                "compact": 0,
+                "matrix": 0
+              },
+              "lost": {
+                "mana": 396,
+                "remains": 1170,
+                "material": 298,
+                "crystal": 0,
+                "compact": 0,
+                "matrix": 0
+              },
+              "failed": 0,
+              "interrupted": 246,
+              "population": 62,
+              "substrate": 0,
+              "substrateLost": 0
+            },
+            "work": {
+              "births": 12,
+              "material": 16,
+              "mana": 64,
+              "manualSupply": 0,
+              "manualPaid": 0
+            },
+            "productive": 0,
+            "flows": {
+              "produced": {
+                "mana": 64,
+                "remains": 69,
+                "material": 16,
+                "crystal": 0,
+                "compact": 0,
+                "matrix": 0
+              },
+              "spent": {
+                "mana": 24,
+                "remains": 22,
+                "material": 12,
+                "crystal": 0,
+                "compact": 0,
+                "matrix": 0
+              },
+              "lost": {
+                "mana": 0,
+                "remains": 0,
+                "material": 0,
+                "crystal": 0,
+                "compact": 0,
+                "matrix": 0
+              }
+            },
+            "net": {
+              "mana": 40,
+              "remains": 47,
+              "material": 4
+            },
+            "substrateLoss": 0,
+            "failed": 0,
+            "interrupted": 0,
+            "facts": [
+              {
+                "label": "Independent bodies constructed",
+                "actual": 12,
+                "required": 8,
+                "met": true,
+                "action": "animate"
+              },
+              {
+                "label": "No manual fresh supply",
+                "actual": 0,
+                "required": 0,
+                "met": true,
+                "action": "stop"
+              },
+              {
+                "label": "Closing raw mana reserve",
+                "actual": 84,
+                "required": 8,
+                "met": true,
+                "action": "createChanneler"
+              },
+              {
+                "label": "Closing raw remains reserve",
+                "actual": 91,
+                "required": 8,
+                "met": true,
+                "action": "animate"
+              },
+              {
+                "label": "Closing raw material reserve",
+                "actual": 12,
+                "required": 4,
+                "met": true,
+                "action": "forge"
+              }
+            ],
+            "success": true
+          },
+          {
+            "start": 1455000,
+            "end": 1575000,
+            "opening": {
+              "stock": {
+                "mana": 84,
+                "remains": 91,
+                "material": 12,
+                "crystal": 12,
+                "compact": 12,
+                "matrix": 10
+              },
+              "produced": {
+                "mana": 772,
+                "remains": 1673,
+                "material": 441,
+                "crystal": 12,
+                "compact": 12,
+                "matrix": 10
+              },
+              "spent": {
+                "mana": 292,
+                "remains": 412,
+                "material": 131,
+                "crystal": 0,
+                "compact": 0,
+                "matrix": 0
+              },
+              "lost": {
+                "mana": 396,
+                "remains": 1170,
+                "material": 298,
+                "crystal": 0,
+                "compact": 0,
+                "matrix": 0
+              },
+              "failed": 0,
+              "interrupted": 246,
+              "population": 62,
+              "substrate": 0,
+              "substrateLost": 0
+            },
+            "closing": {
+              "stock": {
+                "mana": 76,
+                "remains": 69,
+                "material": 16,
+                "crystal": 12,
+                "compact": 12,
+                "matrix": 10
+              },
+              "produced": {
+                "mana": 788,
+                "remains": 1673,
+                "material": 457,
+                "crystal": 12,
+                "compact": 12,
+                "matrix": 10
+              },
+              "spent": {
+                "mana": 316,
+                "remains": 434,
+                "material": 143,
+                "crystal": 0,
+                "compact": 0,
+                "matrix": 0
+              },
+              "lost": {
+                "mana": 396,
+                "remains": 1170,
+                "material": 298,
+                "crystal": 0,
+                "compact": 0,
+                "matrix": 0
+              },
+              "failed": 0,
+              "interrupted": 246,
+              "population": 74,
+              "substrate": 0,
+              "substrateLost": 0
+            },
+            "work": {
+              "births": 12,
+              "material": 16,
+              "mana": 16,
+              "manualSupply": 0,
+              "manualPaid": 0
+            },
+            "productive": 0,
+            "flows": {
+              "produced": {
+                "mana": 16,
+                "remains": 0,
+                "material": 16,
+                "crystal": 0,
+                "compact": 0,
+                "matrix": 0
+              },
+              "spent": {
+                "mana": 24,
+                "remains": 22,
+                "material": 12,
+                "crystal": 0,
+                "compact": 0,
+                "matrix": 0
+              },
+              "lost": {
+                "mana": 0,
+                "remains": 0,
+                "material": 0,
+                "crystal": 0,
+                "compact": 0,
+                "matrix": 0
+              }
+            },
+            "net": {
+              "mana": -8,
+              "remains": -22,
+              "material": 4
+            },
+            "substrateLoss": 0,
+            "failed": 0,
+            "interrupted": 0,
+            "facts": [
+              {
+                "label": "Independent bodies constructed",
+                "actual": 12,
+                "required": 8,
+                "met": true,
+                "action": "animate"
+              },
+              {
+                "label": "No manual fresh supply",
+                "actual": 0,
+                "required": 0,
+                "met": true,
+                "action": "stop"
+              },
+              {
+                "label": "Closing raw mana reserve",
+                "actual": 76,
+                "required": 8,
+                "met": true,
+                "action": "createChanneler"
+              },
+              {
+                "label": "Closing raw remains reserve",
+                "actual": 69,
+                "required": 8,
+                "met": true,
+                "action": "animate"
+              },
+              {
+                "label": "Closing raw material reserve",
+                "actual": 16,
+                "required": 4,
+                "met": true,
+                "action": "forge"
+              }
+            ],
+            "success": true
+          }
+        ],
+        "canceled": false,
+        "success": true,
+        "aggregate": {
+          "work": {
+            "births": 24,
+            "material": 32,
+            "mana": 80,
+            "manualSupply": 0,
+            "manualPaid": 0
+          },
+          "net": {
+            "mana": 32,
+            "remains": 25,
+            "material": 8
+          },
+          "facts": [
+            {
+              "label": "Horizon independent material produced",
+              "actual": 32,
+              "required": 16,
+              "met": true,
+              "action": "refine"
+            },
+            {
+              "label": "Horizon independent mana produced",
+              "actual": 80,
+              "required": 48,
+              "met": true,
+              "action": "createChanneler"
+            },
+            {
+              "label": "Horizon net mana equivalent after losses",
+              "actual": 32,
+              "required": 0,
+              "met": true,
+              "action": "createChanneler"
+            },
+            {
+              "label": "Horizon net remains equivalent after losses",
+              "actual": 25,
+              "required": 0,
+              "met": true,
+              "action": "animate"
+            },
+            {
+              "label": "Horizon net material equivalent after losses",
+              "actual": 8,
+              "required": 0,
+              "met": true,
+              "action": "forge"
+            }
+          ],
+          "success": true
+        }
+      },
+      "total": {
+        "seconds": 352,
+        "births": 24,
+        "refiners": 24,
+        "queued": 0,
+        "delegated": 0,
+        "stock": {
+          "mana": 76,
+          "remains": 69,
+          "material": 16,
+          "crystal": 12,
+          "compact": 12,
+          "matrix": 10
+        },
+        "produced": {
+          "mana": 80,
+          "remains": 69,
+          "material": 32,
+          "crystal": 12,
+          "compact": 12,
+          "matrix": 1
+        },
+        "spent": {
+          "mana": 117,
+          "remains": 113,
+          "material": 31,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "lost": {
+          "mana": 9,
+          "remains": 58,
+          "material": 0,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "charged": 0,
+        "failed": 0,
+        "interrupted": 3
+      },
+      "retained": {
+        "imprintRefine": "Runic",
+        "imprintChannel": "Runic",
+        "imprintAssembly": "Runic"
+      }
+    }
+  ],
+  "source": "2bc22a2789a4a496de8a001f17a8c7b12a81ea3c"
+}
