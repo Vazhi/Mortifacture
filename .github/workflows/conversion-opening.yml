@@ -35,7 +35,7 @@ jobs:
 
   unmanaged-progression-diagnostic:
     runs-on: ubuntu-24.04
-    timeout-minutes: 12
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-node@v5
@@ -54,6 +54,13 @@ jobs:
         run: |
           mkdir -p prototype/planning/f2-output
           node prototype/unmanaged-progression.mjs | tee prototype/planning/f2-output/unmanaged-progression.json
+      - name: Matched paid overinvestment recovery diagnostic
+        if: always()
+        shell: bash
+        timeout-minutes: 6
+        run: |
+          mkdir -p prototype/planning/f2-output
+          node prototype/release-valve-matched.mjs | tee prototype/planning/f2-output/release-valve-matched.json
       - uses: actions/upload-artifact@v6
         if: always()
         with:
