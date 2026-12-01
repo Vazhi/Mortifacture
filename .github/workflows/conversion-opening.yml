@@ -19,6 +19,13 @@ jobs:
       - uses: actions/setup-node@v5
         with:
           node-version: '22'
+      - name: Syntax preflight
+        run: |
+          node --check prototype/conversion-opening.mjs
+          node --check prototype/conversion-opening-tests.mjs
+          node --check prototype/web/conversion-opening-tests.mjs
+          node --check prototype/release-valve-techniques.mjs
+          node --check prototype/release-valve-matched.mjs
       - name: Verify deterministic standalone build before expensive tests
         run: node prototype/web/build-conversion-opening.mjs --check
       - run: node prototype/containment-opening-tests.mjs
@@ -75,6 +82,7 @@ jobs:
       - uses: actions/setup-node@v5
         with:
           node-version: '22'
+      - run: node --check prototype/release-valve-techniques.mjs
       - name: Compare funded corrections and repeated paid reconstruction
         timeout-minutes: 6
         run: node prototype/release-valve-techniques.mjs

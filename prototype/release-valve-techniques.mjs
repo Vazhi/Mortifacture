@@ -54,7 +54,7 @@ function apply(v,targets,mode,to,technique="basic"){
 function row(v,initial,prepared,label,steps=[]){account(v);return {label,steps,fromOpening:delta(initial,snap(v)),fromPrepared:delta(prepared,snap(v)),terminal:snap(v)}}
 function prep(method){
  let v=containmentTrainedRoute(api,{method});v=mask(v,true);v=buy(v,"lattice");v=buy(v,"vault");v=buy(v,"crypt");const opening=snap(v);
- v=buy(v,method==="Thermal"?"developRefine":"developAssembly");
+ v=buy(v,method==="Thermal"?"developTransmutation":"developAssembly");
  const development=delta(opening,snap(v));assert(api.workforceTechniques(v).some(t=>t.id===method.toLowerCase()),"Technique earned by actual development");
  return {v,opening,development};
 }
@@ -93,10 +93,10 @@ for(const method of ["Thermal","Binding","Runic"]){
    assert.equal(api.population(b),api.population(v));assert.deepEqual(b.capital.bodies,v.capital.bodies);assert(x.settlement.flows.spent.mana+4*x.settlement.flows.spent.crystal>0,"No free role cycling");
    steps.push({quote:x.quote,settlement:x.settlement});
   }
-  const x=apply(b,targetsByMember(b,members,"refiner"),"reclaim",null);b=x.v;
+  const finalReclaim=apply(b,targetsByMember(b,members,"refiner"),"reclaim",null);b=finalReclaim.v;
   const original=api.workforceQuote(v,{type:"workforceOrder",targets:targetsByMember(v,members,"refiner"),mode:"reclaim"});
-  assert.deepEqual(x.quote.output,original.output,"Repeated conversion must not increase historical physical recovery");
-  steps.push({quote:x.quote,settlement:x.settlement});branches.push(row(b,opening,prepared,"two-round-trips-then-reclaim",steps));
+  assert.deepEqual(finalReclaim.quote.output,original.output,"Repeated conversion must not increase historical physical recovery");
+  steps.push({quote:finalReclaim.quote,settlement:finalReclaim.settlement});branches.push(row(b,opening,prepared,"two-round-trips-then-reclaim",steps));
  }else{
   // Repeat destruction/rebuild against fresh paid receipts; check each
   // isolated cycle, not a net stock balance inflated by manual funding.
