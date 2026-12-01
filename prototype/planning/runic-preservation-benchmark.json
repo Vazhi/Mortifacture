@@ -1,0 +1,2617 @@
+{
+  "schema": "runic-preservation-1",
+  "description": "Paid investment, 180s collector-only accumulation, then 180s maximum reproduction/refinement without collectors. Actual native routes, no grants, exact replay and conservation.",
+  "rows": [
+    {
+      "family": "Thermal",
+      "policy": "ordinary",
+      "prep": {
+        "seconds": 0,
+        "births": 0,
+        "refiners": 0,
+        "queued": 0,
+        "delegated": 0,
+        "stock": {
+          "mana": 16,
+          "remains": 29,
+          "material": 44,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "produced": {
+          "mana": 0,
+          "remains": 0,
+          "material": 0,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "spent": {
+          "mana": 0,
+          "remains": 0,
+          "material": 0,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "lost": {
+          "mana": 0,
+          "remains": 0,
+          "material": 0,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "charged": 0,
+        "failed": 0,
+        "interrupted": 0
+      },
+      "gathered": {
+        "seconds": 180,
+        "births": 0,
+        "refiners": 0,
+        "queued": 0,
+        "delegated": 0,
+        "stock": {
+          "mana": 16,
+          "remains": 158,
+          "material": 44,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "produced": {
+          "mana": 0,
+          "remains": 617,
+          "material": 0,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "spent": {
+          "mana": 0,
+          "remains": 0,
+          "material": 0,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "lost": {
+          "mana": 0,
+          "remains": 488,
+          "material": 0,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "charged": 0,
+        "failed": 0,
+        "interrupted": 15
+      },
+      "operating": {
+        "seconds": 180,
+        "births": 18,
+        "refiners": 18,
+        "queued": 22,
+        "delegated": 0,
+        "stock": {
+          "mana": 98,
+          "remains": 1,
+          "material": 26,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "produced": {
+          "mana": 308,
+          "remains": 0,
+          "material": 0,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "spent": {
+          "mana": 108,
+          "remains": 109,
+          "material": 18,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "lost": {
+          "mana": 118,
+          "remains": 48,
+          "material": 0,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "charged": 0,
+        "failed": 1,
+        "interrupted": 0
+      },
+      "total": {
+        "seconds": 360,
+        "births": 18,
+        "refiners": 18,
+        "queued": 22,
+        "delegated": 0,
+        "stock": {
+          "mana": 98,
+          "remains": 1,
+          "material": 26,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "produced": {
+          "mana": 308,
+          "remains": 617,
+          "material": 0,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "spent": {
+          "mana": 108,
+          "remains": 109,
+          "material": 18,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "lost": {
+          "mana": 118,
+          "remains": 536,
+          "material": 0,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "charged": 0,
+        "failed": 1,
+        "interrupted": 15
+      },
+      "ward": 0,
+      "nominal": 96
+    },
+    {
+      "family": "Thermal",
+      "policy": "ward1",
+      "prep": {
+        "seconds": 6,
+        "births": 0,
+        "refiners": 0,
+        "queued": 0,
+        "delegated": 0,
+        "stock": {
+          "mana": 8,
+          "remains": 27,
+          "material": 40,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "produced": {
+          "mana": 0,
+          "remains": 0,
+          "material": 0,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "spent": {
+          "mana": 8,
+          "remains": 2,
+          "material": 4,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "lost": {
+          "mana": 0,
+          "remains": 0,
+          "material": 0,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "charged": 0,
+        "failed": 0,
+        "interrupted": 0
+      },
+      "gathered": {
+        "seconds": 186,
+        "births": 0,
+        "refiners": 0,
+        "queued": 0,
+        "delegated": 0,
+        "stock": {
+          "mana": 8,
+          "remains": 171,
+          "material": 40,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "produced": {
+          "mana": 0,
+          "remains": 617,
+          "material": 0,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "spent": {
+          "mana": 8,
+          "remains": 2,
+          "material": 4,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "lost": {
+          "mana": 0,
+          "remains": 473,
+          "material": 0,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "charged": 0,
+        "failed": 0,
+        "interrupted": 15
+      },
+      "operating": {
+        "seconds": 180,
+        "births": 19,
+        "refiners": 19,
+        "queued": 21,
+        "delegated": 0,
+        "stock": {
+          "mana": 100,
+          "remains": 1,
+          "material": 21,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "produced": {
+          "mana": 336,
+          "remains": 0,
+          "material": 0,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "spent": {
+          "mana": 114,
+          "remains": 117,
+          "material": 19,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "lost": {
+          "mana": 130,
+          "remains": 53,
+          "material": 0,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "charged": 0,
+        "failed": 1,
+        "interrupted": 0
+      },
+      "total": {
+        "seconds": 366,
+        "births": 19,
+        "refiners": 19,
+        "queued": 21,
+        "delegated": 0,
+        "stock": {
+          "mana": 100,
+          "remains": 1,
+          "material": 21,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "produced": {
+          "mana": 336,
+          "remains": 617,
+          "material": 0,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "spent": {
+          "mana": 122,
+          "remains": 119,
+          "material": 23,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "lost": {
+          "mana": 130,
+          "remains": 526,
+          "material": 0,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "charged": 0,
+        "failed": 1,
+        "interrupted": 15
+      },
+      "ward": 1,
+      "nominal": 96
+    },
+    {
+      "family": "Thermal",
+      "policy": "ward2",
+      "prep": {
+        "seconds": 16,
+        "births": 0,
+        "refiners": 0,
+        "queued": 0,
+        "delegated": 0,
+        "stock": {
+          "mana": 0,
+          "remains": 24,
+          "material": 34,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "produced": {
+          "mana": 4,
+          "remains": 0,
+          "material": 0,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "spent": {
+          "mana": 20,
+          "remains": 5,
+          "material": 10,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "lost": {
+          "mana": 0,
+          "remains": 0,
+          "material": 0,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "charged": 0,
+        "failed": 0,
+        "interrupted": 0
+      },
+      "gathered": {
+        "seconds": 196,
+        "births": 0,
+        "refiners": 0,
+        "queued": 0,
+        "delegated": 0,
+        "stock": {
+          "mana": 0,
+          "remains": 179,
+          "material": 34,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "produced": {
+          "mana": 4,
+          "remains": 617,
+          "material": 0,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "spent": {
+          "mana": 20,
+          "remains": 5,
+          "material": 10,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "lost": {
+          "mana": 0,
+          "remains": 462,
+          "material": 0,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "charged": 0,
+        "failed": 0,
+        "interrupted": 15
+      },
+      "operating": {
+        "seconds": 180,
+        "births": 20,
+        "refiners": 20,
+        "queued": 20,
+        "delegated": 0,
+        "stock": {
+          "mana": 97,
+          "remains": 1,
+          "material": 14,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "produced": {
+          "mana": 336,
+          "remains": 0,
+          "material": 0,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "spent": {
+          "mana": 120,
+          "remains": 120,
+          "material": 20,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "lost": {
+          "mana": 119,
+          "remains": 58,
+          "material": 0,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "charged": 0,
+        "failed": 2,
+        "interrupted": 0
+      },
+      "total": {
+        "seconds": 376,
+        "births": 20,
+        "refiners": 20,
+        "queued": 20,
+        "delegated": 0,
+        "stock": {
+          "mana": 97,
+          "remains": 1,
+          "material": 14,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "produced": {
+          "mana": 340,
+          "remains": 617,
+          "material": 0,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "spent": {
+          "mana": 140,
+          "remains": 125,
+          "material": 30,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "lost": {
+          "mana": 119,
+          "remains": 520,
+          "material": 0,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "charged": 0,
+        "failed": 2,
+        "interrupted": 15
+      },
+      "ward": 2,
+      "nominal": 96
+    },
+    {
+      "family": "Thermal",
+      "policy": "crypt",
+      "prep": {
+        "seconds": 6,
+        "births": 0,
+        "refiners": 0,
+        "queued": 0,
+        "delegated": 0,
+        "stock": {
+          "mana": 16,
+          "remains": 8,
+          "material": 41,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "produced": {
+          "mana": 0,
+          "remains": 0,
+          "material": 0,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "spent": {
+          "mana": 0,
+          "remains": 21,
+          "material": 3,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "lost": {
+          "mana": 0,
+          "remains": 0,
+          "material": 0,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "charged": 0,
+        "failed": 0,
+        "interrupted": 0
+      },
+      "gathered": {
+        "seconds": 186,
+        "births": 0,
+        "refiners": 0,
+        "queued": 0,
+        "delegated": 0,
+        "stock": {
+          "mana": 16,
+          "remains": 190,
+          "material": 41,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "produced": {
+          "mana": 0,
+          "remains": 617,
+          "material": 0,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "spent": {
+          "mana": 0,
+          "remains": 21,
+          "material": 3,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "lost": {
+          "mana": 0,
+          "remains": 435,
+          "material": 0,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "charged": 0,
+        "failed": 0,
+        "interrupted": 15
+      },
+      "operating": {
+        "seconds": 180,
+        "births": 24,
+        "refiners": 24,
+        "queued": 16,
+        "delegated": 0,
+        "stock": {
+          "mana": 107,
+          "remains": 0,
+          "material": 17,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "produced": {
+          "mana": 392,
+          "remains": 0,
+          "material": 0,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "spent": {
+          "mana": 144,
+          "remains": 142,
+          "material": 24,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "lost": {
+          "mana": 157,
+          "remains": 48,
+          "material": 0,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "charged": 0,
+        "failed": 2,
+        "interrupted": 0
+      },
+      "total": {
+        "seconds": 366,
+        "births": 24,
+        "refiners": 24,
+        "queued": 16,
+        "delegated": 0,
+        "stock": {
+          "mana": 107,
+          "remains": 0,
+          "material": 17,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "produced": {
+          "mana": 392,
+          "remains": 617,
+          "material": 0,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "spent": {
+          "mana": 144,
+          "remains": 163,
+          "material": 27,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "lost": {
+          "mana": 157,
+          "remains": 483,
+          "material": 0,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "charged": 0,
+        "failed": 2,
+        "interrupted": 15
+      },
+      "ward": 0,
+      "nominal": 128
+    },
+    {
+      "family": "Thermal",
+      "policy": "band",
+      "prep": {
+        "seconds": 0,
+        "births": 0,
+        "refiners": 0,
+        "queued": 0,
+        "delegated": 0,
+        "stock": {
+          "mana": 16,
+          "remains": 29,
+          "material": 44,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "produced": {
+          "mana": 0,
+          "remains": 0,
+          "material": 0,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "spent": {
+          "mana": 0,
+          "remains": 0,
+          "material": 0,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "lost": {
+          "mana": 0,
+          "remains": 0,
+          "material": 0,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "charged": 0,
+        "failed": 0,
+        "interrupted": 0
+      },
+      "gathered": {
+        "seconds": 180,
+        "births": 0,
+        "refiners": 0,
+        "queued": 0,
+        "delegated": 0,
+        "stock": {
+          "mana": 16,
+          "remains": 96,
+          "material": 44,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "produced": {
+          "mana": 0,
+          "remains": 67,
+          "material": 0,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "spent": {
+          "mana": 0,
+          "remains": 0,
+          "material": 0,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "lost": {
+          "mana": 0,
+          "remains": 0,
+          "material": 0,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "charged": 0,
+        "failed": 0,
+        "interrupted": 0
+      },
+      "operating": {
+        "seconds": 180,
+        "births": 16,
+        "refiners": 16,
+        "queued": 24,
+        "delegated": 0,
+        "stock": {
+          "mana": 97,
+          "remains": 0,
+          "material": 28,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "produced": {
+          "mana": 268,
+          "remains": 0,
+          "material": 0,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "spent": {
+          "mana": 96,
+          "remains": 96,
+          "material": 16,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "lost": {
+          "mana": 91,
+          "remains": 0,
+          "material": 0,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "charged": 0,
+        "failed": 2,
+        "interrupted": 0
+      },
+      "total": {
+        "seconds": 360,
+        "births": 16,
+        "refiners": 16,
+        "queued": 24,
+        "delegated": 0,
+        "stock": {
+          "mana": 97,
+          "remains": 0,
+          "material": 28,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "produced": {
+          "mana": 268,
+          "remains": 67,
+          "material": 0,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "spent": {
+          "mana": 96,
+          "remains": 96,
+          "material": 16,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "lost": {
+          "mana": 91,
+          "remains": 0,
+          "material": 0,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "charged": 0,
+        "failed": 2,
+        "interrupted": 0
+      },
+      "ward": 0,
+      "nominal": 96
+    },
+    {
+      "family": "Binding",
+      "policy": "ordinary",
+      "prep": {
+        "seconds": 0,
+        "births": 0,
+        "refiners": 0,
+        "queued": 0,
+        "delegated": 0,
+        "stock": {
+          "mana": 90,
+          "remains": 5,
+          "material": 44,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "produced": {
+          "mana": 0,
+          "remains": 0,
+          "material": 0,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "spent": {
+          "mana": 0,
+          "remains": 0,
+          "material": 0,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "lost": {
+          "mana": 0,
+          "remains": 0,
+          "material": 0,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "charged": 0,
+        "failed": 0,
+        "interrupted": 0
+      },
+      "gathered": {
+        "seconds": 180,
+        "births": 0,
+        "refiners": 0,
+        "queued": 0,
+        "delegated": 0,
+        "stock": {
+          "mana": 90,
+          "remains": 158,
+          "material": 44,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "produced": {
+          "mana": 0,
+          "remains": 613,
+          "material": 0,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "spent": {
+          "mana": 0,
+          "remains": 0,
+          "material": 0,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "lost": {
+          "mana": 0,
+          "remains": 460,
+          "material": 0,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "charged": 0,
+        "failed": 0,
+        "interrupted": 15
+      },
+      "operating": {
+        "seconds": 180,
+        "births": 17,
+        "refiners": 17,
+        "queued": 22,
+        "delegated": 1,
+        "stock": {
+          "mana": 152,
+          "remains": 54,
+          "material": 27,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "produced": {
+          "mana": 452,
+          "remains": 0,
+          "material": 0,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "spent": {
+          "mana": 85,
+          "remains": 51,
+          "material": 17,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "lost": {
+          "mana": 305,
+          "remains": 53,
+          "material": 0,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "charged": 0,
+        "failed": 0,
+        "interrupted": 0
+      },
+      "total": {
+        "seconds": 360,
+        "births": 17,
+        "refiners": 17,
+        "queued": 22,
+        "delegated": 1,
+        "stock": {
+          "mana": 152,
+          "remains": 54,
+          "material": 27,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "produced": {
+          "mana": 452,
+          "remains": 613,
+          "material": 0,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "spent": {
+          "mana": 85,
+          "remains": 51,
+          "material": 17,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "lost": {
+          "mana": 305,
+          "remains": 513,
+          "material": 0,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "charged": 0,
+        "failed": 0,
+        "interrupted": 15
+      },
+      "ward": 0,
+      "nominal": 96
+    },
+    {
+      "family": "Binding",
+      "policy": "ward1",
+      "prep": {
+        "seconds": 6,
+        "births": 0,
+        "refiners": 0,
+        "queued": 0,
+        "delegated": 0,
+        "stock": {
+          "mana": 82,
+          "remains": 3,
+          "material": 40,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "produced": {
+          "mana": 0,
+          "remains": 0,
+          "material": 0,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "spent": {
+          "mana": 8,
+          "remains": 2,
+          "material": 4,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "lost": {
+          "mana": 0,
+          "remains": 0,
+          "material": 0,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "charged": 0,
+        "failed": 0,
+        "interrupted": 0
+      },
+      "gathered": {
+        "seconds": 186,
+        "births": 0,
+        "refiners": 0,
+        "queued": 0,
+        "delegated": 0,
+        "stock": {
+          "mana": 82,
+          "remains": 170,
+          "material": 40,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "produced": {
+          "mana": 0,
+          "remains": 613,
+          "material": 0,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "spent": {
+          "mana": 8,
+          "remains": 2,
+          "material": 4,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "lost": {
+          "mana": 0,
+          "remains": 446,
+          "material": 0,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "charged": 0,
+        "failed": 0,
+        "interrupted": 15
+      },
+      "operating": {
+        "seconds": 180,
+        "births": 17,
+        "refiners": 17,
+        "queued": 22,
+        "delegated": 1,
+        "stock": {
+          "mana": 152,
+          "remains": 59,
+          "material": 23,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "produced": {
+          "mana": 452,
+          "remains": 0,
+          "material": 0,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "spent": {
+          "mana": 85,
+          "remains": 51,
+          "material": 17,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "lost": {
+          "mana": 297,
+          "remains": 60,
+          "material": 0,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "charged": 0,
+        "failed": 0,
+        "interrupted": 0
+      },
+      "total": {
+        "seconds": 366,
+        "births": 17,
+        "refiners": 17,
+        "queued": 22,
+        "delegated": 1,
+        "stock": {
+          "mana": 152,
+          "remains": 59,
+          "material": 23,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "produced": {
+          "mana": 452,
+          "remains": 613,
+          "material": 0,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "spent": {
+          "mana": 93,
+          "remains": 53,
+          "material": 21,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "lost": {
+          "mana": 297,
+          "remains": 506,
+          "material": 0,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "charged": 0,
+        "failed": 0,
+        "interrupted": 15
+      },
+      "ward": 1,
+      "nominal": 96
+    },
+    {
+      "family": "Binding",
+      "policy": "ward2",
+      "prep": {
+        "seconds": 12,
+        "births": 0,
+        "refiners": 0,
+        "queued": 0,
+        "delegated": 0,
+        "stock": {
+          "mana": 70,
+          "remains": 0,
+          "material": 34,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "produced": {
+          "mana": 0,
+          "remains": 0,
+          "material": 0,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "spent": {
+          "mana": 20,
+          "remains": 5,
+          "material": 10,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "lost": {
+          "mana": 0,
+          "remains": 0,
+          "material": 0,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "charged": 0,
+        "failed": 0,
+        "interrupted": 0
+      },
+      "gathered": {
+        "seconds": 192,
+        "births": 0,
+        "refiners": 0,
+        "queued": 0,
+        "delegated": 0,
+        "stock": {
+          "mana": 70,
+          "remains": 179,
+          "material": 34,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "produced": {
+          "mana": 0,
+          "remains": 613,
+          "material": 0,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "spent": {
+          "mana": 20,
+          "remains": 5,
+          "material": 10,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "lost": {
+          "mana": 0,
+          "remains": 434,
+          "material": 0,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "charged": 0,
+        "failed": 0,
+        "interrupted": 15
+      },
+      "operating": {
+        "seconds": 180,
+        "births": 17,
+        "refiners": 17,
+        "queued": 22,
+        "delegated": 1,
+        "stock": {
+          "mana": 152,
+          "remains": 63,
+          "material": 17,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "produced": {
+          "mana": 452,
+          "remains": 0,
+          "material": 0,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "spent": {
+          "mana": 85,
+          "remains": 51,
+          "material": 17,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "lost": {
+          "mana": 285,
+          "remains": 65,
+          "material": 0,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "charged": 0,
+        "failed": 0,
+        "interrupted": 0
+      },
+      "total": {
+        "seconds": 372,
+        "births": 17,
+        "refiners": 17,
+        "queued": 22,
+        "delegated": 1,
+        "stock": {
+          "mana": 152,
+          "remains": 63,
+          "material": 17,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "produced": {
+          "mana": 452,
+          "remains": 613,
+          "material": 0,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "spent": {
+          "mana": 105,
+          "remains": 56,
+          "material": 27,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "lost": {
+          "mana": 285,
+          "remains": 499,
+          "material": 0,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "charged": 0,
+        "failed": 0,
+        "interrupted": 15
+      },
+      "ward": 2,
+      "nominal": 96
+    },
+    {
+      "family": "Binding",
+      "policy": "crypt",
+      "prep": {
+        "seconds": 30,
+        "births": 0,
+        "refiners": 0,
+        "queued": 0,
+        "delegated": 0,
+        "stock": {
+          "mana": 90,
+          "remains": 0,
+          "material": 41,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "produced": {
+          "mana": 0,
+          "remains": 16,
+          "material": 0,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "spent": {
+          "mana": 0,
+          "remains": 21,
+          "material": 3,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "lost": {
+          "mana": 0,
+          "remains": 0,
+          "material": 0,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "charged": 0,
+        "failed": 0,
+        "interrupted": 0
+      },
+      "gathered": {
+        "seconds": 210,
+        "births": 0,
+        "refiners": 0,
+        "queued": 0,
+        "delegated": 0,
+        "stock": {
+          "mana": 90,
+          "remains": 190,
+          "material": 41,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "produced": {
+          "mana": 0,
+          "remains": 629,
+          "material": 0,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "spent": {
+          "mana": 0,
+          "remains": 21,
+          "material": 3,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "lost": {
+          "mana": 0,
+          "remains": 423,
+          "material": 0,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "charged": 0,
+        "failed": 0,
+        "interrupted": 15
+      },
+      "operating": {
+        "seconds": 180,
+        "births": 17,
+        "refiners": 17,
+        "queued": 22,
+        "delegated": 1,
+        "stock": {
+          "mana": 152,
+          "remains": 86,
+          "material": 24,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "produced": {
+          "mana": 452,
+          "remains": 0,
+          "material": 0,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "spent": {
+          "mana": 85,
+          "remains": 51,
+          "material": 17,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "lost": {
+          "mana": 305,
+          "remains": 53,
+          "material": 0,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "charged": 0,
+        "failed": 0,
+        "interrupted": 0
+      },
+      "total": {
+        "seconds": 390,
+        "births": 17,
+        "refiners": 17,
+        "queued": 22,
+        "delegated": 1,
+        "stock": {
+          "mana": 152,
+          "remains": 86,
+          "material": 24,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "produced": {
+          "mana": 452,
+          "remains": 629,
+          "material": 0,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "spent": {
+          "mana": 85,
+          "remains": 72,
+          "material": 20,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "lost": {
+          "mana": 305,
+          "remains": 476,
+          "material": 0,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "charged": 0,
+        "failed": 0,
+        "interrupted": 15
+      },
+      "ward": 0,
+      "nominal": 128
+    },
+    {
+      "family": "Binding",
+      "policy": "band",
+      "prep": {
+        "seconds": 0,
+        "births": 0,
+        "refiners": 0,
+        "queued": 0,
+        "delegated": 0,
+        "stock": {
+          "mana": 90,
+          "remains": 5,
+          "material": 44,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "produced": {
+          "mana": 0,
+          "remains": 0,
+          "material": 0,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "spent": {
+          "mana": 0,
+          "remains": 0,
+          "material": 0,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "lost": {
+          "mana": 0,
+          "remains": 0,
+          "material": 0,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "charged": 0,
+        "failed": 0,
+        "interrupted": 0
+      },
+      "gathered": {
+        "seconds": 180,
+        "births": 0,
+        "refiners": 0,
+        "queued": 0,
+        "delegated": 0,
+        "stock": {
+          "mana": 90,
+          "remains": 96,
+          "material": 44,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "produced": {
+          "mana": 0,
+          "remains": 92,
+          "material": 0,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "spent": {
+          "mana": 0,
+          "remains": 0,
+          "material": 0,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "lost": {
+          "mana": 0,
+          "remains": 1,
+          "material": 0,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "charged": 0,
+        "failed": 0,
+        "interrupted": 0
+      },
+      "operating": {
+        "seconds": 180,
+        "births": 17,
+        "refiners": 17,
+        "queued": 22,
+        "delegated": 1,
+        "stock": {
+          "mana": 152,
+          "remains": 45,
+          "material": 27,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "produced": {
+          "mana": 452,
+          "remains": 0,
+          "material": 0,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "spent": {
+          "mana": 85,
+          "remains": 51,
+          "material": 17,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "lost": {
+          "mana": 305,
+          "remains": 0,
+          "material": 0,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "charged": 0,
+        "failed": 0,
+        "interrupted": 0
+      },
+      "total": {
+        "seconds": 360,
+        "births": 17,
+        "refiners": 17,
+        "queued": 22,
+        "delegated": 1,
+        "stock": {
+          "mana": 152,
+          "remains": 45,
+          "material": 27,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "produced": {
+          "mana": 452,
+          "remains": 92,
+          "material": 0,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "spent": {
+          "mana": 85,
+          "remains": 51,
+          "material": 17,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "lost": {
+          "mana": 305,
+          "remains": 1,
+          "material": 0,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "charged": 0,
+        "failed": 0,
+        "interrupted": 0
+      },
+      "ward": 0,
+      "nominal": 96
+    },
+    {
+      "family": "Runic",
+      "policy": "ordinary",
+      "prep": {
+        "seconds": 0,
+        "births": 0,
+        "refiners": 0,
+        "queued": 0,
+        "delegated": 0,
+        "stock": {
+          "mana": 90,
+          "remains": 90,
+          "material": 44,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "produced": {
+          "mana": 0,
+          "remains": 0,
+          "material": 0,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "spent": {
+          "mana": 0,
+          "remains": 0,
+          "material": 0,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "lost": {
+          "mana": 0,
+          "remains": 0,
+          "material": 0,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "charged": 0,
+        "failed": 0,
+        "interrupted": 0
+      },
+      "gathered": {
+        "seconds": 180,
+        "births": 0,
+        "refiners": 0,
+        "queued": 0,
+        "delegated": 0,
+        "stock": {
+          "mana": 90,
+          "remains": 158,
+          "material": 44,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "produced": {
+          "mana": 0,
+          "remains": 607,
+          "material": 0,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "spent": {
+          "mana": 0,
+          "remains": 0,
+          "material": 0,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "lost": {
+          "mana": 0,
+          "remains": 539,
+          "material": 0,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "charged": 0,
+        "failed": 0,
+        "interrupted": 15
+      },
+      "operating": {
+        "seconds": 180,
+        "births": 17,
+        "refiners": 17,
+        "queued": 22,
+        "delegated": 1,
+        "stock": {
+          "mana": 122,
+          "remains": 84,
+          "material": 27,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "produced": {
+          "mana": 240,
+          "remains": 0,
+          "material": 0,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "spent": {
+          "mana": 34,
+          "remains": 17,
+          "material": 17,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "lost": {
+          "mana": 174,
+          "remains": 57,
+          "material": 0,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "charged": 0,
+        "failed": 0,
+        "interrupted": 0
+      },
+      "total": {
+        "seconds": 360,
+        "births": 17,
+        "refiners": 17,
+        "queued": 22,
+        "delegated": 1,
+        "stock": {
+          "mana": 122,
+          "remains": 84,
+          "material": 27,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "produced": {
+          "mana": 240,
+          "remains": 607,
+          "material": 0,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "spent": {
+          "mana": 34,
+          "remains": 17,
+          "material": 17,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "lost": {
+          "mana": 174,
+          "remains": 596,
+          "material": 0,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "charged": 0,
+        "failed": 0,
+        "interrupted": 15
+      },
+      "ward": 0,
+      "nominal": 96
+    },
+    {
+      "family": "Runic",
+      "policy": "ward1",
+      "prep": {
+        "seconds": 6,
+        "births": 0,
+        "refiners": 0,
+        "queued": 0,
+        "delegated": 0,
+        "stock": {
+          "mana": 82,
+          "remains": 88,
+          "material": 40,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "produced": {
+          "mana": 0,
+          "remains": 0,
+          "material": 0,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "spent": {
+          "mana": 8,
+          "remains": 2,
+          "material": 4,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "lost": {
+          "mana": 0,
+          "remains": 0,
+          "material": 0,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "charged": 0,
+        "failed": 0,
+        "interrupted": 0
+      },
+      "gathered": {
+        "seconds": 186,
+        "births": 0,
+        "refiners": 0,
+        "queued": 0,
+        "delegated": 0,
+        "stock": {
+          "mana": 82,
+          "remains": 171,
+          "material": 40,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "produced": {
+          "mana": 0,
+          "remains": 607,
+          "material": 0,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "spent": {
+          "mana": 8,
+          "remains": 2,
+          "material": 4,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "lost": {
+          "mana": 0,
+          "remains": 524,
+          "material": 0,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "charged": 0,
+        "failed": 0,
+        "interrupted": 15
+      },
+      "operating": {
+        "seconds": 180,
+        "births": 17,
+        "refiners": 17,
+        "queued": 22,
+        "delegated": 1,
+        "stock": {
+          "mana": 122,
+          "remains": 87,
+          "material": 23,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "produced": {
+          "mana": 240,
+          "remains": 0,
+          "material": 0,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "spent": {
+          "mana": 34,
+          "remains": 17,
+          "material": 17,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "lost": {
+          "mana": 166,
+          "remains": 67,
+          "material": 0,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "charged": 0,
+        "failed": 0,
+        "interrupted": 0
+      },
+      "total": {
+        "seconds": 366,
+        "births": 17,
+        "refiners": 17,
+        "queued": 22,
+        "delegated": 1,
+        "stock": {
+          "mana": 122,
+          "remains": 87,
+          "material": 23,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "produced": {
+          "mana": 240,
+          "remains": 607,
+          "material": 0,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "spent": {
+          "mana": 42,
+          "remains": 19,
+          "material": 21,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "lost": {
+          "mana": 166,
+          "remains": 591,
+          "material": 0,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "charged": 0,
+        "failed": 0,
+        "interrupted": 15
+      },
+      "ward": 1,
+      "nominal": 96
+    },
+    {
+      "family": "Runic",
+      "policy": "ward2",
+      "prep": {
+        "seconds": 12,
+        "births": 0,
+        "refiners": 0,
+        "queued": 0,
+        "delegated": 0,
+        "stock": {
+          "mana": 70,
+          "remains": 85,
+          "material": 34,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "produced": {
+          "mana": 0,
+          "remains": 0,
+          "material": 0,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "spent": {
+          "mana": 20,
+          "remains": 5,
+          "material": 10,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "lost": {
+          "mana": 0,
+          "remains": 0,
+          "material": 0,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "charged": 0,
+        "failed": 0,
+        "interrupted": 0
+      },
+      "gathered": {
+        "seconds": 192,
+        "births": 0,
+        "refiners": 0,
+        "queued": 0,
+        "delegated": 0,
+        "stock": {
+          "mana": 70,
+          "remains": 178,
+          "material": 34,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "produced": {
+          "mana": 0,
+          "remains": 607,
+          "material": 0,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "spent": {
+          "mana": 20,
+          "remains": 5,
+          "material": 10,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "lost": {
+          "mana": 0,
+          "remains": 514,
+          "material": 0,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "charged": 0,
+        "failed": 0,
+        "interrupted": 15
+      },
+      "operating": {
+        "seconds": 180,
+        "births": 17,
+        "refiners": 17,
+        "queued": 22,
+        "delegated": 1,
+        "stock": {
+          "mana": 122,
+          "remains": 90,
+          "material": 17,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "produced": {
+          "mana": 240,
+          "remains": 0,
+          "material": 0,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "spent": {
+          "mana": 34,
+          "remains": 17,
+          "material": 17,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "lost": {
+          "mana": 154,
+          "remains": 71,
+          "material": 0,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "charged": 0,
+        "failed": 0,
+        "interrupted": 0
+      },
+      "total": {
+        "seconds": 372,
+        "births": 17,
+        "refiners": 17,
+        "queued": 22,
+        "delegated": 1,
+        "stock": {
+          "mana": 122,
+          "remains": 90,
+          "material": 17,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "produced": {
+          "mana": 240,
+          "remains": 607,
+          "material": 0,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "spent": {
+          "mana": 54,
+          "remains": 22,
+          "material": 27,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "lost": {
+          "mana": 154,
+          "remains": 585,
+          "material": 0,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "charged": 0,
+        "failed": 0,
+        "interrupted": 15
+      },
+      "ward": 2,
+      "nominal": 96
+    },
+    {
+      "family": "Runic",
+      "policy": "crypt",
+      "prep": {
+        "seconds": 6,
+        "births": 0,
+        "refiners": 0,
+        "queued": 0,
+        "delegated": 0,
+        "stock": {
+          "mana": 90,
+          "remains": 69,
+          "material": 41,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "produced": {
+          "mana": 0,
+          "remains": 0,
+          "material": 0,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "spent": {
+          "mana": 0,
+          "remains": 21,
+          "material": 3,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "lost": {
+          "mana": 0,
+          "remains": 0,
+          "material": 0,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "charged": 0,
+        "failed": 0,
+        "interrupted": 0
+      },
+      "gathered": {
+        "seconds": 186,
+        "births": 0,
+        "refiners": 0,
+        "queued": 0,
+        "delegated": 0,
+        "stock": {
+          "mana": 90,
+          "remains": 190,
+          "material": 41,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "produced": {
+          "mana": 0,
+          "remains": 607,
+          "material": 0,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "spent": {
+          "mana": 0,
+          "remains": 21,
+          "material": 3,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "lost": {
+          "mana": 0,
+          "remains": 486,
+          "material": 0,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "charged": 0,
+        "failed": 0,
+        "interrupted": 15
+      },
+      "operating": {
+        "seconds": 180,
+        "births": 17,
+        "refiners": 17,
+        "queued": 22,
+        "delegated": 1,
+        "stock": {
+          "mana": 122,
+          "remains": 116,
+          "material": 24,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "produced": {
+          "mana": 240,
+          "remains": 0,
+          "material": 0,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "spent": {
+          "mana": 34,
+          "remains": 17,
+          "material": 17,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "lost": {
+          "mana": 174,
+          "remains": 57,
+          "material": 0,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "charged": 0,
+        "failed": 0,
+        "interrupted": 0
+      },
+      "total": {
+        "seconds": 366,
+        "births": 17,
+        "refiners": 17,
+        "queued": 22,
+        "delegated": 1,
+        "stock": {
+          "mana": 122,
+          "remains": 116,
+          "material": 24,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "produced": {
+          "mana": 240,
+          "remains": 607,
+          "material": 0,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "spent": {
+          "mana": 34,
+          "remains": 38,
+          "material": 20,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "lost": {
+          "mana": 174,
+          "remains": 543,
+          "material": 0,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "charged": 0,
+        "failed": 0,
+        "interrupted": 15
+      },
+      "ward": 0,
+      "nominal": 128
+    },
+    {
+      "family": "Runic",
+      "policy": "band",
+      "prep": {
+        "seconds": 0,
+        "births": 0,
+        "refiners": 0,
+        "queued": 0,
+        "delegated": 0,
+        "stock": {
+          "mana": 90,
+          "remains": 90,
+          "material": 44,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "produced": {
+          "mana": 0,
+          "remains": 0,
+          "material": 0,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "spent": {
+          "mana": 0,
+          "remains": 0,
+          "material": 0,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "lost": {
+          "mana": 0,
+          "remains": 0,
+          "material": 0,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "charged": 0,
+        "failed": 0,
+        "interrupted": 0
+      },
+      "gathered": {
+        "seconds": 180,
+        "births": 0,
+        "refiners": 0,
+        "queued": 0,
+        "delegated": 0,
+        "stock": {
+          "mana": 90,
+          "remains": 96,
+          "material": 44,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "produced": {
+          "mana": 0,
+          "remains": 6,
+          "material": 0,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "spent": {
+          "mana": 0,
+          "remains": 0,
+          "material": 0,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "lost": {
+          "mana": 0,
+          "remains": 0,
+          "material": 0,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "charged": 0,
+        "failed": 0,
+        "interrupted": 0
+      },
+      "operating": {
+        "seconds": 180,
+        "births": 17,
+        "refiners": 17,
+        "queued": 22,
+        "delegated": 1,
+        "stock": {
+          "mana": 122,
+          "remains": 79,
+          "material": 27,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "produced": {
+          "mana": 240,
+          "remains": 0,
+          "material": 0,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "spent": {
+          "mana": 34,
+          "remains": 17,
+          "material": 17,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "lost": {
+          "mana": 174,
+          "remains": 0,
+          "material": 0,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "charged": 0,
+        "failed": 0,
+        "interrupted": 0
+      },
+      "total": {
+        "seconds": 360,
+        "births": 17,
+        "refiners": 17,
+        "queued": 22,
+        "delegated": 1,
+        "stock": {
+          "mana": 122,
+          "remains": 79,
+          "material": 27,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "produced": {
+          "mana": 240,
+          "remains": 6,
+          "material": 0,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "spent": {
+          "mana": 34,
+          "remains": 17,
+          "material": 17,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "lost": {
+          "mana": 174,
+          "remains": 0,
+          "material": 0,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "charged": 0,
+        "failed": 0,
+        "interrupted": 0
+      },
+      "ward": 0,
+      "nominal": 96
+    }
+  ],
+  "source": "b12fcb88b6bb68c3611a74d43695292e54c6cb31"
+}
