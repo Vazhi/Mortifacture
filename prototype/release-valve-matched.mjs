@@ -53,6 +53,12 @@ function measure(v,origin,overbuilt,scenario,policy,first,deadline){
    assert.equal(targets.reduce((n,t)=>n+t.quantity,0),6,"actual overbuilt refiner intervals");const r={type:"workforceOrder",targets,mode:policy,...(policy==="repurpose"?{to:"collector"}:{})};const x=correction(v,r,deadline);v=x.v;steps.push({status:x.status,quote:x.quote,seconds:x.seconds});
   }
  }
+ if(scenario==="active-relay"&&policy==="mothball"){
+  const r=v.relays.find(r=>r.installation&&overbuilt.newReceipts.includes(r.installation.jobId));assert(r,"Actual paid relay");v=req(v,{type:"relayEnable",id:r.id,enabled:false});steps.push({status:"disabled",id:r.id});
+ }
+ if(scenario==="active-relay"&&policy==="reclaim"){
+  const q=api.infrastructureOptions(v).find(q=>q.op==="installRelay"&&q.receiptIds.every(id=>overbuilt.newReceipts.includes(id)));assert(q,"Actual paid relay retirement quote");const x=correction(v,{type:"retireInfrastructure",op:q.op,jobId:q.jobId},deadline);v=x.v;steps.push({status:x.status,quote:x.quote,seconds:x.seconds});
+ }
  if(scenario==="equipment"&&policy==="reclaim"){
   // Retire only the newly purchased prefix levels, newest first. No arbitrary
   // removal of foundational or unrelated installed capital.
@@ -76,16 +82,17 @@ for(const sequence of [["Thermal","Thermal","Thermal"],["Binding","Binding","Bin
  // Enlarge common storage before forking to make exact paid fixture preparation possible.
  v=buy(v,"vault");v=buy(v,"crypt");account(v);
  const opening=snap(v);
- for(const scenario of ["refiners","equipment"]){
+ for(const scenario of ["refiners","equipment","active-relay"]){
   let over=v;const first=over.nextMember,prior=new Set(over.capital.infrastructure.map(a=>a.jobId));
   if(scenario==="refiners")for(let i=0;i<6;i++)over=buy(over,"forge");
-  else{over=buy(over,"vault");over=buy(over,"crypt");over=buy(over,"installCirculation");over=buy(over,"expandCirculation")}
+  else if(scenario==="equipment"){over=buy(over,"vault");over=buy(over,"crypt");over=buy(over,"installCirculation");over=buy(over,"expandCirculation")}
+  else{over=buy(over,"installCirculation");over=buy(over,"installRelay");const id=over.relays.at(-1).id;over=req(over,{type:"relayRoute",id,kind:"refiner",resource:"remains",target:12,enabled:true,direction:"deliver"});}
   const newReceipts=over.capital.infrastructure.filter(a=>!prior.has(a.jobId)).map(a=>a.jobId),prep=snap(over),deadline=over.now+180000,overbuilt={newReceipts};
-  const baseline=mask(v,false),built=mask(over,false),policies=scenario==="refiners"?["stay","mothball","reclaim","repurpose"]:["stay","reclaim"];
+  const baseline=mask(v,false),built=mask(over,false),policies=scenario==="refiners"?["stay","mothball","reclaim","repurpose"]:scenario==="active-relay"?["stay","mothball","reclaim"]:["stay","reclaim"];
   const reference=measure(baseline,opening,overbuilt,scenario,"reference",first,deadline),branches=policies.map(policy=>measure(built,opening,overbuilt,scenario,policy,first,deadline));
   rows.push({sequence,scenario,opening,prep,preparation:delta(opening,prep),newReceipts,deadline,reference,branches});
   console.error("Completed matched recovery diagnostic "+sequence.join("/")+" "+scenario);
  }
 }
-assert.equal(rows.length,8);assert(rows.every(r=>r.branches.length===(r.scenario==="refiners"?4:2)));
-console.log(JSON.stringify({schema:"release-valve-matched-1",scope:"Paid trained origins; explicit preparation mask; measured production without manual supply; mothball only on named comparator; reference is not a proven optimized build; no family-balance acceptance claim",rows},null,2));
+assert.equal(rows.length,12);assert(rows.every(r=>r.branches.length===(r.scenario==="refiners"?4:r.scenario==="active-relay"?3:2)));
+console.log(JSON.stringify({schema:"release-valve-matched-2",scope:"Paid trained origins; explicit preparation mask; measured production without manual supply; mothball only on named comparator; reference is not a proven optimized build; no family-balance acceptance claim",rows},null,2));

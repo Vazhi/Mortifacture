@@ -51,7 +51,22 @@ function apply(v,targets,mode,to,technique="basic"){
  const after=snap(v);for(const k of keys){assert.equal(after.spent[k]-before.spent[k],q.cost[k]??0,"Paid input "+k);assert.equal(after.produced[k]-before.produced[k],q.output[k]??0,"Recovered output "+k)}
  return {v,quote:q,settlement:delta(before,after)};
 }
-function row(v,initial,prepared,label,steps=[]){account(v);return {label,steps,fromOpening:delta(initial,snap(v)),fromPrepared:delta(prepared,snap(v)),terminal:snap(v)}}
+function observe(v,prepared){
+ const deadline=prepared.at+300000;assert(v.now<deadline,"Correction leaves time for matched production");
+ const corrected=snap(v),startBirths=v.stats.births;
+ v=mask(v,false);assert.equal(Object.keys(v.masks).length,0,"No preparation masks in production");
+ v=req(v,{type:"demand",kind:"collector",count:24});
+ const windows=[];let prior=snap(v);
+ for(const end of [prepared.at+180000,deadline]){
+  if(end<=v.now)continue;
+  v=api.advanceTo(v,end);const now=snap(v);windows.push({from:prior.at,to:end,flows:delta(prior,now),closing:now.stock,queued:api.queued(v,"collector"),committed:api.delegated(v,"collector")});prior=now;
+ }
+ assert.equal(v.stats.births-startBirths+api.queued(v,"collector")+api.delegated(v,"collector"),24,"Finite actual demand conserved");
+ assert(!v.events.some(e=>e.at>corrected.at&&e.type==="completed"&&e.actor==="lich"&&["draw","recover","refine"].includes(e.op)),"No manual fresh supply during observation");
+ account(v);
+ return {deadline,correctionAt:corrected.at,windows,fromPrepared:delta(prepared,snap(v)),fromCorrection:delta(corrected,snap(v)),usefulBirths:v.stats.births-startBirths,queued:api.queued(v,"collector"),committed:api.delegated(v,"collector"),terminal:snap(v)};
+}
+function row(v,initial,prepared,label,steps=[]){account(v);return {label,steps,fromOpening:delta(initial,snap(v)),fromPrepared:delta(prepared,snap(v)),terminal:snap(v),...(["basic","thermal","binding","runic","reclaim-and-fresh","stay"].includes(label)?{production:observe(v,prepared)}:{})}}
 function prep(method){
  let v=containmentTrainedRoute(api,{method});v=mask(v,true);v=buy(v,"lattice");v=buy(v,"vault");v=buy(v,"crypt");const opening=snap(v);
  v=buy(v,method==="Thermal"?"developTransmutation":"developAssembly");
@@ -68,7 +83,7 @@ for(const method of ["Thermal","Binding","Runic"]){
   for(let i=0;i<4;i++)v=buy(v,"forge");
   members=Array.from({length:4},(_,i)=>first+i);
  }
- account(v);const prepared=snap(v),branches=[];
+ account(v);const prepared=snap(v),branches=[row(v,opening,prepared,"stay")];
  for(const technique of ["basic",method.toLowerCase()]){
   const mode=method==="Thermal"?"reclaim":"repurpose",to=mode==="repurpose"?"collector":null,targets=targetsByMember(v,members,"refiner"),x=apply(v,targets,mode,to,technique);
   let b=x.v;const steps=[{quote:x.quote,settlement:x.settlement}];
@@ -120,4 +135,4 @@ assert.equal(rows.length,3);
 const report={schema:"release-valve-techniques-1",scope:"Funded actual paid matched settlement/rebuild, preparation controls explicit, no claim of sustained productive advantage; terminal capital and paid development included",rows};
 await mkdir(new URL("./planning/f2-output/",import.meta.url),{recursive:true});
 await writeFile(new URL("./planning/f2-output/release-valve-techniques.json",import.meta.url),JSON.stringify(report,null,2));
-console.log(JSON.stringify({schema:report.schema,rows:rows.map(r=>({method:r.method,development:r.development,branches:r.branches.map(b=>({label:b.label,fromPrepared:b.fromPrepared,steps:b.steps.map(s=>({technique:s.quote?.technique?.id,output:s.quote?.output,cost:s.quote?.cost,duration:s.quote?.duration,retainedGeneration:s.quote?.parts?.map(p=>p.retainedGeneration)})),terminal:{population:b.terminal.population,roles:b.terminal.roles,power:b.terminal.power}}))}))},null,2));
+console.log(JSON.stringify({schema:report.schema,rows:rows.map(r=>({method:r.method,development:r.development,branches:r.branches.map(b=>({label:b.label,fromPrepared:b.fromPrepared,steps:b.steps.map(s=>({technique:s.quote?.technique?.id,output:s.quote?.output,cost:s.quote?.cost,duration:s.quote?.duration,retainedGeneration:s.quote?.parts?.map(p=>p.retainedGeneration)})),terminal:{population:b.terminal.population,roles:b.terminal.roles,power:b.terminal.power},production:b.production?{usefulBirths:b.production.usefulBirths,queued:b.production.queued,committed:b.production.committed,fromPrepared:b.production.fromPrepared,windows:b.production.windows,closing:b.production.terminal.stock}:null}))}))},null,2));
