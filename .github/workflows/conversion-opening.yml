@@ -5,6 +5,9 @@ on:
   pull_request:
     branches: [d2-13-containment]
   workflow_dispatch:
+concurrency:
+  group: industrial-${{ github.head_ref || github.ref_name }}
+  cancel-in-progress: true
 permissions:
   contents: read
 jobs:
@@ -22,6 +25,7 @@ jobs:
       - run: npx --prefix prototype/web playwright install --with-deps chromium firefox
       - run: node prototype/web/build-conversion-opening.mjs
       - run: node prototype/web/conversion-opening-tests.mjs
+        timeout-minutes: 8
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -36,14 +40,19 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - name: Audit unmanaged paid trajectories
+      - name: Audit actual paid capital provenance
         shell: bash
+        timeout-minutes: 4
+        run: |
+          mkdir -p prototype/planning/f2-output
+          node prototype/capital-provenance-audit.mjs | tee prototype/planning/f2-output/capital-provenance-audit.json
+      - name: Audit unmanaged paid trajectories
+        if: always()
+        shell: bash
+        timeout-minutes: 6
         run: |
           mkdir -p prototype/planning/f2-output
           node prototype/unmanaged-progression.mjs | tee prototype/planning/f2-output/unmanaged-progression.json
-      - name: Audit actual paid capital provenance
-        shell: bash
-        run: node prototype/capital-provenance-audit.mjs | tee prototype/planning/f2-output/capital-provenance-audit.json
       - uses: actions/upload-artifact@v4
         if: always()
         with:
