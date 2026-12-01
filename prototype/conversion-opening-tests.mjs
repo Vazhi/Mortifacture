@@ -1,8 +1,10 @@
 import {eventQueue,affordablePrefix,settlePhases} from "./task-scheduler.mjs";
 import {conversionOpening as api} from "./conversion-opening.mjs";
 import {containmentTrainedRoute} from "./containment-trained-fixtures.mjs";
+import {channelDelta,fundedThrough,addChannelMana,nextManaBoundary} from "./mana-flow.mjs";
 const checks=[],ok=(x,m="assertion failed")=>{if(!x)throw Error(m)},eq=(a,b,m)=>ok(JSON.stringify(a)===JSON.stringify(b),m??("expected "+JSON.stringify(b)+" got "+JSON.stringify(a)));
 const tier=process.env.MORTIFACTURE_TEST_TIER??"full",smokeNames=new Set([
+  "continuous channel arithmetic conserves earned mana and prepaid physical fuel across partitions",
   "universal base compression and explicit paid installation; no retained Thermal prerequisite",
   "persistent chamber allocation conserves total stock, separates local charge and general inventory, and protects cancellation",
   "optional production bands hold new cohorts without interrupting admitted jobs, resume or disable",
@@ -29,6 +31,29 @@ const req=(v,r)=>api.submit(v,r),wait=(v,t)=>api.advanceTo(v,v.now+t);
 const once=(v,op)=>{const n=v.civilization.counts[op]??0;v=req(v,{type:"invoke",op});const j=api.lichJob(v);eq(j?.op,op);v=api.advanceTo(v,j.due);ok((v.civilization.counts[op]??0)>n,"payment "+op);return v};
 const reject=(v,r)=>{const before=JSON.stringify(v);let thrown=false;try{req(v,r)}catch{thrown=true}ok(thrown,"expected rejection");eq(JSON.stringify(v),before)};
 const account=v=>{eq(api.load(api.save(v)),v,"replay");for(const k of Object.keys(v.stock))eq(v.stock[k],v.stats.produced[k]-v.stats.spent[k]-v.stats.lost[k],"stock "+k);eq(api.population(v),v.stats.births-v.stats.sacrificed)};
+test("continuous channel arithmetic conserves earned mana and prepaid physical fuel across partitions",()=>{
+const q={duration:12000,mana:44,count:1,fuel:{remains:6}};
+const zero={whole:0,fraction:0};
+const same=(a,b,label)=>{if(JSON.stringify(a)!==JSON.stringify(b))throw Error(label+": "+JSON.stringify(a)+" != "+JSON.stringify(b))};
+same(channelDelta(q,0,12000),{mana:{whole:44,fraction:0},fuel:{remains:6}},"full quote");
+same(channelDelta(q,0,3000),{mana:{whole:11,fraction:0},fuel:{remains:2}},"interrupted channel");
+same(channelDelta({duration:2000,mana:2,count:1,fuel:{}},0,500),{mana:{whole:0,fraction:500000},fuel:{}},"partial lich draw");
+same(fundedThrough(q,0,12000,{remains:2}),4000,"funded prefix");
+same(fundedThrough(q,4000,12000,{remains:0}),4000,"cannot produce without more fuel");
+same(fundedThrough(q,1,2000,{remains:0}),2000,"previously paid tranche");
+same(nextManaBoundary(q,0),273,"first boundary");
+same(nextManaBoundary(q,0,500000),137,"fractional carry boundary");
+same(nextManaBoundary(q,12000),null,"completed channel");
+for(const quote of [q,{duration:18000,mana:40,count:7,fuel:{remains:8}},{duration:37000,mana:101,count:3,fuel:{remains:2,compact:1}}]){
+ const whole=channelDelta(quote,0,quote.duration);let mana={...zero},fuel=Object.fromEntries(Object.keys(quote.fuel).map(k=>[k,0])),at=0;
+ for(const step of [1,37,209,1000,7001,999999]){const to=Math.min(quote.duration,at+step),d=channelDelta(quote,at,to);mana=addChannelMana(mana.whole,mana.fraction,d.mana);for(const k of Object.keys(fuel))fuel[k]+=d.fuel[k];at=to}
+ same({mana,fuel},whole,"partition invariance");
+ const a=channelDelta({...quote,count:1},3,quote.duration-1),b=channelDelta({...quote,count:quote.count-1||1},3,quote.duration-1);
+ if(quote.count>1){const total=channelDelta(quote,3,quote.duration-1);same(addChannelMana(a.mana.whole,a.mana.fraction,b.mana),total.mana,"cohort split");for(const k of Object.keys(a.fuel))same(a.fuel[k]+b.fuel[k],total.fuel[k],"cohort fuel")}
+}
+const huge={duration:12000,mana:100,count:1000000000000,fuel:{remains:1}};same(channelDelta(huge,0,12000).mana,{whole:100000000000000,fraction:0},"large cohort");
+return {checks:"passed",full:channelDelta(q,0,12000),partial:channelDelta(q,0,3000),fundedThrough:fundedThrough(q,0,12000,{remains:2})};
+});
 let base=containmentTrainedRoute(api,{method:"Runic"});base=req(base,{type:"suspendMask",id:"test",tag:"all",value:true});base=once(base,"lattice");base=wait(base,120000);
 test("universal base compression and explicit paid installation; no retained Thermal prerequisite",()=>{let v=base;ok(!Object.values(v.activeTraits).includes("Thermal"));reject(v,{type:"compressionBatch",batch:3});reject(v,{type:"empowerMode",mode:"crystal"});eq(api.status(v,"condenseMana").cost,{mana:4});const stock={...v.stock};v=once(v,"condenseMana");eq(v.stock.mana,stock.mana-4);eq(v.stock.crystal,stock.crystal+1);const before={...v.stock};v=once(v,"installCompression");eq(v.compression.installation.cost,{mana:8,material:6,remains:4});eq(v.stock.mana,before.mana-8);eq(v.stock.material,before.material-6);eq(v.stock.remains,before.remains-4);ok(!api.status(v,"installCompression").visible);reject(v,{type:"invoke",op:"installCompression"});account(v);
  // Permanent knowledge buys are instant, paid, immutable and independent of commissioned methods.

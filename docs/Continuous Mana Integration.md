@@ -1,0 +1,19 @@
+# Continuous mana integration — D-R.13 / #45
+
+Status: staged arithmetic implementation, not integrated gameplay. Owner feedback 2026-12-01: large periodic mana payouts conceal depletion and empowerment consequences. Change only draw and channel production initially; experiments remain paid finite transactions, other work remains discrete. Ordinary settlement contract remains active until integration and save version bump.
+
+## Proposed contract
+- Admit immutable per-member output/fuel/duration quotes. A channel is productive for elapsed time, not contingent on reaching its mastery boundary. Retain completed work on cancellation. Full cycle boundary still credits mastery/effort and updates the next quote.
+- Use a whole-unit inventory plus global fractional mana balance (millionths). Whole mana is spendable by existing integer-priced actions. Every earned fraction is accumulated, including on interruption; less than a millionth per member per interrupted quote is unrepresented. Full quote output is exact. No floating point stock arithmetic.
+- Physical fuel remains discrete: prepay the next per-member proportional fuel tranche before it can produce. Funding can stop at the latest affordable elapsed time; a paid tranche supports its remaining interval without another charge. On interruption unused tranche fuel is not refunded; this is a proposed economic trade-off to evaluate, not a confirmed owner decision. Avoid multiplying rounding by arbitrary cohort splits. Dense fuel uses the same whole-unit rule.
+- At common timestamps: settle earned channel flows through that time before ordinary completion checks; order competing fuel admissions using existing actor/service priority and respect uncommitted/directed resources. Containment needs deterministic ordering and fractional preservation; use existing loss boundaries, no arbitrary UI-tick effects.
+- Use elapsed-time cumulative arithmetic and event jumps. Wake on actual relevant affordability/fuel/containment boundaries; coalesce multi-unit growth, do not schedule one event per mana or per millisecond. Large cohort arithmetic uses exact BigInt intermediates and checked safe-integer ledger conversion. No unbounded wake loops.
+- Define resource depletion and resumption: funded prefix ends, no free output; preserve earned balance and progress as appropriate, surface fuel/policy block. Any paused/split/retired/recommissioned actor cannot generate further. Verify pressure/Runic patient processing, local reserves, priority and policies against actual admitted quotes.
+- Preserve capital purchases, trials, compression, relay and nonmana completion semantics initially; explicitly document any necessary changes. Reconcile stock/spend/production/containment and proof-window evidence so partial channel output is accounted exactly once. Review diagnostic portfolio thresholds and progression routes, not force parity with previous burst timing.
+- New incompatible save schema on engine integration; retain historical pinned HTML and provide clear incompatibility notice. Update Technical Contract and Game Design when implemented. UI shows real gross active generation, operating consumption and net flow; separate paid discrete expenses and full-operation projections. No mandatory suspension or prescribed experiment tactic.
+
+## Staging
+1. Exact arithmetic kernel and focused partition/funding/cohort assertions in existing native suite.
+2. Integrate flow accrual, fuel consumption, fraction accounting, event boundaries and observations; add interruption and depletion regression in existing tests.
+3. Update UI and deterministic standalone; verify native smoke and representative browser scenarios, then scoped economy comparison with bounded workloads.
+4. Record limitations, migration and acceptance in #45. Do not request owner retest before integrated feedback acceptance.
