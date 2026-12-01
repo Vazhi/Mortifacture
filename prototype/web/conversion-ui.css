@@ -8,3 +8,5 @@
 
 /* Resource details are progressive disclosure; no new permanent panels. */
 #resources{position:relative;overflow:visible;z-index:4}.resource{cursor:help}.flow-tooltip{display:none;position:absolute;top:calc(100% + 4px);left:0;right:0;max-width:420px;z-index:20;padding:9px;background:#211c2e;border:1px solid var(--accent);border-radius:8px;box-shadow:0 5px 16px #0008;color:var(--text);font-size:.78rem;line-height:1.35;pointer-events:none}.resource:hover .flow-tooltip,.resource:focus .flow-tooltip{display:block}.flow-tooltip p{margin:3px 0}.flow-tooltip hr{border:0;border-top:1px solid var(--border);margin:5px 0}.flow-preview{padding:6px;border:1px solid var(--border);border-radius:6px;display:grid;gap:4px}.worker-flow{color:var(--ready)}
+
+.completion-result{display:grid;gap:9px;padding:10px;border:1px solid var(--ready);border-radius:8px}.completion-result h3{color:var(--ready);font-size:1.02rem}.empower-policy{display:grid;gap:4px}.empower-policy button[aria-pressed=true]{border-color:var(--accent);background:#40354f;color:var(--text)}
