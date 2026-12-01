@@ -37,6 +37,7 @@ jobs:
         with:
           node-version: '22'
       - name: Audit unmanaged paid trajectories
+        shell: bash
         run: |
           mkdir -p prototype/planning/f2-output
           node prototype/unmanaged-progression.mjs | tee prototype/planning/f2-output/unmanaged-progression.json
