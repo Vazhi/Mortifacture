@@ -19,11 +19,12 @@ jobs:
       - uses: actions/setup-node@v5
         with:
           node-version: '22'
+      - name: Verify deterministic standalone build before expensive tests
+        run: node prototype/web/build-conversion-opening.mjs --check
       - run: node prototype/containment-opening-tests.mjs
       - run: node prototype/conversion-opening-tests.mjs
       - run: npm install --prefix prototype/web --no-audit --no-fund
       - run: npx --prefix prototype/web playwright install --with-deps chromium firefox
-      - run: node prototype/web/build-conversion-opening.mjs
       - run: node prototype/web/conversion-opening-tests.mjs
         timeout-minutes: 8
       - uses: actions/upload-artifact@v6
