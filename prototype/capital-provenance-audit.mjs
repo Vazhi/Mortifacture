@@ -49,9 +49,10 @@ export function auditCapital(v){
  for(const w of live){
   let left=w.firstMember,end=sum(left,w.count);
   while(cursor<workers.length&&workers[cursor].firstMember+workers[cursor].count<=left)cursor++;
-  while(left<end){
+  for(let steps=0;left<end;steps++){
+   assert(steps<workers.length,"source traversal bound");
    const src=workers[cursor];assert(src&&src.firstMember<=left&&left<src.firstMember+src.count,"unattributed live member");
-   const next=Math.min(end,src.firstMember+src.count),n=next-left;
+   const next=Math.min(end,src.firstMember+src.count),n=next-left;assert(n>0,"source traversal must advance");
    matches.push({firstMember:left,count:n,role:w.kind,birthRole:src.kind,receipt:src.receipt,physicalPerBody:src.physicalPerBody});
    covered=sum(covered,n);left=next;if(left===src.firstMember+src.count)cursor++;
   }
