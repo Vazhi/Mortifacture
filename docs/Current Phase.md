@@ -39,3 +39,7 @@ The second owner run demonstrated pure Thermal progression and 16 conduit expans
 
 ### Cumulative capability acceptance extension
 Owner-approved Thermal-exclusive concentration/combustion and native Binding/Runic alternatives, followed by the requirement that each pure breakpoint capability is necessary for its next breakpoint, supersede isolated optional-equipment design. Integrate under AE4/AE5 and #21/#46. Do not ship a visibility-only family restriction as the completed redesign: build useful native capability chains, preserve neutral recovery and capital paths, and verify alternatives before pinning the next playtest. The standalone `prototype/family-capability-audit.mjs` is a diagnostic for the current qualification gap, not a CI gate. Existing exact thresholds and recipes remain provisional. Retained architecture/paid equipment lifecycle and old fixtures that assert universal compression require deliberate revision.
+
+
+### Uniform foundations slice
+Schema 30 removes first-success proof grades from all nine foundational architecture benefits. Actual paid preparation, participants, outputs, immutable qualification evidence and retained investment remain. Fixed provisional benefits use prior minimum successful grade (two Binding stations and batch multiplier two, Thermal +4 mana and -3s assembly, Runic one-unit discounts). Existing paid development retained pending retrofit replacement. This is a dependency simplification, not final balancing or completed cumulative chains. No prestige pacing target imposed.
