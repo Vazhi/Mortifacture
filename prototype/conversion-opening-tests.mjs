@@ -2,7 +2,29 @@ import {eventQueue,affordablePrefix,settlePhases} from "./task-scheduler.mjs";
 import {conversionOpening as api} from "./conversion-opening.mjs";
 import {containmentTrainedRoute} from "./containment-trained-fixtures.mjs";
 const checks=[],ok=(x,m="assertion failed")=>{if(!x)throw Error(m)},eq=(a,b,m)=>ok(JSON.stringify(a)===JSON.stringify(b),m??("expected "+JSON.stringify(b)+" got "+JSON.stringify(a)));
-const test=(name,f)=>{try{checks.push({name,pass:true,result:f()})}catch(e){checks.push({name,pass:false,error:e.message})}};
+const tier=process.env.MORTIFACTURE_TEST_TIER??"full",smokeNames=new Set([
+  "universal base compression and explicit paid installation; no retained Thermal prerequisite",
+  "persistent chamber allocation conserves total stock, separates local charge and general inventory, and protects cancellation",
+  "optional production bands hold new cohorts without interrupting admitted jobs, resume or disable",
+  "independent parallel relay service and actual downstream spending",
+  "contested source can fail at settlement without consuming maintenance or transferring stock",
+  "Runic wards reduce actual excess losses and preserve deterministic replay and partitions",
+  "patient settlement under real competing mana payments fails atomically and returns whole demand",
+  "paid parallel pressure lanes reserve distinct real charge and consume actual fuel",
+  "continuity closes two exact consecutive windows and manual fresh supply fails despite real productive work",
+  "reservoir orders and birth demand share actual stations and chosen priority without duplicated work",
+  "actual independent recovery certificate requires paid witness; explicit last-anchor exposure and refounding",
+  "deterministic heap and deferred pure producer ordering",
+  "global suspension remembers prior cohort and role state; selective override and lich resumption are temporary",
+  "paid Thermal burn can complete while other workers consume mana without any optional management controls",
+  "one exact order reclaims multiple distinct cohorts, rejects duplicate targets and protects collective last anchor",
+  "multi-cohort conversion aggregates actual gross payment and preserves member identity",
+  "equipment downsize releases protected charge without minting crystals; compression base survives until chamber removed",
+  "active relay retirement cancels only unsettled transfer and returns paid local stock"
+]);
+if(!["smoke","full"].includes(tier))throw Error("Invalid native tier "+tier);
+const seen=new Set();
+const test=(name,f)=>{if(seen.has(name))throw Error("Duplicate test "+name);seen.add(name);if(tier==="smoke"&&!smokeNames.has(name))return;try{checks.push({name,pass:true,result:f()})}catch(e){checks.push({name,pass:false,error:e.message})}};
 const req=(v,r)=>api.submit(v,r),wait=(v,t)=>api.advanceTo(v,v.now+t);
 const once=(v,op)=>{const n=v.civilization.counts[op]??0;v=req(v,{type:"invoke",op});const j=api.lichJob(v);eq(j?.op,op);v=api.advanceTo(v,j.due);ok((v.civilization.counts[op]??0)>n,"payment "+op);return v};
 const reject=(v,r)=>{const before=JSON.stringify(v);let thrown=false;try{req(v,r)}catch{thrown=true}ok(thrown,"expected rejection");eq(JSON.stringify(v),before)};
@@ -204,4 +226,5 @@ test("earned deep Runic patterns reuse actual lineage rather than paying full ne
  const spent=x=>Object.fromEntries(Object.keys(v.stock).map(k=>[k,x.stats.spent[k]-v.stats.spent[k]]));ok(spent(kept).mana+4*spent(kept).crystal<spent(fresh).mana+4*spent(fresh).crystal,"paid deep conversion vs fresh construction");
  return {generation:4,ordinaryQuote:basic.cost,retentionQuote:q.cost,freshRecipe,retained:{seconds:(kept.now-v.now)/1000,spent:spent(kept)},fresh:{seconds:(fresh.now-v.now)/1000,spent:spent(fresh)}};
 });
-const result={passed:checks.filter(x=>x.pass).length,total:checks.length,checks};console.log(JSON.stringify(result,null,2));if(result.passed!==result.total&&typeof process!=="undefined")process.exitCode=1;
+for(const name of smokeNames)if(!seen.has(name))throw Error("Missing smoke test "+name);if(tier==="smoke"&&checks.length!==smokeNames.size)throw Error("Smoke coverage selection drift");
+const result={tier,passed:checks.filter(x=>x.pass).length,total:checks.length,available:seen.size,checks};console.log(JSON.stringify(result,null,2));if(result.passed!==result.total&&typeof process!=="undefined")process.exitCode=1;

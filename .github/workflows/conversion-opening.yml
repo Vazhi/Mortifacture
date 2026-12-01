@@ -1,93 +1,107 @@
 name: Integrated industrial economy D-R.13
 on:
-  push:
-    branches: [d2-13-thermal-conversion]
   pull_request:
-    branches: [d2-13-containment]
+    branches: [d2-13-containment, main]
+    types: [opened, synchronize, reopened, labeled]
+  push:
+    branches: [main]
   workflow_dispatch:
+    inputs:
+      scope:
+        description: Verification scope
+        type: choice
+        options: [smoke, full, economy, release]
+        default: smoke
 concurrency:
-  group: industrial-${{ github.head_ref || github.ref_name }}
+  group: industrial-${{ github.head_ref || github.ref_name }}-${{ github.event_name == 'workflow_dispatch' && inputs.scope || github.event.action == 'labeled' && github.event.label.name || 'routine' }}
   cancel-in-progress: true
 permissions:
   contents: read
 jobs:
   native-and-browser:
+    if: github.event.action != 'labeled' || contains(fromJSON('["ci:full","ci:economy","ci:release"]'), github.event.label.name)
     runs-on: ubuntu-24.04
-    timeout-minutes: 20
+    timeout-minutes: 25
+    env:
+      SCOPE: ${{ github.event_name == 'workflow_dispatch' && inputs.scope || github.event.action == 'labeled' && github.event.label.name == 'ci:full' && 'full' || github.event.action == 'labeled' && github.event.label.name == 'ci:economy' && 'economy' || github.event.action == 'labeled' && github.event.label.name == 'ci:release' && 'release' || 'smoke' }}
     steps:
       - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
       - uses: actions/setup-node@v5
         with:
           node-version: '22'
-      - name: Syntax preflight
+      - name: Determine scope and UI changes
+        id: scope
+        shell: bash
+        env:
+          BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
+        run: |
+          set -euo pipefail
+          echo "scope=$SCOPE"
+          browser=false
+          if [[ "$SCOPE" == full || "$SCOPE" == release ]]; then browser=true
+          elif [[ "$SCOPE" == smoke ]]; then
+            if [[ -z "$BASE" ]] || ! git cat-file -e "$BASE^{commit}" 2>/dev/null; then browser=true
+            else
+              git diff --name-only "$BASE" HEAD > /tmp/mortifacture-changes
+              if grep -Eq '^prototype/web/(conversion-ui\.|build-conversion-opening\.mjs|conversion-opening-tests\.mjs|.*-ui\.css|package(-lock)?\.json)' /tmp/mortifacture-changes; then browser=true; fi
+            fi
+          fi
+          echo "browser=$browser" >> "$GITHUB_OUTPUT"
+      - name: Syntax and deterministic standalone parity
         run: |
           node --check prototype/conversion-opening.mjs
           node --check prototype/conversion-opening-tests.mjs
           node --check prototype/web/conversion-opening-tests.mjs
-          node --check prototype/release-valve-techniques.mjs
-          node --check prototype/release-valve-matched.mjs
-      - name: Verify deterministic standalone build before expensive tests
-        run: node prototype/web/build-conversion-opening.mjs --check
-      - run: node prototype/containment-opening-tests.mjs
-      - run: node prototype/conversion-opening-tests.mjs
-      - run: npm install --prefix prototype/web --no-audit --no-fund
-      - run: npx --prefix prototype/web playwright install --with-deps chromium firefox
-      - run: node prototype/web/conversion-opening-tests.mjs
+          node prototype/web/build-conversion-opening.mjs --check
+      - name: Native verification
+        if: env.SCOPE != 'economy'
+        timeout-minutes: 6
+        run: |
+          node prototype/containment-opening-tests.mjs
+          if [[ "$SCOPE" == smoke ]]; then
+            MORTIFACTURE_TEST_TIER=smoke node prototype/conversion-opening-tests.mjs
+          else
+            node prototype/conversion-opening-tests.mjs
+          fi
+      - name: Browser dependencies
+        if: steps.scope.outputs.browser == 'true'
+        timeout-minutes: 5
+        run: |
+          npm install --prefix prototype/web --no-audit --no-fund
+          if [[ "$SCOPE" == smoke ]]; then
+            npx --prefix prototype/web playwright install --with-deps chromium
+          else
+            npx --prefix prototype/web playwright install --with-deps chromium firefox
+          fi
+      - name: Browser verification
+        if: steps.scope.outputs.browser == 'true'
         timeout-minutes: 8
-      - uses: actions/upload-artifact@v6
-        if: always()
-        with:
-          name: D-R.13-industrial-browser-evidence
-          path: prototype/web/test-output/
-
-  unmanaged-progression-diagnostic:
-    runs-on: ubuntu-24.04
-    timeout-minutes: 20
-    steps:
-      - uses: actions/checkout@v5
-      - uses: actions/setup-node@v5
-        with:
-          node-version: '22'
-      - name: Audit actual paid capital provenance
-        shell: bash
-        timeout-minutes: 4
         run: |
-          mkdir -p prototype/planning/f2-output
-          node prototype/capital-provenance-audit.mjs | tee prototype/planning/f2-output/capital-provenance-audit.json
-      - name: Audit unmanaged paid trajectories
-        if: always()
+          if [[ "$SCOPE" == smoke ]]; then
+            MORTIFACTURE_TEST_TIER=smoke node prototype/web/conversion-opening-tests.mjs
+          else
+            node prototype/web/conversion-opening-tests.mjs
+          fi
+      - name: Economic acceptance diagnostics
+        if: env.SCOPE == 'economy' || env.SCOPE == 'release'
         shell: bash
-        timeout-minutes: 6
+        timeout-minutes: 12
         run: |
+          set -euo pipefail
           mkdir -p prototype/planning/f2-output
-          node prototype/unmanaged-progression.mjs | tee prototype/planning/f2-output/unmanaged-progression.json
-      - name: Matched paid overinvestment recovery diagnostic
-        if: always()
-        shell: bash
-        timeout-minutes: 6
-        run: |
-          mkdir -p prototype/planning/f2-output
-          node prototype/release-valve-matched.mjs | tee prototype/planning/f2-output/release-valve-matched.json
+          for suite in capital-provenance-audit unmanaged-progression release-valve-matched release-valve-techniques; do
+            node --check "prototype/$suite.mjs"
+            timeout 240s node "prototype/$suite.mjs" > "prototype/planning/f2-output/$suite.json"
+            echo "$suite passed"
+          done
       - uses: actions/upload-artifact@v6
-        if: always()
+        if: failure() || env.SCOPE == 'release' || env.SCOPE == 'economy'
         with:
-          name: D-R.13-unmanaged-progression-evidence
-          path: prototype/planning/f2-output/
-
-  differentiated-recovery-diagnostic:
-    runs-on: ubuntu-24.04
-    timeout-minutes: 10
-    steps:
-      - uses: actions/checkout@v5
-      - uses: actions/setup-node@v5
-        with:
-          node-version: '22'
-      - run: node --check prototype/release-valve-techniques.mjs
-      - name: Compare funded corrections and repeated paid reconstruction
-        timeout-minutes: 6
-        run: node prototype/release-valve-techniques.mjs
-      - uses: actions/upload-artifact@v6
-        if: always()
-        with:
-          name: D-R.13-differentiated-recovery-evidence
-          path: prototype/planning/f2-output/release-valve-techniques.json
+          name: D-R.13-${{ env.SCOPE }}-evidence
+          path: |
+            prototype/web/test-output/
+            prototype/planning/f2-output/
+          retention-days: 14
+          if-no-files-found: ignore
