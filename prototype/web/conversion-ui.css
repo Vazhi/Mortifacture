@@ -13,3 +13,5 @@
 
 /* A hidden tutorial leaves no empty grid row. Actual action constraints remain. */
 #objective[hidden]{display:none!important}.tutorial-off#game:not(.intro){grid-template-rows:auto auto minmax(0,1fr) auto auto}.objective-actions{display:flex;gap:4px;align-items:center}.tutorial-guidance{display:grid;gap:5px;border-top:1px solid var(--border);padding-top:7px}.tutorial-guidance h3,.prerequisite-heading{font-size:.78rem;color:var(--accent)}.tutorial-guidance .fact{color:var(--muted)}.tutorial-guidance .fact.met{color:var(--ready)}@media(max-height:460px) and (min-width:520px){.tutorial-off#game:not(.intro){grid-template-rows:30px auto minmax(0,1fr) auto auto}}
+
+.experiment-details,.experiment-history{display:grid;gap:5px;border:1px solid var(--border);border-radius:7px;padding:7px}.experiment-details h3,.experiment-history h3{font-size:.87rem;color:var(--accent)}.experiment-checks{display:grid;grid-template-columns:1fr;gap:3px}.experiment-checks .fact{display:flex;justify-content:space-between;gap:8px;align-items:center;font-size:.77rem}.experiment-history{border-color:var(--gold);background:#2e2530}
