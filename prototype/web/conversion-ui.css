@@ -24,3 +24,7 @@
 
 /* Development frontier remains visible independently of optional tutorial. */
 .frontier-note{font-size:.72rem;line-height:1.2;color:var(--muted);margin:3px 0 0}
+
+/* Persistent tap/click resource details; fine pointers retain quick hover. */
+@media(hover:none),(pointer:coarse){.resource:hover .flow-tooltip,.resource:focus .flow-tooltip{display:none}}
+#info{width:min(520px,calc(100% - 20px));max-height:calc(100dvh - 48px);margin:auto auto 12px;padding:12px;overflow:auto}#info .resource-summary{display:grid;gap:6px;font-size:.84rem;line-height:1.3}#info .resource-summary p{margin:0}#info .resource-summary .controls{display:flex;flex-wrap:wrap;gap:6px}#info .resource-summary button{flex:1;white-space:normal;min-width:95px}#info .ui-note{font-size:.72rem;color:var(--muted)}
