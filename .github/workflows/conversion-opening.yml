@@ -35,7 +35,8 @@ jobs:
         id: scope
         shell: bash
         env:
-          BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
+          BASE: ${{ github.event.before || github.event.pull_request.base.sha }}
+          HEAD_REV: ${{ github.event.pull_request.head.sha || github.sha }}
         run: |
           set -euo pipefail
           echo "scope=$SCOPE"
@@ -44,7 +45,7 @@ jobs:
           elif [[ "$SCOPE" == smoke ]]; then
             if [[ -z "$BASE" ]] || ! git cat-file -e "$BASE^{commit}" 2>/dev/null; then browser=true
             else
-              git diff --name-only "$BASE" HEAD > /tmp/mortifacture-changes
+              git diff --name-only "$BASE" "$HEAD_REV" > /tmp/mortifacture-changes
               if grep -Eq '^prototype/web/(conversion-ui\.|build-conversion-opening\.mjs|conversion-opening-tests\.mjs|.*-ui\.css|package(-lock)?\.json)' /tmp/mortifacture-changes; then browser=true; fi
             fi
           fi
