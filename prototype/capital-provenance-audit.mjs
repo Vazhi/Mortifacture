@@ -62,7 +62,7 @@ export function auditCapital(v){
  const retired=new Set(v.capital.retired.map(x=>x.jobId));assert.equal(retired.size,v.capital.retired.length,"duplicate infrastructure retirement");for(const x of v.capital.retired){const a=infrastructure.find(y=>y.jobId===x.jobId);assert(a&&!a.foundational,"retirement without attributable installed receipt");assert.deepEqual(x.output,{remains:Math.floor(a.physical.remains/2),material:Math.floor(a.physical.material/3)},"retirement bound")}
  const count=op=>infrastructure.filter(x=>x.op===op&&!retired.has(x.jobId)).length;
  for(const [op,n] of Object.entries({vault:v.storage.mana,crypt:v.storage.physical,expandWorkshop:v.workshopExtra,expandConduit:v.conduitExtra,inscribeContainer:v.storage.inscription,installCompression:+!!v.compression.installation,expandCompression:v.compression.expansions.length,installPressureChamber:+!!v.compression.chamber.installation,expandPressureChamber:v.compression.chamber.expansions.length,installCirculation:+!!v.circulation.installation,expandCirculation:v.circulation.expansions.length,installRelay:v.relays.length,expandRelay:v.relays.reduce((a,r)=>a+r.expansions.length,0),installWard:Object.values(v.wards.levels).reduce((a,r)=>a+r.length,0)}))assert.equal(count(op),n,"installed receipts "+op);
- const segments=infrastructure.filter(x=>x.segments);
+ const segments=infrastructure.filter(x=>x.segments&&!retired.has(x.jobId));
  for(let level=0;level<=v.storage.network;level++){
   const total=segments.filter(x=>x.level===level).reduce((a,r)=>sum(a,r.segments),0);
   assert.equal(total,level===v.storage.network?v.storage.project:Math.ceil(10*1.5**level),"paid reservoir level "+level);
@@ -95,4 +95,4 @@ for(const method of ["Thermal","Binding","Runic"]){
  b=buy(b,"network");const partial=auditCapital(b);assert(partial.infrastructureReceipts.some(x=>x.op==="network"));assert(b.storage.project>0||b.storage.network>0);
  rows.push({method,delegated:{live:delegated.liveSources.length,birthReceipts:delegated.birthReceipts.filter(x=>x.op==="assemble").length,patientBatch:delegated.birthReceipts.some(x=>x.op==="assemble"&&x.count>1),reservoir:partial.infrastructureReceipts.filter(x=>x.segments).at(-1)},opening:{births:opening.birthReceipts.length,live:opening.liveSources.length,installed:opening.infrastructureReceipts.length,converted:opening.liveSources.filter(x=>x.role!==x.birthRole),gross:opening.attributedGross},paidVault:post.infrastructureReceipts.at(-1),canceledReceipt:false});
 }
-console.log(JSON.stringify({schema:"capital-provenance-audit-1",scope:"v23 paid capital receipts and retirement accounting compared against independent historical audit",rows},null,2));
+console.log(JSON.stringify({schema:"capital-provenance-audit-1",scope:"v24 paid capital receipts and retirement accounting compared against independent historical audit",rows},null,2));
