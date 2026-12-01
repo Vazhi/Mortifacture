@@ -1,6 +1,6 @@
 # Current phase — D-R.13: Integrated Architectural Economy and Developmental Progression
 
-**Scope adopted from the documentation audit and consolidation request, 2026-12-01.** Current technical target: a coherent, extensible, playable undead industrial economy from phylactery Awakening through repeatable post-Foundry development. This is a bounded subphase of D-R, not the entire game. [Game Design](Game%20Design.md) is governing; [Work Packages](Work%20Packages.md) translates gates into planning-ready work; [Evidence Register](Evidence%20Register.md) records actual status.
+**Scope adopted from the documentation audit and consolidation request, 2026-12-01.** Current technical target: a coherent, extensible, playable undead industrial economy from phylactery Awakening through repeatable post-Foundry development. This is a bounded subphase of D-R, not the entire game. [Game Design](Game%20Design.md) is governing; [Work Packages](Work%20Packages.md) maps gates to the active issues and dependencies; [Evidence Register](Evidence%20Register.md) records actual status. [Phase tracker #37](https://github.com/Vazhi/Mortifacture/issues/37).
 
 ## Boundary and stopping rule
 
@@ -12,7 +12,7 @@ The technical exit is AE1–AE12. AE13 is a separate actual human checkpoint; do
 
 | Gate | Acceptance requirement | Initial status |
 |---|---|---|
-| AE1 | Governing documents synchronized on main and active candidate; approved direction, provisional values, current scope and historical evidence separated; issue-plan traceability established. | Consolidation in progress; issue reorganization next |
+| AE1 | Governing documents synchronized on main and active candidate; approved direction, provisional values, current scope and historical evidence separated; issue-plan traceability established. | Verified: synchronized governing docs and issue map; [WP-00 #38](https://github.com/Vazhi/Mortifacture/issues/38) |
 | AE2 | One coherent authoritative native candidate; paid settlement, deterministic event/cohort ordering, exclusive commitments, cancellations, demand, dependency retirement, soft containment, competing gross payments, exact journal replay and partition equivalence. Test macro behavior and long horizons. | Partial |
 | AE3 | Audit all productive ceilings; provide repeatable economically meaningful investment with diminishing returns and expandable capacity/throughput alternatives. Distinguish numeric, save and computational limits; avoid runaway loops and resource creation. | Partial |
 | AE4 | Distinct Thermal intensity, Binding coordination and Runic efficiency/continuity supported by actual work, sustained uses and qualitative investment. Demonstrate each family's particular advantages and costs. | Partial; Runic least developed |
