@@ -30,6 +30,10 @@ Routine implementation choices, reversible numerical tuning, fixture selection, 
 
 At substantive checkpoints report completed playable changes, actual verification, unresolved risks, recommended next steps and whether owner involvement is needed or would be especially valuable. Avoid stopping at each helper, commit or pending CI run.
 
+## Early owner playtest checkpoints
+
+Owner clarification 2026-12-01: do not postpone player feedback until AE1–AE12 are complete. The current integrated candidate is an early orientation checkpoint before substantial scaling work. Offer a pinned playable after each coherent change to the experiential loop (opening, growth curve, first automation, industrial scale, etc.), rather than every implementation commit or technical regression. Use uncoached play, optional save export and the player’s own observations of motivation, legibility and stopping reason. Do not use a mandatory challenge checklist. Pause major experiential redesign when feedback could materially change the direction; technical fixes that do not prejudge feedback remain appropriate. The next substantial scaling slice should be shaped by this early checkpoint, not by benchmark completion. Formal AE13 remains distinct.
+
 ## Immediate priorities
 
 - Release-valve core (#43) has a verified v27 implementation, including paid recovery, all three differentiated techniques, macro corrections, dormant stations and active transfer retirement. Keep remaining acceptance gaps explicit, but stop expanding the isolated test matrix without a decisive question. Carry broad recovery comparison into #4 and guide/browser acceptance into #41/#36.
