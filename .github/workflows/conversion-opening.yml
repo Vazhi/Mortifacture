@@ -2,15 +2,13 @@ name: Integrated industrial economy D-R.13
 on:
   pull_request:
     branches: [d2-13-containment, main]
-    types: [opened, synchronize, reopened, labeled]
-  push:
-    branches: [main]
+    types: [labeled]
   workflow_dispatch:
     inputs:
       scope:
         description: Verification scope
         type: choice
-        options: [smoke, full, economy, release]
+        options: [smoke, browser, full, economy, release]
         default: smoke
 concurrency:
   group: industrial-${{ github.head_ref || github.ref_name }}-${{ github.event_name == 'workflow_dispatch' && inputs.scope || github.event.action == 'labeled' && github.event.label.name || 'routine' }}
@@ -19,37 +17,18 @@ permissions:
   contents: read
 jobs:
   native-and-browser:
-    if: github.event.action != 'labeled' || contains(fromJSON('["ci:full","ci:economy","ci:release"]'), github.event.label.name)
+    if: github.event.action != 'labeled' || contains(fromJSON('["ci:smoke","ci:browser","ci:full","ci:economy","ci:release"]'), github.event.label.name)
     runs-on: ubuntu-24.04
     timeout-minutes: 25
     env:
-      SCOPE: ${{ github.event_name == 'workflow_dispatch' && inputs.scope || github.event.action == 'labeled' && github.event.label.name == 'ci:full' && 'full' || github.event.action == 'labeled' && github.event.label.name == 'ci:economy' && 'economy' || github.event.action == 'labeled' && github.event.label.name == 'ci:release' && 'release' || 'smoke' }}
+      SCOPE: ${{ github.event_name == 'workflow_dispatch' && inputs.scope || github.event.action == 'labeled' && github.event.label.name == 'ci:browser' && 'browser' || github.event.action == 'labeled' && github.event.label.name == 'ci:full' && 'full' || github.event.action == 'labeled' && github.event.label.name == 'ci:economy' && 'economy' || github.event.action == 'labeled' && github.event.label.name == 'ci:release' && 'release' || 'smoke' }}
     steps:
       - uses: actions/checkout@v5
         with:
-          fetch-depth: 0
+          fetch-depth: 1
       - uses: actions/setup-node@v5
         with:
           node-version: '22'
-      - name: Determine scope and UI changes
-        id: scope
-        shell: bash
-        env:
-          BASE: ${{ github.event.before || github.event.pull_request.base.sha }}
-          HEAD_REV: ${{ github.event.pull_request.head.sha || github.sha }}
-        run: |
-          set -euo pipefail
-          echo "scope=$SCOPE"
-          browser=false
-          if [[ "$SCOPE" == full || "$SCOPE" == release ]]; then browser=true
-          elif [[ "$SCOPE" == smoke ]]; then
-            if [[ -z "$BASE" ]] || ! git cat-file -e "$BASE^{commit}" 2>/dev/null; then browser=true
-            else
-              git diff --name-only "$BASE" "$HEAD_REV" > /tmp/mortifacture-changes
-              if grep -Eq '^prototype/web/(conversion-ui\.|build-conversion-opening\.mjs|conversion-opening-tests\.mjs|.*-ui\.css|package(-lock)?\.json)' /tmp/mortifacture-changes; then browser=true; fi
-            fi
-          fi
-          echo "browser=$browser" >> "$GITHUB_OUTPUT"
       - name: Syntax and deterministic standalone parity
         run: |
           node --check prototype/conversion-opening.mjs
@@ -57,7 +36,7 @@ jobs:
           node --check prototype/web/conversion-opening-tests.mjs
           node prototype/web/build-conversion-opening.mjs --check
       - name: Native verification
-        if: env.SCOPE != 'economy'
+        if: env.SCOPE != 'economy' && env.SCOPE != 'browser'
         timeout-minutes: 6
         run: |
           node prototype/containment-opening-tests.mjs
@@ -67,20 +46,20 @@ jobs:
             node prototype/conversion-opening-tests.mjs
           fi
       - name: Browser dependencies
-        if: steps.scope.outputs.browser == 'true'
+        if: env.SCOPE == 'browser' || env.SCOPE == 'full' || env.SCOPE == 'release'
         timeout-minutes: 5
         run: |
           npm install --prefix prototype/web --no-audit --no-fund
-          if [[ "$SCOPE" == smoke ]]; then
+          if [[ "$SCOPE" == browser ]]; then
             npx --prefix prototype/web playwright install --with-deps chromium
           else
             npx --prefix prototype/web playwright install --with-deps chromium firefox
           fi
       - name: Browser verification
-        if: steps.scope.outputs.browser == 'true'
+        if: env.SCOPE == 'browser' || env.SCOPE == 'full' || env.SCOPE == 'release'
         timeout-minutes: 8
         run: |
-          if [[ "$SCOPE" == smoke ]]; then
+          if [[ "$SCOPE" == browser ]]; then
             MORTIFACTURE_TEST_TIER=smoke node prototype/web/conversion-opening-tests.mjs
           else
             node prototype/web/conversion-opening-tests.mjs

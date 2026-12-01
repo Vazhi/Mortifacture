@@ -2,16 +2,23 @@
 
 Effective 2026-12-01. Governs active industrial work; replaces the previous requirement to run historical suites and all economic experiments after every change. This is a workflow change, not a reduction in release acceptance or an amendment to game mechanics.
 
-## One active workflow and four scopes
+## Actions budget: local-first, owner-approved remote execution
 
-| Scope | Trigger | Coverage |
+Owner reported approximately 90% of the 2,000 monthly GitHub Actions minutes consumed on December 1, 2026. Treat the approximately 200 remaining minutes as a reserve, not a development allocation. No automatic Actions runs on ordinary commits, PR opens/reopens/synchronizations or main pushes in the active workflow. Do not start, rerun, label for CI, or dispatch any hosted runner without explicit owner approval of the scope and anticipated maximum runner minutes. A generic "continue" does not authorize hosted execution. Do not use account-wide credits, self-hosted infrastructure or paid alternatives without permission. This constraint remains in force after the quota resets unless changed by the owner.
+
+Use existing native test sources and deterministic build checks in an available non-Actions runtime (Node or a clearly identified equivalent JS evaluation), preferably before committing; test only the affected invariants. Browser checks can be run in an available local browser environment or deferred to an owner-approved integration checkpoint. Record the exact execution environment, actual results, and any untested browser/platform or integration scope. Never mislabel flattened JS checks as actual Node or browser results. If remote evidence is unavailable, explicitly carry it as pending, do not block unrelated work. Do not require a hosted run to validate a change to the CI policy itself.
+
+## One opt-in workflow and five scopes
+
+| Scope | Trigger (explicit owner approval only) | Coverage |
 | --- | --- | --- |
-| Smoke | Routine PR revision or main push | Syntax, deterministic standalone parity, containment suite, 18 representative native invariants; one Chromium 360×560 interaction run only for UI source/build/test/dependency changes (or no reliable diff). |
-| Full | Explicit dispatch or one-time PR label ci:full | All native regressions and all eight Chromium/Firefox viewport configurations; no automatic economic experiments. |
-| Economy | Explicit dispatch or one-time PR label ci:economy | Current paid-capital, unmanaged progression and recovery comparisons; no duplicate browser/native full run. |
-| Release | Explicit dispatch or one-time PR label ci:release | Full regression and current economy evidence, followed by separately scoped AE gates and actual human acceptance. |
+| Smoke | Manual dispatch or one-time PR label ci:smoke | Syntax, deterministic standalone parity, containment and representative native invariants; no browser installation. |
+| Browser | Manual dispatch or one-time PR label ci:browser | Syntax/build parity and one Chromium portrait interaction check, no native suite duplication. |
+| Full | Manual dispatch or one-time PR label ci:full | All native regressions and all eight Chromium/Firefox viewport configurations. |
+| Economy | Manual dispatch or one-time PR label ci:economy | Existing economic diagnostics without duplicate native/browser suites. |
+| Release | Manual dispatch or one-time PR label ci:release | Full regressions and economic evidence; separate AE gates and actual human acceptance. |
 
-Manual scope uses workflow_dispatch when available; alternatively applying a named PR label triggers exactly one run. A label remaining on the PR does not select the scope of subsequent synchronize events. Remove/reapply only for a new intentional run. Smoke concurrency cancels superseded smoke runs; acceptance runs have separate keys. The automatic PR trigger replaces duplicate push+PR executions. Historical branches and already-published artifacts remain untouched. Required-check settings are repository administration, not assumed accessible; preserve the existing workflow and primary job name.
+Manual dispatch availability depends on the workflow being present on the default branch; the PR-label route is available where permitted. Existing labels never trigger a new run on a subsequent push. Do not reapply a label or retry a run without renewed approval. Scope keys isolate intentional runs; job timeout is not a usage estimate. Check actual billing in the account before allocating further remote minutes. The active branch change does not modify historical branches, repository-wide Actions settings, default-branch workflow definitions or required checks. If a required check blocks a future merge, resolve that at the release checkpoint rather than enabling routine remote CI. Preserve historical evidence.
 
 ## Test budget and ownership
 
@@ -19,7 +26,7 @@ Manual scope uses workflow_dispatch when available; alternatively applying a nam
 - Prefer invariant tests, independent scalar oracles, shared paid fixtures and parameterized representative cases. A defect gets one meaningful regression at the lowest useful level; do not duplicate it across browser, engine and economic harnesses without distinct assertions. Include actual cost and conservation only once through shared helpers; browser checks cover user-facing behavior, not economic permutations.
 - Before adding coverage, identify the invariant, its existing owner, and which existing case can be extended/replaced. Remove obsolete assertions and duplicate test entrypoints only after mapping their unique coverage to a retained test or pinned historical evidence. Do not weaken a correct assertion to get green. Full suite size is not a target; review and consolidate when it grows without new coverage.
 - Economic comparisons are design evidence, not per-commit correctness tests. Run focused comparisons for affected mechanics, not every family/role/horizon combination. Expand a matrix only when the result could change a design decision. Retain bounded adverse and competent cases; do not repeat a completed proof under unchanged rules. Existing staged 24-row matrix is held outside the active candidate pending review for unique value; use representative cases before expanding.
-- Full checks at meaningful integration milestones, before release, and after changes crossing core scheduler, accounting, replay or interface contracts. Re-run a failed scoped check only after diagnosing its first underlying cause. Do not block unrelated implementation on queued CI or create empty retries. A green smoke run is not release acceptance.
+- Full checks at meaningful integration milestones and before release, using non-Actions execution where available; hosted execution remains owner-approved only, including changes crossing scheduler, accounting, replay or interface contracts. Re-run a failed scoped check only after diagnosing its first underlying cause. Do not block unrelated implementation on queued CI or create empty retries. A green smoke run is not release acceptance.
 - One atomic source/generated-artifact commit. Verify syntax, input eligibility, bounded fixture progress, actual available resources and build parity before expensive execution. Save compact results, full evidence only when meaningful; routine success produces no uploaded artifact. No unbounded loops, invented test states, silent skips or arbitrary game restrictions to satisfy tests.
 - Preserve evidence in immutable commits and run links; historical experiments remain retrievable, not active automated gates. Older workflow YAML files are removed from this branch; their exact original contents and all legacy test scripts are retained at the archival baseline below. Legacy scripts are not required on routine changes and should be edited only if their historical candidate is being maintained.
 
