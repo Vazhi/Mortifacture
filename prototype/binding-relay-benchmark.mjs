@@ -27,4 +27,25 @@ for(const sequence of sequences){
   rows.push({sequence:sequence.map(s=>s[0]).join(""),policy,preparation:prep,operation:metric(start,v),whole:metric(base,v),completionSeconds:at===null?null:(at-base.now)/1000,relays,chargeAttempts,chamber:api.chamberStatus(v)});
  }
 }
-const result={schema:"binding-relay-benchmark-2",sourceCommit:"f248a98fddc7bd5e8bf46f2630274a1bb7a9fb7b",rows};console.log(JSON.stringify(result,null,2));
+const dual=[];
+for(const sequence of sequences){
+ let base=containmentTrainedRoute(api,{sequence});base=req(base,{type:"suspendMask",id:"benchmark",tag:"all",value:true});base=wait(base,120000);base=buy(base,"lattice");
+ for(const policy of ["band","pressure-instant","pressure-condense"]){
+  let v=base;const pressure=policy!=="band",condense=policy==="pressure-condense";
+  if(condense)v=buy(v,"installCirculation");
+  if(pressure){v=buy(v,"installCompression");v=buy(v,"installPressureChamber");v=req(v,{type:"compressionBatch",batch:3});if(!condense)for(let i=0;i<3;i++)v=buy(v,"condenseMana");v=req(v,{type:"chamberRoute",operation:"assemble",materialTarget:null});v=req(v,{type:"chamberPolicy",mode:condense?"linked":"sustain",target:4});if(condense){v=buy(v,"installRelay");v=req(v,{type:"relayRoute",id:1,kind:"chamber",resource:"crystal",target:4,enabled:true,direction:"condense"})}}
+  v=req(v,{type:"productionPolicy",kind:"refiner",output:{resource:"material",low:8,high:24},inputs:{}});v=req(v,{type:"priority",actor:"assembler",value:2});const start=v,initialVault=v.storage.mana;
+  v=req(v,{type:"demand",kind:"refiner",count:40});v=req(v,{type:"suspendMask",id:"benchmark",value:false});let chargeAttempts=0,vaultAttempts=0;
+  for(let i=0;i<225;i++){
+   if(!api.lichJob(v)){
+    if(pressure&&!condense&&api.queued(v)>0&&v.stock.crystal<=4&&api.available(v).mana>=32&&api.status(v,"condenseMana").ready){v=req(v,{type:"invoke",op:"condenseMana"});chargeAttempts++}
+    else if(v.storage.mana<initialVault+2&&api.status(v,"vault").ready&&api.available(v).mana>=(api.status(v,"vault").cost.mana??0)+24){v=req(v,{type:"invoke",op:"vault"});vaultAttempts++}
+   }
+   v=wait(v,2000);
+   if((v.assemblyKinds.refiner??0)-(start.assemblyKinds.refiner??0)>=40&&v.storage.mana>=initialVault+2)break;
+  }
+  audit(v);let n=0,birthAt=null,capital=0,capitalAt=null;for(const e of v.events.filter(e=>e.at>start.now)){if(e.type==="demandFulfilled"&&e.kind==="refiner"){n+=e.count;if(n>=40&&birthAt===null)birthAt=e.at}if(e.type==="completed"&&e.op==="vault"){capital+=e.count;if(capital>=2&&capitalAt===null)capitalAt=e.at}}
+  dual.push({sequence:sequence.map(s=>s[0]).join(""),policy,preparation:metric(base,start),operation:metric(start,v),whole:metric(base,v),chargeAttempts,vaultAttempts,refinerCompletion:birthAt===null?null:(birthAt-base.now)/1000,vaultCompletion:capitalAt===null?null:(capitalAt-base.now)/1000,jointCompletion:birthAt===null||capitalAt===null?null:(Math.max(birthAt,capitalAt)-base.now)/1000,paidVaults:v.storage.mana-initialVault,relays:api.relayStatus(v),chamber:api.chamberStatus(v)});
+ }
+}
+const result={schema:"binding-relay-benchmark-3",sourceCommit:"f248a98fddc7bd5e8bf46f2630274a1bb7a9fb7b",rows,dual};console.log(JSON.stringify(result,null,2));
