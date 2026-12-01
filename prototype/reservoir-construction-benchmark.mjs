@@ -1,0 +1,53 @@
+// D2-13 native paid-work benchmark; no stock injection or architecture overrides.
+import {conversionOpening as api} from "./conversion-opening.mjs";
+import {containmentTrainedRoute} from "./containment-trained-fixtures.mjs";
+const req=(v,r)=>api.submit(v,r),wait=(v,t)=>api.advanceTo(v,v.now+t);
+const once=(v,op)=>{const n=v.civilization.counts[op]??0;v=req(v,{type:"invoke",op});const j=api.lichJob(v);if(j?.op!==op)throw Error("admission "+op);v=api.advanceTo(v,j.due);if((v.civilization.counts[op]??0)<=n)throw Error("completion "+op);return v};
+const buy=(v,op)=>{for(let i=0;i<200;i++){const q=api.status(v,op);if(q.ready)return once(v,op);const c=q.cost;if((c.mana??0)>v.stock.mana)v=once(v,"draw");else if((c.remains??0)>v.stock.remains)v=once(v,"recover");else if((c.material??0)>v.stock.material){const r=api.status(v,"refine");if(r.ready)v=once(v,"refine");else if((r.cost.mana??0)>v.stock.mana)v=once(v,"draw");else v=once(v,"recover")}else throw Error(op+JSON.stringify(q.missing))}throw Error("buy loop")};
+const diff=(a,b)=>Object.fromEntries(Object.keys(a).map(k=>[k,b[k]-a[k]]));
+const metric=(start,v)=>({seconds:(v.now-start.now)/1000,births:v.stats.births-start.stats.births,refiners:(v.assemblyKinds.refiner??0)-(start.assemblyKinds.refiner??0),queued:api.queued(v),delegated:api.delegated(v),stock:{...v.stock},produced:diff(start.stats.produced,v.stats.produced),spent:diff(start.stats.spent,v.stats.spent),lost:diff(start.stats.lost,v.stats.lost),charged:api.chamberStatus(v).completed-api.chamberStatus(start).completed,failed:v.stats.failed-start.stats.failed,interrupted:v.stats.interrupted-start.stats.interrupted});
+const audit=v=>{for(const k of Object.keys(v.stock))if(v.stock[k]!==v.stats.produced[k]-v.stats.spent[k]-v.stats.lost[k])throw Error("stock "+k);if(api.population(v)!==v.stats.births-v.stats.sacrificed)throw Error("population");if(JSON.stringify(api.load(api.save(v)))!==JSON.stringify(v))throw Error("replay")};
+
+
+
+const freeze=v=>req(v,{type:"suspendMask",id:"screen",tag:"all",value:true}),band=(v,k,r,low,high)=>req(v,{type:"productionPolicy",kind:k,output:{resource:r,low,high},inputs:{}});
+function originFor(method){let v=wait(freeze(containmentTrainedRoute(api,{method})),120000);if(!v.discoveries.lattice)v=buy(v,"lattice");while(v.stock.material>8)v=once(v,"densifyMaterial");v=band(v,"refiner","material",8,24);v=req(v,{type:"priority",actor:"assembler",value:2});v=req(v,{type:"beginIndustrial",profile:"provision"});v=req(v,{type:"demand",kind:"refiner",count:24});v=req(v,{type:"suspendMask",id:"screen",value:false});v=api.advanceTo(v,api.industrialStatus(v).active.end);if(!api.industrialStatus(v).last.success)throw Error("provision not earned");v=freeze(v);v=req(v,{type:"cancelDemand",kind:"refiner"});v=band(v,"refiner","material",12,36);return v}
+const rows=[];
+for(const method of ["Thermal","Binding","Runic"]){
+ const origin=originFor(method);
+ for(const mode of ["manual","delegated-base","delegated-native"]){
+  let v=origin;
+  if(mode==="delegated-native"){
+   v=buy(v,"developAssembly");
+   if(method==="Binding"){v=buy(v,"createAssembler");v=buy(v,"createAssembler")}
+   if(method==="Runic")v=req(v,{type:"patientReplication",enabled:true});
+  }
+  const prep=metric(origin,v),start=v,network=v.storage.network,vault=v.storage.mana,goal=api.networkGoal(v);
+  if(mode!=="manual")v=req(v,{type:"reservoirOrder",priority:"capital"});
+  v=req(v,{type:"demand",kind:"refiner",count:24});
+  v=req(v,{type:"suspendMask",id:"screen",value:false});
+  let requests=0,networkAt=null,vaultAt=null,birthAt=null;
+  for(let i=0;i<180;i++){
+   if(v.storage.network>network&&networkAt===null)networkAt=(v.now-start.now)/1000;
+   if(v.storage.mana>vault&&vaultAt===null)vaultAt=(v.now-start.now)/1000;
+   if(!api.queued(v)&&!api.delegated(v)&&birthAt===null)birthAt=(v.now-start.now)/1000;
+   if(networkAt!==null&&vaultAt!==null&&birthAt!==null)break;
+   if(!api.lichJob(v)){
+    const op=mode==="manual"&&networkAt===null?"network":vaultAt===null?"vault":null;
+    if(op&&api.status(v,op).ready){v=req(v,{type:"invoke",op});requests++}
+   }
+   v=wait(v,2000);
+  }
+  if(v.storage.network>network&&networkAt===null)networkAt=(v.now-start.now)/1000;
+  if(v.storage.mana>vault&&vaultAt===null)vaultAt=(v.now-start.now)/1000;
+  if(!api.queued(v)&&!api.delegated(v)&&birthAt===null)birthAt=(v.now-start.now)/1000;
+  audit(v);const operating=metric(start,v);if(operating.births+api.queued(v)+api.delegated(v)!==24)throw Error("birth demand ledger");
+  const paid=v.events.filter(e=>e.type==="reservoirSegmentsPaid"&&e.at>start.now&&e.level===network);
+  const amounts=Object.fromEntries(Object.keys(v.stock).map(k=>[k,paid.reduce((n,e)=>n+(e.cost[k]??0),0)]));
+  const segments=paid.reduce((n,e)=>n+e.segments,0);if(segments+start.storage.project!==(networkAt===null?v.storage.project:goal))throw Error("segment ledger");
+  const lichPaid=v.events.filter(e=>e.type==="completed"&&e.actor==="lich"&&e.at>start.now),lichStarts=v.events.filter(e=>e.type==="started"&&e.actor==="lich"&&e.at>=start.now);
+  const lichBusy=lichStarts.reduce((n,e)=>n+Math.max(0,Math.min(e.due,v.now)-e.at),0)/1000;
+  rows.push({method,mode,prep,operating,total:metric(origin,v),networkAt,vaultAt,birthAt,requests,lichBusy,lichPaid:lichPaid.length,segments,delegatedSegments:paid.filter(e=>e.actor!=="lich").reduce((n,e)=>n+e.segments,0),reservoirCost:amounts,capacity:api.storageCaps(v),order:api.reservoirStatus(v).last??api.reservoirStatus(v).active,retained:v.activeTraits});
+ }
+}
+const result={schema:"reservoir-construction-1",description:"Actual earned pure Foundry origins, matched per-family; simultaneous 24 delegated refiner births, one real reservoir and one paid vault. Manual lich network priority vs ordinary delegation vs native investment (Thermal/Binding/Runic retained Assembly development, two paid extra Binding assemblers, Runic patient policy). 360s maximum operation, 2s controller. Actual paid preparation, costs, progress, loss, intervention, replay and conservation.",rows};console.log(JSON.stringify(result,null,2));

@@ -1,0 +1,1591 @@
+{
+  "schema": "reservoir-construction-1",
+  "description": "Actual earned pure Foundry origins, matched per-family; simultaneous 24 delegated refiner births, one real reservoir and one paid vault. Manual lich network priority vs ordinary delegation vs native investment (Thermal/Binding/Runic retained Assembly development, two paid extra Binding assemblers, Runic patient policy). 360s maximum operation, 2s controller. Actual paid preparation, costs, progress, loss, intervention, replay and conservation.",
+  "rows": [
+    {
+      "method": "Thermal",
+      "mode": "manual",
+      "prep": {
+        "seconds": 0,
+        "births": 0,
+        "refiners": 0,
+        "queued": 0,
+        "delegated": 0,
+        "stock": {
+          "mana": 128,
+          "remains": 147,
+          "material": 11,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 9
+        },
+        "produced": {
+          "mana": 0,
+          "remains": 0,
+          "material": 0,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "spent": {
+          "mana": 0,
+          "remains": 0,
+          "material": 0,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "lost": {
+          "mana": 0,
+          "remains": 0,
+          "material": 0,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "charged": 0,
+        "failed": 0,
+        "interrupted": 0
+      },
+      "operating": {
+        "seconds": 168,
+        "births": 24,
+        "refiners": 24,
+        "queued": 0,
+        "delegated": 0,
+        "stock": {
+          "mana": 182,
+          "remains": 243,
+          "material": 33,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 9
+        },
+        "produced": {
+          "mana": 392,
+          "remains": 630,
+          "material": 76,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "spent": {
+          "mana": 329,
+          "remains": 222,
+          "material": 54,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "lost": {
+          "mana": 9,
+          "remains": 312,
+          "material": 0,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "charged": 0,
+        "failed": 1,
+        "interrupted": 0
+      },
+      "total": {
+        "seconds": 168,
+        "births": 24,
+        "refiners": 24,
+        "queued": 0,
+        "delegated": 0,
+        "stock": {
+          "mana": 182,
+          "remains": 243,
+          "material": 33,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 9
+        },
+        "produced": {
+          "mana": 392,
+          "remains": 630,
+          "material": 76,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "spent": {
+          "mana": 329,
+          "remains": 222,
+          "material": 54,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "lost": {
+          "mana": 9,
+          "remains": 312,
+          "material": 0,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "charged": 0,
+        "failed": 1,
+        "interrupted": 0
+      },
+      "networkAt": 40,
+      "vaultAt": 54,
+      "birthAt": 168,
+      "requests": 12,
+      "lichBusy": 52,
+      "lichPaid": 11,
+      "segments": 10,
+      "delegatedSegments": 0,
+      "reservoirCost": {
+        "mana": 120,
+        "remains": 40,
+        "material": 30,
+        "crystal": 0,
+        "compact": 0,
+        "matrix": 0
+      },
+      "capacity": {
+        "mana": 224,
+        "remains": 192,
+        "material": 96,
+        "crystal": 56,
+        "compact": 48,
+        "matrix": 24
+      },
+      "order": null,
+      "retained": {
+        "imprintRefine": "Thermal",
+        "imprintChannel": "Thermal",
+        "imprintAssembly": "Thermal"
+      }
+    },
+    {
+      "method": "Thermal",
+      "mode": "delegated-base",
+      "prep": {
+        "seconds": 0,
+        "births": 0,
+        "refiners": 0,
+        "queued": 0,
+        "delegated": 0,
+        "stock": {
+          "mana": 128,
+          "remains": 147,
+          "material": 11,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 9
+        },
+        "produced": {
+          "mana": 0,
+          "remains": 0,
+          "material": 0,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "spent": {
+          "mana": 0,
+          "remains": 0,
+          "material": 0,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "lost": {
+          "mana": 0,
+          "remains": 0,
+          "material": 0,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "charged": 0,
+        "failed": 0,
+        "interrupted": 0
+      },
+      "operating": {
+        "seconds": 238,
+        "births": 24,
+        "refiners": 24,
+        "queued": 0,
+        "delegated": 0,
+        "stock": {
+          "mana": 231,
+          "remains": 207,
+          "material": 33,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 9
+        },
+        "produced": {
+          "mana": 532,
+          "remains": 855,
+          "material": 76,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "spent": {
+          "mana": 339,
+          "remains": 247,
+          "material": 54,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "lost": {
+          "mana": 90,
+          "remains": 548,
+          "material": 0,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "charged": 0,
+        "failed": 0,
+        "interrupted": 0
+      },
+      "total": {
+        "seconds": 238,
+        "births": 24,
+        "refiners": 24,
+        "queued": 0,
+        "delegated": 0,
+        "stock": {
+          "mana": 231,
+          "remains": 207,
+          "material": 33,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 9
+        },
+        "produced": {
+          "mana": 532,
+          "remains": 855,
+          "material": 76,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "spent": {
+          "mana": 339,
+          "remains": 247,
+          "material": 54,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "lost": {
+          "mana": 90,
+          "remains": 548,
+          "material": 0,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "charged": 0,
+        "failed": 0,
+        "interrupted": 0
+      },
+      "networkAt": 70,
+      "vaultAt": 6,
+      "birthAt": 238,
+      "requests": 1,
+      "lichBusy": 6,
+      "lichPaid": 1,
+      "segments": 10,
+      "delegatedSegments": 10,
+      "reservoirCost": {
+        "mana": 130,
+        "remains": 40,
+        "material": 30,
+        "crystal": 0,
+        "compact": 0,
+        "matrix": 0
+      },
+      "capacity": {
+        "mana": 224,
+        "remains": 192,
+        "material": 96,
+        "crystal": 56,
+        "compact": 48,
+        "matrix": 24
+      },
+      "order": {
+        "id": 1,
+        "level": 0,
+        "priority": "capital",
+        "start": 1029000,
+        "initialProgress": 0,
+        "goal": 10,
+        "manual": 0,
+        "delegated": 10,
+        "cost": {
+          "mana": 130,
+          "remains": 40,
+          "material": 30,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "methods": {
+          "Thermal": 10
+        },
+        "end": 1099000,
+        "canceled": false,
+        "finalProgress": 10,
+        "complete": true
+      },
+      "retained": {
+        "imprintRefine": "Thermal",
+        "imprintChannel": "Thermal",
+        "imprintAssembly": "Thermal"
+      }
+    },
+    {
+      "method": "Thermal",
+      "mode": "delegated-native",
+      "prep": {
+        "seconds": 10,
+        "births": 0,
+        "refiners": 0,
+        "queued": 0,
+        "delegated": 0,
+        "stock": {
+          "mana": 99,
+          "remains": 111,
+          "material": 5,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 9
+        },
+        "produced": {
+          "mana": 0,
+          "remains": 0,
+          "material": 0,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "spent": {
+          "mana": 12,
+          "remains": 4,
+          "material": 6,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "lost": {
+          "mana": 17,
+          "remains": 32,
+          "material": 0,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "charged": 0,
+        "failed": 0,
+        "interrupted": 0
+      },
+      "operating": {
+        "seconds": 204,
+        "births": 24,
+        "refiners": 24,
+        "queued": 0,
+        "delegated": 0,
+        "stock": {
+          "mana": 199,
+          "remains": 244,
+          "material": 32,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 9
+        },
+        "produced": {
+          "mana": 476,
+          "remains": 765,
+          "material": 81,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "spent": {
+          "mana": 375,
+          "remains": 239,
+          "material": 54,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "lost": {
+          "mana": 1,
+          "remains": 393,
+          "material": 0,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "charged": 0,
+        "failed": 0,
+        "interrupted": 0
+      },
+      "total": {
+        "seconds": 214,
+        "births": 24,
+        "refiners": 24,
+        "queued": 0,
+        "delegated": 0,
+        "stock": {
+          "mana": 199,
+          "remains": 244,
+          "material": 32,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 9
+        },
+        "produced": {
+          "mana": 476,
+          "remains": 765,
+          "material": 81,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "spent": {
+          "mana": 387,
+          "remains": 243,
+          "material": 60,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "lost": {
+          "mana": 18,
+          "remains": 425,
+          "material": 0,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "charged": 0,
+        "failed": 0,
+        "interrupted": 0
+      },
+      "networkAt": 60,
+      "vaultAt": 6,
+      "birthAt": 204,
+      "requests": 1,
+      "lichBusy": 6,
+      "lichPaid": 1,
+      "segments": 10,
+      "delegatedSegments": 10,
+      "reservoirCost": {
+        "mana": 140,
+        "remains": 40,
+        "material": 30,
+        "crystal": 0,
+        "compact": 0,
+        "matrix": 0
+      },
+      "capacity": {
+        "mana": 224,
+        "remains": 192,
+        "material": 96,
+        "crystal": 56,
+        "compact": 48,
+        "matrix": 24
+      },
+      "order": {
+        "id": 1,
+        "level": 0,
+        "priority": "capital",
+        "start": 1039000,
+        "initialProgress": 0,
+        "goal": 10,
+        "manual": 0,
+        "delegated": 10,
+        "cost": {
+          "mana": 140,
+          "remains": 40,
+          "material": 30,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "methods": {
+          "Thermal": 10
+        },
+        "end": 1099000,
+        "canceled": false,
+        "finalProgress": 10,
+        "complete": true
+      },
+      "retained": {
+        "imprintRefine": "Thermal",
+        "imprintChannel": "Thermal",
+        "imprintAssembly": "Thermal"
+      }
+    },
+    {
+      "method": "Binding",
+      "mode": "manual",
+      "prep": {
+        "seconds": 0,
+        "births": 0,
+        "refiners": 0,
+        "queued": 0,
+        "delegated": 0,
+        "stock": {
+          "mana": 109,
+          "remains": 155,
+          "material": 22,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 9
+        },
+        "produced": {
+          "mana": 0,
+          "remains": 0,
+          "material": 0,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "spent": {
+          "mana": 0,
+          "remains": 0,
+          "material": 0,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "lost": {
+          "mana": 0,
+          "remains": 0,
+          "material": 0,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "charged": 0,
+        "failed": 0,
+        "interrupted": 0
+      },
+      "operating": {
+        "seconds": 240,
+        "births": 24,
+        "refiners": 24,
+        "queued": 0,
+        "delegated": 0,
+        "stock": {
+          "mana": 245,
+          "remains": 243,
+          "material": 38,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 9
+        },
+        "produced": {
+          "mana": 624,
+          "remains": 900,
+          "material": 70,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "spent": {
+          "mana": 261,
+          "remains": 204,
+          "material": 54,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "lost": {
+          "mana": 227,
+          "remains": 608,
+          "material": 0,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "charged": 0,
+        "failed": 0,
+        "interrupted": 0
+      },
+      "total": {
+        "seconds": 240,
+        "births": 24,
+        "refiners": 24,
+        "queued": 0,
+        "delegated": 0,
+        "stock": {
+          "mana": 245,
+          "remains": 243,
+          "material": 38,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 9
+        },
+        "produced": {
+          "mana": 624,
+          "remains": 900,
+          "material": 70,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "spent": {
+          "mana": 261,
+          "remains": 204,
+          "material": 54,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "lost": {
+          "mana": 227,
+          "remains": 608,
+          "material": 0,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "charged": 0,
+        "failed": 0,
+        "interrupted": 0
+      },
+      "networkAt": 40,
+      "vaultAt": 46,
+      "birthAt": 240,
+      "requests": 11,
+      "lichBusy": 46,
+      "lichPaid": 11,
+      "segments": 10,
+      "delegatedSegments": 0,
+      "reservoirCost": {
+        "mana": 120,
+        "remains": 40,
+        "material": 30,
+        "crystal": 0,
+        "compact": 0,
+        "matrix": 0
+      },
+      "capacity": {
+        "mana": 224,
+        "remains": 192,
+        "material": 96,
+        "crystal": 56,
+        "compact": 48,
+        "matrix": 24
+      },
+      "order": null,
+      "retained": {
+        "imprintRefine": "Binding",
+        "imprintChannel": "Binding",
+        "imprintAssembly": "Binding"
+      }
+    },
+    {
+      "method": "Binding",
+      "mode": "delegated-base",
+      "prep": {
+        "seconds": 0,
+        "births": 0,
+        "refiners": 0,
+        "queued": 0,
+        "delegated": 0,
+        "stock": {
+          "mana": 109,
+          "remains": 155,
+          "material": 22,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 9
+        },
+        "produced": {
+          "mana": 0,
+          "remains": 0,
+          "material": 0,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "spent": {
+          "mana": 0,
+          "remains": 0,
+          "material": 0,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "lost": {
+          "mana": 0,
+          "remains": 0,
+          "material": 0,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "charged": 0,
+        "failed": 0,
+        "interrupted": 0
+      },
+      "operating": {
+        "seconds": 340,
+        "births": 24,
+        "refiners": 24,
+        "queued": 0,
+        "delegated": 0,
+        "stock": {
+          "mana": 230,
+          "remains": 221,
+          "material": 32,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 9
+        },
+        "produced": {
+          "mana": 864,
+          "remains": 1260,
+          "material": 64,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "spent": {
+          "mana": 261,
+          "remains": 192,
+          "material": 54,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "lost": {
+          "mana": 482,
+          "remains": 1002,
+          "material": 0,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "charged": 0,
+        "failed": 0,
+        "interrupted": 0
+      },
+      "total": {
+        "seconds": 340,
+        "births": 24,
+        "refiners": 24,
+        "queued": 0,
+        "delegated": 0,
+        "stock": {
+          "mana": 230,
+          "remains": 221,
+          "material": 32,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 9
+        },
+        "produced": {
+          "mana": 864,
+          "remains": 1260,
+          "material": 64,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "spent": {
+          "mana": 261,
+          "remains": 192,
+          "material": 54,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "lost": {
+          "mana": 482,
+          "remains": 1002,
+          "material": 0,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "charged": 0,
+        "failed": 0,
+        "interrupted": 0
+      },
+      "networkAt": 100,
+      "vaultAt": 6,
+      "birthAt": 340,
+      "requests": 1,
+      "lichBusy": 6,
+      "lichPaid": 1,
+      "segments": 10,
+      "delegatedSegments": 10,
+      "reservoirCost": {
+        "mana": 120,
+        "remains": 40,
+        "material": 30,
+        "crystal": 0,
+        "compact": 0,
+        "matrix": 0
+      },
+      "capacity": {
+        "mana": 224,
+        "remains": 192,
+        "material": 96,
+        "crystal": 56,
+        "compact": 48,
+        "matrix": 24
+      },
+      "order": {
+        "id": 1,
+        "level": 0,
+        "priority": "capital",
+        "start": 1194000,
+        "initialProgress": 0,
+        "goal": 10,
+        "manual": 0,
+        "delegated": 10,
+        "cost": {
+          "mana": 120,
+          "remains": 40,
+          "material": 30,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "methods": {
+          "Binding": 10
+        },
+        "end": 1294000,
+        "canceled": false,
+        "finalProgress": 10,
+        "complete": true
+      },
+      "retained": {
+        "imprintRefine": "Binding",
+        "imprintChannel": "Binding",
+        "imprintAssembly": "Binding"
+      }
+    },
+    {
+      "method": "Binding",
+      "mode": "delegated-native",
+      "prep": {
+        "seconds": 26,
+        "births": 2,
+        "refiners": 0,
+        "queued": 0,
+        "delegated": 0,
+        "stock": {
+          "mana": 79,
+          "remains": 93,
+          "material": 9,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 9
+        },
+        "produced": {
+          "mana": 0,
+          "remains": 0,
+          "material": 0,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "spent": {
+          "mana": 24,
+          "remains": 18,
+          "material": 13,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "lost": {
+          "mana": 6,
+          "remains": 44,
+          "material": 0,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "charged": 0,
+        "failed": 0,
+        "interrupted": 0
+      },
+      "operating": {
+        "seconds": 128,
+        "births": 24,
+        "refiners": 24,
+        "queued": 0,
+        "delegated": 0,
+        "stock": {
+          "mana": 154,
+          "remains": 208,
+          "material": 17,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 9
+        },
+        "produced": {
+          "mana": 336,
+          "remains": 450,
+          "material": 62,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "spent": {
+          "mana": 261,
+          "remains": 180,
+          "material": 54,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "lost": {
+          "mana": 0,
+          "remains": 155,
+          "material": 0,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "charged": 0,
+        "failed": 0,
+        "interrupted": 0
+      },
+      "total": {
+        "seconds": 154,
+        "births": 26,
+        "refiners": 24,
+        "queued": 0,
+        "delegated": 0,
+        "stock": {
+          "mana": 154,
+          "remains": 208,
+          "material": 17,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 9
+        },
+        "produced": {
+          "mana": 336,
+          "remains": 450,
+          "material": 62,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "spent": {
+          "mana": 285,
+          "remains": 198,
+          "material": 67,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "lost": {
+          "mana": 6,
+          "remains": 199,
+          "material": 0,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "charged": 0,
+        "failed": 0,
+        "interrupted": 0
+      },
+      "networkAt": 40,
+      "vaultAt": 6,
+      "birthAt": 128,
+      "requests": 1,
+      "lichBusy": 6,
+      "lichPaid": 1,
+      "segments": 10,
+      "delegatedSegments": 10,
+      "reservoirCost": {
+        "mana": 120,
+        "remains": 40,
+        "material": 30,
+        "crystal": 0,
+        "compact": 0,
+        "matrix": 0
+      },
+      "capacity": {
+        "mana": 224,
+        "remains": 192,
+        "material": 96,
+        "crystal": 56,
+        "compact": 48,
+        "matrix": 24
+      },
+      "order": {
+        "id": 1,
+        "level": 0,
+        "priority": "capital",
+        "start": 1220000,
+        "initialProgress": 0,
+        "goal": 10,
+        "manual": 0,
+        "delegated": 10,
+        "cost": {
+          "mana": 120,
+          "remains": 40,
+          "material": 30,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "methods": {
+          "Binding": 10
+        },
+        "end": 1260000,
+        "canceled": false,
+        "finalProgress": 10,
+        "complete": true
+      },
+      "retained": {
+        "imprintRefine": "Binding",
+        "imprintChannel": "Binding",
+        "imprintAssembly": "Binding"
+      }
+    },
+    {
+      "method": "Runic",
+      "mode": "manual",
+      "prep": {
+        "seconds": 0,
+        "births": 0,
+        "refiners": 0,
+        "queued": 0,
+        "delegated": 0,
+        "stock": {
+          "mana": 122,
+          "remains": 156,
+          "material": 15,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 9
+        },
+        "produced": {
+          "mana": 0,
+          "remains": 0,
+          "material": 0,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "spent": {
+          "mana": 0,
+          "remains": 0,
+          "material": 0,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "lost": {
+          "mana": 0,
+          "remains": 0,
+          "material": 0,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "charged": 0,
+        "failed": 0,
+        "interrupted": 0
+      },
+      "operating": {
+        "seconds": 240,
+        "births": 24,
+        "refiners": 24,
+        "queued": 0,
+        "delegated": 0,
+        "stock": {
+          "mana": 242,
+          "remains": 253,
+          "material": 16,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 9
+        },
+        "produced": {
+          "mana": 320,
+          "remains": 900,
+          "material": 55,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "spent": {
+          "mana": 189,
+          "remains": 99,
+          "material": 54,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "lost": {
+          "mana": 11,
+          "remains": 704,
+          "material": 0,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "charged": 0,
+        "failed": 0,
+        "interrupted": 0
+      },
+      "total": {
+        "seconds": 240,
+        "births": 24,
+        "refiners": 24,
+        "queued": 0,
+        "delegated": 0,
+        "stock": {
+          "mana": 242,
+          "remains": 253,
+          "material": 16,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 9
+        },
+        "produced": {
+          "mana": 320,
+          "remains": 900,
+          "material": 55,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "spent": {
+          "mana": 189,
+          "remains": 99,
+          "material": 54,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "lost": {
+          "mana": 11,
+          "remains": 704,
+          "material": 0,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "charged": 0,
+        "failed": 0,
+        "interrupted": 0
+      },
+      "networkAt": 40,
+      "vaultAt": 46,
+      "birthAt": 240,
+      "requests": 11,
+      "lichBusy": 46,
+      "lichPaid": 11,
+      "segments": 10,
+      "delegatedSegments": 0,
+      "reservoirCost": {
+        "mana": 120,
+        "remains": 40,
+        "material": 30,
+        "crystal": 0,
+        "compact": 0,
+        "matrix": 0
+      },
+      "capacity": {
+        "mana": 224,
+        "remains": 192,
+        "material": 96,
+        "crystal": 56,
+        "compact": 48,
+        "matrix": 24
+      },
+      "order": null,
+      "retained": {
+        "imprintRefine": "Runic",
+        "imprintChannel": "Runic",
+        "imprintAssembly": "Runic"
+      }
+    },
+    {
+      "method": "Runic",
+      "mode": "delegated-base",
+      "prep": {
+        "seconds": 0,
+        "births": 0,
+        "refiners": 0,
+        "queued": 0,
+        "delegated": 0,
+        "stock": {
+          "mana": 122,
+          "remains": 156,
+          "material": 15,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 9
+        },
+        "produced": {
+          "mana": 0,
+          "remains": 0,
+          "material": 0,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "spent": {
+          "mana": 0,
+          "remains": 0,
+          "material": 0,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "lost": {
+          "mana": 0,
+          "remains": 0,
+          "material": 0,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "charged": 0,
+        "failed": 0,
+        "interrupted": 0
+      },
+      "operating": {
+        "seconds": 340,
+        "births": 24,
+        "refiners": 24,
+        "queued": 0,
+        "delegated": 0,
+        "stock": {
+          "mana": 241,
+          "remains": 223,
+          "material": 34,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 9
+        },
+        "produced": {
+          "mana": 448,
+          "remains": 1260,
+          "material": 73,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "spent": {
+          "mana": 189,
+          "remains": 113,
+          "material": 54,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "lost": {
+          "mana": 140,
+          "remains": 1080,
+          "material": 0,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "charged": 0,
+        "failed": 0,
+        "interrupted": 0
+      },
+      "total": {
+        "seconds": 340,
+        "births": 24,
+        "refiners": 24,
+        "queued": 0,
+        "delegated": 0,
+        "stock": {
+          "mana": 241,
+          "remains": 223,
+          "material": 34,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 9
+        },
+        "produced": {
+          "mana": 448,
+          "remains": 1260,
+          "material": 73,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "spent": {
+          "mana": 189,
+          "remains": 113,
+          "material": 54,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "lost": {
+          "mana": 140,
+          "remains": 1080,
+          "material": 0,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "charged": 0,
+        "failed": 0,
+        "interrupted": 0
+      },
+      "networkAt": 100,
+      "vaultAt": 6,
+      "birthAt": 340,
+      "requests": 1,
+      "lichBusy": 6,
+      "lichPaid": 1,
+      "segments": 10,
+      "delegatedSegments": 10,
+      "reservoirCost": {
+        "mana": 120,
+        "remains": 40,
+        "material": 30,
+        "crystal": 0,
+        "compact": 0,
+        "matrix": 0
+      },
+      "capacity": {
+        "mana": 224,
+        "remains": 192,
+        "material": 96,
+        "crystal": 56,
+        "compact": 48,
+        "matrix": 24
+      },
+      "order": {
+        "id": 1,
+        "level": 0,
+        "priority": "capital",
+        "start": 1043000,
+        "initialProgress": 0,
+        "goal": 10,
+        "manual": 0,
+        "delegated": 10,
+        "cost": {
+          "mana": 120,
+          "remains": 40,
+          "material": 30,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "methods": {
+          "Runic": 10
+        },
+        "end": 1143000,
+        "canceled": false,
+        "finalProgress": 10,
+        "complete": true
+      },
+      "retained": {
+        "imprintRefine": "Runic",
+        "imprintChannel": "Runic",
+        "imprintAssembly": "Runic"
+      }
+    },
+    {
+      "method": "Runic",
+      "mode": "delegated-native",
+      "prep": {
+        "seconds": 10,
+        "births": 0,
+        "refiners": 0,
+        "queued": 0,
+        "delegated": 0,
+        "stock": {
+          "mana": 99,
+          "remains": 109,
+          "material": 9,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 9
+        },
+        "produced": {
+          "mana": 0,
+          "remains": 0,
+          "material": 0,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "spent": {
+          "mana": 10,
+          "remains": 6,
+          "material": 6,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "lost": {
+          "mana": 13,
+          "remains": 41,
+          "material": 0,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "charged": 0,
+        "failed": 0,
+        "interrupted": 0
+      },
+      "operating": {
+        "seconds": 328,
+        "births": 24,
+        "refiners": 24,
+        "queued": 0,
+        "delegated": 0,
+        "stock": {
+          "mana": 240,
+          "remains": 222,
+          "material": 10,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 9
+        },
+        "produced": {
+          "mana": 432,
+          "remains": 1215,
+          "material": 55,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "spent": {
+          "mana": 155,
+          "remains": 97,
+          "material": 54,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "lost": {
+          "mana": 136,
+          "remains": 1005,
+          "material": 0,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "charged": 0,
+        "failed": 0,
+        "interrupted": 0
+      },
+      "total": {
+        "seconds": 338,
+        "births": 24,
+        "refiners": 24,
+        "queued": 0,
+        "delegated": 0,
+        "stock": {
+          "mana": 240,
+          "remains": 222,
+          "material": 10,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 9
+        },
+        "produced": {
+          "mana": 432,
+          "remains": 1215,
+          "material": 55,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "spent": {
+          "mana": 165,
+          "remains": 103,
+          "material": 60,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "lost": {
+          "mana": 149,
+          "remains": 1046,
+          "material": 0,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "charged": 0,
+        "failed": 0,
+        "interrupted": 0
+      },
+      "networkAt": 96,
+      "vaultAt": 6,
+      "birthAt": 328,
+      "requests": 1,
+      "lichBusy": 6,
+      "lichPaid": 1,
+      "segments": 10,
+      "delegatedSegments": 10,
+      "reservoirCost": {
+        "mana": 102,
+        "remains": 40,
+        "material": 30,
+        "crystal": 0,
+        "compact": 0,
+        "matrix": 0
+      },
+      "capacity": {
+        "mana": 224,
+        "remains": 192,
+        "material": 96,
+        "crystal": 56,
+        "compact": 48,
+        "matrix": 24
+      },
+      "order": {
+        "id": 1,
+        "level": 0,
+        "priority": "capital",
+        "start": 1053000,
+        "initialProgress": 0,
+        "goal": 10,
+        "manual": 0,
+        "delegated": 10,
+        "cost": {
+          "mana": 102,
+          "remains": 40,
+          "material": 30,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        },
+        "methods": {
+          "Runic": 10
+        },
+        "end": 1149000,
+        "canceled": false,
+        "finalProgress": 10,
+        "complete": true
+      },
+      "retained": {
+        "imprintRefine": "Runic",
+        "imprintChannel": "Runic",
+        "imprintAssembly": "Runic"
+      }
+    }
+  ],
+  "source": "daf6b21359cc2c81eea0f1eb40049e1ef9a9de2b"
+}
