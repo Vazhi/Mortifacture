@@ -148,7 +148,16 @@ test("reservoir orders and birth demand share actual stations and chosen priorit
  const rr=rawOrder.jobs.find(j=>j.fabrication),dd=denseOrder.jobs.find(j=>j.fabrication);ok(rr&&dd,"both paid capital quotes");
  eq(dd.cost.crystal,2);eq(dd.cost.compact,1);eq(dd.cost.mana+4*dd.cost.crystal,rr.cost.mana);eq(dd.cost.remains+4*dd.cost.compact,rr.cost.remains);eq(dd.cost.material,rr.cost.material);eq(dd.due,rr.due);
  const abort=req(denseOrder,{type:"cancelReservoirOrder"});eq(abort.stock,denseOrder.stock);eq(abort.storage.project,denseOrder.storage.project);account(abort);
- const result=api.advanceTo(denseOrder,dd.due);eq(result.storage.project-denseOrder.storage.project,dd.fabrication.segments);eq(result.stats.spent.crystal-denseOrder.stats.spent.crystal,2);eq(result.stats.spent.compact-denseOrder.stats.spent.compact,1);eq(result.capital.infrastructure.find(x=>x.jobId===dd.id).physical,{remains:rr.cost.remains,material:rr.cost.material});account(result)
+ const result=api.advanceTo(denseOrder,dd.due);eq(result.storage.project-denseOrder.storage.project,dd.fabrication.segments);eq(result.stats.spent.crystal-denseOrder.stats.spent.crystal,2);eq(result.stats.spent.compact-denseOrder.stats.spent.compact,1);eq(result.capital.infrastructure.find(x=>x.jobId===dd.id).physical,{remains:rr.cost.remains,material:rr.cost.material});account(result);
+ let st=reservoirBase();for(const kind of ["collector","refiner","channeler"])st=req(st,{type:"suspend",kind,value:true});
+ for(let i=0;i<40&&st.stock.mana<40;i++)st=once(st,"draw");
+ for(let i=0;i<40&&st.stock.remains<40;i++)st=once(st,"recover");
+ for(let i=0;i<40&&st.stock.material<16;i++)st=paidInvestment(st,"refine");
+ const old=st.workshopExtra,limit=api.limit(st,"assembler"),request={type:"stationOrder",op:"expandWorkshop",count:2,priority:"capital",payment:"raw"};
+ st=req(st,request);reject(st,{type:"reservoirOrder",priority:"capital"});reject(st,{type:"invoke",op:"expandWorkshop"});
+ st=req(st,{type:"suspendMask",id:"test",value:false});const j=st.jobs.find(j=>j.stationOrder);ok(j&&j.n===1);const stop=req(st,{type:"cancelStationOrder"});eq(stop.stock,st.stock);eq(stop.workshopExtra,old);account(stop);
+ st=api.advanceTo(st,j.due);eq(st.workshopExtra,old+1);eq(api.limit(st,"assembler"),limit+1);eq(api.stationOrderStatus(st).active.remaining,1);eq(st.capital.infrastructure.find(x=>x.jobId===j.id).op,"expandWorkshop");
+ const second=st.jobs.find(j=>j.stationOrder);ok(second&&second.cost.material===j.cost.material+2);st=api.advanceTo(st,second.due);eq(st.workshopExtra,old+2);eq(api.stationOrderStatus(st).active,null);eq(api.stationOrderStatus(st).last.remaining,0);ok(api.infrastructureQuote(st,"expandWorkshop"));account(st)
 });
 
 const anchorOrigin=()=>{let v=api.start();v=once(v,"draw");v=once(v,"recover");while(!api.status(v,"embody").ready)v=once(v,"draw");v=once(v,"embody");v=paidInvestment(v,"animate");v=wait(v,12000);ok(api.recoveryStatus(v).state==="protected");v=paidInvestment(v,"study");v=req(v,{type:"suspendMask",id:"test",tag:"all",value:true});v=req(v,{type:"modifyTarget",op:"empower",kind:"collector"});while(v.stock.mana<8)v=once(v,"draw");return v};
