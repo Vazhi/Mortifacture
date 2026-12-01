@@ -66,3 +66,20 @@ jobs:
         with:
           name: D-R.13-unmanaged-progression-evidence
           path: prototype/planning/f2-output/
+
+  differentiated-recovery-diagnostic:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: '22'
+      - name: Compare funded corrections and repeated paid reconstruction
+        timeout-minutes: 6
+        run: node prototype/release-valve-techniques.mjs
+      - uses: actions/upload-artifact@v6
+        if: always()
+        with:
+          name: D-R.13-differentiated-recovery-evidence
+          path: prototype/planning/f2-output/release-valve-techniques.json
