@@ -67,6 +67,8 @@ export function auditCapital(v){
   assert.equal(total,level===v.storage.network?v.storage.project:Math.ceil(10*1.5**level),"paid reservoir level "+level);
  }
  assert.deepEqual(api.load(api.save(v)),v,"replay");
+ assert.deepEqual(v.capital.bodies,workers.map(({receipt,...x})=>x),"native body capital matches independent history");
+ assert.deepEqual(v.capital.infrastructure,infrastructure.map(({receipt,...x})=>x),"native infrastructure capital matches independent history");
  return {birthReceipts:workers,infrastructureReceipts:infrastructure,liveSources:matches,attributedGross:totals};
 }
 const once=(v,op)=>{const count=v.civilization.counts[op]??0;v=api.submit(v,{type:"invoke",op});const j=api.lichJob(v);assert.equal(j?.op,op);v=api.advanceTo(v,j.due);assert((v.civilization.counts[op]??0)>count,"paid "+op);return v};
@@ -91,4 +93,4 @@ for(const method of ["Thermal","Binding","Runic"]){
  b=buy(b,"network");const partial=auditCapital(b);assert(partial.infrastructureReceipts.some(x=>x.op==="network"));assert(b.storage.project>0||b.storage.network>0);
  rows.push({method,delegated:{live:delegated.liveSources.length,birthReceipts:delegated.birthReceipts.filter(x=>x.op==="assemble").length,patientBatch:delegated.birthReceipts.some(x=>x.op==="assemble"&&x.count>1),reservoir:partial.infrastructureReceipts.filter(x=>x.segments).at(-1)},opening:{births:opening.birthReceipts.length,live:opening.liveSources.length,installed:opening.infrastructureReceipts.length,converted:opening.liveSources.filter(x=>x.role!==x.birthRole),gross:opening.attributedGross},paidVault:post.infrastructureReceipts.at(-1),canceledReceipt:false});
 }
-console.log(JSON.stringify({schema:"capital-provenance-audit-1",scope:"v21 historical paid-event audit only; no reclamation authority or gameplay changes",rows},null,2));
+console.log(JSON.stringify({schema:"capital-provenance-audit-1",scope:"v22 native paid capital receipts compared against independent historical audit; no reclamation settlement",rows},null,2));
