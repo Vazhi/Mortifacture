@@ -1,0 +1,187 @@
+{
+  "schema": "runic-process-screen-1",
+  "description": "Actual paid pure Runic Foundry, one Transmutation and Assembly development; matched installed capital; 30 refiner demand, max 240s operating, no granted stock; continuous vs suspended collectors.",
+  "rows": [
+    {
+      "supply": "continuous",
+      "mode": "ordinary",
+      "seconds": 240,
+      "births": 26,
+      "refiners": 26,
+      "queued": 3,
+      "delegated": 1,
+      "stock": {
+        "mana": 121,
+        "remains": 157,
+        "material": 12,
+        "crystal": 0,
+        "compact": 0,
+        "matrix": 0
+      },
+      "produced": {
+        "mana": 320,
+        "remains": 832,
+        "material": 0,
+        "crystal": 0,
+        "compact": 0,
+        "matrix": 0
+      },
+      "spent": {
+        "mana": 52,
+        "remains": 26,
+        "material": 26,
+        "crystal": 0,
+        "compact": 0,
+        "matrix": 0
+      },
+      "lost": {
+        "mana": 227,
+        "remains": 735,
+        "material": 0,
+        "crystal": 0,
+        "compact": 0,
+        "matrix": 0
+      },
+      "charged": 0,
+      "failed": 0,
+      "interrupted": 0,
+      "patientStarts": 0
+    },
+    {
+      "supply": "continuous",
+      "mode": "patient",
+      "seconds": 240,
+      "births": 21,
+      "refiners": 21,
+      "queued": 6,
+      "delegated": 3,
+      "stock": {
+        "mana": 124,
+        "remains": 158,
+        "material": 17,
+        "crystal": 0,
+        "compact": 0,
+        "matrix": 0
+      },
+      "produced": {
+        "mana": 320,
+        "remains": 832,
+        "material": 0,
+        "crystal": 0,
+        "compact": 0,
+        "matrix": 0
+      },
+      "spent": {
+        "mana": 28,
+        "remains": 21,
+        "material": 21,
+        "crystal": 0,
+        "compact": 0,
+        "matrix": 0
+      },
+      "lost": {
+        "mana": 248,
+        "remains": 739,
+        "material": 0,
+        "crystal": 0,
+        "compact": 0,
+        "matrix": 0
+      },
+      "charged": 0,
+      "failed": 0,
+      "interrupted": 0,
+      "patientStarts": 8
+    },
+    {
+      "supply": "finite-remains",
+      "mode": "ordinary",
+      "seconds": 240,
+      "births": 26,
+      "refiners": 26,
+      "queued": 3,
+      "delegated": 1,
+      "stock": {
+        "mana": 121,
+        "remains": 60,
+        "material": 12,
+        "crystal": 0,
+        "compact": 0,
+        "matrix": 0
+      },
+      "produced": {
+        "mana": 320,
+        "remains": 0,
+        "material": 0,
+        "crystal": 0,
+        "compact": 0,
+        "matrix": 0
+      },
+      "spent": {
+        "mana": 52,
+        "remains": 26,
+        "material": 26,
+        "crystal": 0,
+        "compact": 0,
+        "matrix": 0
+      },
+      "lost": {
+        "mana": 227,
+        "remains": 0,
+        "material": 0,
+        "crystal": 0,
+        "compact": 0,
+        "matrix": 0
+      },
+      "charged": 0,
+      "failed": 0,
+      "interrupted": 0,
+      "patientStarts": 0
+    },
+    {
+      "supply": "finite-remains",
+      "mode": "patient",
+      "seconds": 240,
+      "births": 21,
+      "refiners": 21,
+      "queued": 6,
+      "delegated": 3,
+      "stock": {
+        "mana": 124,
+        "remains": 65,
+        "material": 17,
+        "crystal": 0,
+        "compact": 0,
+        "matrix": 0
+      },
+      "produced": {
+        "mana": 320,
+        "remains": 0,
+        "material": 0,
+        "crystal": 0,
+        "compact": 0,
+        "matrix": 0
+      },
+      "spent": {
+        "mana": 28,
+        "remains": 21,
+        "material": 21,
+        "crystal": 0,
+        "compact": 0,
+        "matrix": 0
+      },
+      "lost": {
+        "mana": 248,
+        "remains": 0,
+        "material": 0,
+        "crystal": 0,
+        "compact": 0,
+        "matrix": 0
+      },
+      "charged": 0,
+      "failed": 0,
+      "interrupted": 0,
+      "patientStarts": 8
+    }
+  ],
+  "source": "a01ad77859c761e6b99da5fb6b1bb6bd9ce6563d"
+}
