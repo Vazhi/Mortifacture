@@ -597,7 +597,7 @@ export function createConversionOpening({technicalCap=256}={}){
  function navigation(v,ack=[]){
   const objective=objectives(v),relevant=new Set([objective.id,...objective.steps.map(x=>x.id)]),known=new Set(ack),cards=actions(v).filter(s=>!s.complete).map(s=>{
    const kind={draw:"channeler",recover:"collector",refine:"refiner"}[s.id],w=kind&&availableKind(v,kind)?workerStatus(v,kind):null;
-   const ready=s.ready&&!s.current&&!s.selected;
+   const ready=s.ready&&!s.current&&(!s.selected||s.recurringSuspended);
    return {...s,worker:w,actionable:ready||!!(s.demand&&nkind(v,"assembler")&&!s.demand.queued&&!s.demand.committed&&s.demand.ready)||!!(w?.suspended&&relevant.has(s.id)),fresh:!known.has(s.id)}
   });
   if(done(v,"embody"))cards.push({id:"idleDefault",category:"Strategy",title:"Lich idle action",benefit:"Choose optional work to perform when the selected action cannot continue.",actionable:false,fresh:!known.has("idleDefault"),facts:[],missing:[]});if(objective.stage)cards.push({...objective,actionable:false,fresh:!known.has(objective.id)});
