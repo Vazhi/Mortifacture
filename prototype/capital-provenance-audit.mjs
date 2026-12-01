@@ -1,4 +1,4 @@
-// R0a: independent diagnostic of v21 paid history, NOT a live reclamation authority.
+// Independent reconstruction of actual paid source receipts, NOT a live reclamation authority.
 import assert from "node:assert/strict";
 import {conversionOpening as api} from "./conversion-opening.mjs";
 import {containmentTrainedRoute} from "./containment-trained-fixtures.mjs";
@@ -59,7 +59,8 @@ export function auditCapital(v){
  }
  assert.equal(covered,api.population(v),"live source coverage");
  for(const k of keys)assert(totals[k]<=v.stats.spent[k],"attributed payment exceeds total spend "+k);
- const count=op=>infrastructure.filter(x=>x.op===op).length;
+ const retired=new Set(v.capital.retired.map(x=>x.jobId));assert.equal(retired.size,v.capital.retired.length,"duplicate infrastructure retirement");for(const x of v.capital.retired){const a=infrastructure.find(y=>y.jobId===x.jobId);assert(a&&!a.foundational,"retirement without attributable installed receipt");assert.deepEqual(x.output,{remains:Math.floor(a.physical.remains/2),material:Math.floor(a.physical.material/3)},"retirement bound")}
+ const count=op=>infrastructure.filter(x=>x.op===op&&!retired.has(x.jobId)).length;
  for(const [op,n] of Object.entries({vault:v.storage.mana,crypt:v.storage.physical,expandWorkshop:v.workshopExtra,expandConduit:v.conduitExtra,inscribeContainer:v.storage.inscription,installCompression:+!!v.compression.installation,expandCompression:v.compression.expansions.length,installPressureChamber:+!!v.compression.chamber.installation,expandPressureChamber:v.compression.chamber.expansions.length,installCirculation:+!!v.circulation.installation,expandCirculation:v.circulation.expansions.length,installRelay:v.relays.length,expandRelay:v.relays.reduce((a,r)=>a+r.expansions.length,0),installWard:Object.values(v.wards.levels).reduce((a,r)=>a+r.length,0)}))assert.equal(count(op),n,"installed receipts "+op);
  const segments=infrastructure.filter(x=>x.segments);
  for(let level=0;level<=v.storage.network;level++){
@@ -83,6 +84,7 @@ for(const method of ["Thermal","Binding","Runic"]){
  v=once(v,"vault");const post=auditCapital(v);assert.equal(post.infrastructureReceipts.length,pre.infrastructureReceipts.length+1);
  // The paid vault is passive energy capital; it must not invent physical reclaim.
  assert.deepEqual(post.infrastructureReceipts.at(-1).physical,{remains:0,material:0});
+ const q=api.infrastructureQuote(v,"vault"),retirement={type:"retireInfrastructure",op:"vault",jobId:q.jobId};let retired=api.submit(v,retirement);retired=api.advanceTo(retired,api.lichJob(retired).due);assert.equal(retired.storage.mana,v.storage.mana-1);assert.equal(retired.capital.retired.length,1);auditCapital(retired);
  // Source coverage through actual macro delegated production and cohort splitting.
  let b=v.discoveries.lattice?v:buy(v,"lattice");b=buy(b,"crypt");b=api.submit(b,{type:"demand",kind:"collector",count:12});
  if(method==="Runic"){b=buy(b,"developAssembly");b=api.submit(b,{type:"patientReplication",enabled:true})}
@@ -93,4 +95,4 @@ for(const method of ["Thermal","Binding","Runic"]){
  b=buy(b,"network");const partial=auditCapital(b);assert(partial.infrastructureReceipts.some(x=>x.op==="network"));assert(b.storage.project>0||b.storage.network>0);
  rows.push({method,delegated:{live:delegated.liveSources.length,birthReceipts:delegated.birthReceipts.filter(x=>x.op==="assemble").length,patientBatch:delegated.birthReceipts.some(x=>x.op==="assemble"&&x.count>1),reservoir:partial.infrastructureReceipts.filter(x=>x.segments).at(-1)},opening:{births:opening.birthReceipts.length,live:opening.liveSources.length,installed:opening.infrastructureReceipts.length,converted:opening.liveSources.filter(x=>x.role!==x.birthRole),gross:opening.attributedGross},paidVault:post.infrastructureReceipts.at(-1),canceledReceipt:false});
 }
-console.log(JSON.stringify({schema:"capital-provenance-audit-1",scope:"v22 native paid capital receipts compared against independent historical audit; no reclamation settlement",rows},null,2));
+console.log(JSON.stringify({schema:"capital-provenance-audit-1",scope:"v23 paid capital receipts and retirement accounting compared against independent historical audit",rows},null,2));
