@@ -597,10 +597,8 @@ export function createConversionOpening({technicalCap=256}={}){
  function navigation(v,ack=[]){
   const objective=objectives(v),relevant=new Set([objective.id,...objective.steps.map(x=>x.id)]),known=new Set(ack),cards=actions(v).filter(s=>!s.complete).map(s=>{
    const kind={draw:"channeler",recover:"collector",refine:"refiner"}[s.id],w=kind&&availableKind(v,kind)?workerStatus(v,kind):null;
-   const b=builds[s.id];const needed=b&&nkind(v,b)===0;
-   const useful=!!trials[s.id]||permanent.has(s.id)||relevant.has(s.id)||needed||s.id==="vault"&&room(v,"mana")<4||s.id==="crypt"&&(room(v,"remains")<2||room(v,"material")<1)||["empower","advance","release"].includes(s.id)||s.id==="expandConduit"&&nkind(v,"channeler")+pendingBirth(v,"channeler")>=limit(v,"channeler")||s.id==="expandWorkshop"&&nkind(v,"assembler")+pendingBirth(v,"assembler")>=limit(v,"assembler")||s.id==="network"&&v.storage.project>0;
-   const ready=s.ready&&!s.current&&!s.selected&&!!useful;
-   return {...s,worker:w,actionable:ready||!!(s.demand&&nkind(v,"assembler")&&relevant.has(s.id)&&!s.demand.queued&&!s.demand.committed&&s.demand.ready)||!!(w?.suspended&&relevant.has(s.id)),fresh:!known.has(s.id)}
+   const ready=s.ready&&!s.current&&!s.selected;
+   return {...s,worker:w,actionable:ready||!!(s.demand&&nkind(v,"assembler")&&!s.demand.queued&&!s.demand.committed&&s.demand.ready)||!!(w?.suspended&&relevant.has(s.id)),fresh:!known.has(s.id)}
   });
   if(done(v,"embody"))cards.push({id:"idleDefault",category:"Strategy",title:"Lich idle action",benefit:"Choose optional work to perform when the selected action cannot continue.",actionable:false,fresh:!known.has("idleDefault"),facts:[],missing:[]});if(objective.stage)cards.push({...objective,actionable:false,fresh:!known.has(objective.id)});
   if(done(v,"workshop")){const w=workerStatus(v,"assembler");cards.push({id:"assembly",category:"Work",title:"Independent construction",strategy:v.activeTraits.imprintAssembly,activeMethod:v.activeTraits.imprintAssembly,benefit:"Assemblers fulfill finite Build requests. "+(traitText.imprintAssembly[v.activeTraits.imprintAssembly]??"Baseline construction."),worker:w,ready:false,actionable:w.suspended&&queued(v)>0,fresh:!known.has("assembly"),facts:[],missing:[]})}
