@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import {writeFile,mkdir} from "node:fs/promises";
 import {conversionOpening as api} from "./conversion-opening.mjs";
 import {containmentTrainedRoute} from "./containment-trained-fixtures.mjs";
 
@@ -31,26 +32,27 @@ function exactTargets(v,first,kind){return v.workers.filter(w=>w.kind===kind&&w.
 function correction(v,r,end){const before=v;let q;try{q=r.type==="workforceOrder"?api.workforceQuote(v,r):api.infrastructureQuote(v,r.op,r.jobId);if(q.recoveryExposure)return {v,quote:q,status:"not attempted: recovery exposure",seconds:0};v=req(v,r)}catch(e){if(e instanceof TypeError||e instanceof ReferenceError||e instanceof SyntaxError||e instanceof assert.AssertionError)throw e;return {v:before,quote:q??null,status:"blocked: "+e.message,seconds:0}}
  const j=api.lichJob(v);assert(j&&j.due>v.now,"correction admitted");if(j.due>end)return {v,quote:q,status:"pending beyond observation",seconds:(end-before.now)/1000};
  v=api.advanceTo(v,j.due);const completed=v.events.some(e=>e.type==="completed"&&e.jobId===j.id);return {v,quote:q,status:completed?"settled":"unpaid/failed",seconds:(v.now-before.now)/1000}}
+const excessRoles={refiners:{kind:"refiner",build:"forge",quantity:6,to:"collector"},collectors:{kind:"collector",build:"animate",quantity:4,to:"refiner"},assemblers:{kind:"assembler",build:"createAssembler",quantity:2,station:"expandWorkshop",to:"collector"},channelers:{kind:"channeler",build:"createChanneler",quantity:2,station:"expandConduit",to:"collector"}};
 function measure(v,origin,overbuilt,scenario,policy,first,deadline){
- const initial=snap(v);let steps=[],targets=exactTargets(v,first,"refiner");
- if(scenario==="refiners"){
+ const initial=snap(v),excess=excessRoles[scenario];let steps=[],targets=excess?exactTargets(v,first,excess.kind):[];
+ if(excess){
   if(policy==="mothball"){
-   const total=targets.reduce((n,t)=>n+t.quantity,0);assert.equal(total,6,"six genuinely new refiners");
+   const total=targets.reduce((n,t)=>n+t.quantity,0);assert.equal(total,excess.quantity,"exact paid excess forms");
    // Suspension can split/merge cohorts. Refresh exact current interval after
    // each command, and require monotonic progress, rather than reusing IDs.
    for(let i=0;i<total;i++){
-    const current=api.cohortStatus(v).find(w=>w.kind==="refiner"&&w.firstMember>=first&&!w.savedSuspended);
+    const current=api.cohortStatus(v).find(w=>w.kind===excess.kind&&w.firstMember>=first&&!w.savedSuspended);
     if(!current)break;
-    const before=api.cohortStatus(v).filter(w=>w.kind==="refiner"&&w.firstMember>=first&&w.savedSuspended).reduce((n,w)=>n+w.count,0);
+    const before=api.cohortStatus(v).filter(w=>w.kind===excess.kind&&w.firstMember>=first&&w.savedSuspended).reduce((n,w)=>n+w.count,0);
     v=req(v,{type:"suspendCohort",id:current.id,firstMember:current.firstMember,count:current.count,value:true});
-    const after=api.cohortStatus(v).filter(w=>w.kind==="refiner"&&w.firstMember>=first&&w.savedSuspended).reduce((n,w)=>n+w.count,0);
+    const after=api.cohortStatus(v).filter(w=>w.kind===excess.kind&&w.firstMember>=first&&w.savedSuspended).reduce((n,w)=>n+w.count,0);
     assert(after>before,"targeted mothball made no progress");
    }
-   assert.equal(api.cohortStatus(v).filter(w=>w.kind==="refiner"&&w.firstMember>=first&&w.savedSuspended).reduce((n,w)=>n+w.count,0),total,"exact suspended excess");
+   assert.equal(api.cohortStatus(v).filter(w=>w.kind===excess.kind&&w.firstMember>=first&&w.savedSuspended).reduce((n,w)=>n+w.count,0),total,"exact suspended excess");
    steps.push({status:"suspended",count:total});
   }
   if(policy==="reclaim"||policy==="repurpose"){
-   assert.equal(targets.reduce((n,t)=>n+t.quantity,0),6,"actual overbuilt refiner intervals");const r={type:"workforceOrder",targets,mode:policy,...(policy==="repurpose"?{to:"collector"}:{})};const x=correction(v,r,deadline);v=x.v;steps.push({status:x.status,quote:x.quote,seconds:x.seconds});
+   assert.equal(targets.reduce((n,t)=>n+t.quantity,0),excess.quantity,"actual paid excess intervals");const r={type:"workforceOrder",targets,mode:policy,...(policy==="repurpose"?{to:excess.to}:{})};const x=correction(v,r,deadline);v=x.v;steps.push({status:x.status,quote:x.quote,seconds:x.seconds});
   }
  }
  if(scenario==="active-relay"&&policy==="mothball"){
@@ -82,17 +84,29 @@ for(const sequence of [["Thermal","Thermal","Thermal"],["Binding","Binding","Bin
  // Enlarge common storage before forking to make exact paid fixture preparation possible.
  v=buy(v,"vault");v=buy(v,"crypt");account(v);
  const opening=snap(v);
- for(const scenario of ["refiners","equipment","active-relay"]){
+ for(const scenario of ["refiners","collectors","assemblers","channelers","equipment","active-relay"]){
   let over=v;const first=over.nextMember,prior=new Set(over.capital.infrastructure.map(a=>a.jobId));
-  if(scenario==="refiners")for(let i=0;i<6;i++)over=buy(over,"forge");
+  const excess=excessRoles[scenario];
+  if(excess){
+   const before=api.workerStatus(over,excess.kind).total;
+   for(let i=0;i<excess.quantity;i++){
+    if(excess.station&&api.workerStatus(over,excess.kind).total>=api.limit(over,excess.kind))over=buy(over,excess.station);
+    over=buy(over,excess.build);
+   }
+   assert.equal(api.workerStatus(over,excess.kind).total-before,excess.quantity,"Actual additional paid forms "+scenario);
+  }
   else if(scenario==="equipment"){over=buy(over,"vault");over=buy(over,"crypt");over=buy(over,"installCirculation");over=buy(over,"expandCirculation")}
   else{over=buy(over,"installCirculation");over=buy(over,"installRelay");const id=over.relays.at(-1).id;over=req(over,{type:"relayRoute",id,kind:"refiner",resource:"remains",target:12,enabled:true,direction:"deliver"});}
   const newReceipts=over.capital.infrastructure.filter(a=>!prior.has(a.jobId)).map(a=>a.jobId),prep=snap(over),deadline=over.now+180000,overbuilt={newReceipts};
-  const baseline=mask(v,false),built=mask(over,false),policies=scenario==="refiners"?["stay","mothball","reclaim","repurpose"]:scenario==="active-relay"?["stay","mothball","reclaim"]:["stay","reclaim"];
+  const baseline=mask(v,false),built=mask(over,false),policies=excess?["stay","mothball","reclaim","repurpose"]:scenario==="active-relay"?["stay","mothball","reclaim"]:["stay","reclaim"];
   const reference=measure(baseline,opening,overbuilt,scenario,"reference",first,deadline),branches=policies.map(policy=>measure(built,opening,overbuilt,scenario,policy,first,deadline));
   rows.push({sequence,scenario,opening,prep,preparation:delta(opening,prep),newReceipts,deadline,reference,branches});
   console.error("Completed matched recovery diagnostic "+sequence.join("/")+" "+scenario);
  }
 }
-assert.equal(rows.length,12);assert(rows.every(r=>r.branches.length===(r.scenario==="refiners"?4:r.scenario==="active-relay"?3:2)));
-console.log(JSON.stringify({schema:"release-valve-matched-2",scope:"Paid trained origins; explicit preparation mask; measured production without manual supply; mothball only on named comparator; reference is not a proven optimized build; no family-balance acceptance claim",rows},null,2));
+assert.equal(rows.length,24);assert(rows.every(r=>r.branches.length===(excessRoles[r.scenario]?4:r.scenario==="active-relay"?3:2)));
+const report={schema:"release-valve-matched-3",scope:"Paid trained origins; explicit preparation mask; measured production without manual supply; extra station payments included; station capacity retained after workforce-only correction; reference is not a proven optimized build; no family-balance acceptance claim",rows};
+await mkdir(new URL("./planning/f2-output/",import.meta.url),{recursive:true});
+await writeFile(new URL("./planning/f2-output/release-valve-matched-full.json",import.meta.url),JSON.stringify(report,null,2));
+const compact=b=>({policy:b.policy,steps:b.steps.map(s=>({status:s.status,seconds:s.seconds,cost:s.quote?.cost,output:s.quote?.output,count:s.quote?.count??s.count})),usefulBirths:b.fromOverbuilt.births,net:b.fromOrigin.net,flows:b.fromOrigin.flows,failed:b.fromOrigin.failed,interrupted:b.fromOrigin.interrupted,queued:b.queued,committed:b.committed,terminal:{stock:b.terminal.stock,population:b.terminal.population,power:b.terminal.power,roles:b.terminal.roles,cap:b.terminal.cap}});
+console.log(JSON.stringify({schema:report.schema,scope:report.scope,rows:rows.map(r=>({sequence:r.sequence,scenario:r.scenario,preparation:r.preparation,reference:compact(r.reference),branches:r.branches.map(compact)}))},null,2));

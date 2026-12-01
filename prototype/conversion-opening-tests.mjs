@@ -204,4 +204,16 @@ test("earned deep Runic patterns reuse actual lineage rather than paying full ne
  const spent=x=>Object.fromEntries(Object.keys(v.stock).map(k=>[k,x.stats.spent[k]-v.stats.spent[k]]));ok(spent(kept).mana+4*spent(kept).crystal<spent(fresh).mana+4*spent(fresh).crystal,"paid deep conversion vs fresh construction");
  return {generation:4,ordinaryQuote:basic.cost,retentionQuote:q.cost,freshRecipe,retained:{seconds:(kept.now-v.now)/1000,spent:spent(kept)},fresh:{seconds:(fresh.now-v.now)/1000,spent:spent(fresh)}};
 });
+test("paid relay retrofit returns old inventory through real timed work and reuses installation at a new endpoint",()=>{
+ let v=relayBase();v=req(v,{type:"relayTarget",id:1});v=paidInvestment(v,"expandRelay");v=idleWorkers(v);
+ v=relayRoute(v,1,"assembler","mana",12);for(let i=0;i<4&&api.relayStatus(v)[0].stored<12;i++)v=wait(v,4000);eq(api.relayStatus(v)[0].stored,12,"paid local stock");
+ const before=v,old=api.relayStatus(v)[0],capital=v.capital.infrastructure;
+ reject(v,{type:"relayRoute",id:1,kind:"channeler",resource:"remains",target:8,enabled:true,direction:"deliver"});
+ v=relayRoute(v,1,"assembler","mana",0,true,"return");
+ for(let i=0;i<4&&api.relayStatus(v)[0].stored;i++)v=wait(v,4000);
+ eq(api.relayStatus(v)[0].stored,0);eq(api.available(v).mana,before.stock.mana);eq(v.stock.mana,before.stock.mana);ok(v.stats.spent.remains>before.stats.spent.remains,"actual transfer maintenance");
+ v=relayRoute(v,1,"channeler","remains",8,true,"deliver");for(let i=0;i<4&&api.relayStatus(v)[0].stored<8;i++)v=wait(v,4000);
+ const now=api.relayStatus(v)[0];eq(now.kind,"channeler");eq(now.resource,"remains");eq(now.stored,8);eq(now.installation,old.installation);eq(now.expansions,old.expansions);eq(v.capital.infrastructure,capital);eq(v.capital.retired,before.capital.retired);eq(now.returned-old.returned,12);eq(now.delivered-old.delivered,8);account(v);
+ return {reusedRelay:now.id,capacity:now.capacity,oldStockReturned:12,newStockDelivered:8,seconds:(v.now-before.now)/1000,paidMaintenance:v.stats.spent.remains-before.stats.spent.remains};
+});
 const result={passed:checks.filter(x=>x.pass).length,total:checks.length,checks};console.log(JSON.stringify(result,null,2));if(result.passed!==result.total&&typeof process!=="undefined")process.exitCode=1;
