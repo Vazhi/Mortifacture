@@ -1,0 +1,84 @@
+// R0a: independent diagnostic of v21 paid history, NOT a live reclamation authority.
+import assert from "node:assert/strict";
+import {conversionOpening as api} from "./conversion-opening.mjs";
+import {containmentTrainedRoute} from "./containment-trained-fixtures.mjs";
+const keys=["mana","remains","material","crystal","compact","matrix"];
+const ordinary=new Set(["animate","forge","createChanneler","createAssembler","assemble"]);
+const fixed=new Set(["conduit","workshop","foundry","lattice"]);
+const expansion=new Set(["vault","crypt","expandWorkshop","expandConduit","installCompression","expandCompression","installPressureChamber","expandPressureChamber","installCirculation","expandCirculation","installRelay","expandRelay","installWard","inscribeContainer","network","fabricateReservoir"]);
+const nat=n=>Number.isSafeInteger(n)&&n>=0;
+const copy=x=>JSON.parse(JSON.stringify(x));
+const sum=(a,b)=>{const n=a+b;assert(nat(n),"unsafe capital total");return n};
+const equivalent=(cost,k,d)=>sum(cost[k]??0,4*(cost[d]??0));
+export function auditCapital(v){
+ const workers=[],infrastructure=[],totals=Object.fromEntries(keys.map(k=>[k,0]));
+ let member=1,pendingBirth=null,pendingReservoir=null;
+ for(const [i,e] of v.events.entries()){
+  if(e.type==="birth"){
+   assert(!pendingBirth,"unpaired birth");assert(nat(e.count)&&e.count>0);
+   pendingBirth={firstMember:member,count:e.count,kind:e.kind,generation:e.generation};member=sum(member,e.count);
+  }
+  if(e.type==="reservoirSegmentsPaid"){assert(!pendingReservoir,"unpaired reservoir payment");pendingReservoir=copy(e)}
+  if(e.type!=="completed")continue;
+  const cost=copy(e.cost??{});assert(Object.values(cost).every(nat),"invalid paid quote");
+  let attributed=false;
+  if(pendingBirth){
+   const b=pendingBirth;assert(!fixed.has(e.op)&&!expansion.has(e.op),"birth paired with infrastructure");
+   const exact=ordinary.has(e.op);
+   const physical={remains:0,material:0};
+   if(exact)for(const [k,d] of [["remains","compact"],["material","matrix"]]){
+    const paid=equivalent(cost,k,d);assert.equal(paid%b.count,0,"nonintegral per-body payment");
+    physical[k]=paid/b.count;
+   }
+   workers.push({...b,receipt:i+1,jobId:e.jobId,at:e.at,op:e.op,cost,physicalPerBody:physical,attributable:exact});
+   pendingBirth=null;attributed=true;
+  }
+  if(fixed.has(e.op)||expansion.has(e.op)){
+   assert(!attributed,"duplicate receipt");
+   const reservoir=e.op==="network"||e.op==="fabricateReservoir";
+   if(reservoir){assert(pendingReservoir&&pendingReservoir.jobId===e.jobId,"missing segment receipt");assert.deepEqual(pendingReservoir.cost,cost)}
+   infrastructure.push({receipt:i+1,jobId:e.jobId,at:e.at,op:e.op,cost,foundational:fixed.has(e.op),...(reservoir?{level:pendingReservoir.level,segments:pendingReservoir.segments}:{}),physical:{remains:fixed.has(e.op)?0:equivalent(cost,"remains","compact"),material:fixed.has(e.op)?0:equivalent(cost,"material","matrix")}});
+   pendingReservoir=null;attributed=true;
+  }
+  if(attributed)for(const k of keys)totals[k]=sum(totals[k],cost[k]??0);
+ }
+ assert(!pendingBirth&&!pendingReservoir,"unclosed receipt");
+ assert.equal(member,v.nextMember);assert.equal(member-1,v.stats.births);
+ const live=v.workers.slice().sort((a,b)=>a.firstMember-b.firstMember);let cursor=0,covered=0;
+ const matches=[];
+ for(const w of live){
+  let left=w.firstMember,end=sum(left,w.count);
+  while(cursor<workers.length&&workers[cursor].firstMember+workers[cursor].count<=left)cursor++;
+  while(left<end){
+   const src=workers[cursor];assert(src&&src.firstMember<=left&&left<src.firstMember+src.count,"unattributed live member");
+   const next=Math.min(end,src.firstMember+src.count),n=next-left;
+   matches.push({firstMember:left,count:n,role:w.kind,birthRole:src.kind,receipt:src.receipt,physicalPerBody:src.physicalPerBody});
+   covered=sum(covered,n);left=next;if(left===src.firstMember+src.count)cursor++;
+  }
+ }
+ assert.equal(covered,api.population(v),"live source coverage");
+ for(const k of keys)assert(totals[k]<=v.stats.spent[k],"attributed payment exceeds total spend "+k);
+ const count=op=>infrastructure.filter(x=>x.op===op).length;
+ for(const [op,n] of Object.entries({vault:v.storage.mana,crypt:v.storage.physical,expandWorkshop:v.workshopExtra,expandConduit:v.conduitExtra,inscribeContainer:v.storage.inscription,installCompression:+!!v.compression.installation,expandCompression:v.compression.expansions.length,installPressureChamber:+!!v.compression.chamber.installation,expandPressureChamber:v.compression.chamber.expansions.length,installCirculation:+!!v.circulation.installation,expandCirculation:v.circulation.expansions.length,installRelay:v.relays.length,expandRelay:v.relays.reduce((a,r)=>a+r.expansions.length,0),installWard:Object.values(v.wards.levels).reduce((a,r)=>a+r.length,0)}))assert.equal(count(op),n,"installed receipts "+op);
+ const segments=infrastructure.filter(x=>x.segments);
+ for(let level=0;level<=v.storage.network;level++){
+  const total=segments.filter(x=>x.level===level).reduce((a,r)=>sum(a,r.segments),0);
+  assert.equal(total,level===v.storage.network?v.storage.project:Math.ceil(10*1.5**level),"paid reservoir level "+level);
+ }
+ assert.deepEqual(api.load(api.save(v)),v,"replay");
+ return {birthReceipts:workers,infrastructureReceipts:infrastructure,liveSources:matches,attributedGross:totals};
+}
+const once=(v,op)=>{const count=v.civilization.counts[op]??0;v=api.submit(v,{type:"invoke",op});const j=api.lichJob(v);assert.equal(j?.op,op);v=api.advanceTo(v,j.due);assert((v.civilization.counts[op]??0)>count,"paid "+op);return v};
+const rows=[];
+for(const method of ["Thermal","Binding","Runic"]){
+ let v=containmentTrainedRoute(api,{method});const opening=auditCapital(v);
+ v=api.submit(v,{type:"suspendMask",id:"capital-audit",tag:"all",value:true});v=api.advanceTo(v,v.now+120000);
+ // Cancel unpaid expansion; receipt count must remain unchanged.
+ while(!api.status(v,"vault").ready)v=once(v,"draw");
+ const pre=auditCapital(v);v=api.submit(v,{type:"invoke",op:"vault"});v=api.submit(v,{type:"stop"});assert.deepEqual(auditCapital(v).infrastructureReceipts,pre.infrastructureReceipts);
+ v=once(v,"vault");const post=auditCapital(v);assert.equal(post.infrastructureReceipts.length,pre.infrastructureReceipts.length+1);
+ // The paid vault is passive energy capital; it must not invent physical reclaim.
+ assert.deepEqual(post.infrastructureReceipts.at(-1).physical,{remains:0,material:0});
+ rows.push({method,opening:{births:opening.birthReceipts.length,live:opening.liveSources.length,installed:opening.infrastructureReceipts.length,converted:opening.liveSources.filter(x=>x.role!==x.birthRole),gross:opening.attributedGross},paidVault:post.infrastructureReceipts.at(-1),canceledReceipt:false});
+}
+console.log(JSON.stringify({schema:"capital-provenance-audit-1",scope:"v21 historical paid-event audit only; no reclamation authority or gameplay changes",rows},null,2));
