@@ -4,6 +4,7 @@ import {containmentTrainedRoute} from "./containment-trained-fixtures.mjs";
 import {channelDelta,fundedThrough,addChannelMana,nextManaBoundary} from "./mana-flow.mjs";
 const checks=[],ok=(x,m="assertion failed")=>{if(!x)throw Error(m)},eq=(a,b,m)=>ok(JSON.stringify(a)===JSON.stringify(b),m??("expected "+JSON.stringify(b)+" got "+JSON.stringify(a)));
 const tier=process.env.MORTIFACTURE_TEST_TIER??"full",smokeNames=new Set([
+  "live mana accrues before completion, retains interrupted work and replays exactly",
   "continuous channel arithmetic conserves earned mana and prepaid physical fuel across partitions",
   "universal base compression and explicit paid installation; no retained Thermal prerequisite",
   "persistent chamber allocation conserves total stock, separates local charge and general inventory, and protects cancellation",
@@ -54,6 +55,7 @@ for(const quote of [q,{duration:18000,mana:40,count:7,fuel:{remains:8}},{duratio
 const huge={duration:12000,mana:100,count:1000000000000,fuel:{remains:1}};same(channelDelta(huge,0,12000).mana,{whole:100000000000000,fraction:0},"large cohort");
 return {checks:"passed",full:channelDelta(q,0,12000),partial:channelDelta(q,0,3000),fundedThrough:fundedThrough(q,0,12000,{remains:2})};
 });
+test("live mana accrues before completion, retains interrupted work and replays exactly",()=>{let v=req(api.start(),{type:"invoke",op:"draw"});const a=wait(v,500);eq(a.stock.mana,0);eq(a.manaFraction,500000);let b=wait(a,750);eq(b.stock.mana,1);eq(b.manaFraction,250000);b=req(b,{type:"stop"});eq(b.stock.mana,1);eq(b.manaFraction,250000);account(b);b=req(b,{type:"invoke",op:"draw"});const full=wait(b,2000);let part=b;for(const n of [1,249,500,1250])part=wait(part,n);eq(full,part);eq(full.stock.mana,3);eq(full.manaFraction,250000);account(full);return {stock:full.stock.mana,fraction:full.manaFraction}});
 let base=containmentTrainedRoute(api,{method:"Runic"});base=req(base,{type:"suspendMask",id:"test",tag:"all",value:true});base=once(base,"lattice");base=wait(base,120000);
 test("universal base compression and explicit paid installation; no retained Thermal prerequisite",()=>{let v=base;ok(!Object.values(v.activeTraits).includes("Thermal"));reject(v,{type:"compressionBatch",batch:3});reject(v,{type:"empowerMode",mode:"crystal"});eq(api.status(v,"condenseMana").cost,{mana:4});const stock={...v.stock};v=once(v,"condenseMana");eq(v.stock.mana,stock.mana-4);eq(v.stock.crystal,stock.crystal+1);const before={...v.stock};v=once(v,"installCompression");eq(v.compression.installation.cost,{mana:8,material:6,remains:4});eq(v.stock.mana,before.mana-8);eq(v.stock.material,before.material-6);eq(v.stock.remains,before.remains-4);ok(!api.status(v,"installCompression").visible);reject(v,{type:"invoke",op:"installCompression"});account(v);
  // Permanent knowledge buys are instant, paid, immutable and independent of commissioned methods.
