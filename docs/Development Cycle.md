@@ -36,9 +36,12 @@ Owner clarification 2026-12-01: do not postpone player feedback until AE1–AE12
 
 ## Immediate priorities
 
-- Release-valve core (#43) has a verified v27 implementation, including paid recovery, all three differentiated techniques, macro corrections, dormant stations and active transfer retirement. Keep remaining acceptance gaps explicit, but stop expanding the isolated test matrix without a decisive question. Carry broad recovery comparison into #4 and guide/browser acceptance into #41/#36.
-- Owner correction: prioritize the incremental experience (#39/#35/#41): audit actual paid rates, stock capacity, cost curves and node granularity across multiple orders of magnitude; implement compounding growth and meaningful economic soft barriers. Keep comparative benchmarks internal and decouple all timed certificates from player progression. Prestige rationale is intentionally deferred until economy and gameplay are ready.
-- Improve unmanaged pure-family industrial progression (#35/#4). Reuse existing actual trajectory evidence: Thermal controller stalled at workshop, Binding and BRB had negative remains in continuity. Separate controller defects from actual economic constraints; implement the smallest meaningful player-facing improvements without required suspension, arbitrary family-count gates or automatic rescue.
-- Follow with functional native post-Foundry applications, genuine complementarity and useful earned delegation, then integrated economic/portrait acceptance and pinned release. Reprioritize when actual evidence or valuable owner feedback changes the best next action.
+**Active developmental owner playtest:** [schema 52 / c9db442](https://github.com/Vazhi/Mortifacture/commit/c9db44294d4cf76dfd2851533504d84d8fbfa3c1) · [standalone HTML](https://github.com/Vazhi/Mortifacture/blob/c9db44294d4cf76dfd2851533504d84d8fbfa3c1/prototype/web/mortifacture-D-R.13-industrial.html) · [owner playtest #42](https://github.com/Vazhi/Mortifacture/issues/42). Owner requested documentation improvement while playing. Preserve the build; do not initiate further gameplay revisions, hosted CI or Codex on the assumption feedback is complete.
 
-The existing technical exit and human acceptance gates remain in force. This is not authorization to expand into later campaign phases.
+After meaningful feedback/record, evaluate actual replay and player experience, then select the next high-value slice:
+- Visual-first state and sticky contextual help (#41/#21/#46); functional clarity before beautification. Assess heat's productive role beyond the burn (#33).
+- Paid lich action improvement and early mana supply duty cycle (#39/#46); preserve alternative worker investment and automation. Do not substitute future prestige (#47).
+- Continue native scaling, pure/hybrid economic and complementarity/lifecycle acceptance (#4/#37). Bounded engine evidence is not balance. No mandatory tutorial, family gate or diagnostic certificate.
+- Browser/device and export/persistence verification (#41/#36) using permitted non-Actions resources where feasible; hosted CI only with explicit permission; report unavailable checks without looping.
+
+AE1–AE13 remain in force. Future recovery and prestige (#47/#48) recorded, not current implementation dependencies.

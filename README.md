@@ -5,7 +5,12 @@
 A persistent-world lifecycle automation roguelite. Awaken as a lich, construct productive undead systems, discover the principles of life, and reconstruct a world that future civilizations inherit. Technology, productive history, environment and life develop through consequential decisions. The world persists through civilizational change.
 
 ## Current development
-**D-R.13 — Integrated Architectural Economy and Developmental Progression.** The historical workshop and several playable opening candidates exist. The newest native economy (paid pressure, soft containment, production policies, independent logistics relays and autonomous condensation) remains on the stacked development branch in [draft PR #30](https://github.com/Vazhi/Mortifacture/pull/30); it is not yet a unified playable release. Current development prioritizes Runic depth, indefinite investment, asymmetric industrial outcomes, integration, lifecycle economics and playable validation. Full world reconstruction, Genesis, biology and civilization/epoch legacy are later phases.
+
+**D-R.13 — Integrated Architectural Economy and Developmental Progression.** Current candidate: [schema 52 / c9db442](https://github.com/Vazhi/Mortifacture/commit/c9db44294d4cf76dfd2851533504d84d8fbfa3c1) · [standalone HTML](https://github.com/Vazhi/Mortifacture/blob/c9db44294d4cf76dfd2851533504d84d8fbfa3c1/prototype/web/mortifacture-D-R.13-industrial.html) · [owner playtest #42](https://github.com/Vazhi/Mortifacture/issues/42), on [draft PR #30](https://github.com/Vazhi/Mortifacture/pull/30). The industrial trajectory includes paid Founding, three architectural families, continuous mana, Foundry cohorts, runes, Titans, differentiated production and paid logistics. This is not an accepted release or complete campaign.
+
+The owner developmental playtest began on 2026-12-02. Download the pinned raw HTML using authenticated GitHub and open it in a browser. Start a new civilization; earlier saves are incompatible. Play naturally and export a record from the session menu. The engine passed 117/117 regression groups in flattened-source V8; current browser/mobile and actual export execution are unverified. See the prototype guide and evidence register.
+
+Current priorities: evaluate player feedback on visual clarity and early lich investment, then continue integrated economic and technical acceptance. Ancient technology, world reconstruction, Genesis and civilization mastery prestige remain deferred.
 
 ## Governing documentation
 | Document | Purpose |
@@ -17,9 +22,12 @@ A persistent-world lifecycle automation roguelite. Awaken as a lich, construct p
 | [Work Packages](docs/Work%20Packages.md) | Dependency-ordered issue planning, WP-00–WP-13 |
 | [Evidence Register](docs/Evidence%20Register.md) | Verified evidence and limitations |
 | [Historical Index](docs/Historical%20Index.md) | Pinned original documentation, evidence only |
+| [Development Cycle](docs/Development%20Cycle.md) | Development cadence and owner checkpoints |
+| [Verification Policy](docs/Verification%20Policy.md) | Local-first verification and hosted-CI permission |
+
 | [AGENTS.md](AGENTS.md) | Development entrypoint |
 
 ## Running existing prototypes
-See [prototype README](prototype/README.md) for historical launch and scoped native test commands. These are versioned experiments, not release builds of the latest design. Do not import old saves into incompatible candidates. A new integrated playtest artifact and guide are deliverables of AE12.
+See [prototype README](prototype/README.md) for historical launch and scoped native test commands. These are versioned experiments, not release builds of the latest design. Do not import old saves into incompatible candidates. The developmental artifact is pinned; formal AE12 release evidence remains outstanding.
 
 Title clearance is preliminary; no license selected. No campaign completion, final balance, or human acceptance claimed.

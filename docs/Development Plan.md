@@ -12,13 +12,15 @@
 | D comparative human playtest | Open | Actual owner feedback informs D-R; matched human comparisons not finished |
 | D-R core reconstruction | Active | Concurrent event-time, dedicated workers, history-driven development, meaningful delegation and economic trade-offs |
 | **D-R.13** | **Current** | AE1–AE12 technical exit, AE13 human checkpoint; integrated industrial architecture economy |
-| World reconstruction | Deferred | Productive environmental state and real feedback, compositional world identity |
+| World reconstruction | Deferred | Productive environmental state and real feedback, compositional world identity; essential ancient knowledge and terraforming accessible without Titans (#48) |
 | Genesis | Deferred | Demonstrated self-reproduction and deliberate biological adoption; actual qualitative reward |
 | Civilization development | Deferred | Adaptive inheritance, viable life/environment/civilization and living–undead economics |
 | Civilization succession | Deferred | Earned attempt understanding, conditional failure/refounding and anti-reset-farming |
-| Epoch lifecycle | Deferred | Success, Golden Age, eventual collapse, qualitative epoch legacy, NG+ |
+| Epoch lifecycle | Deferred | Success, Golden Age, eventual collapse, qualitative epoch legacy, NG+; substantial persistent lich power from successful full-run civilization mastery (#47) |
 
 Later boundaries are recommended planning sequence, not hard-coded in-game progression. Campaign-level implementation waits for the current industrial foundations and appropriate human acceptance. Scoped phase contracts should be reviewed when evidence changes. Establish only extensibility/provenance interfaces for later systems now; no placeholder simulation masquerading as a completed campaign.
+
+Schema 52 developmental owner playtest is underway ([#42](https://github.com/Vazhi/Mortifacture/issues/42)); see Current Phase for pin, feedback and limits. Early feedback guides implementation order without superseding AE1–AE13. Approved future directions are consolidated in GD-08/GD-10; do not implement them to remedy present early-economy friction.
 
 ## Current implementation order
 
