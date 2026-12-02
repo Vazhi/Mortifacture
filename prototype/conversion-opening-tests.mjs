@@ -572,7 +572,22 @@ test("paid productive investment deepens personal and shared collector competenc
  veteran=req(veteran,{type:"invokeTrial",op:trial,targets:[order(findVeteran())]});veteran=api.advanceTo(veteran,api.lichJob(veteran).due);
  eq(veteran.activeTraits.imprintRefine,"Binding");eq(findVeteran().mastery,suspended);account(veteran);
  const proficiency={thresholds,freshOutput:freshPlan.out.material,trainedOutput:veteranPlan.out.material,combinedOutput:finalPlan.out.material,paid:finalPlan.cost,at:veteran.now};
- return {rows,technique,physical,tooling,proficiency,final:{time:v.now,stock:v.stock,draw:v.civilization.counts.deepenDraw,recovery:v.civilization.counts.deepenRecovery,excavation:v.civilization.counts.developExcavation,population:api.population(v)}};
+ // Incomplete work can finance a genuine neutral infrastructure improvement.
+ ok(api.status(cold,"inscribeContainer").visible&&!cold.discoveries.imprintRefine);
+ cold=fund(cold,{mana:12,remains:12});const cw2=cold.workers[0],coldOrder={type:"invokeTrial",op:trial,targets:[{id:cw2.id,firstMember:cw2.firstMember,cohortCount:cw2.count,count:1}]};const cq=api.trialPlan(cold,coldOrder);ok(cq.ready&&!cq.qualified);cold=req(cold,coldOrder);cold=api.advanceTo(cold,api.lichJob(cold).due);
+ ok(!cold.discoveries.imprintRefine);ok(cold.stock.material>=4);
+ cold=req(cold,{type:"suspendMask",id:"containment-probe",tag:"all",value:true});
+ for(let i=0;i<3;i++){cold=fund(cold,api.status(cold,"deepenDraw").cost);cold=once(cold,"deepenDraw")}
+ for(let i=0;i<6;i++){cold=fund(cold,api.status(cold,"vault").cost);cold=once(cold,"vault")}
+ const priorCap=api.storageCaps(cold),priceBefore=api.expansionCost(cold,"vault").mana;eq(priceBefore,290);eq(priorCap.mana,256);
+ const inscription=api.status(cold,"inscribeContainer").cost;cold=fund(cold,inscription);
+ const pre={...cold.stats.spent};const cancel=req(req(cold,{type:"invoke",op:"inscribeContainer"}),{type:"stop"});eq(cancel.stats.spent,pre);eq(cancel.storage.inscription,0);
+ cold=once(cold,"inscribeContainer");eq(cold.storage.inscription,1);eq(api.storageCaps(cold),priorCap);
+ for(const [r,n] of Object.entries(inscription))eq(cold.stats.spent[r]-pre[r],n);
+ const priceAfter=api.expansionCost(cold,"vault").mana;eq(priceAfter,227);
+ cold=fund(cold,api.status(cold,"vault").cost);cold=once(cold,"vault");eq(api.storageCaps(cold).mana,288);ok(!cold.discoveries.imprintRefine);account(cold);
+ const containment={priorCap:priorCap.mana,priceBefore,priceAfter,paidInscription:inscription,newCap:api.storageCaps(cold).mana,materialFromIncomplete:cold.stats.produced.material,at:cold.now};
+ return {rows,technique,physical,tooling,proficiency,containment,final:{time:v.now,stock:v.stock,draw:v.civilization.counts.deepenDraw,recovery:v.civilization.counts.deepenRecovery,excavation:v.civilization.counts.developExcavation,population:api.population(v)}};
 });
 for(const name of smokeNames)if(!seen.has(name))throw Error("Missing smoke test "+name);if(tier==="smoke"&&checks.length!==smokeNames.size)throw Error("Smoke coverage selection drift");
 const result={tier,passed:checks.filter(x=>x.pass).length,total:checks.length,available:seen.size,checks};
