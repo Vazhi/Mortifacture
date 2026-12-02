@@ -20,7 +20,7 @@
 
 Later boundaries are recommended planning sequence, not hard-coded in-game progression. Campaign-level implementation waits for the current industrial foundations and appropriate human acceptance. Scoped phase contracts should be reviewed when evidence changes. Establish only extensibility/provenance interfaces for later systems now; no placeholder simulation masquerading as a completed campaign.
 
-Schema 52 developmental owner playtest is underway ([#42](https://github.com/Vazhi/Mortifacture/issues/42)); see Current Phase for pin, feedback and limits. Early feedback guides implementation order without superseding AE1–AE13. Approved future directions are consolidated in GD-08/GD-10; do not implement them to remedy present early-economy friction.
+Schema 52 developmental owner record through Foundry has been analyzed ([#42](https://github.com/Vazhi/Mortifacture/issues/42)); see Current Phase for pin, feedback and limits. Early feedback guides implementation order without superseding AE1–AE13. Approved future directions are consolidated in GD-08/GD-10; do not implement them to remedy present early-economy friction.
 
 ## Current implementation order
 
