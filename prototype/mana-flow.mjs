@@ -5,10 +5,13 @@ const scale=BigInt(MANA_SCALE);
 const nat=n=>Number.isSafeInteger(n)&&n>=0;
 const need=(ok,why)=>{if(!ok)throw Error(why)};
 function safe(n){need(n>=0n&&n<=BigInt(Number.MAX_SAFE_INTEGER),"Channel accounting exceeds supported range");return Number(n)}
-function validate(q){need(q&&nat(q.duration)&&q.duration>0&&nat(q.mana)&&(q.mana>0||q.ritual===true)&&nat(q.count)&&q.count>0&&nat(q.drain??0)&&q.fuel&&Object.values(q.fuel).every(nat),"Invalid immutable channel quote")}
+function validate(q){need(q&&nat(q.duration)&&q.duration>0&&nat(q.mana)&&(q.mana>0||q.ritual===true)&&nat(q.count)&&q.count>0&&nat(q.drain??0)&&nat(q.outputDelay??0)&&(q.outputDelay??0)<q.duration&&q.fuel&&Object.values(q.fuel).every(nat),"Invalid immutable channel quote")}
 function time(q,t){need(nat(t)&&t<=q.duration,"Invalid channel elapsed time");return BigInt(t)}
-function earned(q,t){return BigInt(q.count)*(BigInt(q.mana)*scale*time(q,t)/BigInt(q.duration))}
-function paid(q,k,t){const d=BigInt(q.duration),numerator=BigInt(q.fuel[k])*time(q,t);return BigInt(q.count)*((numerator+d-1n)/d)}
+function earned(q,t){const at=time(q,t),delay=BigInt(q.outputDelay??0),elapsed=at>delay?at-delay:0n;return BigInt(q.count)*(BigInt(q.mana)*scale*elapsed/BigInt(q.duration-(q.outputDelay??0)))}
+function paid(q,k,t){const at=time(q,t);if(q.feedSchedule){let total=at?BigInt(q.setup?.[k]??0):0n;for(const s of q.feedSchedule){const d=BigInt(s.duration),cycles=(at+d-1n)/d,n=cycles>BigInt(s.cycles)?BigInt(s.cycles):cycles;total+=n*BigInt(s.cost[k]??0)}return total}const d=BigInt(q.duration),numerator=BigInt(q.fuel[k])*at;return BigInt(q.count)*((numerator+d-1n)/d)}
+export function nextPhysicalBoundary(q,from){validate(q);time(q,from);let next=Infinity;if(q.feedSchedule){if(from===0&&Object.values(q.setup??{}).some(n=>n>0))next=1;for(const s of q.feedSchedule){if(!Object.values(s.cost).some(n=>n>0))continue;const d=BigInt(s.duration),paid=(BigInt(from)+d-1n)/d;if(paid<BigInt(s.cycles))next=Math.min(next,Number(paid*d)+1)}return next}
+ for(const x of Object.values(q.fuel)){if(!x)continue;const d=BigInt(q.duration),n=BigInt(x),paid=(n*BigInt(from)+d-1n)/d;if(paid<n)next=Math.min(next,Number(paid*d/n)+1)}return next}
+
 function pair(micro){return {whole:safe(micro/scale),fraction:Number(micro%scale)}}
 // Per-member cumulative rounding is deliberate: splitting identical cohorts
 // cannot mint fractional mana or avoid discrete fuel payments.
@@ -35,7 +38,7 @@ export function firstManaShortage(balance,flows,span){
  const error=flows.reduce((n,f)=>n+BigInt(f.q.count)*BigInt((f.q.mana?1:0)+(f.q.drain?1:0))*2n,0n);
  // A producer or consumer can stop at a physical-fuel boundary. Split at
  // those knees before using a linear lower bound.
- const ends=[...new Set([span,...flows.map(f=>Math.min(span,f.length))])].filter(x=>x>0).sort((a,b)=>a-b);
+ const ends=[...new Set([span,...flows.flatMap(f=>[Math.min(span,f.length),Math.min(span,f.length,Math.max(0,(f.q.outputDelay??0)-f.from))])])].filter(x=>x>0).sort((a,b)=>a-b);
  function find(lo,hi,a,b){if(a>=error&&b>=error)return null;if(lo===hi)return b<0n?hi:null;const mid=lo+Math.floor((hi-lo)/2),x=at(mid);return find(lo,mid,a,x)??find(mid+1,hi,at(mid+1),b)}
  let prev=0;for(const end of ends){if(end>prev){const hit=find(prev+1,end,at(prev+1),at(end));if(hit!==null)return hit;prev=end}}return null;
 }
