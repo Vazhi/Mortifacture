@@ -31,6 +31,8 @@ Schema 52 developmental owner record through Foundry has been analyzed ([#42](ht
 5. Validate integrated economic trajectories (AE2–AE10): repeated investment cycles, useful surplus, actual orders-of-magnitude growth, scaling costs, distinct pure/hybrid/generalist paths, consequences and recovery; resolve blockers recursively. Numerical targets remain provisional.
 6. Deliver coherent player-facing slices and uncoached developmental checkpoints before technical exit; then formal pinned release and AE13. No automatic progression into campaign content.
 
+Depth-first redesign order (owner reaffirmation 2026-12-02): the existing delegated authority permits replacing mechanics, provisional models, technical contracts and associated tests to achieve the intended experience. First establish the shared economic loop in a deeply developed playable opening exemplar, then extend family-specific and complementary growth. Do not expend extensive route-matrix work on an unengaging foundation; broader integrated acceptance remains required. Keep all numerical models provisional and evidence-based. No fixed duration or growth targets were approved.
+
 ## Planning readiness
 
 Ready now: indefinite investment and cap audit, Runic productive refinement, outcome contracts, integration/retirement economics, reserve/pressure/network scaling, strategy-compatible sinks, automation and risk/recovery, integration/UI/regression. Future contract boundaries only: environment state/provenance, world–life–civilization composition, Genesis adoption, attempt/epoch knowledge. Defer full future implementation and numerical campaign balancing. Any unresolved future concept should be recorded as such, not treated as a current technical blocker.
