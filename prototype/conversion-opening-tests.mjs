@@ -525,7 +525,28 @@ test("paid productive investment deepens personal and shared collector competenc
  eq(v.activeTraits.imprintRefine,"Binding");eq(v.stats.spent.remains-spent.remains,ready.cost.remains);eq(v.stats.spent.mana-spent.mana,ready.cost.mana);eq(v.stats.produced.material-mat,ready.out.material);account(v);
  let cold=["draw","draw","recover","embody"].reduce(once,api.start());cold=fund(cold,api.status(cold,"animate").cost);cold=once(cold,"animate");cold=fund(cold,{mana:12,remains:12});const cw=cold.workers[0],request={type:"invokeTrial",op:trial,targets:[{id:cw.id,firstMember:cw.firstMember,cohortCount:cw.count,count:1}]};const bad=api.trialPlan(cold,request);ok(bad.ready&&!bad.qualified);eq(bad.cost.remains,2*bad.out.material);const oldSpent=cold.stats.spent.remains,oldMaterial=cold.stats.produced.material;cold=req(cold,request);cold=api.advanceTo(cold,api.lichJob(cold).due);ok(!cold.discoveries.imprintRefine);eq(cold.stats.spent.remains-oldSpent,bad.cost.remains);eq(cold.stats.produced.material-oldMaterial,bad.out.material);account(cold);
  const physical={capBefore:cap.remains,capAfter:api.storageCaps(retained).remains,principal:receipt.physical,refund:remove.output,stockBeforeTrial:100,prepared:{cost:ready.cost,output:ready.out},underprepared:{cost:bad.cost,output:bad.out}};
- return {rows,technique,physical,final:{time:v.now,stock:v.stock,draw:v.civilization.counts.deepenDraw,recovery:v.civilization.counts.deepenRecovery,excavation:v.civilization.counts.developExcavation,population:api.population(v)}};
+ const tooling=[];
+ const materialFund=(s,c)=>{for(let i=0;i<200;i++){const av=api.available(s),lack=Object.keys(c).find(k=>av[k]<c[k]);if(!lack)return s;if(lack==="material"){s=fund(s,api.status(s,"refine").cost);s=once(s,"refine")}else s=fund(s,{[lack]:c[lack]})}throw Error("Material funding did not converge")};
+ // Spend previously produced material on the first tool design, then use actual
+ // extraction and refinement to fund a second; existing jobs remain immutable.
+ ok(!api.status(api.start(),"developExcavationTools").visible);
+ for(let level=0;level<2;level++){
+  const q=api.status(v,"developExcavationTools").productiveInvestment;
+  eq(q.metric,"durationMs");eq(q.current,[12000,8000][level]);eq(q.next,[8000,6000][level]);v=materialFund(v,q.cost);
+  if(level===0){const paid={...v.stats.spent};v=req(v,{type:"invoke",op:"developExcavationTools"});v=req(v,{type:"stop"});eq(v.stats.spent,paid);eq(v.civilization.counts.developExcavationTools??0,0)}
+  const old=v.jobs.filter(j=>j.op==="collect"&&j.due>=v.now+q.duration).sort((a,b)=>b.due-a.due)[0];
+  const paid={...v.stats.spent};v=once(v,"developExcavationTools");
+  for(const [r,n] of Object.entries(q.cost))eq(v.stats.spent[r]-paid[r],n);
+  if(old&&old.due>v.now)eq(v.jobs.find(j=>j.id===old.id),old,"admitted collection quote unchanged");
+  const w=v.workers.find(w=>w.kind==="collector"),p=api.production(w,v);eq(p.duration,q.next);
+  const powered={...w,power:2,generation:0},poweredQuote=api.production(powered,v);eq(poweredQuote.cost.mana,2);eq(poweredQuote.duration,q.next);
+  for(let i=0;i<10;i++){const j=v.jobs.find(j=>j.actor===w.id&&j.op==="collect");ok(j,"collector not admitted");const dur=j.due-j.start;v=api.advanceTo(v,j.due);if(dur===q.next){eq(v.events.find(e=>e.type==="completed"&&e.jobId===j.id).out,j.out);break}ok(i<9,"new duration never settled")}
+  // Real collection supplies a real refinement action; compare gross settlement.
+  const beforeRef=v.stats.produced.material;v=fund(v,api.status(v,"refine").cost);v=once(v,"refine");ok(v.stats.produced.material>beforeRef);
+  tooling.push({level:level+1,cost:q.cost,cycleMs:p.duration,collectorOutput:p.out.remains,refined:v.stats.produced.material-beforeRef,at:v.now,stock:{...v.stock}});
+ }
+ eq(api.status(v,"recover").benefit,"Recover 6 remains every 1.5s");ok(!api.defaultOptions(v).includes("developExcavationTools"));account(v);
+ return {rows,technique,physical,tooling,final:{time:v.now,stock:v.stock,draw:v.civilization.counts.deepenDraw,recovery:v.civilization.counts.deepenRecovery,excavation:v.civilization.counts.developExcavation,population:api.population(v)}};
 });
 for(const name of smokeNames)if(!seen.has(name))throw Error("Missing smoke test "+name);if(tier==="smoke"&&checks.length!==smokeNames.size)throw Error("Smoke coverage selection drift");
 const result={tier,passed:checks.filter(x=>x.pass).length,total:checks.length,available:seen.size,checks};
