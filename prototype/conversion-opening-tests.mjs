@@ -469,7 +469,7 @@ test("paid early and prepared pure-family conduction and assembly yield actual c
  const quote=api.trialPlan(v,r);eq(quote.qualified,prepared);v=req(v,r);const j=api.lichJob(v);v=api.advanceTo(v,j.due);eq(v.activeTraits[imprint]===method,prepared);ok(v.events.some(e=>e.at===j.due&&e.type===(prepared?"discovered":"experimentUnderprepared")));account(v);rows.push({method,stage,prepared,metric:quote.metric});
  }return rows;
 });
-test("paid lich development deepens personal production without granting worker bonuses",()=>{
+test("paid productive investment deepens personal and shared collector competence through actual work",()=>{
  let v=api.start(),rows=[];
  for(const op of ["draw","draw","recover","embody"])v=once(v,op);
  eq(api.status(v,"draw").benefit,"Channel 1 mana/s continuously");eq(api.status(v,"recover").benefit,"Recover 1 remains every 1.5s");
@@ -480,7 +480,7 @@ test("paid lich development deepens personal production without granting worker 
  v=once(v,"deepenDraw");eq(v.civilization.counts.deepenDraw,1);eq(api.status(v,"draw").benefit,"Channel 2 mana/s continuously");
  for(let round=0;round<3;round++){
   for(const op of ["deepenRecovery",...(round===0?[]:["deepenDraw"])]){
-   const q=api.status(v,op).lichInvestment;v=fund(v,q.cost);const spent={...v.stats.spent};v=once(v,op);for(const [k,n] of Object.entries(q.cost))eq(v.stats.spent[k]-spent[k],n);eq(v.civilization.counts[op],q.nextLevel);ok(v.events.some(e=>e.type==="lichDeveloped"&&e.op===op&&e.level===q.nextLevel&&e.output===q.next));
+   const q=api.status(v,op).productiveInvestment;v=fund(v,q.cost);const spent={...v.stats.spent};v=once(v,op);for(const [k,n] of Object.entries(q.cost))eq(v.stats.spent[k]-spent[k],n);eq(v.civilization.counts[op],q.nextLevel);ok(v.events.some(e=>e.type==="productiveDeveloped"&&e.op===op&&e.level===q.nextLevel&&e.output===q.next));
   }
   v=fund(v,api.status(v,"animate").cost);v=once(v,"animate");
   rows.push({round:round+1,draw:api.status(v,"draw").benefit,recover:api.status(v,"recover").benefit,population:api.population(v),time:v.now,stock:{...v.stock}});
@@ -490,7 +490,26 @@ test("paid lich development deepens personal production without granting worker 
  v=req(v,{type:"invoke",op:"draw"});const j=api.lichJob(v),full=api.advanceTo(v,j.due),partitioned=api.advanceTo(api.advanceTo(v,v.now+731),j.due);eq(full,partitioned);eq(full.stats.produced.mana-v.stats.produced.mana,8);v=full;
  const produced=v.stats.produced.remains;const activeCollectors=v.workers.length;v=once(v,"recover");ok(v.stats.produced.remains-produced>=6);eq(activeCollectors,api.population(v));account(v);
  ok(!api.defaultOptions(v).includes("deepenDraw")&&!api.defaultOptions(v).includes("deepenRecovery"));
- return {rows,final:{time:v.now,stock:v.stock,draw:v.civilization.counts.deepenDraw,recovery:v.civilization.counts.deepenRecovery,population:api.population(v)}};
+ const technique=[];
+ ok(v.demonstration.collect>0,"actual independent work demonstrated");
+ for(let level=0;level<2;level++){
+  const q=api.status(v,"developExcavation").productiveInvestment;eq(q.current,level+1);eq(q.next,level+2);eq(q.scope,"worker");v=fund(v,q.cost);
+  if(level===0){const spent=JSON.stringify(v.stats.spent);v=req(v,{type:"invoke",op:"developExcavation"});v=req(v,{type:"stop"});eq(JSON.stringify(v.stats.spent),spent);eq(v.civilization.counts.developExcavation??0,0)}
+  let old=v.jobs.filter(j=>j.op==="collect"&&j.due>v.now+q.duration).sort((a,b)=>b.due-a.due)[0];
+  if(!old){v=api.advanceTo(v,Math.min(...v.jobs.filter(j=>j.op==="collect").map(j=>j.due)));old=v.jobs.filter(j=>j.op==="collect"&&j.due>v.now+q.duration).sort((a,b)=>b.due-a.due)[0]}
+  ok(old,"expected admitted collection cycle");const spent={...v.stats.spent};v=once(v,"developExcavation");
+  for(const [k,n] of Object.entries(q.cost))eq(v.stats.spent[k]-spent[k],n);
+  eq(v.civilization.counts.developExcavation,level+1);eq(v.jobs.find(j=>j.id===old.id).out,old.out,"admitted job unchanged");
+  eq(api.status(v,"recover").benefit,"Recover 6 remains every 1.5s");eq(api.status(v,"draw").benefit,"Channel 4 mana/s continuously");
+  v=api.advanceTo(v,old.due);const completed=v.events.find(e=>e.type==="completed"&&e.jobId===old.id);eq(completed.out,old.out,"settled immutable job");
+  const next=v.jobs.find(j=>j.actor===old.actor&&j.op==="collect");ok(next);eq(next.out,api.production(v.workers.find(w=>w.id===old.actor),v).out);v=api.advanceTo(v,next.due);eq(v.events.find(e=>e.type==="completed"&&e.jobId===next.id).out,next.out);
+  eq(api.production({kind:"collector",power:0,generation:0,mastery:0},v).out.remains,level+2);
+  eq(api.production({kind:"collector",power:2,generation:0,mastery:6},v).out.remains,6*(level+2));
+  eq(api.production({kind:"collector",power:2,generation:0,mastery:6},v).cost.mana,2);
+  technique.push({level:level+1,cost:q.cost,oldOutput:old.out.remains,nextOutput:next.out.remains,population:api.population(v),time:v.now});
+ }
+ account(v);ok(!api.defaultOptions(v).includes("developExcavation"));
+ return {rows,technique,final:{time:v.now,stock:v.stock,draw:v.civilization.counts.deepenDraw,recovery:v.civilization.counts.deepenRecovery,excavation:v.civilization.counts.developExcavation,population:api.population(v)}};
 });
 for(const name of smokeNames)if(!seen.has(name))throw Error("Missing smoke test "+name);if(tier==="smoke"&&checks.length!==smokeNames.size)throw Error("Smoke coverage selection drift");
 const result={tier,passed:checks.filter(x=>x.pass).length,total:checks.length,available:seen.size,checks};
