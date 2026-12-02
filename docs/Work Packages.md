@@ -37,6 +37,8 @@ WP-01/03/04/11 and #46 jointly own the early economy redesign. WP-02/05 develop 
 ### Decomposition principles
 WP-01 and WP-03 are cross-cutting contracts; WP-02 may plan concurrently but implementation should reference both. WP-07 is continuous verification, not a blanket moratorium. Avoid duplicate issues for existing implementation, reopen only failed or affected requirements. Distinguish parent outcomes from implementation tasks and technical/human gate status. Remove issue-body mandates inconsistent with GD-03/GD-04/GD-06 rather than append contradictory instructions. Preserve issue history and links as historical evidence. Do not close broader parent issues on a passing narrow test.
 
+Sound design is deferred presentation polish (GD-07); retain visual-first, silent-play usability. Future original audio and controls are not WP-11/AE11 blockers.
+
 ### Deferred planning boundaries
 World reconstruction (GD-08): future state and provenance contract, physical transformations and real feedback; no full simulation now.
 Genesis/biology (GD-09): future adoption, self-reproduction, environmental viability and inheritance contract; no proxy guard-only milestone.
