@@ -469,6 +469,29 @@ test("paid early and prepared pure-family conduction and assembly yield actual c
  const quote=api.trialPlan(v,r);eq(quote.qualified,prepared);v=req(v,r);const j=api.lichJob(v);v=api.advanceTo(v,j.due);eq(v.activeTraits[imprint]===method,prepared);ok(v.events.some(e=>e.at===j.due&&e.type===(prepared?"discovered":"experimentUnderprepared")));account(v);rows.push({method,stage,prepared,metric:quote.metric});
  }return rows;
 });
+test("paid lich development deepens personal production without granting worker bonuses",()=>{
+ let v=api.start(),rows=[];
+ for(const op of ["draw","draw","recover","embody"])v=once(v,op);
+ eq(api.status(v,"draw").benefit,"Channel 1 mana/s continuously");eq(api.status(v,"recover").benefit,"Recover 1 remains every 1.5s");
+ const fund=(state,cost)=>{let a=state;for(let i=0;i<200;i++){const k=Object.keys(cost).find(k=>api.available(a)[k]<cost[k]);if(!k)return a;ok(k==="mana"||k==="remains","unexpected cost");a=once(a,k==="mana"?"draw":"recover")}throw Error("Funding did not converge")};
+ v=fund(v,api.status(v,"deepenDraw").cost);
+ const before=JSON.stringify(v.stock),paid=JSON.stringify(v.stats.spent);
+ v=req(v,{type:"invoke",op:"deepenDraw"});v=req(v,{type:"stop"});eq(JSON.stringify(v.stock),before);eq(JSON.stringify(v.stats.spent),paid);eq(v.civilization.counts.deepenDraw??0,0);
+ v=once(v,"deepenDraw");eq(v.civilization.counts.deepenDraw,1);eq(api.status(v,"draw").benefit,"Channel 2 mana/s continuously");
+ for(let round=0;round<3;round++){
+  for(const op of ["deepenRecovery",...(round===0?[]:["deepenDraw"])]){
+   const q=api.status(v,op).lichInvestment;v=fund(v,q.cost);const spent={...v.stats.spent};v=once(v,op);for(const [k,n] of Object.entries(q.cost))eq(v.stats.spent[k]-spent[k],n);eq(v.civilization.counts[op],q.nextLevel);ok(v.events.some(e=>e.type==="lichDeveloped"&&e.op===op&&e.level===q.nextLevel&&e.output===q.next));
+  }
+  v=fund(v,api.status(v,"animate").cost);v=once(v,"animate");
+  rows.push({round:round+1,draw:api.status(v,"draw").benefit,recover:api.status(v,"recover").benefit,population:api.population(v),time:v.now,stock:{...v.stock}});
+ }
+ eq(api.population(v),3);eq(v.civilization.counts.deepenDraw,3);eq(v.civilization.counts.deepenRecovery,3);
+ ok(v.workers.every(w=>w.power===0&&w.generation===0));eq(api.production({kind:"collector",power:0,generation:0,mastery:0},v).out.remains,1);
+ v=req(v,{type:"invoke",op:"draw"});const j=api.lichJob(v),full=api.advanceTo(v,j.due),partitioned=api.advanceTo(api.advanceTo(v,v.now+731),j.due);eq(full,partitioned);eq(full.stats.produced.mana-v.stats.produced.mana,8);v=full;
+ const produced=v.stats.produced.remains;const activeCollectors=v.workers.length;v=once(v,"recover");ok(v.stats.produced.remains-produced>=6);eq(activeCollectors,api.population(v));account(v);
+ ok(!api.defaultOptions(v).includes("deepenDraw")&&!api.defaultOptions(v).includes("deepenRecovery"));
+ return {rows,final:{time:v.now,stock:v.stock,draw:v.civilization.counts.deepenDraw,recovery:v.civilization.counts.deepenRecovery,population:api.population(v)}};
+});
 for(const name of smokeNames)if(!seen.has(name))throw Error("Missing smoke test "+name);if(tier==="smoke"&&checks.length!==smokeNames.size)throw Error("Smoke coverage selection drift");
 const result={tier,passed:checks.filter(x=>x.pass).length,total:checks.length,available:seen.size,checks};
 
