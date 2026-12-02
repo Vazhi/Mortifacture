@@ -509,7 +509,23 @@ test("paid productive investment deepens personal and shared collector competenc
   technique.push({level:level+1,cost:q.cost,oldOutput:old.out.remains,nextOutput:next.out.remains,population:api.population(v),time:v.now});
  }
  account(v);ok(!api.defaultOptions(v).includes("developExcavation"));
- return {rows,technique,final:{time:v.now,stock:v.stock,draw:v.civilization.counts.deepenDraw,recovery:v.civilization.counts.deepenRecovery,excavation:v.civilization.counts.developExcavation,population:api.population(v)}};
+ // The same paid opening now funds early physical capital and actual conversion.
+ const q=api.status(v,"ossuary");ok(q.visible&&!v.discoveries.imprintRefine);eq(q.cost,{mana:4,remains:18});v=fund(v,q.cost);
+ const cap=api.storageCaps(v),beforeBuild={...v.stats.spent};v=once(v,"ossuary");
+ eq(api.storageCaps(v),{...cap,remains:cap.remains+48});eq(v.stats.spent.mana-beforeBuild.mana,4);eq(v.stats.spent.remains-beforeBuild.remains,18);
+ const receipt=v.capital.infrastructure.findLast(x=>x.op==="ossuary");eq(receipt.physical,{remains:18,material:0});eq(api.status(v,"ossuary").cost,{mana:6,remains:34});
+ const remove=api.infrastructureQuote(v,"ossuary");eq(remove.output,{remains:9,material:0});eq(remove.capacityLoss,{remains:48});
+ let retired=req(v,{type:"retireInfrastructure",op:"ossuary",jobId:receipt.jobId});retired=api.advanceTo(retired,api.lichJob(retired).due);
+ eq(api.storageCaps(retired),cap);ok(retired.capital.retired.some(x=>x.jobId===receipt.jobId));account(retired);
+ let retained=v;v=fund(v,{mana:10,remains:100});eq(api.containmentStatus(v).remains.excess,0);
+ const trial="trialTransmutationBinding",selection=()=>v.workers.filter(w=>w.kind==="collector").map(w=>({id:w.id,firstMember:w.firstMember,cohortCount:w.count,count:1}));
+ const quote=api.trialPlan(v,{type:"invokeTrial",op:trial,targets:selection()});ok(quote.qualified);eq(quote.cost.remains,2*quote.out.material+2);
+ v=fund(v,quote.cost);const ready=api.trialPlan(v,{type:"invokeTrial",op:trial,targets:selection()});ok(ready.ready&&ready.qualified);eq(ready.cost.remains,2*ready.out.material+2);
+ const spent={...v.stats.spent},mat=v.stats.produced.material;v=req(v,{type:"invokeTrial",op:trial,targets:selection()});const j2=api.lichJob(v);v=api.advanceTo(v,j2.due);
+ eq(v.activeTraits.imprintRefine,"Binding");eq(v.stats.spent.remains-spent.remains,ready.cost.remains);eq(v.stats.spent.mana-spent.mana,ready.cost.mana);eq(v.stats.produced.material-mat,ready.out.material);account(v);
+ let cold=["draw","draw","recover","embody"].reduce(once,api.start());cold=fund(cold,api.status(cold,"animate").cost);cold=once(cold,"animate");cold=fund(cold,{mana:12,remains:12});const cw=cold.workers[0],request={type:"invokeTrial",op:trial,targets:[{id:cw.id,firstMember:cw.firstMember,cohortCount:cw.count,count:1}]};const bad=api.trialPlan(cold,request);ok(bad.ready&&!bad.qualified);eq(bad.cost.remains,2*bad.out.material);const oldSpent=cold.stats.spent.remains,oldMaterial=cold.stats.produced.material;cold=req(cold,request);cold=api.advanceTo(cold,api.lichJob(cold).due);ok(!cold.discoveries.imprintRefine);eq(cold.stats.spent.remains-oldSpent,bad.cost.remains);eq(cold.stats.produced.material-oldMaterial,bad.out.material);account(cold);
+ const physical={capBefore:cap.remains,capAfter:api.storageCaps(retained).remains,principal:receipt.physical,refund:remove.output,stockBeforeTrial:100,prepared:{cost:ready.cost,output:ready.out},underprepared:{cost:bad.cost,output:bad.out}};
+ return {rows,technique,physical,final:{time:v.now,stock:v.stock,draw:v.civilization.counts.deepenDraw,recovery:v.civilization.counts.deepenRecovery,excavation:v.civilization.counts.developExcavation,population:api.population(v)}};
 });
 for(const name of smokeNames)if(!seen.has(name))throw Error("Missing smoke test "+name);if(tier==="smoke"&&checks.length!==smokeNames.size)throw Error("Smoke coverage selection drift");
 const result={tier,passed:checks.filter(x=>x.pass).length,total:checks.length,available:seen.size,checks};
