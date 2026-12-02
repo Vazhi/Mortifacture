@@ -24,7 +24,6 @@ Current priorities: evaluate player feedback on visual clarity and early lich in
 | [Historical Index](docs/Historical%20Index.md) | Pinned original documentation, evidence only |
 | [Development Cycle](docs/Development%20Cycle.md) | Development cadence and owner checkpoints |
 | [Verification Policy](docs/Verification%20Policy.md) | Local-first verification and hosted-CI permission |
-
 | [AGENTS.md](AGENTS.md) | Development entrypoint |
 
 ## Running existing prototypes
