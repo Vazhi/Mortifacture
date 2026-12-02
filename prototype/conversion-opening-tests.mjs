@@ -546,7 +546,33 @@ test("paid productive investment deepens personal and shared collector competenc
   tooling.push({level:level+1,cost:q.cost,cycleMs:p.duration,collectorOutput:p.out.remains,refined:v.stats.produced.material-beforeRef,at:v.now,stock:{...v.stock}});
  }
  eq(api.status(v,"recover").benefit,"Recover 6 remains every 1.5s");ok(!api.defaultOptions(v).includes("developExcavationTools"));account(v);
- return {rows,technique,physical,tooling,final:{time:v.now,stock:v.stock,draw:v.civilization.counts.deepenDraw,recovery:v.civilization.counts.deepenRecovery,excavation:v.civilization.counts.developExcavation,population:api.population(v)}};
+ // Pre-Transmutation investment in an actual trained collector remains useful.
+ let veteran=["draw","draw","recover","embody"].reduce(once,api.start());
+ veteran=fund(veteran,api.status(veteran,"animate").cost);veteran=once(veteran,"animate");
+ const member=veteran.workers[0].firstMember;
+ const findVeteran=()=>veteran.workers.find(w=>w.firstMember===member);
+ const thresholds=[];
+ for(const target of [6,12,24]){
+  for(let i=0;i<target+2&&findVeteran().mastery<target;i++){const j=veteran.jobs.find(j=>j.actor===findVeteran().id&&j.op==="collect");ok(j);veteran=api.advanceTo(veteran,j.due)}
+  const w=findVeteran(),q=api.collectorProficiency(w.mastery);eq(q.cycles,target);eq(q.tier,thresholds.length+1);eq(api.production(w,veteran).out.remains,1+q.tier);eq(q.next,target*2);
+  const next=veteran.jobs.find(j=>j.actor===w.id&&j.op==="collect");eq(next.out.remains,1+q.tier);thresholds.push({cycles:q.cycles,output:next.out.remains,at:veteran.now,next:q.next});
+ }
+ const suspended=findVeteran().mastery;veteran=req(veteran,{type:"suspendMask",id:"proficiency",tag:"all",value:true});veteran=api.advanceTo(veteran,veteran.now+24000);eq(findVeteran().mastery,suspended);
+ veteran=fund(veteran,api.status(veteran,"advance").cost);veteran=once(veteran,"advance");eq(findVeteran().mastery,suspended);eq(findVeteran().generation,1);
+ veteran=fund(veteran,api.status(veteran,"animate").cost);veteran=once(veteran,"animate");
+ const fresh=veteran.workers.find(w=>w.firstMember!==member);eq(fresh.mastery,0);eq(api.production(fresh,veteran).out.remains,1);
+ const order=w=>({id:w.id,firstMember:w.firstMember,cohortCount:w.count,count:1});
+ const freshPlan=api.trialPlan(veteran,{type:"invokeTrial",op:trial,targets:[order(fresh)]}),veteranPlan=api.trialPlan(veteran,{type:"invokeTrial",op:trial,targets:[order(findVeteran())]});
+ ok(!freshPlan.qualified&&!veteranPlan.qualified);eq(freshPlan.out.material,2);eq(veteranPlan.out.material,5);
+ veteran=fund(veteran,api.status(veteran,"developExcavation").cost);veteran=once(veteran,"developExcavation");
+ const trainedPlan=api.trialPlan(veteran,{type:"invokeTrial",op:trial,targets:[order(findVeteran())]});ok(trainedPlan.qualified);eq(trainedPlan.out.material,9);eq(trainedPlan.cost.remains,20);
+ veteran=fund(veteran,trainedPlan.cost);
+ veteran=req(veteran,{type:"suspendMask",id:"proficiency",value:false});
+ const finalPlan=api.trialPlan(veteran,{type:"invokeTrial",op:trial,targets:[order(findVeteran())]});ok(finalPlan.ready&&finalPlan.qualified);
+ veteran=req(veteran,{type:"invokeTrial",op:trial,targets:[order(findVeteran())]});veteran=api.advanceTo(veteran,api.lichJob(veteran).due);
+ eq(veteran.activeTraits.imprintRefine,"Binding");eq(findVeteran().mastery,suspended);account(veteran);
+ const proficiency={thresholds,freshOutput:freshPlan.out.material,trainedOutput:veteranPlan.out.material,combinedOutput:finalPlan.out.material,paid:finalPlan.cost,at:veteran.now};
+ return {rows,technique,physical,tooling,proficiency,final:{time:v.now,stock:v.stock,draw:v.civilization.counts.deepenDraw,recovery:v.civilization.counts.deepenRecovery,excavation:v.civilization.counts.developExcavation,population:api.population(v)}};
 });
 for(const name of smokeNames)if(!seen.has(name))throw Error("Missing smoke test "+name);if(tier==="smoke"&&checks.length!==smokeNames.size)throw Error("Smoke coverage selection drift");
 const result={tier,passed:checks.filter(x=>x.pass).length,total:checks.length,available:seen.size,checks};
