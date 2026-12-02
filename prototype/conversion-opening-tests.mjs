@@ -585,6 +585,13 @@ test("paid productive investment deepens personal and shared collector competenc
  const crypt=api.status(cold,"crypt").cost;cold=materialFund(cold,crypt);cold=once(cold,"crypt");eq(api.storageCaps(cold).material,48);ok(!cold.discoveries.imprintRefine);account(cold);
  let nonRunic=materialFund(v,api.status(v,"lattice").cost);nonRunic=once(nonRunic,"lattice");ok(!api.status(nonRunic,"inscribeContainer").visible&&!api.status(nonRunic,"installWard").visible);reject(nonRunic,{type:"invoke",op:"inscribeContainer"});reject(nonRunic,{type:"invoke",op:"installWard"});account(nonRunic);
  const containment={priorCap:priorCap.mana,price,newCap:api.storageCaps(cold).mana,materialFromIncomplete:cold.stats.produced.material,cryptMaterial:crypt.material,at:cold.now};
+ // Manual refinement presents the actual paid work, not a family summary.
+ const inspection=api.status(v,"refine"),quoted=inspection.workQuote;ok(quoted);eq(quoted.cost,inspection.cost);eq(quoted.duration,inspection.duration);
+ let inspect=materialFund(v,quoted.cost);const beforeQuote=api.status(inspect,"refine").workQuote;
+ inspect=req(inspect,{type:"invoke",op:"refine"});const job=api.lichJob(inspect);eq(api.status(inspect,"refine").workQuote,{cost:job.cost,out:job.out,duration:job.due-job.start});eq(beforeQuote.out,job.out);
+ const gross=inspect.stats.produced.material;inspect=api.advanceTo(inspect,job.due);ok(inspect.stats.produced.material>=gross+job.out.material);account(inspect);
+ ok(!api.choices(nonRunic,"vault").find(x=>x.strategy==="Thermal").available);
+ ok(api.objectives(nonRunic).steps.every(x=>x.id==="assembly"||api.status(nonRunic,x.id).visible));
  return {rows,technique,physical,tooling,proficiency,containment,final:{time:v.now,stock:v.stock,draw:v.civilization.counts.deepenDraw,recovery:v.civilization.counts.deepenRecovery,excavation:v.civilization.counts.developExcavation,population:api.population(v)}};
 });
 for(const name of smokeNames)if(!seen.has(name))throw Error("Missing smoke test "+name);if(tier==="smoke"&&checks.length!==smokeNames.size)throw Error("Smoke coverage selection drift");
