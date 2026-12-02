@@ -1,7 +1,7 @@
 import {eventQueue,affordablePrefix,settlePhases} from "./task-scheduler.mjs";
 import {conversionOpening as api} from "./conversion-opening.mjs";
 import {containmentTrainedRoute} from "./containment-trained-fixtures.mjs";
-import {channelDelta,fundedThrough,addChannelMana,nextManaBoundary} from "./mana-flow.mjs";
+import {channelDelta,fundedThrough,addChannelMana,nextManaBoundary,firstManaShortage,manaMicro} from "./mana-flow.mjs";
 const checks=[],ok=(x,m="assertion failed")=>{if(!x)throw Error(m)},eq=(a,b,m)=>ok(JSON.stringify(a)===JSON.stringify(b),m??("expected "+JSON.stringify(b)+" got "+JSON.stringify(a)));
 const tier=process.env.MORTIFACTURE_TEST_TIER??"full",smokeNames=new Set([
   "live mana accrues before completion, retains interrupted work and replays exactly",
@@ -31,7 +31,7 @@ const test=(name,f)=>{if(seen.has(name))throw Error("Duplicate test "+name);seen
 const req=(v,r)=>api.submit(v,r),wait=(v,t)=>api.advanceTo(v,v.now+t);
 const once=(v,op)=>{const n=v.civilization.counts[op]??0;v=req(v,{type:"invoke",op});const j=api.lichJob(v);eq(j?.op,op);v=api.advanceTo(v,j.due);ok((v.civilization.counts[op]??0)>n,"payment "+op);return v};
 const reject=(v,r)=>{const before=JSON.stringify(v);let thrown=false;try{req(v,r)}catch{thrown=true}ok(thrown,"expected rejection");eq(JSON.stringify(v),before)};
-const account=v=>{eq(api.load(api.save(v)),v,"replay");for(const k of Object.keys(v.stock))eq(v.stock[k],v.stats.produced[k]-v.stats.spent[k]-v.stats.lost[k],"stock "+k);eq(api.population(v),v.stats.births-v.stats.sacrificed)};
+const account=v=>{eq(api.load(api.save(v)),v,"replay");for(const k of Object.keys(v.stock))if(k==="mana")eq(String(BigInt(v.stock.mana)*1000000n+BigInt(v.manaFraction)),String(BigInt(v.stats.produced.mana-v.stats.spent.mana-v.stats.lost.mana)*1000000n+BigInt(v.manaProducedFraction)-BigInt(v.manaSpentFraction)),"stock mana");else eq(v.stock[k],v.stats.produced[k]-v.stats.spent[k]-v.stats.lost[k],"stock "+k);eq(api.population(v),v.stats.births-v.stats.sacrificed)};
 test("continuous channel arithmetic conserves earned mana and prepaid physical fuel across partitions",()=>{
 const q={duration:12000,mana:44,count:1,fuel:{remains:6}};
 const zero={whole:0,fraction:0};
@@ -364,6 +364,9 @@ test("Runic Stillness channels actual paid inputs into a targeted durable ward",
 const changed=req(mid,{type:"wardTarget",resource:"mana"});eq(api.lichJob(changed).ward.resource,"remains");const whole=api.advanceTo(changed,j.due);let part=changed;for(let i=0;i<12;i++)part=wait(part,1000);eq(part,whole);eq(api.wardStatus(whole).resources.remains.level,1);eq(api.wardStatus(whole).resources.mana.level,0);eq(api.storageCaps(whole),api.storageCaps(initial));eq(whole.stats.produced.mana,initial.stats.produced.mana);for(const [k,n] of Object.entries(q.cost))eq(whole.stats.spent[k]-initial.stats.spent[k],n);const a=whole.capital.infrastructure.find(x=>x.jobId===j.id);eq(a.cost,q.cost);ok(api.wardStatus(whole).resources.remains.installed[0].ritual);const reclaimed=retire(whole,"installWard");eq(api.wardStatus(reclaimed).resources.remains.level,0);account(reclaimed);account(whole);
 const retirement=api.abandonPreview(mid,"imprintChannel");ok(retirement.dependentJobs.some(x=>x.id===j.id));const retired=req(mid,{type:"abandonArchitecture",stage:retirement.stage,assetId:retirement.assetId});ok(!api.lichJob(retired));eq(retired.stock,mid.stock);eq(api.wardStatus(retired).resources.remains.level,0);reject(retired,r);account(retired);
 let protectedRun=req(initial,{type:"protectLichCommitment"});protectedRun=req(protectedRun,r);protectedRun=wait(protectedRun,6000);eq(api.lichReservation(protectedRun).mana,4);account(protectedRun);return {direct:ordinary.cost,ritual:q.cost,elapsed:q.duration,lossFactor:api.wardStatus(whole).resources.remains.factor}});
+test("continuous mana drain conserves fractional stock and is funded by concurrent production",()=>{const q={duration:18000,count:1,mana:0,ritual:true,drain:6,fuel:{}};eq(channelDelta(q,0,500).drain,{whole:0,fraction:166666});eq(firstManaShortage(1000000n,[{q,from:0,length:6000}],6000),3001);const supply={duration:12000,count:1,mana:4,fuel:{}};eq(firstManaShortage(0n,[{q,from:0,length:6000},{q:supply,from:0,length:6000}],6000),null);
+let v=idleWorkers(base),w=v.workers.find(w=>w.kind==="channeler"),r={type:"invokeStillness",resource:"remains",id:w.id,firstMember:w.firstMember,cohortCount:w.count};const start=v;v=req(v,r);const mid=wait(v,500);eq(String(manaMicro(start.stock.mana,start.manaFraction)-manaMicro(mid.stock.mana,mid.manaFraction)),"166666");eq(mid.manaSpentFraction,166666);let stopped=req(mid,{type:"stop"});ok(stopped.events.some(x=>x.type==="ritualInterrupted"&&Math.abs(x.paid.mana-0.166666)<1e-9));account(stopped);const whole=wait(v,6101);let part=v;for(const ms of [1,499,233,1000,4368])part=wait(part,ms);eq(whole,part);account(whole);
+return {fractionalDrain:mid.manaSpentFraction,firstShortage:3001,balancedSupply:true}});
 for(const name of smokeNames)if(!seen.has(name))throw Error("Missing smoke test "+name);if(tier==="smoke"&&checks.length!==smokeNames.size)throw Error("Smoke coverage selection drift");
 const result={tier,passed:checks.filter(x=>x.pass).length,total:checks.length,available:seen.size,checks};
 
