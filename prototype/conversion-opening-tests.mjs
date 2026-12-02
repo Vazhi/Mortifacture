@@ -422,6 +422,22 @@ test("paid Fibonacci Titan progression reaches span 21 without population or str
  eq(api.titanStatus(v).progress.next,55);return rows;
 });
 
+test("Binding structural frameworks pay for later experiments without exclusive qualification",()=>{
+ const rows=[];
+ for(const [op,checkpoint,stage] of [["trialConductionBinding","conductionReady","imprintChannel"],["trialAssemblyBinding","assemblyReady","imprintAssembly"]]){
+  let v=containmentTrainedRoute(api,{method:"Binding",checkpoint});const send=r=>v=req(v,r),advance=ms=>v=wait(v,ms);
+  send({type:"stop"});send({type:"suspendMask",id:"conduction-feed",value:false});for(const kind of ["collector","refiner","channeler","assembler"])if(api.workerStatus(v,kind).total)send({type:"suspend",kind,value:true});
+  const supply=cost=>{for(let i=0;i<500;i++){const av=api.available(v),key=Object.keys(cost).find(k=>av[k]<cost[k]);if(!key)return;let work={mana:"draw",remains:"recover",material:"refine"}[key];ok(work,"unsupported supply "+key);const w=api.status(v,work);if(!w.ready){const k=Object.keys(w.cost).find(k=>av[k]<w.cost[k]);work=k==="mana"?"draw":"recover"}v=once(v,work)}throw Error("supply bound")};
+  const join={type:"titanOrder",mode:"join",targets:api.titanTargets(v,2)};supply(api.titanQuote(v,join).cost);send(join);advance(api.lichJob(v).due-v.now);const g=api.titanStatus(v).groups[0];supply(g.quote.cost);send({type:"suspend",kind:"collector",value:false});send({type:"titanPolicy",id:g.id,span:2,enabled:true});const j=v.jobs.find(x=>x.titanHarvest?.id===g.id);ok(j,"harvest admitted");advance(j.due-v.now);send({type:"titanPolicy",id:g.id,span:2,enabled:false});send({type:"suspend",kind:"collector",value:true});const lot=api.titanStatus(v).lots.find(l=>l.id===j.id);eq(lot.remaining,2);
+  const targets=api.trialOptions(v,op).filter(x=>x.suggested).map(x=>({id:x.id,firstMember:x.firstMember,cohortCount:x.cohortCount,count:x.suggested})),r={type:"invokeTrial",op,targets},withLot={...r,lotId:lot.id},ordinary=api.trialPlan(v,r),recovered=api.trialPlan(v,withLot);
+  ok(ordinary.qualified&&recovered.qualified,"ordinary and structural routes qualify");eq(ordinary.cost.material-recovered.cost.material,2);eq(ordinary.cost.mana,recovered.cost.mana);eq(ordinary.cost.remains,recovered.cost.remains);eq(ordinary.duration-recovered.duration,1000);eq(ordinary.out,recovered.out);eq(ordinary.birthCount,recovered.birthCount);reject(v,{...withLot,lotId:999999999});
+  supply(ordinary.cost);const before=v;send(withLot);const cancelled=req(v,{type:"stop"});eq(cancelled.titans.used,before.titans.used);eq(cancelled.titans.lots.find(l=>l.id===lot.id).remaining,2);account(cancelled);
+  let ordinaryDone=req(before,r);ordinaryDone=wait(ordinaryDone,api.lichJob(ordinaryDone).due-ordinaryDone.now);eq(ordinaryDone.activeTraits[stage],"Binding");
+  const start=v;advance(api.lichJob(v).due-v.now);eq(v.activeTraits[stage],"Binding");eq(v.titans.used,before.titans.used+2);eq(v.titans.lots.find(l=>l.id===lot.id).remaining,0);eq(v.titans.harvested,v.titans.used+v.titans.fragmented+v.titans.lost+api.titanStatus(v).stock);eq(v.commissionLedger.find(a=>a.stage===stage).proof.integration.structure.mass,2);eq(v.stats.spent.material-before.stats.spent.material,recovered.cost.material);let partition=wait(start,999);partition=wait(partition,v.now-partition.now);eq(partition,v);account(v);account(ordinaryDone);rows.push({op,ordinary:ordinary.cost,recovered:recovered.cost,timeSaved:1000});
+ }
+ return rows;
+});
+
 for(const name of smokeNames)if(!seen.has(name))throw Error("Missing smoke test "+name);if(tier==="smoke"&&checks.length!==smokeNames.size)throw Error("Smoke coverage selection drift");
 const result={tier,passed:checks.filter(x=>x.pass).length,total:checks.length,available:seen.size,checks};
 
