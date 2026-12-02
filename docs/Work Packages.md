@@ -21,6 +21,23 @@ Follow the [Development Cycle](Development%20Cycle.md) and [Verification Policy]
 | WP-12 Technical release and handoff | Decisive native invariants/contract and relevant compatibility/browser evidence, macro/persistence, pinned build/guide/record/evidence map, no known technical blockers | WP-10/11 | AE12 | [#36](https://github.com/Vazhi/Mortifacture/issues/36) | Child [#14](https://github.com/Vazhi/Mortifacture/issues/14); coordinate [#40](https://github.com/Vazhi/Mortifacture/issues/40)/[#41](https://github.com/Vazhi/Mortifacture/issues/41) |
 | WP-13 Human checkpoint | Actual owner uncoached playtest (schema 52 developmental record analyzed; redesign pending), analyze records and decide revisions, then formal AE13 and broader Phase D comparisons | WP-12; human required | AE13 | [#42](https://github.com/Vazhi/Mortifacture/issues/42) | Actual owner checkpoint; depends on [#36](https://github.com/Vazhi/Mortifacture/issues/36) |
 
+### Research synthesis and next coordinated slice (2026-12-02)
+
+[#54](https://github.com/Vazhi/Mortifacture/issues/54) is a child coordination task of WP-01 #39. It integrates WP-07 #40 (continuous correctness), WP-11 #41 (playable feedback) and #46/#42 (developmental feedback), with #2/#35 as necessary. This does not add a fifteenth package or replace any owner, gate, or unresolved feedback issue.
+
+| Approved principle | Reference issues | Owning packages / issues |
+|---|---|---|
+| Composable authoritative production/attributes, lawful interactions and scaling readiness | #49, #52, #53 | WP-01 #39; WP-07 #40; WP-06 #9 |
+| Independent growth laws and cascading productive investment | #49, #51, #53 | WP-01 #39 / #2; WP-03 #35; WP-02/04/05 #34/#33/#32 |
+| Worker and technique mastery, capacity as capital, sustained value | #50, #52, #53 | WP-01/02 #39/#2/#34; WP-04/05 #33/#32; WP-06 #9 |
+| Distinct native economies, scoped network interactions, useful breakthroughs | #49, #50, #51, #53 | WP-02–06 #34/#35/#33/#32/#9 |
+| Voluntary operational pressure, partial/failure lifecycle | #50, #52 | WP-09 #8/#20; WP-07 #40/#27; WP-03 #35 |
+| Earned optional automation, demand and reversible organization | #49, #50, #52, #53 | WP-08 #5/#31; WP-11 #41; WP-06 #43 |
+| Economic attribution and visual feedback | #50, #51, #53 | WP-11 #41/#46; WP-13 #42 |
+| Achievement-relative prestige, explicit layered persistence, future civilization development | #49–53 | Deferred #47/#48; no current gate |
+
+Implementation order: review architecture and implement the shared opening exemplar (#54) first, then developmental playtest, family expansion, industrial progression and integrated acceptance per Current Phase. Use existing owners for concrete contracts and evidence; no new test matrix or separate subsystem for each reference. Research issues stay traceable as completed design inputs, with implementation tracked in owners. No acceptance closure inferred.
+
 ### Owner-approved emergent strategy (2026-12-02)
 **Owner-approved emergent strategy principle (2026-12-02): strict simulation laws, permissive gameplay interactions.** Prevent unintended implementation defects, not unintended gameplay strategies. Encourage composable productive mechanisms, shared resources, scoped modifiers and cross-system feedback that permit unanticipated synergies, unconventional sequences, earned shortcuts and disproportionately effective combinations. Software boundaries must constrain invalid state changes, not legitimate economic interdependence. A surprising strategy that follows actual payment, identity, timing and provenance rules is not a bug or automatic balance defect. Investigate and retain interesting discoveries by default; assess preparation, opportunity cost, repeatability, economic consequences and remaining risk before considering balance changes. Different strategies need not be equally effective. Preserve consequential poor choices, overextension, stagnation, collapse and failure; neither universal success nor guaranteed recovery. Strong earned economies may trivialize earlier challenges. Trivial or practically unavoidable success that removes meaningful difficulty is a design problem, not grounds to forbid all powerful combinations. Do not add family gates, arbitrary exclusions, special-case penalties or tests that enforce a designer-predicted route merely to suppress lawful emergence.
 WP-01/02/03/04/05/06 design for composition and earned power; WP-07 protects invariants without constraining valid combinations; WP-09 preserves genuine risk and conditional recovery; WP-10/13 evaluate actual discovered strategies and ease of success without expecting prescribed routes. See GD-02–04.
