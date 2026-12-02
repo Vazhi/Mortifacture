@@ -24,7 +24,8 @@
         "remains": 6,
         "mana": 21,
         "manualRecover": 0,
-        "manualRefine": 2
+        "manualRefineCompletions": 0,
+        "independentRefineCompletions": 2
       },
       "end": 178000,
       "stock": {
@@ -655,7 +656,8 @@
         "remains": 24,
         "mana": 39,
         "manualRecover": 0,
-        "manualRefine": 2
+        "manualRefineCompletions": 0,
+        "independentRefineCompletions": 2
       },
       "end": 177500,
       "stock": {
@@ -1298,7 +1300,8 @@
         "remains": 38,
         "mana": 66,
         "manualRecover": 0,
-        "manualRefine": 6
+        "manualRefineCompletions": 0,
+        "independentRefineCompletions": 6
       },
       "end": 197000,
       "stock": {
