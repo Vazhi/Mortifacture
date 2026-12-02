@@ -5,7 +5,7 @@ const scale=BigInt(MANA_SCALE);
 const nat=n=>Number.isSafeInteger(n)&&n>=0;
 const need=(ok,why)=>{if(!ok)throw Error(why)};
 function safe(n){need(n>=0n&&n<=BigInt(Number.MAX_SAFE_INTEGER),"Channel accounting exceeds supported range");return Number(n)}
-function validate(q){need(q&&nat(q.duration)&&q.duration>0&&nat(q.mana)&&q.mana>0&&nat(q.count)&&q.count>0&&q.fuel&&Object.values(q.fuel).every(nat),"Invalid immutable channel quote")}
+function validate(q){need(q&&nat(q.duration)&&q.duration>0&&nat(q.mana)&&(q.mana>0||q.ritual===true)&&nat(q.count)&&q.count>0&&q.fuel&&Object.values(q.fuel).every(nat),"Invalid immutable channel quote")}
 function time(q,t){need(nat(t)&&t<=q.duration,"Invalid channel elapsed time");return BigInt(t)}
 function earned(q,t){return BigInt(q.count)*(BigInt(q.mana)*scale*time(q,t)/BigInt(q.duration))}
 function paid(q,k,t){const d=BigInt(q.duration),numerator=BigInt(q.fuel[k])*time(q,t);return BigInt(q.count)*((numerator+d-1n)/d)}
