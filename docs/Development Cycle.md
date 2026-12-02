@@ -36,12 +36,11 @@ Owner clarification 2026-12-01: do not postpone player feedback until AE1–AE12
 
 ## Immediate priorities
 
-**Active developmental owner playtest:** [schema 52 / c9db442](https://github.com/Vazhi/Mortifacture/commit/c9db44294d4cf76dfd2851533504d84d8fbfa3c1) · [standalone HTML](https://github.com/Vazhi/Mortifacture/blob/c9db44294d4cf76dfd2851533504d84d8fbfa3c1/prototype/web/mortifacture-D-R.13-industrial.html) · [owner playtest #42](https://github.com/Vazhi/Mortifacture/issues/42). Owner requested documentation improvement while playing. Preserve the build; do not initiate further gameplay revisions, hosted CI or Codex on the assumption feedback is complete.
+Schema 52 developmental run through Foundry exported and analyzed ([#42](https://github.com/Vazhi/Mortifacture/issues/42)); retain [pinned build](https://github.com/Vazhi/Mortifacture/commit/c9db44294d4cf76dfd2851533504d84d8fbfa3c1). Owner approved cascading incremental growth and asymmetric industrialization after this checkpoint. See GD-02–04 and Current Phase.
 
-After meaningful feedback/record, evaluate actual replay and player experience, then select the next high-value slice:
-- Visual-first state and sticky contextual help (#41/#21/#46); functional clarity before beautification. Assess heat's productive role beyond the burn (#33).
-- Paid lich action improvement and early mana supply duty cycle (#39/#46); preserve alternative worker investment and automation. Do not substitute future prestige (#47).
-- Continue native scaling, pure/hybrid economic and complementarity/lifecycle acceptance (#4/#37). Bounded engine evidence is not balance. No mandatory tutorial, family gate or diagnostic certificate.
-- Browser/device and export/persistence verification (#41/#36) using permitted non-Actions resources where feasible; hosted CI only with explicit permission; report unavailable checks without looping.
+- Prioritize early economic agency, repeatable paid lich/worker/infrastructure investment, useful surplus, escalating requirements, visible large numbers and cascading preparation (#39/#46/#35).
+- Integrate visual-first state, sticky help, neutral attempts and actual Thermal pulsed output (#41/#33); initial Conduction crystal-free, later concentration and fueled adaptations. Develop real Assembly and asymmetric industrialization outcomes with Binding/Runic alternatives.
+- Evaluate actual investment cycles and scale, time and action counts, changing bottlenecks, engagement, risk, native/complementary routes and capital lifecycle (#4/#37). Do not optimize away productive repetition or introduce mandatory tutorial/certification gates.
+- Preserve native correctness continuously; repeat uncoached developmental checkpoints for coherent experiential changes, not every commit. Browser/device and persistence checks using permitted non-Actions resources; hosted CI requires explicit permission, Codex emergency reserve only.
 
-AE1–AE13 remain in force. Future recovery and prestige (#47/#48) recorded, not current implementation dependencies.
+AE1–AE13 remain in force. Future recovery and prestige (#47/#48) recorded, not current implementation dependencies. This documentation update does not change gameplay or authorize CI.

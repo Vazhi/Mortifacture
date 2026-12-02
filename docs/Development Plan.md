@@ -24,13 +24,12 @@ Schema 52 developmental owner playtest is underway ([#42](https://github.com/Vaz
 
 ## Current implementation order
 
-1. Consolidate authority and issue topology (AE1). Record precise work-package plans before implementing; no issue work in the consolidation commit.
-2. Audit caps and design Runic preservation/refinement with the shared repeatable-investment contract (AE3/4/7), in coordination with AE5 outcome specification so investments solve real problems.
-3. Define multi-stage asymmetric industrial outcome workloads (AE5/10), then extend Thermal/Binding/Runic and complementary architectures where actual demands justify them. Keep local negative results rather than force parity.
-4. Complete architecture-owned capital, dependency retirement/reconstruction, salvage and temporary-dip comparison (AE6); resolve native accounting/scheduler/containment blockers as encountered (AE2).
-5. Integrate demand/strategic management and meaningful voluntary developmental commitments, explicit basic recovery boundary (AE8/9).
-6. Run integrated economic and technical acceptance (AE2/3/4/5/6/7/8/9/10) with varied supply, horizon and decisions. Resolve in-scope blockers recursively.
-7. Build and validate a coherent playable using the accepted native kernel, artifact, guide and records (AE11/12); hand off for AE13 human playtest. No automatic progression into campaign content.
+1. Consolidate governing decisions and replay evidence from the schema 52 developmental checkpoint (AE1; #37/#42).
+2. Design and implement cascading early productive investment, useful physical-resource sinks, escalating costs and scale, including lich upgrades and containment (AE3/7; #39/#46); coordinate the next-stage productive outcomes. Evaluate substantial paid preparation and multiple revisits to earlier systems rather than minimal route speed.
+3. Integrate visual-first feedback and neutral experiment attempts; design real pulsed crystal-free Thermal Conduction, combustion foreshadowing, meaningful Assembly and asymmetric Foundry. Later automated concentration enables optional crystal-fueled amplification. Coordinate Binding/Runic development and complementary alternatives (AE4/5/11; #33/#32/#34/#35/#41).
+4. Continue architecture-owned capital and lifecycle, demand/strategic management, risk and recovery (AE6/8/9). Resolve native accounting/scheduler/containment blockers continuously (AE2).
+5. Validate integrated economic trajectories (AE2–AE10): repeated investment cycles, useful surplus, actual orders-of-magnitude growth, scaling costs, distinct pure/hybrid/generalist paths, consequences and recovery; resolve blockers recursively. Numerical targets remain provisional.
+6. Deliver coherent player-facing slices and uncoached developmental checkpoints before technical exit; then formal pinned release and AE13. No automatic progression into campaign content.
 
 ## Planning readiness
 
