@@ -1,0 +1,1906 @@
+{
+  "kind": "developmental-diagnostic-not-player-record",
+  "sourceCommit": "f5605dbed1ca5ddb0471298d8ee080833eb19f2f",
+  "standaloneBlob": "6519279c39239329945cc134c22903e589206568",
+  "notes": "Actual paid simulated trajectories with UI-equivalent commitment protection; no suspension or production policies. Not a browser run or balance comparison. Each save is a native replay journal.",
+  "runs": [
+    {
+      "method": "Thermal",
+      "commission": 141000,
+      "afterFirst": {
+        "now": 163000,
+        "stock": {
+          "mana": 0,
+          "remains": 22,
+          "material": 9,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        }
+      },
+      "earned": {
+        "seconds": 7,
+        "material": 8,
+        "remains": 6,
+        "mana": 21,
+        "manualRecover": 0,
+        "manualRefine": 2
+      },
+      "end": 178000,
+      "stock": {
+        "mana": 0,
+        "remains": 24,
+        "material": 8,
+        "crystal": 0,
+        "compact": 0,
+        "matrix": 0
+      },
+      "pop": 5,
+      "lost": {
+        "mana": 0,
+        "remains": 0,
+        "material": 0,
+        "crystal": 0,
+        "compact": 0,
+        "matrix": 0
+      },
+      "failed": {
+        "refine": 2
+      },
+      "purchases": [
+        {
+          "op": "embody",
+          "t": 10500,
+          "cost": {
+            "mana": 3,
+            "remains": 1
+          }
+        },
+        {
+          "op": "animate",
+          "t": 20500,
+          "cost": {
+            "remains": 2,
+            "mana": 3
+          }
+        },
+        {
+          "op": "deepenDraw",
+          "t": 36500,
+          "cost": {
+            "mana": 6,
+            "remains": 4
+          }
+        },
+        {
+          "op": "deepenRecovery",
+          "t": 46500,
+          "cost": {
+            "mana": 8,
+            "remains": 3
+          }
+        },
+        {
+          "op": "animate",
+          "t": 53000,
+          "cost": {
+            "remains": 2,
+            "mana": 3
+          }
+        },
+        {
+          "op": "developExcavation",
+          "t": 65000,
+          "cost": {
+            "mana": 9,
+            "remains": 6
+          }
+        },
+        {
+          "op": "animate",
+          "t": 71500,
+          "cost": {
+            "remains": 2,
+            "mana": 3
+          }
+        },
+        {
+          "op": "ossuary",
+          "t": 88500,
+          "cost": {
+            "mana": 4,
+            "remains": 18
+          }
+        },
+        {
+          "op": "deepenDraw",
+          "t": 100000,
+          "cost": {
+            "mana": 12,
+            "remains": 8
+          }
+        },
+        {
+          "op": "animate",
+          "t": 105000,
+          "cost": {
+            "remains": 2,
+            "mana": 3
+          }
+        },
+        {
+          "op": "empower",
+          "t": 113000,
+          "cost": {
+            "mana": 8
+          }
+        },
+        {
+          "op": "forge",
+          "t": 151000,
+          "cost": {
+            "remains": 3,
+            "mana": 5,
+            "material": 1
+          }
+        },
+        {
+          "op": "developExcavationTools",
+          "t": 163000,
+          "cost": {
+            "mana": 8,
+            "remains": 4,
+            "material": 6
+          }
+        },
+        {
+          "op": "developExcavationTools",
+          "t": 178000,
+          "cost": {
+            "mana": 14,
+            "remains": 8,
+            "material": 12
+          }
+        }
+      ],
+      "exactReplay": true,
+      "ledger": true,
+      "suspended": false,
+      "save": {
+        "schema": "awakening-conversion-59",
+        "technicalCap": 256,
+        "at": 178000,
+        "journal": [
+          {
+            "at": 0,
+            "request": {
+              "type": "protectLichCommitment"
+            }
+          },
+          {
+            "at": 0,
+            "request": {
+              "type": "invoke",
+              "op": "draw"
+            }
+          },
+          {
+            "at": 2000,
+            "request": {
+              "type": "invoke",
+              "op": "draw"
+            }
+          },
+          {
+            "at": 4000,
+            "request": {
+              "type": "invoke",
+              "op": "recover"
+            }
+          },
+          {
+            "at": 5500,
+            "request": {
+              "type": "invoke",
+              "op": "embody"
+            }
+          },
+          {
+            "at": 10500,
+            "request": {
+              "type": "invoke",
+              "op": "recover"
+            }
+          },
+          {
+            "at": 12000,
+            "request": {
+              "type": "invoke",
+              "op": "recover"
+            }
+          },
+          {
+            "at": 13500,
+            "request": {
+              "type": "invoke",
+              "op": "draw"
+            }
+          },
+          {
+            "at": 15500,
+            "request": {
+              "type": "invoke",
+              "op": "draw"
+            }
+          },
+          {
+            "at": 17500,
+            "request": {
+              "type": "invoke",
+              "op": "animate"
+            }
+          },
+          {
+            "at": 20500,
+            "request": {
+              "type": "invoke",
+              "op": "draw"
+            }
+          },
+          {
+            "at": 22500,
+            "request": {
+              "type": "invoke",
+              "op": "draw"
+            }
+          },
+          {
+            "at": 24500,
+            "request": {
+              "type": "invoke",
+              "op": "draw"
+            }
+          },
+          {
+            "at": 26500,
+            "request": {
+              "type": "invoke",
+              "op": "recover"
+            }
+          },
+          {
+            "at": 28000,
+            "request": {
+              "type": "invoke",
+              "op": "recover"
+            }
+          },
+          {
+            "at": 29500,
+            "request": {
+              "type": "invoke",
+              "op": "recover"
+            }
+          },
+          {
+            "at": 31000,
+            "request": {
+              "type": "invoke",
+              "op": "recover"
+            }
+          },
+          {
+            "at": 32500,
+            "request": {
+              "type": "invoke",
+              "op": "deepenDraw"
+            }
+          },
+          {
+            "at": 36500,
+            "request": {
+              "type": "invoke",
+              "op": "draw"
+            }
+          },
+          {
+            "at": 38500,
+            "request": {
+              "type": "invoke",
+              "op": "draw"
+            }
+          },
+          {
+            "at": 40500,
+            "request": {
+              "type": "invoke",
+              "op": "recover"
+            }
+          },
+          {
+            "at": 42000,
+            "request": {
+              "type": "invoke",
+              "op": "recover"
+            }
+          },
+          {
+            "at": 43500,
+            "request": {
+              "type": "invoke",
+              "op": "deepenRecovery"
+            }
+          },
+          {
+            "at": 46500,
+            "request": {
+              "type": "invoke",
+              "op": "recover"
+            }
+          },
+          {
+            "at": 48000,
+            "request": {
+              "type": "invoke",
+              "op": "draw"
+            }
+          },
+          {
+            "at": 50000,
+            "request": {
+              "type": "invoke",
+              "op": "animate"
+            }
+          },
+          {
+            "at": 53000,
+            "request": {
+              "type": "invoke",
+              "op": "draw"
+            }
+          },
+          {
+            "at": 55000,
+            "request": {
+              "type": "invoke",
+              "op": "draw"
+            }
+          },
+          {
+            "at": 57000,
+            "request": {
+              "type": "invoke",
+              "op": "recover"
+            }
+          },
+          {
+            "at": 58500,
+            "request": {
+              "type": "invoke",
+              "op": "recover"
+            }
+          },
+          {
+            "at": 60000,
+            "request": {
+              "type": "invoke",
+              "op": "developExcavation"
+            }
+          },
+          {
+            "at": 65000,
+            "request": {
+              "type": "invoke",
+              "op": "recover"
+            }
+          },
+          {
+            "at": 66500,
+            "request": {
+              "type": "invoke",
+              "op": "draw"
+            }
+          },
+          {
+            "at": 68500,
+            "request": {
+              "type": "invoke",
+              "op": "animate"
+            }
+          },
+          {
+            "at": 71500,
+            "request": {
+              "type": "invoke",
+              "op": "draw"
+            }
+          },
+          {
+            "at": 73500,
+            "request": {
+              "type": "invoke",
+              "op": "recover"
+            }
+          },
+          {
+            "at": 75000,
+            "request": {
+              "type": "invoke",
+              "op": "recover"
+            }
+          },
+          {
+            "at": 76500,
+            "request": {
+              "type": "invoke",
+              "op": "recover"
+            }
+          },
+          {
+            "at": 78000,
+            "request": {
+              "type": "invoke",
+              "op": "recover"
+            }
+          },
+          {
+            "at": 79500,
+            "request": {
+              "type": "invoke",
+              "op": "recover"
+            }
+          },
+          {
+            "at": 81000,
+            "request": {
+              "type": "invoke",
+              "op": "recover"
+            }
+          },
+          {
+            "at": 82500,
+            "request": {
+              "type": "invoke",
+              "op": "ossuary"
+            }
+          },
+          {
+            "at": 88500,
+            "request": {
+              "type": "invoke",
+              "op": "draw"
+            }
+          },
+          {
+            "at": 90500,
+            "request": {
+              "type": "invoke",
+              "op": "draw"
+            }
+          },
+          {
+            "at": 92500,
+            "request": {
+              "type": "invoke",
+              "op": "draw"
+            }
+          },
+          {
+            "at": 94500,
+            "request": {
+              "type": "invoke",
+              "op": "recover"
+            }
+          },
+          {
+            "at": 96000,
+            "request": {
+              "type": "invoke",
+              "op": "deepenDraw"
+            }
+          },
+          {
+            "at": 100000,
+            "request": {
+              "type": "invoke",
+              "op": "draw"
+            }
+          },
+          {
+            "at": 102000,
+            "request": {
+              "type": "invoke",
+              "op": "animate"
+            }
+          },
+          {
+            "at": 105000,
+            "request": {
+              "type": "modifyTarget",
+              "op": "empower",
+              "kind": "collector"
+            }
+          },
+          {
+            "at": 105000,
+            "request": {
+              "type": "invoke",
+              "op": "draw"
+            }
+          },
+          {
+            "at": 107000,
+            "request": {
+              "type": "invoke",
+              "op": "empower"
+            }
+          },
+          {
+            "at": 113000,
+            "request": {
+              "type": "invoke",
+              "op": "draw"
+            }
+          },
+          {
+            "at": 115000,
+            "request": {
+              "type": "invoke",
+              "op": "draw"
+            }
+          },
+          {
+            "at": 117000,
+            "request": {
+              "type": "invoke",
+              "op": "draw"
+            }
+          },
+          {
+            "at": 119000,
+            "request": {
+              "type": "invoke",
+              "op": "draw"
+            }
+          },
+          {
+            "at": 121000,
+            "request": {
+              "type": "invoke",
+              "op": "draw"
+            }
+          },
+          {
+            "at": 123000,
+            "request": {
+              "type": "project",
+              "op": "trialTransmutationThermal"
+            }
+          },
+          {
+            "at": 141000,
+            "request": {
+              "type": "invoke",
+              "op": "refine"
+            }
+          },
+          {
+            "at": 145000,
+            "request": {
+              "type": "invoke",
+              "op": "forge"
+            }
+          },
+          {
+            "at": 151000,
+            "request": {
+              "type": "invoke",
+              "op": "draw"
+            }
+          },
+          {
+            "at": 153000,
+            "request": {
+              "type": "invoke",
+              "op": "draw"
+            }
+          },
+          {
+            "at": 155000,
+            "request": {
+              "type": "invoke",
+              "op": "developExcavationTools"
+            }
+          },
+          {
+            "at": 163000,
+            "request": {
+              "type": "select",
+              "op": "draw"
+            }
+          },
+          {
+            "at": 170000,
+            "request": {
+              "type": "stop"
+            }
+          },
+          {
+            "at": 170000,
+            "request": {
+              "type": "invoke",
+              "op": "developExcavationTools"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "method": "Binding",
+      "commission": 133500,
+      "afterFirst": {
+        "now": 156500,
+        "stock": {
+          "mana": 5,
+          "remains": 3,
+          "material": 9,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        }
+      },
+      "earned": {
+        "seconds": 13,
+        "material": 4,
+        "remains": 24,
+        "mana": 39,
+        "manualRecover": 0,
+        "manualRefine": 2
+      },
+      "end": 177500,
+      "stock": {
+        "mana": 30,
+        "remains": 21,
+        "material": 3,
+        "crystal": 0,
+        "compact": 0,
+        "matrix": 0
+      },
+      "pop": 5,
+      "lost": {
+        "mana": 0,
+        "remains": 0,
+        "material": 0,
+        "crystal": 0,
+        "compact": 0,
+        "matrix": 0
+      },
+      "failed": {},
+      "purchases": [
+        {
+          "op": "embody",
+          "t": 10500,
+          "cost": {
+            "mana": 3,
+            "remains": 1
+          }
+        },
+        {
+          "op": "animate",
+          "t": 20500,
+          "cost": {
+            "remains": 2,
+            "mana": 3
+          }
+        },
+        {
+          "op": "deepenDraw",
+          "t": 36500,
+          "cost": {
+            "mana": 6,
+            "remains": 4
+          }
+        },
+        {
+          "op": "deepenRecovery",
+          "t": 46500,
+          "cost": {
+            "mana": 8,
+            "remains": 3
+          }
+        },
+        {
+          "op": "animate",
+          "t": 53000,
+          "cost": {
+            "remains": 2,
+            "mana": 3
+          }
+        },
+        {
+          "op": "developExcavation",
+          "t": 65000,
+          "cost": {
+            "mana": 9,
+            "remains": 6
+          }
+        },
+        {
+          "op": "animate",
+          "t": 71500,
+          "cost": {
+            "remains": 2,
+            "mana": 3
+          }
+        },
+        {
+          "op": "ossuary",
+          "t": 88500,
+          "cost": {
+            "mana": 4,
+            "remains": 18
+          }
+        },
+        {
+          "op": "deepenDraw",
+          "t": 100000,
+          "cost": {
+            "mana": 12,
+            "remains": 8
+          }
+        },
+        {
+          "op": "animate",
+          "t": 105000,
+          "cost": {
+            "remains": 2,
+            "mana": 3
+          }
+        },
+        {
+          "op": "trialTransmutationBinding",
+          "t": 133500,
+          "cost": {
+            "mana": 11,
+            "remains": 30
+          }
+        },
+        {
+          "op": "forge",
+          "t": 144500,
+          "cost": {
+            "remains": 3,
+            "mana": 5,
+            "material": 1
+          }
+        },
+        {
+          "op": "developExcavationTools",
+          "t": 156500,
+          "cost": {
+            "mana": 8,
+            "remains": 4,
+            "material": 6
+          }
+        },
+        {
+          "op": "developExcavationTools",
+          "t": 177500,
+          "cost": {
+            "mana": 14,
+            "remains": 8,
+            "material": 12
+          }
+        }
+      ],
+      "exactReplay": true,
+      "ledger": true,
+      "suspended": false,
+      "save": {
+        "schema": "awakening-conversion-59",
+        "technicalCap": 256,
+        "at": 177500,
+        "journal": [
+          {
+            "at": 0,
+            "request": {
+              "type": "protectLichCommitment"
+            }
+          },
+          {
+            "at": 0,
+            "request": {
+              "type": "invoke",
+              "op": "draw"
+            }
+          },
+          {
+            "at": 2000,
+            "request": {
+              "type": "invoke",
+              "op": "draw"
+            }
+          },
+          {
+            "at": 4000,
+            "request": {
+              "type": "invoke",
+              "op": "recover"
+            }
+          },
+          {
+            "at": 5500,
+            "request": {
+              "type": "invoke",
+              "op": "embody"
+            }
+          },
+          {
+            "at": 10500,
+            "request": {
+              "type": "invoke",
+              "op": "recover"
+            }
+          },
+          {
+            "at": 12000,
+            "request": {
+              "type": "invoke",
+              "op": "recover"
+            }
+          },
+          {
+            "at": 13500,
+            "request": {
+              "type": "invoke",
+              "op": "draw"
+            }
+          },
+          {
+            "at": 15500,
+            "request": {
+              "type": "invoke",
+              "op": "draw"
+            }
+          },
+          {
+            "at": 17500,
+            "request": {
+              "type": "invoke",
+              "op": "animate"
+            }
+          },
+          {
+            "at": 20500,
+            "request": {
+              "type": "invoke",
+              "op": "draw"
+            }
+          },
+          {
+            "at": 22500,
+            "request": {
+              "type": "invoke",
+              "op": "draw"
+            }
+          },
+          {
+            "at": 24500,
+            "request": {
+              "type": "invoke",
+              "op": "draw"
+            }
+          },
+          {
+            "at": 26500,
+            "request": {
+              "type": "invoke",
+              "op": "recover"
+            }
+          },
+          {
+            "at": 28000,
+            "request": {
+              "type": "invoke",
+              "op": "recover"
+            }
+          },
+          {
+            "at": 29500,
+            "request": {
+              "type": "invoke",
+              "op": "recover"
+            }
+          },
+          {
+            "at": 31000,
+            "request": {
+              "type": "invoke",
+              "op": "recover"
+            }
+          },
+          {
+            "at": 32500,
+            "request": {
+              "type": "invoke",
+              "op": "deepenDraw"
+            }
+          },
+          {
+            "at": 36500,
+            "request": {
+              "type": "invoke",
+              "op": "draw"
+            }
+          },
+          {
+            "at": 38500,
+            "request": {
+              "type": "invoke",
+              "op": "draw"
+            }
+          },
+          {
+            "at": 40500,
+            "request": {
+              "type": "invoke",
+              "op": "recover"
+            }
+          },
+          {
+            "at": 42000,
+            "request": {
+              "type": "invoke",
+              "op": "recover"
+            }
+          },
+          {
+            "at": 43500,
+            "request": {
+              "type": "invoke",
+              "op": "deepenRecovery"
+            }
+          },
+          {
+            "at": 46500,
+            "request": {
+              "type": "invoke",
+              "op": "recover"
+            }
+          },
+          {
+            "at": 48000,
+            "request": {
+              "type": "invoke",
+              "op": "draw"
+            }
+          },
+          {
+            "at": 50000,
+            "request": {
+              "type": "invoke",
+              "op": "animate"
+            }
+          },
+          {
+            "at": 53000,
+            "request": {
+              "type": "invoke",
+              "op": "draw"
+            }
+          },
+          {
+            "at": 55000,
+            "request": {
+              "type": "invoke",
+              "op": "draw"
+            }
+          },
+          {
+            "at": 57000,
+            "request": {
+              "type": "invoke",
+              "op": "recover"
+            }
+          },
+          {
+            "at": 58500,
+            "request": {
+              "type": "invoke",
+              "op": "recover"
+            }
+          },
+          {
+            "at": 60000,
+            "request": {
+              "type": "invoke",
+              "op": "developExcavation"
+            }
+          },
+          {
+            "at": 65000,
+            "request": {
+              "type": "invoke",
+              "op": "recover"
+            }
+          },
+          {
+            "at": 66500,
+            "request": {
+              "type": "invoke",
+              "op": "draw"
+            }
+          },
+          {
+            "at": 68500,
+            "request": {
+              "type": "invoke",
+              "op": "animate"
+            }
+          },
+          {
+            "at": 71500,
+            "request": {
+              "type": "invoke",
+              "op": "draw"
+            }
+          },
+          {
+            "at": 73500,
+            "request": {
+              "type": "invoke",
+              "op": "recover"
+            }
+          },
+          {
+            "at": 75000,
+            "request": {
+              "type": "invoke",
+              "op": "recover"
+            }
+          },
+          {
+            "at": 76500,
+            "request": {
+              "type": "invoke",
+              "op": "recover"
+            }
+          },
+          {
+            "at": 78000,
+            "request": {
+              "type": "invoke",
+              "op": "recover"
+            }
+          },
+          {
+            "at": 79500,
+            "request": {
+              "type": "invoke",
+              "op": "recover"
+            }
+          },
+          {
+            "at": 81000,
+            "request": {
+              "type": "invoke",
+              "op": "recover"
+            }
+          },
+          {
+            "at": 82500,
+            "request": {
+              "type": "invoke",
+              "op": "ossuary"
+            }
+          },
+          {
+            "at": 88500,
+            "request": {
+              "type": "invoke",
+              "op": "draw"
+            }
+          },
+          {
+            "at": 90500,
+            "request": {
+              "type": "invoke",
+              "op": "draw"
+            }
+          },
+          {
+            "at": 92500,
+            "request": {
+              "type": "invoke",
+              "op": "draw"
+            }
+          },
+          {
+            "at": 94500,
+            "request": {
+              "type": "invoke",
+              "op": "recover"
+            }
+          },
+          {
+            "at": 96000,
+            "request": {
+              "type": "invoke",
+              "op": "deepenDraw"
+            }
+          },
+          {
+            "at": 100000,
+            "request": {
+              "type": "invoke",
+              "op": "draw"
+            }
+          },
+          {
+            "at": 102000,
+            "request": {
+              "type": "invoke",
+              "op": "animate"
+            }
+          },
+          {
+            "at": 105000,
+            "request": {
+              "type": "invoke",
+              "op": "draw"
+            }
+          },
+          {
+            "at": 107000,
+            "request": {
+              "type": "invoke",
+              "op": "recover"
+            }
+          },
+          {
+            "at": 108500,
+            "request": {
+              "type": "invoke",
+              "op": "recover"
+            }
+          },
+          {
+            "at": 110000,
+            "request": {
+              "type": "invoke",
+              "op": "recover"
+            }
+          },
+          {
+            "at": 111500,
+            "request": {
+              "type": "invoke",
+              "op": "recover"
+            }
+          },
+          {
+            "at": 113000,
+            "request": {
+              "type": "invoke",
+              "op": "recover"
+            }
+          },
+          {
+            "at": 114500,
+            "request": {
+              "type": "invoke",
+              "op": "recover"
+            }
+          },
+          {
+            "at": 116000,
+            "request": {
+              "type": "invoke",
+              "op": "recover"
+            }
+          },
+          {
+            "at": 117500,
+            "request": {
+              "type": "invoke",
+              "op": "trialTransmutationBinding"
+            }
+          },
+          {
+            "at": 133500,
+            "request": {
+              "type": "invoke",
+              "op": "recover"
+            }
+          },
+          {
+            "at": 135000,
+            "request": {
+              "type": "invoke",
+              "op": "recover"
+            }
+          },
+          {
+            "at": 136500,
+            "request": {
+              "type": "invoke",
+              "op": "draw"
+            }
+          },
+          {
+            "at": 138500,
+            "request": {
+              "type": "invoke",
+              "op": "forge"
+            }
+          },
+          {
+            "at": 144500,
+            "request": {
+              "type": "invoke",
+              "op": "draw"
+            }
+          },
+          {
+            "at": 146500,
+            "request": {
+              "type": "invoke",
+              "op": "draw"
+            }
+          },
+          {
+            "at": 148500,
+            "request": {
+              "type": "invoke",
+              "op": "developExcavationTools"
+            }
+          },
+          {
+            "at": 156500,
+            "request": {
+              "type": "select",
+              "op": "draw"
+            }
+          },
+          {
+            "at": 169500,
+            "request": {
+              "type": "stop"
+            }
+          },
+          {
+            "at": 169500,
+            "request": {
+              "type": "invoke",
+              "op": "developExcavationTools"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "method": "Runic",
+      "commission": 141000,
+      "afterFirst": {
+        "now": 167000,
+        "stock": {
+          "mana": 3,
+          "remains": 26,
+          "material": 3,
+          "crystal": 0,
+          "compact": 0,
+          "matrix": 0
+        }
+      },
+      "earned": {
+        "seconds": 22,
+        "material": 10,
+        "remains": 38,
+        "mana": 66,
+        "manualRecover": 0,
+        "manualRefine": 6
+      },
+      "end": 197000,
+      "stock": {
+        "mana": 53,
+        "remains": 68,
+        "material": 5,
+        "crystal": 0,
+        "compact": 0,
+        "matrix": 0
+      },
+      "pop": 5,
+      "lost": {
+        "mana": 2,
+        "remains": 0,
+        "material": 0,
+        "crystal": 0,
+        "compact": 0,
+        "matrix": 0
+      },
+      "failed": {},
+      "purchases": [
+        {
+          "op": "embody",
+          "t": 10500,
+          "cost": {
+            "mana": 3,
+            "remains": 1
+          }
+        },
+        {
+          "op": "animate",
+          "t": 20500,
+          "cost": {
+            "remains": 2,
+            "mana": 3
+          }
+        },
+        {
+          "op": "deepenDraw",
+          "t": 36500,
+          "cost": {
+            "mana": 6,
+            "remains": 4
+          }
+        },
+        {
+          "op": "deepenRecovery",
+          "t": 46500,
+          "cost": {
+            "mana": 8,
+            "remains": 3
+          }
+        },
+        {
+          "op": "animate",
+          "t": 53000,
+          "cost": {
+            "remains": 2,
+            "mana": 3
+          }
+        },
+        {
+          "op": "developExcavation",
+          "t": 65000,
+          "cost": {
+            "mana": 9,
+            "remains": 6
+          }
+        },
+        {
+          "op": "animate",
+          "t": 71500,
+          "cost": {
+            "remains": 2,
+            "mana": 3
+          }
+        },
+        {
+          "op": "ossuary",
+          "t": 88500,
+          "cost": {
+            "mana": 4,
+            "remains": 18
+          }
+        },
+        {
+          "op": "deepenDraw",
+          "t": 100000,
+          "cost": {
+            "mana": 12,
+            "remains": 8
+          }
+        },
+        {
+          "op": "animate",
+          "t": 105000,
+          "cost": {
+            "remains": 2,
+            "mana": 3
+          }
+        },
+        {
+          "op": "advance",
+          "t": 115000,
+          "cost": {
+            "mana": 8,
+            "remains": 6
+          }
+        },
+        {
+          "op": "trialTransmutationRunic",
+          "t": 141000,
+          "cost": {
+            "mana": 12,
+            "remains": 11
+          }
+        },
+        {
+          "op": "forge",
+          "t": 149000,
+          "cost": {
+            "remains": 3,
+            "mana": 4,
+            "material": 1
+          }
+        },
+        {
+          "op": "developExcavationTools",
+          "t": 167000,
+          "cost": {
+            "mana": 8,
+            "remains": 4,
+            "material": 6
+          }
+        },
+        {
+          "op": "developExcavationTools",
+          "t": 197000,
+          "cost": {
+            "mana": 14,
+            "remains": 8,
+            "material": 12
+          }
+        }
+      ],
+      "exactReplay": true,
+      "ledger": true,
+      "suspended": false,
+      "save": {
+        "schema": "awakening-conversion-59",
+        "technicalCap": 256,
+        "at": 197000,
+        "journal": [
+          {
+            "at": 0,
+            "request": {
+              "type": "protectLichCommitment"
+            }
+          },
+          {
+            "at": 0,
+            "request": {
+              "type": "invoke",
+              "op": "draw"
+            }
+          },
+          {
+            "at": 2000,
+            "request": {
+              "type": "invoke",
+              "op": "draw"
+            }
+          },
+          {
+            "at": 4000,
+            "request": {
+              "type": "invoke",
+              "op": "recover"
+            }
+          },
+          {
+            "at": 5500,
+            "request": {
+              "type": "invoke",
+              "op": "embody"
+            }
+          },
+          {
+            "at": 10500,
+            "request": {
+              "type": "invoke",
+              "op": "recover"
+            }
+          },
+          {
+            "at": 12000,
+            "request": {
+              "type": "invoke",
+              "op": "recover"
+            }
+          },
+          {
+            "at": 13500,
+            "request": {
+              "type": "invoke",
+              "op": "draw"
+            }
+          },
+          {
+            "at": 15500,
+            "request": {
+              "type": "invoke",
+              "op": "draw"
+            }
+          },
+          {
+            "at": 17500,
+            "request": {
+              "type": "invoke",
+              "op": "animate"
+            }
+          },
+          {
+            "at": 20500,
+            "request": {
+              "type": "invoke",
+              "op": "draw"
+            }
+          },
+          {
+            "at": 22500,
+            "request": {
+              "type": "invoke",
+              "op": "draw"
+            }
+          },
+          {
+            "at": 24500,
+            "request": {
+              "type": "invoke",
+              "op": "draw"
+            }
+          },
+          {
+            "at": 26500,
+            "request": {
+              "type": "invoke",
+              "op": "recover"
+            }
+          },
+          {
+            "at": 28000,
+            "request": {
+              "type": "invoke",
+              "op": "recover"
+            }
+          },
+          {
+            "at": 29500,
+            "request": {
+              "type": "invoke",
+              "op": "recover"
+            }
+          },
+          {
+            "at": 31000,
+            "request": {
+              "type": "invoke",
+              "op": "recover"
+            }
+          },
+          {
+            "at": 32500,
+            "request": {
+              "type": "invoke",
+              "op": "deepenDraw"
+            }
+          },
+          {
+            "at": 36500,
+            "request": {
+              "type": "invoke",
+              "op": "draw"
+            }
+          },
+          {
+            "at": 38500,
+            "request": {
+              "type": "invoke",
+              "op": "draw"
+            }
+          },
+          {
+            "at": 40500,
+            "request": {
+              "type": "invoke",
+              "op": "recover"
+            }
+          },
+          {
+            "at": 42000,
+            "request": {
+              "type": "invoke",
+              "op": "recover"
+            }
+          },
+          {
+            "at": 43500,
+            "request": {
+              "type": "invoke",
+              "op": "deepenRecovery"
+            }
+          },
+          {
+            "at": 46500,
+            "request": {
+              "type": "invoke",
+              "op": "recover"
+            }
+          },
+          {
+            "at": 48000,
+            "request": {
+              "type": "invoke",
+              "op": "draw"
+            }
+          },
+          {
+            "at": 50000,
+            "request": {
+              "type": "invoke",
+              "op": "animate"
+            }
+          },
+          {
+            "at": 53000,
+            "request": {
+              "type": "invoke",
+              "op": "draw"
+            }
+          },
+          {
+            "at": 55000,
+            "request": {
+              "type": "invoke",
+              "op": "draw"
+            }
+          },
+          {
+            "at": 57000,
+            "request": {
+              "type": "invoke",
+              "op": "recover"
+            }
+          },
+          {
+            "at": 58500,
+            "request": {
+              "type": "invoke",
+              "op": "recover"
+            }
+          },
+          {
+            "at": 60000,
+            "request": {
+              "type": "invoke",
+              "op": "developExcavation"
+            }
+          },
+          {
+            "at": 65000,
+            "request": {
+              "type": "invoke",
+              "op": "recover"
+            }
+          },
+          {
+            "at": 66500,
+            "request": {
+              "type": "invoke",
+              "op": "draw"
+            }
+          },
+          {
+            "at": 68500,
+            "request": {
+              "type": "invoke",
+              "op": "animate"
+            }
+          },
+          {
+            "at": 71500,
+            "request": {
+              "type": "invoke",
+              "op": "draw"
+            }
+          },
+          {
+            "at": 73500,
+            "request": {
+              "type": "invoke",
+              "op": "recover"
+            }
+          },
+          {
+            "at": 75000,
+            "request": {
+              "type": "invoke",
+              "op": "recover"
+            }
+          },
+          {
+            "at": 76500,
+            "request": {
+              "type": "invoke",
+              "op": "recover"
+            }
+          },
+          {
+            "at": 78000,
+            "request": {
+              "type": "invoke",
+              "op": "recover"
+            }
+          },
+          {
+            "at": 79500,
+            "request": {
+              "type": "invoke",
+              "op": "recover"
+            }
+          },
+          {
+            "at": 81000,
+            "request": {
+              "type": "invoke",
+              "op": "recover"
+            }
+          },
+          {
+            "at": 82500,
+            "request": {
+              "type": "invoke",
+              "op": "ossuary"
+            }
+          },
+          {
+            "at": 88500,
+            "request": {
+              "type": "invoke",
+              "op": "draw"
+            }
+          },
+          {
+            "at": 90500,
+            "request": {
+              "type": "invoke",
+              "op": "draw"
+            }
+          },
+          {
+            "at": 92500,
+            "request": {
+              "type": "invoke",
+              "op": "draw"
+            }
+          },
+          {
+            "at": 94500,
+            "request": {
+              "type": "invoke",
+              "op": "recover"
+            }
+          },
+          {
+            "at": 96000,
+            "request": {
+              "type": "invoke",
+              "op": "deepenDraw"
+            }
+          },
+          {
+            "at": 100000,
+            "request": {
+              "type": "invoke",
+              "op": "draw"
+            }
+          },
+          {
+            "at": 102000,
+            "request": {
+              "type": "invoke",
+              "op": "animate"
+            }
+          },
+          {
+            "at": 105000,
+            "request": {
+              "type": "modifyTarget",
+              "op": "advance",
+              "kind": "collector"
+            }
+          },
+          {
+            "at": 105000,
+            "request": {
+              "type": "invoke",
+              "op": "draw"
+            }
+          },
+          {
+            "at": 107000,
+            "request": {
+              "type": "invoke",
+              "op": "advance"
+            }
+          },
+          {
+            "at": 127000,
+            "request": {
+              "type": "invoke",
+              "op": "draw"
+            }
+          },
+          {
+            "at": 129000,
+            "request": {
+              "type": "invoke",
+              "op": "draw"
+            }
+          },
+          {
+            "at": 131000,
+            "request": {
+              "type": "invoke",
+              "op": "trialTransmutationRunic"
+            }
+          },
+          {
+            "at": 141000,
+            "request": {
+              "type": "invoke",
+              "op": "draw"
+            }
+          },
+          {
+            "at": 143000,
+            "request": {
+              "type": "invoke",
+              "op": "forge"
+            }
+          },
+          {
+            "at": 149000,
+            "request": {
+              "type": "invoke",
+              "op": "draw"
+            }
+          },
+          {
+            "at": 151000,
+            "request": {
+              "type": "invoke",
+              "op": "refine"
+            }
+          },
+          {
+            "at": 155000,
+            "request": {
+              "type": "invoke",
+              "op": "refine"
+            }
+          },
+          {
+            "at": 159000,
+            "request": {
+              "type": "invoke",
+              "op": "developExcavationTools"
+            }
+          },
+          {
+            "at": 167000,
+            "request": {
+              "type": "select",
+              "op": "draw"
+            }
+          },
+          {
+            "at": 189000,
+            "request": {
+              "type": "stop"
+            }
+          },
+          {
+            "at": 189000,
+            "request": {
+              "type": "invoke",
+              "op": "developExcavationTools"
+            }
+          }
+        ]
+      }
+    }
+  ]
+}
