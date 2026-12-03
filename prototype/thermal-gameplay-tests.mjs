@@ -1,0 +1,26 @@
+import {conversionOpening as api} from "./conversion-opening.mjs";
+import {channelDelta} from "./mana-flow.mjs";
+// Focused developmental evidence, not a prescribed player route or balance target.
+// Schema61 owner opening journal through first Transmutation, retained as a counterexample.
+const commands=[[0,"protectLichCommitment"],[2732,"select","draw"],[9232,"select","recover"],[11632,"invoke","embody"],[21132,"select","recover"],[27132,"select","draw"],[29232,"select","animate"],[34032,"select","draw"],[38432,"select","animate"],[42932,"select","draw"],[51432,"select","recover"],[55032,"select","animate"],[67372,"select","animate"],[76072,"select","draw"],[81872,"select","animate"],[85272,"empowerPolicy"],[161471,"select","draw"],[172472,"select","empower"],[367672,"select","draw"],[380571,"select","empower"],[388172,"select","draw"],[460372,"project","trialTransmutationThermal"]];
+const ok=(x,m)=>{if(!x)throw Error(m)};
+const eq=(a,b,m)=>ok(JSON.stringify(a)===JSON.stringify(b),m);
+const account=v=>{eq(api.load(api.save(v)),v,"exact replay");for(const k of Object.keys(v.stock))if(k==="mana")eq(String(BigInt(v.stock.mana)*1000000n+BigInt(v.manaFraction)),String(BigInt(v.stats.produced.mana-v.stats.spent.mana-v.stats.lost.mana)*1000000n+BigInt(v.manaProducedFraction)-BigInt(v.manaSpentFraction)),"mana accounting");else eq(v.stock[k],v.stats.produced[k]-v.stats.spent[k]-v.stats.lost[k],"stock "+k);eq(api.population(v),v.stats.births-v.stats.sacrificed,"population")};
+function runThermal(){let v=api.start();const send=r=>v=api.submit(v,r),at=t=>v=api.advanceTo(v,t),once=op=>{send({type:"invoke",op});const j=api.lichJob(v);ok(j?.op===op,"start "+op);at(j.due);ok(v.events.some(x=>x.jobId===j.id&&x.type==="completed"),"settle "+op)};
+for(const [t,type,op] of commands){at(t);send({type,...(op?{op}:{}),...(type==="empowerPolicy"?{mode:"highest"}:{})})}at(482572);
+const trial=(op,intensity,birthGoal)=>{const kind=op==="trialConductionThermal"?"refiner":"channeler",w=v.workers.find(w=>w.kind===kind);return {type:"invokeTrial",op,targets:[{id:w.id,firstMember:w.firstMember,cohortCount:w.count,count:1}],intensity,...(birthGoal?{birthGoal}:{})}};
+const quote=(op,i,n)=>api.trialPlan(v,trial(op,i,n));
+const weak=quote("trialConductionThermal",1),hot=quote("trialConductionThermal",2);ok(!weak.qualified&&!hot.qualified,"undeveloped owner route still qualifies");ok(hot.reaction.duration<weak.reaction.duration&&hot.out.mana<weak.out.mana,"real heat/energy tradeoff");
+once("developTransmutation");const prepared=quote("trialConductionThermal",2);ok(prepared.ready&&prepared.qualified,"paid chamber + heat allocation should enable conduction");
+send(trial("trialConductionThermal",2));at(api.lichJob(v).due);ok(v.activeTraits.imprintChannel==="Thermal","paid conduction settled");
+function fund(op){for(let i=0;i<100&&!api.status(v,op).ready;i++){if(api.status(v,op).missing.some(x=>x.includes("material"))&&api.status(v,"refine").ready)once("refine");else once("draw")}ok(api.status(v,op).ready,"fund "+op+" "+api.status(v,op).missing.join(";"));once(op)}
+fund("conduit");fund("createChanneler");
+const w=()=>v.workers.find(x=>x.kind==="channeler");
+const steady=api.production(w(),v),early=quote("trialAssemblyThermal",2,6);ok(!early.qualified,"new channeler should not bypass assembly preparation");
+fund("developConduction");const amplified=api.production(w(),v);ok(amplified.out.mana>=2*steady.out.mana,"amplifier pays for material productive growth");
+send({type:"thermalFiring",mode:"burst"});const burst=api.production(w(),v);ok(burst.out.mana===2*amplified.out.mana&&burst.cost.remains===3*amplified.cost.remains&&burst.outputDelay===8000,"firing tradeoff");
+let j=v.jobs.find(j=>j.op==="channel"&&j.outputDelay);for(let i=0;i<10&&!j;i++){at(v.now+12000);j=v.jobs.find(j=>j.op==="channel"&&j.outputDelay)}ok(j,"real burst job");const q={duration:j.due-j.start,count:j.n,mana:j.out.mana/j.n,outputDelay:j.outputDelay,fuel:{remains:j.cost.remains/j.n}};const charge=channelDelta(q,0,8000),release=channelDelta(q,8000,12000);eq(charge.mana,{whole:0,fraction:0},"no early mana");eq(release.mana,{whole:j.out.mana,fraction:0},"actual burst");ok(charge.fuel.remains>0,"charge costs fuel");
+const before=v;at(v.now+7000);eq(api.advanceTo(api.advanceTo(before,before.now+173),before.now+7000),v,"partition through burst");account(v);
+let assembly=quote("trialAssemblyThermal",2,6);for(let i=0;i<100&&!assembly.ready;i++){if(assembly.missing.some(x=>x.includes("material"))&&api.status(v,"refine").ready)once("refine");else once("draw");assembly=quote("trialAssemblyThermal",2,6)}ok(assembly.ready&&assembly.qualified,"developed burst assembly: "+assembly.missing+" "+assembly.metric);send(trial("trialAssemblyThermal",2,6));at(api.lichJob(v).due);ok(v.activeTraits.imprintAssembly==="Thermal","actual assembly");account(v);
+return {initial:{weak:weak.metric,hot:hot.metric},developed:prepared.metric,steady,amplified,burst,assembly:{forms:assembly.birthCount,energy:assembly.internalMana,charge:assembly.charge,duration:assembly.duration},elapsed:v.now,workers:api.population(v),remainingRefiners:v.workers.filter(w=>w.kind==="refiner").length,replay:true}}
+console.log(JSON.stringify(runThermal(),null,2));
