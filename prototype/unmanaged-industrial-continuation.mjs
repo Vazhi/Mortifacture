@@ -6,9 +6,9 @@ import {conversionOpening as api} from "./conversion-opening.mjs";
 
 const allowed=new Set(["protectLichCommitment","invoke","modifyTarget","project","select","stop","demand","beginIndustrial","cancelDemand"]);
 const delta=(a,b)=>Object.fromEntries(Object.keys(a).map(k=>[k,b[k]-a[k]]));
-function audit(v){
- assert(v.journal.every(e=>allowed.has(e.request.type)),"management command");
- assert(!v.suspendAll&&!Object.keys(v.masks).length&&api.cohortStatus(v).every(w=>!w.suspended),"suspended workforce");
+function audit(v,selective=false){
+ assert(v.journal.every(e=>allowed.has(e.request.type)||(selective&&e.request.type==="suspend"&&e.request.kind==="refiner")),"unexpected management command");
+ assert(!v.suspendAll&&!Object.keys(v.masks).length&&api.cohortStatus(v).every(w=>!w.suspended||(selective&&w.kind==="refiner")),"unexpected suspended workforce");
  assert(Object.values(v.productionPolicies).every(p=>!p.output&&!Object.keys(p.inputs).length),"production policy");
  for(const k of Object.keys(v.stock))if(k==="mana")assert.equal(BigInt(v.stock.mana)*1000000n+BigInt(v.manaFraction),BigInt(v.stats.produced.mana-v.stats.spent.mana-v.stats.lost.mana)*1000000n+BigInt(v.manaProducedFraction)-BigInt(v.manaSpentFraction),"mana ledger");else assert.equal(v.stock[k],v.stats.produced[k]-v.stats.spent[k]-v.stats.lost[k],"stock "+k);
  assert.equal(api.population(v),v.stats.births-v.stats.sacrificed,"population");
@@ -56,5 +56,32 @@ function run(source){
  finish("Thermal","balanced-paid-containment",provision,e,prepare(e.v,["vault","crypt"]));
  return {schema:"unmanaged-industrial-continuation-1",openingSource:source.openingSource,description:"Actual paid continuations of provision-certified pure paths; fixed expansion and two continuity windows, with alternate paid preparation from exact journal prefixes. No management controls. Bounded strategies, not proofs of optimality or human acceptance.",rows};
 }
-const source=JSON.parse(await readFile(new URL("./evidence/unmanaged-continuation-schema59.json",import.meta.url),"utf8"));
-console.log(JSON.stringify(run(source),null,2));
+function surge(source){
+ const rows=[];
+ for(const r of source.rows.filter(x=>x.success)){
+  const origin=api.load(JSON.stringify(r.save));audit(origin);
+  const cases=[["baseline",[],false],["staffed",r.family==="Binding"?["createAssembler"]:["expandWorkshop","createAssembler"],false]];
+  if(r.family==="Thermal")cases.push(["staffed-selective",cases[1][1],true]);
+  for(const [strategy,ops,selective] of cases){
+   const prep=prepare(origin,ops),start=prep.v;let v=start;
+   v=api.submit(v,{type:"beginIndustrial",profile:"surge"});
+   v=api.submit(v,{type:"demand",kind:"collector",count:20});
+   v=api.advanceTo(v,v.now+120000);
+   const boundary={now:v.now,births:v.stats.births-start.stats.births,queued:api.queued(v),delegated:api.delegated(v),stock:v.stock};
+   assert.equal(boundary.births+boundary.queued+boundary.delegated,20,"first demand ledger");
+   if(selective)v=api.submit(v,{type:"suspend",kind:"refiner",value:true});
+   v=api.submit(v,{type:"demand",kind:"collector",count:12});
+   v=api.advanceTo(v,v.now+120000);
+   const record=api.industrialStatus(v).last;
+   assert.equal(record.profile,"surge","closed correct profile");
+   assert.equal(v.stats.births-start.stats.births+api.queued(v)+api.delegated(v),32,"total demand ledger");
+   const end={now:v.now,stock:v.stock,births:v.stats.births-start.stats.births,queued:api.queued(v),delegated:api.delegated(v)};
+   audit(v,selective);
+   rows.push({family:r.family,strategy,unmanaged:!selective,preparation:prep.summary,boundary,record,end,success:record.success,exactReplay:true,save:JSON.parse(api.save(v))});
+  }
+ }
+ return {schema:"industrial-surge-continuation-1",openingSource:source.openingSource,description:"Two actual 120s windows from certified continuity origins. Unmanaged baseline and paid staffing; Thermal selective refiner suspension in the second window is explicitly managed. Failed controls preserved; no stock grants or threshold changes.",rows};
+}
+const surgeMode=process.argv.includes("--surge");
+const source=JSON.parse(await readFile(new URL(surgeMode?"./evidence/unmanaged-industrial-schema59.json":"./evidence/unmanaged-continuation-schema59.json",import.meta.url),"utf8"));
+console.log(JSON.stringify(surgeMode?surge(source):run(source),null,2));
