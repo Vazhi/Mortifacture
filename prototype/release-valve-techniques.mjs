@@ -1,5 +1,4 @@
 import assert from "node:assert/strict";
-import {writeFile,mkdir} from "node:fs/promises";
 import {conversionOpening as api} from "./conversion-opening.mjs";
 import {containmentTrainedRoute} from "./containment-trained-fixtures.mjs";
 
@@ -118,6 +117,5 @@ for(const method of ["Thermal","Binding","Runic"]){
 }
 assert.equal(rows.length,3);
 const report={schema:"release-valve-techniques-1",scope:"Funded actual paid matched settlement/rebuild, preparation controls explicit, no claim of sustained productive advantage; terminal capital and paid development included",rows};
-await mkdir(new URL("./planning/f2-output/",import.meta.url),{recursive:true});
-await writeFile(new URL("./planning/f2-output/release-valve-techniques.json",import.meta.url),JSON.stringify(report,null,2));
-console.log(JSON.stringify({schema:report.schema,rows:rows.map(r=>({method:r.method,development:r.development,branches:r.branches.map(b=>({label:b.label,fromPrepared:b.fromPrepared,steps:b.steps.map(s=>({technique:s.quote?.technique?.id,output:s.quote?.output,cost:s.quote?.cost,duration:s.quote?.duration,retainedGeneration:s.quote?.parts?.map(p=>p.retainedGeneration)})),terminal:{population:b.terminal.population,roles:b.terminal.roles,power:b.terminal.power}}))}))},null,2));
+// A single complete stdout report; the caller chooses the destination.
+console.log(JSON.stringify(report,null,2));

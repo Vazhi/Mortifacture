@@ -56,7 +56,7 @@ function continuation(run,{prepareRunic=true,industrial=false}={}){
 }
 
 const source=JSON.parse(await readFile(new URL("./evidence/shared-opening-schema59.json",import.meta.url),"utf8"));
-const args=process.argv.slice(2);if(args.some(a=>a!=="--industrial")||args.length>1)throw Error("Usage: node prototype/unmanaged-progression.mjs [--industrial]");
-const industrial=args.includes("--industrial"),rows=source.runs.map(run=>continuation(run,{industrial}));
+const args=process.argv.slice(2);if(args.some(a=>!["--industrial","--foundry-only"].includes(a))||args.length>1)throw Error("Usage: node prototype/unmanaged-progression.mjs [--industrial|--foundry-only]");
+const industrial=!args.includes("--foundry-only"),rows=source.runs.map(run=>continuation(run,{industrial}));
 rows.push(continuation(source.runs.find(r=>r.method==="Runic"),{prepareRunic:false}));
 console.log(JSON.stringify({schema:"unmanaged-progression-3",openingSource:source.sourceCommit,description:"Actual paid continuation of prior unmanaged opening journals. No management commands or granted resources. Pure intended paths and a Runic unprepared control; bounded controller, not a proof of optimal play or human experience.",rows},null,2));
