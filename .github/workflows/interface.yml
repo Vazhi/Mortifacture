@@ -1,9 +1,5 @@
 name: Interface acceptance
 on:
-  push:
-    paths:
-      - 'prototype/**'
-      - '.github/workflows/interface.yml'
   workflow_dispatch:
 permissions:
   contents: read

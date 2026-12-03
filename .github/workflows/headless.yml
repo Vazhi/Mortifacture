@@ -1,9 +1,5 @@
 name: Headless prototype
 on:
-  push:
-    paths:
-      - 'prototype/**'
-      - '.github/workflows/headless.yml'
   workflow_dispatch:
 permissions:
   contents: read

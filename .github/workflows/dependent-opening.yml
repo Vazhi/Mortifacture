@@ -1,13 +1,5 @@
 name: Dependent Awakening D2-04
 on:
-  push:
-    paths:
-      - 'prototype/dependent-*.mjs'
-      - 'prototype/timed-core.mjs'
-      - 'prototype/web/dependent-*'
-      - 'prototype/web/build-dependent-opening.mjs'
-      - 'prototype/web/mortifacture-D2-04.html'
-      - '.github/workflows/dependent-opening.yml'
   workflow_dispatch:
 permissions:
   contents: read

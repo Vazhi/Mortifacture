@@ -1,12 +1,5 @@
 name: Progression Awakening D2-09
 on:
-  push:
-    paths:
-      - 'prototype/progression-*.mjs'
-      - 'prototype/web/progression-*'
-      - 'prototype/web/build-progression-opening.mjs'
-      - 'prototype/web/mortifacture-D2-09.html'
-      - '.github/workflows/progression-opening.yml'
   workflow_dispatch:
 permissions:
   contents: read

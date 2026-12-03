@@ -1,12 +1,5 @@
 name: Founding Awakening D2-08
 on:
-  push:
-    paths:
-      - 'prototype/founding-*.mjs'
-      - 'prototype/web/founding-*'
-      - 'prototype/web/build-founding-opening.mjs'
-      - 'prototype/web/mortifacture-D2-08.html'
-      - '.github/workflows/founding-opening.yml'
   workflow_dispatch:
 permissions:
   contents: read

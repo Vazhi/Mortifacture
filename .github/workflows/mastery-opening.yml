@@ -1,12 +1,5 @@
 name: Mastery Awakening D2-10
 on:
-  push:
-    paths:
-      - 'prototype/mastery-*.mjs'
-      - 'prototype/web/mastery-*'
-      - 'prototype/web/build-mastery-opening.mjs'
-      - 'prototype/web/mortifacture-D2-10.html'
-      - '.github/workflows/mastery-opening.yml'
   workflow_dispatch:
 permissions:
   contents: read

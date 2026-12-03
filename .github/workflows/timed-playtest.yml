@@ -1,12 +1,5 @@
 name: Timed Awakening candidate
 on:
-  push:
-    paths:
-      - 'prototype/timed-*.mjs'
-      - 'prototype/web/timed-*'
-      - 'prototype/web/build-timed-playtest.mjs'
-      - 'prototype/web/mortifacture-timed-playtest.html'
-      - '.github/workflows/timed-playtest.yml'
   workflow_dispatch:
 permissions:
   contents: read

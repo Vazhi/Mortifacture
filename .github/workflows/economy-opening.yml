@@ -1,12 +1,5 @@
 name: Economy Awakening D2-11
 on:
-  push:
-    paths:
-      - 'prototype/economy-*.mjs'
-      - 'prototype/web/economy-*'
-      - 'prototype/web/build-economy-opening.mjs'
-      - 'prototype/web/mortifacture-D2-11.html'
-      - '.github/workflows/economy-opening.yml'
   workflow_dispatch:
 permissions:
   contents: read

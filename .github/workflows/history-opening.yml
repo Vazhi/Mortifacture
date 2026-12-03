@@ -1,12 +1,5 @@
 name: History Awakening D2-06
 on:
-  push:
-    paths:
-      - 'prototype/history-*.mjs'
-      - 'prototype/web/history-*'
-      - 'prototype/web/build-history-opening.mjs'
-      - 'prototype/web/mortifacture-D2-06.html'
-      - '.github/workflows/history-opening.yml'
   workflow_dispatch:
 permissions:
   contents: read

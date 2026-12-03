@@ -1,12 +1,5 @@
 name: Breakthrough Awakening D2-12
 on:
-  push:
-    paths:
-      - 'prototype/breakthrough-*.mjs'
-      - 'prototype/web/breakthrough-*'
-      - 'prototype/web/build-breakthrough-opening.mjs'
-      - 'prototype/web/mortifacture-D2-12.html'
-      - '.github/workflows/breakthrough-opening.yml'
   workflow_dispatch:
 permissions:
   contents: read

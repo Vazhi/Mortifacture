@@ -1,15 +1,5 @@
 name: Scheduler Awakening D2-13
 on:
-  push:
-    branches:
-      - d2-13-scheduler
-    paths:
-      - 'prototype/task-scheduler.mjs'
-      - 'prototype/scheduler-*.mjs'
-      - 'prototype/web/scheduler-*'
-      - 'prototype/web/build-scheduler-opening.mjs'
-      - 'prototype/web/mortifacture-D2-13-scheduler.html'
-      - '.github/workflows/scheduler-opening.yml'
   workflow_dispatch:
 permissions:
   contents: read

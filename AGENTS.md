@@ -13,3 +13,6 @@ Current phase D-R.13. Plan each scoped work package before code: exact contracts
 - No framework/license commitment without documented need. No new numerical balance authority without evidence and review.
 
 See detailed contracts for all requirements; this file is an entrypoint rather than a duplicate spec.
+
+## Hosted CI — explicit owner approval
+Before every run, request explicit owner permission for one exact candidate, scope and anticipated maximum runner minutes. Ordinary development and continuation do not authorize CI. Use the dedicated `ci/approved` request branch only after approval, or owner manual dispatch from Actions. No PR labels, automatic development runs, retries or budget exceptions. Read-only status/log inspection is permitted. See the active branch Verification Policy for the request contract. Keep historical workflows manual-only on main; do not resume development on historical refs.

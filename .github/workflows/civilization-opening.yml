@@ -1,12 +1,5 @@
 name: Civilization Awakening D2-07
 on:
-  push:
-    paths:
-      - 'prototype/civilization-*.mjs'
-      - 'prototype/web/civilization-*'
-      - 'prototype/web/build-civilization-opening.mjs'
-      - 'prototype/web/mortifacture-D2-07.html'
-      - '.github/workflows/civilization-opening.yml'
   workflow_dispatch:
 permissions:
   contents: read
