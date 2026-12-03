@@ -6,6 +6,8 @@ Effective 2026-12-01. Adopted under owner delegation, including the explicit rem
 
 Maximize meaningful playable progress per cycle, not commits, documents, test counts or green runs. Prioritize barriers to a worthwhile uncoached industrial playtest. Develop a mechanic and its player-facing interaction together where practical. Preserve established invariants, meaningful strategic choices and a last verified candidate.
 
+**Gameplay-first overhaul (2026-12-03):** Select the next substantive player-facing decision, capability or reinvestment loop, not the next unrun benchmark. Work in integrated native/UI vertical slices with actual visible gains; early developmental playtests can occur before WP-10/WP-12. Balance and broad comparative simulation follow mechanically mature industrial gameplay. A test should answer a specific implementation or design question; do not run route matrices merely because a gate remains open. Use invariant checks to preserve accounting and replay and fix actual blockers. A pending human playtest is not a universal blocker; keep the pin immutable and advance independent gameplay. See Development Plan for ordering and exit criteria. No formal acceptance or future phase advance without evidence.
+
 ## Repeatable cycle
 
 1. **Select:** choose the highest-impact unmet player outcome or blocking invariant from the existing issue map. Define intended outcome, affected contract, decisive check and material assumptions in the owning issue. Reuse approved plans; detailed planning is reserved for new or changed contracts, high-risk work and consequential irreversible choices.
