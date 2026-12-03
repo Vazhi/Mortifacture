@@ -2,13 +2,12 @@
 import {readFile} from "node:fs/promises";
 import assert from "node:assert/strict";
 import {conversionOpening as api} from "./conversion-opening.mjs";
+import {auditEconomy} from "./economic-evidence.mjs";
 const req=(v,r)=>api.submit(v,r);
 const delta=(a,b)=>Object.fromEntries(Object.keys(a).map(k=>[k,b[k]-a[k]]));
 const metric=(a,v)=>({seconds:(v.now-a.now)/1000,births:v.stats.births-a.stats.births,stock:v.stock,produced:delta(a.stats.produced,v.stats.produced),spent:delta(a.stats.spent,v.stats.spent),lost:delta(a.stats.lost,v.stats.lost),population:api.population(v),queued:api.queued(v),delegated:api.delegated(v)});
 function audit(v){
- for(const k of Object.keys(v.stock))if(k==="mana")assert.equal(BigInt(v.stock.mana)*1000000n+BigInt(v.manaFraction),BigInt(v.stats.produced.mana-v.stats.spent.mana-v.stats.lost.mana)*1000000n+BigInt(v.manaProducedFraction)-BigInt(v.manaSpentFraction),"mana ledger");else assert.equal(v.stock[k],v.stats.produced[k]-v.stats.spent[k]-v.stats.lost[k],"stock "+k);
- assert.equal(api.population(v),v.stats.births-v.stats.sacrificed,"population");
- assert.deepEqual(api.load(api.save(v)),v,"replay");
+ auditEconomy(v);
  for(const a of v.commissionLedger.filter(a=>a.salvage)){const z=a.salvage;assert(z.recovered<=z.bound,"salvage bound");assert.equal(z.recovered,z.settlements.reduce((n,x)=>n+x.quantity,0),"salvage receipts")}
 }
 function buy(v,op){const n=v.civilization.counts[op]??0;for(let i=0;i<60;i++){const q=api.status(v,op);if(q.ready){v=req(v,{type:"invoke",op});assert.equal(api.lichJob(v)?.op,op,"paid admission");v=api.advanceTo(v,api.lichJob(v).due);assert((v.civilization.counts[op]??0)>n,"paid completion "+op);return v}const a=api.available(v),lack=Object.entries(q.cost).find(([k,n])=>a[k]<n);if(!lack)throw Error(op+" "+q.missing);const work={mana:"draw",remains:"recover",material:"refine"}[lack[0]];if(!work||!api.status(v,work).ready)throw Error("supply "+work);v=req(v,{type:"invoke",op:work});v=api.advanceTo(v,api.lichJob(v).due)}throw Error("buy bound "+op)}

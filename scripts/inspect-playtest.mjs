@@ -27,7 +27,7 @@ function inspectRecord(record){
  const replayed=api.load(record.final);
  const difference=firstDifference(record.state,replayed);
  let capital;
- if(!difference){try{const proof=auditCapital(replayed);capital={status:"match",bodyReceipts:proof.birthReceipts.length,infrastructureReceipts:proof.infrastructureReceipts.length,inscriptions:proof.inscriptions.length,masterPatterns:proof.masters.length,inscriptionRemovals:proof.removals.length,attributedGross:proof.attributedGross}}catch(error){capital={status:"mismatch",error:error.message}}}
+ if(!difference){try{const proof=auditCapital(replayed,{replay:false});capital={status:"match",bodyReceipts:proof.birthReceipts.length,infrastructureReceipts:proof.infrastructureReceipts.length,inscriptions:proof.inscriptions.length,masterPatterns:proof.masters.length,inscriptionRemovals:proof.removals.length,attributedGross:proof.attributedGross}}catch(error){capital={status:"mismatch",error:error.message}}}
  else capital={status:"not checked",reason:"Replay mismatch"};
  return {
   capital,

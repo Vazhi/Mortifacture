@@ -1,6 +1,7 @@
 // Independent reconstruction of actual paid source receipts, NOT a live reclamation authority.
 import assert from "node:assert/strict";
 import {conversionOpening as api} from "./conversion-opening.mjs";
+import {auditEconomy} from "./economic-evidence.mjs";
 const keys=["mana","remains","material","crystal","compact","matrix"];
 const ordinary=new Set(["animate","forge","createChanneler","createAssembler","assemble"]);
 const fixed=new Set(["conduit","workshop","foundry","lattice"]);
@@ -9,7 +10,7 @@ const nat=n=>Number.isSafeInteger(n)&&n>=0;
 const copy=x=>JSON.parse(JSON.stringify(x));
 const sum=(a,b)=>{const n=a+b;assert(nat(n),"unsafe capital total");return n};
 const equivalent=(cost,k,d)=>sum(cost[k]??0,4*(cost[d]??0));
-export function auditCapital(v){
+export function auditCapital(v,{replay=true}={}){
  const workers=[],infrastructure=[],inscriptions=[],masters=[],removals=[],runesByJob=new Map(),rituals=new Map(),structures=new Map(),totals=Object.fromEntries(keys.map(k=>[k,0]));
  let member=1,pendingBirth=null,pendingReservoir=null;
  for(const [i,e] of v.events.entries()){
@@ -71,7 +72,7 @@ export function auditCapital(v){
   const total=segments.filter(x=>x.level===level).reduce((a,r)=>sum(a,r.segments),0);
   assert.equal(total,level===v.storage.network?v.storage.project:Math.ceil(10*1.5**level),"paid reservoir level "+level);
  }
- assert.deepEqual(api.load(api.save(v)),v,"replay");
+ auditEconomy(v,{replay});
  assert.deepEqual(v.capital.bodies,workers.map(({receipt,...x})=>x),"native body capital matches independent history");
  assert.deepEqual(v.capital.infrastructure,infrastructure.map(({receipt,...x})=>x),"native infrastructure capital matches independent history");
  assert.deepEqual(v.capital.inscriptions,inscriptions,"native inscriptions match independent history");

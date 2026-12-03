@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
 import {conversionOpening as api} from "./conversion-opening.mjs";
+import {auditEconomy} from "./economic-evidence.mjs";
 import {containmentTrainedRoute} from "./containment-trained-fixtures.mjs";
 
 // R3b: paid, matched technique economics. Preparation is explicit test tooling,
@@ -23,7 +24,7 @@ function buy(v,op){
  }
  throw Error("Fixture supply bound: "+op);
 }
-function account(v){for(const k of keys)assert.equal(v.stock[k],v.stats.produced[k]-v.stats.spent[k]-v.stats.lost[k],"stock "+k);assert.equal(api.population(v),v.stats.births-v.stats.sacrificed);assert.deepEqual(api.load(api.save(v)),v,"exact replay");assert(v.workers.every(w=>w.count>0),"live interval");}
+function account(v){auditEconomy(v);assert(v.workers.every(w=>w.count>0),"live interval");}
 function snap(v){return {at:v.now,stock:copy(v.stock),cap:api.storageCaps(v),population:api.population(v),roles:Object.fromEntries(roles.map(k=>[k,{count:api.workerStatus(v,k).total,active:api.workerStatus(v,k).active,reason:api.workerStatus(v,k).reason,cohorts:v.workers.filter(w=>w.kind===k).length}])),power:v.workers.reduce((n,w)=>n+w.power*w.count,0),produced:copy(v.stats.produced),spent:copy(v.stats.spent),lost:copy(v.stats.lost),births:v.stats.births,sacrificed:v.stats.sacrificed,failed:v.stats.failed,interrupted:v.stats.interrupted,commands:v.journal.length,retired:v.capital.retired.length,repurposed:v.capital.repurposed.length,recovery:api.recoveryStatus(v).state}}
 function delta(a,b){const flows=Object.fromEntries(["produced","spent","lost"].map(k=>[k,Object.fromEntries(keys.map(r=>[r,b[k][r]-a[k][r]]))]));return {seconds:(b.at-a.at)/1000,flows,net:Object.fromEntries(raw.map(k=>[k,b.stock[k]-a.stock[k]+4*(b.stock[dense[k]]-a.stock[dense[k]])])),births:b.births-a.births,sacrificed:b.sacrificed-a.sacrificed,failed:b.failed-a.failed,interrupted:b.interrupted-a.interrupted,commands:b.commands-a.commands}}
 function exactTargets(v,first,kind){return v.workers.filter(w=>w.kind===kind&&w.firstMember>=first).map(w=>({id:w.id,firstMember:w.firstMember,cohortCount:w.count,quantity:w.count}))}

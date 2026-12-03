@@ -3,18 +3,14 @@
 import {readFile} from "node:fs/promises";
 import assert from "node:assert/strict";
 import {conversionOpening as api} from "./conversion-opening.mjs";
+import {auditEconomy} from "./economic-evidence.mjs";
 
 const allowed=new Set(["protectLichCommitment","invoke","modifyTarget","project","select","stop","demand","beginIndustrial","cancelDemand"]);
 function audit(v){
  assert(v.journal.every(e=>allowed.has(e.request.type)),"management command in journal");
  assert(!v.suspendAll&&!Object.keys(v.masks).length&&api.cohortStatus(v).every(w=>!w.suspended),"suspended workforce");
  assert(Object.values(v.productionPolicies).every(p=>!p.output&&!Object.keys(p.inputs).length),"production policy present");
- for(const k of Object.keys(v.stock)){
-  if(k==="mana")assert.equal(BigInt(v.stock.mana)*1000000n+BigInt(v.manaFraction),BigInt(v.stats.produced.mana-v.stats.spent.mana-v.stats.lost.mana)*1000000n+BigInt(v.manaProducedFraction)-BigInt(v.manaSpentFraction),"mana ledger");
-  else assert.equal(v.stock[k],v.stats.produced[k]-v.stats.spent[k]-v.stats.lost[k],"stock "+k);
- }
- assert.equal(api.population(v),v.stats.births-v.stats.sacrificed,"population");
- assert.deepEqual(api.load(api.save(v)),v,"exact journal replay");
+ auditEconomy(v);
 }
 function continuation(run,{prepareRunic=true,industrial=false}={}){
  let v=api.load(JSON.stringify(run.save)),stage="Conduction",trace=[],family=run.method,error=null,provision=null;
