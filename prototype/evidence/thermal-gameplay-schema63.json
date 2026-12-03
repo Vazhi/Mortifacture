@@ -1,0 +1,79 @@
+{
+  "sourceBaseline": "e39af68266b4cd4055c7ba7f7f4d877af69cfc0b",
+  "scope": "Focused flattened JS evidence, not native Node/browser/human",
+  "result": {
+    "initial": {
+      "weak": "Net 18.69 mana per 12s; release 1.778s; 4 internally generated mana burned.",
+      "hot": "Net 11.02 mana per 12s; release 1.446s; 8 internally generated mana burned."
+    },
+    "developed": "Net 22.03 mana per 12s; release 1.446s; 8 internally generated mana burned.",
+    "steady": {
+      "cost": {
+        "remains": 2
+      },
+      "out": {
+        "mana": 8
+      },
+      "duration": 12000
+    },
+    "amplified": {
+      "cost": {
+        "remains": 4
+      },
+      "out": {
+        "mana": 16
+      },
+      "duration": 12000
+    },
+    "burst": {
+      "cost": {
+        "remains": 12
+      },
+      "out": {
+        "mana": 32
+      },
+      "duration": 12000,
+      "outputDelay": 8000
+    },
+    "assembly": {
+      "forms": 6,
+      "energy": 32,
+      "charge": 2,
+      "duration": 18504,
+      "at": 565522
+    },
+    "foundry": {
+      "concentration": {
+        "cost": {
+          "remains": 4
+        },
+        "out": {
+          "mana": 0,
+          "crystal": 3
+        },
+        "duration": 12000,
+        "thermalConcentration": {
+          "assetId": 2,
+          "equipmentId": 493,
+          "potential": 16,
+          "converted": 12,
+          "dissipated": 4
+        }
+      },
+      "forge": {
+        "count": 4,
+        "cost": {
+          "remains": 8,
+          "mana": 20,
+          "crystal": 2
+        },
+        "duration": 11562,
+        "ordinaryDuration": 32000
+      }
+    },
+    "elapsed": 698084,
+    "workers": 21,
+    "remainingRefiners": 1,
+    "replay": true
+  }
+}
