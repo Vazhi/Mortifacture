@@ -20,15 +20,22 @@ Use existing native test sources and deterministic build checks in an available 
 
 ## One opt-in workflow and five scopes
 
-| Scope | Trigger (explicit owner approval only) | Coverage |
-| --- | --- | --- |
-| Smoke | Manual dispatch or one-time PR label ci:smoke | Syntax, deterministic standalone parity, containment and representative native invariants; no browser installation. |
-| Browser | Manual dispatch or one-time PR label ci:browser | Syntax/build parity and one Chromium portrait interaction check, no native suite duplication. |
-| Full | Manual dispatch or one-time PR label ci:full | Current native suite and eight Chromium/Firefox viewport configurations (existing scope; review unique value before future redesign). |
-| Economy | Manual dispatch or one-time PR label ci:economy | Existing economic diagnostics without duplicate native/browser suites. |
-| Release | Manual dispatch or one-time PR label ci:release | Current full verification scope and economic evidence; separate AE gates and actual human acceptance. |
+Owner instruction (2026-12-03): ask for permission before each hosted CI run. A specific affirmative reply authorizes **one** run for a stated candidate SHA, scope and estimated upper runner-minute budget; a retry or different candidate/scope needs new permission. Do not infer consent from "continue", code approval, prior CI authorization or remaining quota. Checking an existing run and reading logs are read-only and do not require a new authorization.
 
-Manual dispatch availability depends on the workflow being present on the default branch; the PR-label route is available where permitted. Existing labels never trigger a new run on a subsequent push. Do not reapply a label or retry a run without renewed approval. Scope keys isolate intentional runs; job timeout is not a usage estimate. Check actual billing in the account before allocating further remote minutes. The active branch change does not modify historical branches, repository-wide Actions settings, default-branch workflow definitions or required checks. If a required check blocks a future merge, resolve that at the release checkpoint rather than enabling routine remote CI. Preserve historical evidence.
+| Scope | Coverage |
+| --- | --- |
+| Smoke | Syntax, standalone parity, containment and representative native checks. |
+| Browser | Syntax/build parity and Chromium portrait smoke; no duplicate native suite. |
+| Full | Current native and Chromium/Firefox browser suites. |
+| Economy | Existing economic diagnostics without duplicate native/browser suites. |
+| Release | Full verification and economic evidence; not human acceptance. |
+
+Two opt-in routes use the same workflow (`.github/workflows/conversion-opening.yml`):
+
+- Owner manual: Actions → Integrated industrial economy D-R.13 → Run workflow, select workflow from main, enter candidate branch or exact SHA and scope. No gameplay is merged into main merely to register the workflow.
+- Assistant after explicit owner approval: read `ci/approved` head; create a single new request commit on that branch containing only `.github/ci-request.json` with schema `mortifacture-ci-request-v1`, exact 40-hex candidate SHA, allowed scope, unique requestId and concise approval reference. Advance with expected-head lease, no skip-CI annotation on the request commit. The push trigger is limited to this exact branch and file. Do not use this branch for ordinary development, modify the workflow to bypass approval, or automatically retry missing/failed runs. Verify that the candidate belongs to the intended repository development history before requesting it. Query the request commit's push runs; the job logs identify the actual candidate SHA. The request branch is infrastructure, not a gameplay branch or acceptance artifact.
+
+No PR label trigger, normal development commit trigger, scheduled job or automatic retry in the active workflow. Main's historical workflows are manual-only; historical development refs are unchanged and must not be used for routine development. Both paths use read-only repository permissions, no persisted checkout credentials, a single runner and validated scope; existing job timeout 25 minutes is an absolute limit rather than a cost estimate. No CI run is authorized by installing or updating the dispatcher. Actual trigger delivery must be verified on the next separately approved run; if it fails, report it and use owner manual dispatch rather than repeating. No Codex budget change.
 
 ## Test budget and ownership
 

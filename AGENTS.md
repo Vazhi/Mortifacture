@@ -20,3 +20,6 @@ Prefer incremental architectural improvements as part of economic redesign, not 
 - No framework/license commitment without documented need. Numeric models and tuning are delegated and provisional; review using actual evidence rather than requiring separate owner approval for each value.
 
 See detailed contracts for all requirements; this file is an entrypoint rather than a duplicate spec.
+
+## Hosted CI — explicit owner approval
+Before every run, request explicit owner permission for one exact candidate, scope and anticipated maximum runner minutes. Ordinary development and continuation do not authorize CI. Use the dedicated `ci/approved` request branch only after approval, or owner manual dispatch from Actions. No PR labels, automatic development runs, retries or budget exceptions. Read-only status/log inspection is permitted. See the active branch Verification Policy for the request contract. Keep historical workflows manual-only on main; do not resume development on historical refs.
