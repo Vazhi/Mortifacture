@@ -1,76 +1,62 @@
-import {conversionOpening as api} from "./conversion-opening.mjs";
+// Paid, unmanaged continuation of the immutable schema59 developmental opening journals.
+// This is a bounded diagnostic strategy, not an optimal route or a tutorial.
+import {readFile} from "node:fs/promises";
 import assert from "node:assert/strict";
-// Independent diagnostic route derived from the paid trained fixture; no management controls.
-function unmanagedRoute(api,{method="Runic",sequence=[method,method,method],checkpoint="expansion",assemblyEmpowerAttempts=5,observer=()=>{}}={}){
- let v=api.start();const update=x=>{v=x;observer(v);if(v.journal.length>1800||v.now>3600000)throw Error("opening search bound");return v},wait=t=>update(api.advanceTo(v,v.now+t)),request=r=>update(api.submit(v,r)),work=(op,t)=>{const s=api.status(v,op);if(!s.ready)throw Error(op+": "+s.missing);request({type:"invoke",op});const j=api.lichJob(v);if(j?.op!==op)throw Error("Not admitted "+op);wait(j.due-v.now);if(t&&t>j.due-j.start)wait(t-(j.due-j.start))};
- const stock=req=>{for(let i=0;i<500;i++){const av=api.available(v),m=Object.entries(req).find(([k,n])=>av[k]<n);if(!m)return;const [key]=m;let op={mana:"draw",remains:"recover",material:"refine",crystal:"condenseMana",compact:"compactRemains",matrix:"densifyMaterial"}[key];if(key==="material"){let cost=api.status(v,"refine").cost;const lack=Object.entries(cost).find(([k,n])=>av[k]<n);if(lack)op=lack[0]==="mana"?"draw":"recover"}if(key==="crystal"&&av.mana<4)op="draw";if(key==="compact"&&av.remains<4)op="recover";if(key==="matrix"&&av.material<4)op="refine";if(api.status(v,op).ready)work(op);else if(v.jobs.length)wait(Math.min(...v.jobs.map(j=>j.due))-v.now);else throw Error("Supply "+key+": "+api.status(v,op).missing)}throw Error("Supply loop "+JSON.stringify(req)+" "+JSON.stringify(api.available(v)))};
- const buyRaw=op=>{for(let i=0;i<100;i++){const s=api.status(v,op);if(s.ready){let n=v.civilization.counts[op]??0;work(op);if((v.civilization.counts[op]??0)>n)return;continue}if(!s.missing.every(x=>x.startsWith("Need ")||x.includes("Participating")||x.includes("Experienced")||x.includes("No output room"))||!Object.keys(s.cost).length)throw Error(op+": "+s.missing);stock(s.cost);if(!api.status(v,op).ready)wait(12000)}throw Error("Buy "+op+" "+api.status(v,op).missing)};
- const buy=op=>buyRaw(op);
- const train=(kind,t)=>{if(v.activeTraits.imprintRefine==="Runic"||v.discoveries.imprintChannel)stock({mana:48,remains:48});wait(t);};
- const ensure=(kind,op,n)=>{while(api.workerStatus(v,kind).total<n)buy(op)},trial=(name,m=sequence[["Transmutation","Conduction","Assembly"].indexOf(name)])=>buy("trial"+name+m);
- observer(v);work("draw",6000);work("recover",1500);buy("embody");ensure("collector","animate",3);if(checkpoint==="collect")return v;buy("study");buy("study");wait(12000);
- if(sequence[0]==="Thermal"){ensure("collector","animate",6);request({type:"modifyTarget",op:"empower",kind:"collector"});buy("empower");buy("empower");for(let i=0;i<3;i++)buy("vault")}if(sequence[0]==="Binding"){ensure("collector","animate",10);wait(24000)}if(sequence[0]==="Runic"){request({type:"modifyTarget",op:"advance",kind:"collector"});buy("advance");wait(12000)}
- if(sequence[0]==="Thermal"){stock({mana:112,remains:12});request({type:"project",op:"trialTransmutationThermal"});for(let i=0;i<100&&v.project;i++)wait(api.lichJob(v).due-v.now);if(!v.discoveries.imprintRefine)throw Error("Thermal transmutation failed");}else trial("Transmutation");if(!v.discoveries.imprintRefine)throw Error("Transmutation underprepared");if(checkpoint==="refineReady")return v;if(checkpoint==="refineDiscovered")return v;ensure("collector","animate",4);if(sequence[0]==="Runic"){ensure("refiner","forge",2);wait(24000);buy("crypt");ensure("refiner","forge",3);train("refiner",12000)}else{ensure("refiner","forge",sequence[1]==="Binding"?2:1);wait(24000)}if(checkpoint==="refineInitial")return v;const co="trialConduction"+sequence[1];if(checkpoint==="conductionPrep")return v;
- if(sequence[1]==="Thermal"){request({type:"modifyTarget",op:"empower",kind:"refiner"});for(let i=0;i<3&&!api.status(v,co).trial.qualified;i++)buy("empower")}
- if(sequence[1]==="Binding"){for(let i=0;i<3&&!api.status(v,co).trial.qualified;i++){ensure("refiner","forge",Math.max(2,api.workerStatus(v,"refiner").total+1));train("refiner",12000)}}
- if(sequence[1]==="Runic"){request({type:"modifyTarget",op:"advance",kind:"refiner"});if(api.status(v,co).trial.gen===0)buy("advance");train("refiner",12000)}
- 
- const conduct=()=>{stock(api.status(v,co).cost);buy(co)};
- if(sequence[1]==="Runic"){for(let i=0;i<4&&!api.status(v,co).trial.qualified;i++){const q=api.status(v,co).trial;if(q.gen>=1&&q.netMana>=4){conduct();continue}request({type:"modifyTarget",op:"empower",kind:"refiner"});buy("empower");}}
- if(!api.status(v,co).trial.qualified&&!v.discoveries.imprintChannel)throw Error("Conduction underprepared: "+api.status(v,co).trial.metric);
- if(checkpoint==="conductionReady"){stock(api.status(v,co).cost);return v}if(!v.discoveries.imprintChannel)conduct();if(!v.discoveries.imprintChannel)throw Error("Conduction not commissioned");if(checkpoint==="channelReady")return v;if(sequence[0]==="Runic")ensure("refiner","forge",2);buy("conduit");ensure("channeler","createChanneler",2);if(sequence[0]!=="Runic"){ensure("refiner","forge",2);buy("crypt")}if(checkpoint==="channelInitial")return v;train("channeler",24000);buy("vault");const ao="trialAssembly"+sequence[2];if(checkpoint==="assemblyPrep")return v;
- if(sequence[2]==="Thermal"){request({type:"modifyTarget",op:"empower",kind:"channeler"});for(let i=0;i<assemblyEmpowerAttempts&&!api.status(v,ao).trial.qualified;i++)buy("empower")}
- if(sequence[2]==="Binding"){if(api.limit(v,"channeler")<3)buy("expandConduit");ensure("channeler","createChanneler",3);train("channeler",24000)}
- if(sequence[2]==="Runic"){request({type:"modifyTarget",op:"advance",kind:"channeler"});if(api.status(v,ao).trial.gen===0)buy("advance");train("channeler",24000)}
- 
- if(sequence[2]==="Runic"){for(let i=0;i<4&&!api.status(v,ao).trial.qualified;i++){const q=api.status(v,ao).trial;if(q.gen>=1&&q.birthCount>=2){buy(ao);continue}request({type:"modifyTarget",op:"empower",kind:"channeler"});buy("empower")}}
- if(!api.status(v,ao).trial.qualified&&!v.discoveries.imprintAssembly)throw Error("Assembly underprepared: "+api.status(v,ao).trial.metric);
- if(checkpoint==="assemblyReady"){stock(api.status(v,ao).cost);return v}if(!v.discoveries.imprintAssembly)buy(ao);if(!v.discoveries.imprintAssembly)throw Error("Assembly not commissioned");ensure("channeler","createChanneler",1);if(checkpoint==="commissioned")return v;buy("workshop");buy("createAssembler");if(checkpoint==="workshop")return v;
- request({type:"demand",kind:"collector",count:8});for(let i=0;i<100&&(api.queued(v)||api.delegated(v));i++){stock({mana:6,remains:6});wait(12000)}if(checkpoint==="foundryReady"){stock(api.status(v,"foundry").cost);return v}buy("foundry");wait(30000);return v;
+import {conversionOpening as api} from "./conversion-opening.mjs";
+
+const allowed=new Set(["protectLichCommitment","invoke","modifyTarget","project","select","stop","demand","beginIndustrial","cancelDemand"]);
+function audit(v){
+ assert(v.journal.every(e=>allowed.has(e.request.type)),"management command in journal");
+ assert(!v.suspendAll&&!Object.keys(v.masks).length&&api.cohortStatus(v).every(w=>!w.suspended),"suspended workforce");
+ assert(Object.values(v.productionPolicies).every(p=>!p.output&&!Object.keys(p.inputs).length),"production policy present");
+ for(const k of Object.keys(v.stock)){
+  if(k==="mana")assert.equal(BigInt(v.stock.mana)*1000000n+BigInt(v.manaFraction),BigInt(v.stats.produced.mana-v.stats.spent.mana-v.stats.lost.mana)*1000000n+BigInt(v.manaProducedFraction)-BigInt(v.manaSpentFraction),"mana ledger");
+  else assert.equal(v.stock[k],v.stats.produced[k]-v.stats.spent[k]-v.stats.lost[k],"stock "+k);
+ }
+ assert.equal(api.population(v),v.stats.births-v.stats.sacrificed,"population");
+ assert.deepEqual(api.load(api.save(v)),v,"exact journal replay");
+}
+function continuation(run,{prepareRunic=true,industrial=false}={}){
+ let v=api.load(JSON.stringify(run.save)),stage="Conduction",trace=[],family=run.method,error=null,provision=null;
+ audit(v);
+ const check=()=>{if(v.journal.length>900||v.now>1800000)throw Error("Controller budget exceeded")};
+ const req=r=>{v=api.submit(v,r);check()},wait=t=>{v=api.advanceTo(v,v.now+t);check()};
+ const once=op=>{const q=api.status(v,op);if(!q.ready)throw Error(op+": "+q.missing.join("; "));const n=v.civilization.counts[op]??0;req({type:"invoke",op});const j=api.lichJob(v);if(j?.op!==op)throw Error("Admission "+op);wait(j.due-v.now);return (v.civilization.counts[op]??0)>n};
+ const buy=op=>{let failed=0;for(let i=0;i<80;i++){const q=api.status(v,op);if(q.ready){if(once(op)){trace.push({op,at:v.now});return}if(++failed>=2)throw Error("Two unsuccessful paid attempts: "+op);continue}const a=api.available(v),lack=Object.entries(q.cost??{}).find(([k,n])=>a[k]<n);if(!lack)throw Error(op+": "+q.missing.join("; "));let work=lack[0]==="mana"?"draw":lack[0]==="remains"?"recover":lack[0]==="material"?"refine":null;if(work==="refine"&&!api.status(v,work).ready){const c=api.status(v,work).cost;work=a.mana<(c.mana??0)?"draw":a.remains<(c.remains??0)?"recover":null}if(work&&api.status(v,work).ready)once(work);else wait(4000)}throw Error("Funding bound "+op+" "+JSON.stringify({missing:api.status(v,op).missing,stock:v.stock}))};
+ const ensure=(k,op,count)=>{while(api.workerStatus(v,k).total<count)buy(op)};
+ const measure=op=>{const q=api.status(v,op);return {op,at:v.now,qualified:q.trial?.qualified,metric:q.trial?.metric,missing:q.missing,stock:{...v.stock},capacity:api.storageCaps(v)}};
+ const qualify=(op,work)=>{for(let i=0;i<6&&!api.status(v,op).trial?.qualified;i++){trace.push(measure(op));work(i)}const q=api.status(v,op);trace.push(measure(op));if(!q.trial?.qualified)throw Error("Underprepared "+op+" "+q.trial?.metric);buy(op)};
+ try{
+  const co="trialConduction"+family;
+  if(family==="Thermal"){buy("deepenDraw");req({type:"modifyTarget",op:"empower",kind:"refiner"});qualify(co,()=>buy("empower"))}
+  if(family==="Binding"){qualify(co,()=>{ensure("refiner","forge",api.workerStatus(v,"refiner").total+1);wait(12000)})}
+  if(family==="Runic"){
+   // The measured unprepared ritual loses both mana and remains. Buy physical headroom, not a qualification waiver.
+   if(prepareRunic)for(const op of ["ossuary","ossuary","vault","vault"])buy(op);
+   qualify(co,()=>{req({type:"modifyTarget",op:"advance",kind:"refiner"});buy("advance");wait(12000)})
+  }
+  if(v.activeTraits.imprintChannel!==family)throw Error("Conduction not commissioned after paid attempt");
+  stage="Assembly";buy("conduit");ensure("channeler","createChanneler",2);wait(24000);const ao="trialAssembly"+family;
+  if(family==="Thermal"){req({type:"modifyTarget",op:"empower",kind:"channeler"});qualify(ao,()=>buy("empower"))}
+  if(family==="Binding"){qualify(ao,()=>{const n=api.workerStatus(v,"channeler").total+1;while(api.limit(v,"channeler")<n)buy("expandConduit");ensure("channeler","createChanneler",n);wait(18000)})}
+  if(family==="Runic"){req({type:"modifyTarget",op:"advance",kind:"channeler"});qualify(ao,()=>{buy("advance");wait(18000)})}
+  if(v.activeTraits.imprintAssembly!==family)throw Error("Assembly not commissioned after paid attempt");
+  stage="Foundry";buy("workshop");buy("createAssembler");req({type:"demand",kind:"collector",count:8});
+  for(let i=0;i<60&&(api.queued(v)||api.delegated(v));i++){if(api.available(v).mana<6&&api.status(v,"draw").ready)once("draw");else wait(8000)}
+  if(api.queued(v)||api.delegated(v))throw Error("Finite demand incomplete");buy("foundry");wait(30000);stage=api.macro(v)?"Foundry reached":"Foundry transition";
+  if(industrial&&api.macro(v)){
+   stage="Industrial provisioning";const initial=v.stats.births;req({type:"beginIndustrial",profile:"provision"});req({type:"demand",kind:"refiner",count:24});wait(api.industrialStatus(v).active.end-v.now);
+   assert.equal(v.stats.births-initial+api.queued(v)+api.delegated(v),24,"industrial demand accounting");
+   provision=api.industrialStatus(v).last;stage=provision.success?"Provision certified":"Provision incomplete";req({type:"cancelDemand",kind:"refiner"});
+  }
+ }catch(e){if(e instanceof assert.AssertionError||e instanceof TypeError||e instanceof ReferenceError||e instanceof SyntaxError)throw e;error=String(e.message)}
+ audit(v);
+ const experiments=v.events.filter(e=>["conductionFeed","assemblyFeed"].includes(e.type)).map(e=>({op:e.op,at:e.at,metric:e.metric,qualified:e.qualified,...(e.sustain?.actual?{actual:e.sustain.actual}:{})}));
+ return {family,prepareRunic,stage,...(error?{error}:{}),now:v.now,stock:v.stock,traits:v.activeTraits,population:api.population(v),trace,experiments,commands:v.journal.length,provision,loss:v.stats.lost,exactReplay:true,save:JSON.parse(api.save(v))};
 }
 
-const allowed=new Set(["invoke","modifyTarget","project","demand","cancelDemand","beginIndustrial"]);
-const audit=v=>{
- assert(v.journal.every(e=>allowed.has(e.request.type)),"unexpected command in unmanaged journal");
- assert(!v.suspendAll&&!Object.keys(v.masks).length&&api.cohortStatus(v).every(w=>!w.suspended),"suspended workforce");
- for(const k of Object.keys(v.stock))assert.equal(v.stock[k],v.stats.produced[k]-v.stats.spent[k]-v.stats.lost[k],"stock "+k);
- assert.equal(api.population(v),v.stats.births-v.stats.sacrificed,"population");
- assert.deepEqual(api.load(api.save(v)),v,"journal replay");
-};
-const summary=v=>({seconds:v.now/1000,commands:v.journal.length,stock:v.stock,available:api.available(v),traits:v.activeTraits,discoveries:v.discoveries,population:api.population(v),workers:Object.fromEntries(["collector","refiner","channeler","assembler"].map(k=>[k,api.workerStatus(v,k)])),produced:v.stats.produced,spent:v.stats.spent,lost:v.stats.lost,failed:v.stats.failed,interrupted:v.stats.interrupted,industrial:api.industrialStatus(v),queued:api.queued(v),delegated:api.delegated(v)});
-function industrial(v,observe){
- const req=r=>{v=api.submit(v,r);observe(v)},wait=t=>{v=api.advanceTo(v,v.now+t);observe(v)};
- function once(op){const n=v.civilization.counts[op]??0;req({type:"invoke",op});const j=api.lichJob(v);if(j?.op!==op)throw Error("admission "+op);wait(j.due-v.now);return (v.civilization.counts[op]??0)>n}
- function buy(op){for(let i=0;i<150;i++){const q=api.status(v,op);if(q.ready){if(once(op))return;continue}const av=api.available(v),missing=Object.entries(q.cost??{}).find(([k,n])=>av[k]<n);if(!missing)throw Error(op+" "+q.missing.join("; "));let supply={mana:"draw",remains:"recover",material:"refine",crystal:"condenseMana",compact:"compactRemains",matrix:"densifyMaterial"}[missing[0]];if(supply==="refine"||supply==="densifyMaterial"){const x=api.status(v,supply),lack=Object.entries(x.cost??{}).find(([k,n])=>av[k]<n);if(lack)supply={mana:"draw",remains:"recover",material:"refine"}[lack[0]]}if(supply&&api.status(v,supply).ready)once(supply);else wait(4000)}throw Error("industrial buy bound "+op)}
- if(!v.discoveries.lattice)buy("lattice");
- const stages=[];
- for(const [profile,kind,count] of [["provision","collector",10],["expansion","collector",12],["continuity","collector",20]]){
-  if(profile==="continuity"){buy("crypt");buy("vault")}
-  const before=v;
-  req({type:"beginIndustrial",profile});req({type:"demand",kind,count:profile==="continuity"?10:count});
-  if(profile==="continuity"){wait(120000);req({type:"demand",kind,count:10})}
-  wait(api.industrialStatus(v).active.end-v.now);
-  const record=api.industrialStatus(v).last;
-  assert.equal(v.stats.births-before.stats.births+api.queued(v)+api.delegated(v),count,"demand ledger");
-  stages.push({profile,record,elapsed:(v.now-before.now)/1000,terminal:summary(v)});
-  req({type:"cancelDemand",kind});
- }
- return {v,stages};
-}
-const families=["Thermal","Binding","Runic"],sequences=[...families.map(m=>[m,m,m]),["Runic","Binding","Runic"],["Thermal","Thermal","Runic"],["Binding","Runic","Binding"],["Thermal","Binding","Runic"],["Runic","Thermal","Binding"]];
-const rows=[];
-for(const sequence of sequences){
- let v=api.start(),stage="opening",opening;
- const observe=x=>{v=x};
- try {
-  v=unmanagedRoute(api,{sequence,observer:observe});audit(v);
-  assert(api.macro(v),"foundry not reached");assert.deepEqual(["imprintRefine","imprintChannel","imprintAssembly"].map(k=>v.activeTraits[k]),sequence);
-  opening=summary(v);stage="industrial";
-  const result=industrial(v,observe);v=result.v;audit(v);
-  rows.push({sequence,opening,stages:result.stages,terminal:summary(v),allContracts:result.stages.every(x=>x.record?.success)});
- } catch(e){
-  if(e instanceof assert.AssertionError||e instanceof TypeError||e instanceof ReferenceError||e instanceof SyntaxError)throw e;
-  audit(v);rows.push({sequence,stage,error:String(e.message),opening,terminal:summary(v)});
- }
-}
-console.log(JSON.stringify({schema:"unmanaged-progression-2",description:"F2b paid reserve/supply preparation and bounded useful construction; no controls, masks or stock grants. Failure to find route is not proof of impossibility.",rows},null,2));
+const source=JSON.parse(await readFile(new URL("./evidence/shared-opening-schema59.json",import.meta.url),"utf8"));
+const args=process.argv.slice(2);if(args.some(a=>a!=="--industrial")||args.length>1)throw Error("Usage: node prototype/unmanaged-progression.mjs [--industrial]");
+const industrial=args.includes("--industrial"),rows=source.runs.map(run=>continuation(run,{industrial}));
+rows.push(continuation(source.runs.find(r=>r.method==="Runic"),{prepareRunic:false}));
+console.log(JSON.stringify({schema:"unmanaged-progression-3",openingSource:source.sourceCommit,description:"Actual paid continuation of prior unmanaged opening journals. No management commands or granted resources. Pure intended paths and a Runic unprepared control; bounded controller, not a proof of optimal play or human experience.",rows},null,2));
