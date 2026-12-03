@@ -4,6 +4,9 @@ Read [Game Design](docs/Game%20Design.md), [Technical Contract](docs/Technical%2
 
 Current phase D-R.13. Plan each scoped work package before code: exact contracts, dependencies, fixtures, acceptance/failure conditions, migration, evidence and exclusions. At natural stopping points check unmet gates and resolve highest-priority in-scope blockers; do not implement later campaign features to compensate for weak core gameplay. AE1–AE12 technical exit, AE13 human checkpoint; no automatic human acceptance or advancement into future phases.
 
+## Active development protocol
+Active development is on `d2-13-thermal-conversion`. Before autonomous work, follow its [AGENTS.md](https://github.com/Vazhi/Mortifacture/blob/d2-13-thermal-conversion/AGENTS.md) and [Development Cycle](https://github.com/Vazhi/Mortifacture/blob/d2-13-thermal-conversion/docs/Development%20Cycle.md), including the owner-approved extended autonomous execution protocol, context discipline, two-failure anti-loop rule, pending playtest reminders and owner-paced verification. Those active-branch instructions supersede stale planning/cadence guidance here. Do not resume development on historical main sources or infer CI/Codex authorization from continuation.
+
 ## Invariants
 - Actual productive capability and economic choices, not family-count gates, compulsory abandonment, purity scores or universal rescue. Pure depth, hybrid complementarity, generalist adaptation. Three-family advancement may stall or succeed; test natural emergence first, design actual integrative pathways if needed. Hell Road legal.
 - No arbitrary terminal productive upgrade cap; real expandable physical capacity, diminishing marginal returns and documented technical limits. Soft nominal containment, paid resources/time, distinct stock/transfer/consumption/loss accounting; no duplicate output, no forced waste sinks.
