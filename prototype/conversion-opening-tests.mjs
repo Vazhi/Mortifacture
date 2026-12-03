@@ -558,12 +558,12 @@ test("paid productive investment deepens personal and shared collector competenc
   const next=veteran.jobs.find(j=>j.actor===w.id&&j.op==="collect");eq(next.out.remains,1+q.tier);thresholds.push({cycles:q.cycles,output:next.out.remains,at:veteran.now,next:q.next});
  }
  const suspended=findVeteran().mastery;veteran=req(veteran,{type:"suspendMask",id:"proficiency",tag:"all",value:true});veteran=api.advanceTo(veteran,veteran.now+24000);eq(findVeteran().mastery,suspended);
- veteran=fund(veteran,api.status(veteran,"advance").cost);veteran=once(veteran,"advance");eq(findVeteran().mastery,suspended);eq(findVeteran().generation,1);
+ veteran=fund(veteran,api.status(veteran,"advance").cost);let unpaid=req(veteran,{type:"invoke",op:"advance"});unpaid=req(unpaid,{type:"stop"});eq(unpaid.lineagePractice,{});eq(unpaid.stats.spent,veteran.stats.spent);account(unpaid);veteran=once(veteran,"advance");eq(findVeteran().mastery,suspended);eq(findVeteran().generation,1);
  veteran=fund(veteran,api.status(veteran,"animate").cost);veteran=once(veteran,"animate");
- const fresh=veteran.workers.find(w=>w.firstMember!==member);eq(fresh.mastery,0);eq(api.production(fresh,veteran).out.remains,1);
+ const fresh=veteran.workers.find(w=>w.firstMember!==member);eq(fresh.mastery,0);eq(fresh.inheritedPractice,12);eq(api.production(fresh,veteran).out.remains,3);eq(veteran.lineagePractice.collector[0].sourceMember,member);
  const order=w=>({id:w.id,firstMember:w.firstMember,cohortCount:w.count,count:1});
  const freshPlan=api.trialPlan(veteran,{type:"invokeTrial",op:trial,targets:[order(fresh)]}),veteranPlan=api.trialPlan(veteran,{type:"invokeTrial",op:trial,targets:[order(findVeteran())]});
- ok(!freshPlan.qualified&&!veteranPlan.qualified);eq(freshPlan.out.material,2);eq(veteranPlan.out.material,5);
+ ok(!freshPlan.qualified&&!veteranPlan.qualified);eq(freshPlan.out.material,4);eq(veteranPlan.out.material,5);
  veteran=fund(veteran,api.status(veteran,"developExcavation").cost);veteran=once(veteran,"developExcavation");
  const trainedPlan=api.trialPlan(veteran,{type:"invokeTrial",op:trial,targets:[order(findVeteran())]});ok(trainedPlan.qualified);eq(trainedPlan.out.material,9);eq(trainedPlan.cost.remains,20);
  veteran=fund(veteran,trainedPlan.cost);
@@ -571,7 +571,16 @@ test("paid productive investment deepens personal and shared collector competenc
  const finalPlan=api.trialPlan(veteran,{type:"invokeTrial",op:trial,targets:[order(findVeteran())]});ok(finalPlan.ready&&finalPlan.qualified);
  veteran=req(veteran,{type:"invokeTrial",op:trial,targets:[order(findVeteran())]});veteran=api.advanceTo(veteran,api.lichJob(veteran).due);
  eq(veteran.activeTraits.imprintRefine,"Binding");eq(findVeteran().mastery,suspended);account(veteran);
- const proficiency={thresholds,freshOutput:freshPlan.out.material,trainedOutput:veteranPlan.out.material,combinedOutput:finalPlan.out.material,paid:finalPlan.cost,at:veteran.now};
+ // A paid conversion keeps the member but does not transfer collection practice into refinement.
+ let converted=veteran;const inheritedMember=fresh.firstMember;
+ let inherited=converted.workers.find(w=>w.firstMember===inheritedMember);
+ let transform={type:"workforceOrder",id:inherited.id,firstMember:inherited.firstMember,cohortCount:inherited.count,quantity:1,mode:"repurpose",to:"refiner"};
+ const conversion=api.workforceQuote(converted,transform);converted=materialFund(converted,conversion.cost);
+ const beforeConversion=api.population(converted),births=converted.stats.births;
+ converted=req(converted,transform);converted=api.advanceTo(converted,api.lichJob(converted).due);
+ const transformed=converted.workers.find(w=>w.firstMember===inheritedMember);
+ eq(transformed.kind,"refiner");eq(transformed.inheritedPractice,undefined);eq(transformed.mastery,0);eq(api.population(converted),beforeConversion);eq(converted.stats.births,births);account(converted);
+ const proficiency={inheritedPractice:fresh.inheritedPractice,transformation:transformed.kind,thresholds,freshOutput:freshPlan.out.material,trainedOutput:veteranPlan.out.material,combinedOutput:finalPlan.out.material,paid:finalPlan.cost,at:veteran.now};
  // Neutral containment does not borrow specialized Runic construction.
  ok(!api.status(cold,"inscribeContainer").visible&&!cold.discoveries.imprintRefine);
  reject(cold,{type:"invoke",op:"inscribeContainer"});
