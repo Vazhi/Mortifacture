@@ -12,8 +12,18 @@ const sum=(a,b)=>{const n=a+b;assert(nat(n),"unsafe capital total");return n};
 const equivalent=(cost,k,d)=>sum(cost[k]??0,4*(cost[d]??0));
 export function auditCapital(v,{replay=true}={}){
  const workers=[],infrastructure=[],inscriptions=[],masters=[],removals=[],runesByJob=new Map(),rituals=new Map(),structures=new Map(),totals=Object.fromEntries(keys.map(k=>[k,0]));
+ const relayLocal=new Map(v.relays.map(r=>["relay "+r.id,0n]));
  let member=1,pendingBirth=null,pendingReservoir=null;
  for(const [i,e] of v.events.entries()){
+  // Chamber transfers allocate shared crystal, and reserve conversion creates general stock.
+  // Only ordinary routes own a distinct local balance, even after rerouting.
+  const relayKey=e.type==="directedStockReturned"?e.asset:"relay "+e.id;
+  if(relayLocal.has(relayKey)){
+   let delta=0n;
+   if(e.type==="relayCompleted"&&e.kind!=="chamber"&&e.kind!=="reserve")delta=BigInt(e.quantity)*(e.direction==="return"?-1n:1n);
+   else if(["relayConsumed","relayLoss","directedStockReturned"].includes(e.type))delta=-BigInt(e.quantity);
+   const next=relayLocal.get(relayKey)+delta;assert(next>=0n,"negative historical relay stock");relayLocal.set(relayKey,next);
+  }
   if(["runeEmbedded","masterRuneCreated","runeRemoved"].includes(e.type)){const {type,...receipt}=copy(e);assert(!runesByJob.has(receipt.jobId),"duplicate rune receipt");runesByJob.set(receipt.jobId,receipt);(type==="runeEmbedded"?inscriptions:type==="masterRuneCreated"?masters:removals).push(receipt)}
   if(e.type==="wardInstalled"&&e.ritual)rituals.set(e.jobId,copy(e.ritual));
   if(e.type==="relayExpanded"&&e.structure)structures.set(e.jobId,copy(e.structure));
@@ -47,6 +57,7 @@ export function auditCapital(v,{replay=true}={}){
   }
   if(attributed||mark)for(const k of keys)totals[k]=sum(totals[k],grossCost[k]??0);
  }
+ for(const r of v.relays)assert.equal(relayLocal.get("relay "+r.id),BigInt(r.stored),"relay local receipt ledger "+r.id);
  assert(!pendingBirth&&!pendingReservoir,"unclosed receipt");
  assert.equal(member,v.nextMember);assert.equal(member-1,v.stats.births);
  const live=v.workers.slice().sort((a,b)=>a.firstMember-b.firstMember);let cursor=0,covered=0;
