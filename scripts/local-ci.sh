@@ -18,10 +18,10 @@ nvm use 24 >/dev/null
 set -u
 
 cd "$(git -C "$(dirname "$0")" rev-parse --show-toplevel)"
-if ! git diff --quiet HEAD --; then
-  echo "Tracked files differ from HEAD; preserve your changes before testing." >&2; exit 2
-fi
 revision="$(git rev-parse HEAD)"
+if ! git diff --quiet "$revision" --; then
+  echo "Tracked files differ from $revision; preserve your changes before testing." >&2; exit 2
+fi
 if (( $# == 2 )) && [[ "$2" != "$revision" ]]; then
   echo "Requested commit $2 does not match checked-out commit $revision." >&2; exit 2
 fi
@@ -85,16 +85,26 @@ set +e
       done
       ;;
   esac
-  git diff --quiet HEAD --
+  if [[ "$(git rev-parse HEAD)" != "$revision" ]]; then
+    echo "HEAD changed during verification; results cannot be attributed to $revision." >&2; exit 2
+  fi
+  if ! git diff --quiet "$revision" --; then
+    echo "Tracked files changed during verification; results cannot be attributed to $revision." >&2; exit 2
+  fi
 ) 2>&1 | tee "$report"
 statuses=("${PIPESTATUS[@]}")
 status="${statuses[0]}"
 if [[ "${statuses[1]}" != 0 ]]; then status=1; fi
 if [[ "$status" == 0 ]]; then
-  echo "RESULT: PASS" | tee -a "$report"
+  result="RESULT: PASS"
 else
-  echo "RESULT: FAIL ($status)" | tee -a "$report"
+  result="RESULT: FAIL ($status)"
 fi
-echo "Finished: $(date -Is)" | tee -a "$report"
+finished="Finished: $(date -Is)"
+if ! printf '%s\n' "$result" "$finished" >> "$report"; then
+  echo "RESULT: FAIL (unable to finalize verification report)" >&2
+  exit 1
+fi
+printf '%s\n' "$result" "$finished"
 echo "Report: $report"
 exit "$status"
