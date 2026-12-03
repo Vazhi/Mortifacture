@@ -580,7 +580,24 @@ test("paid productive investment deepens personal and shared collector competenc
  converted=req(converted,transform);converted=api.advanceTo(converted,api.lichJob(converted).due);
  const transformed=converted.workers.find(w=>w.firstMember===inheritedMember);
  eq(transformed.kind,"refiner");eq(transformed.inheritedPractice,undefined);eq(transformed.mastery,0);eq(api.population(converted),beforeConversion);eq(converted.stats.births,births);account(converted);
- const proficiency={inheritedPractice:fresh.inheritedPractice,transformation:transformed.kind,thresholds,freshOutput:freshPlan.out.material,trainedOutput:veteranPlan.out.material,combinedOutput:finalPlan.out.material,paid:finalPlan.cost,at:veteran.now};
+ const handlingEvidence=(()=>{
+ let experienced=veteran;
+ const veteranMember=member,source=experienced.workers.find(w=>w.firstMember===veteranMember);
+ const veteranOrder={type:"workforceOrder",id:source.id,firstMember:source.firstMember,cohortCount:source.count,quantity:1,mode:"repurpose",to:"refiner"};
+ experienced=materialFund(experienced,api.workforceQuote(experienced,veteranOrder).cost);
+ experienced=fund(experienced,{mana:8,remains:30});
+ const quote=api.workforceQuote(experienced,veteranOrder),transfer=quote.parts[0].handlingPractice;
+ ok(transfer>=3);const oldPopulation=api.population(experienced);
+ experienced=req(experienced,veteranOrder);experienced=api.advanceTo(experienced,api.lichJob(experienced).due);
+ const skilled=experienced.workers.find(w=>w.firstMember===veteranMember);
+ eq(skilled.kind,"refiner");eq(skilled.mastery,0);eq(skilled.handlingPractice,transfer);eq(skilled.inheritedPractice,undefined);eq(api.population(experienced),oldPopulation);
+ const skilledQuote=api.production(skilled,experienced),untrainedQuote=api.production({...skilled,handlingPractice:0},experienced);
+ eq(skilledQuote.cost,untrainedQuote.cost);eq(skilledQuote.out,untrainedQuote.out);ok(skilledQuote.duration<(untrainedQuote.duration??api.durations.refine));
+ const work=experienced.jobs.find(j=>j.actor===skilled.id&&j.op==="refine");ok(work,"expected real refiner work");eq(work.due-work.start,skilledQuote.duration);
+ experienced=api.advanceTo(experienced,work.due);eq(experienced.events.find(e=>e.type==="completed"&&e.jobId===work.id).out,work.out);account(experienced);
+ return {tier:transfer,ordinaryMs:untrainedQuote.duration??api.durations.refine,actualMs:skilledQuote.duration,actualOut:work.out,actualCost:work.cost};
+ })();
+ const proficiency={inheritedPractice:fresh.inheritedPractice,transformation:transformed.kind,handling:handlingEvidence,thresholds,freshOutput:freshPlan.out.material,trainedOutput:veteranPlan.out.material,combinedOutput:finalPlan.out.material,paid:finalPlan.cost,at:veteran.now};
  // Neutral containment does not borrow specialized Runic construction.
  ok(!api.status(cold,"inscribeContainer").visible&&!cold.discoveries.imprintRefine);
  reject(cold,{type:"invoke",op:"inscribeContainer"});
