@@ -1,34 +1,38 @@
-// D2-13 native paid-work benchmark; no stock injection or architecture overrides.
+// Current paid mature lifecycle comparison. Historical fixture screens remain in Git history.
+import {readFile} from "node:fs/promises";
+import assert from "node:assert/strict";
 import {conversionOpening as api} from "./conversion-opening.mjs";
-import {containmentTrainedRoute} from "./containment-trained-fixtures.mjs";
-const req=(v,r)=>api.submit(v,r),wait=(v,t)=>api.advanceTo(v,v.now+t);
-const once=(v,op)=>{const n=v.civilization.counts[op]??0;v=req(v,{type:"invoke",op});const j=api.lichJob(v);if(j?.op!==op)throw Error("admission "+op);v=api.advanceTo(v,j.due);if((v.civilization.counts[op]??0)<=n)throw Error("completion "+op);return v};
-const buy=(v,op)=>{for(let i=0;i<200;i++){const q=api.status(v,op);if(q.ready)return once(v,op);const c=q.cost;if((c.mana??0)>v.stock.mana)v=once(v,"draw");else if((c.remains??0)>v.stock.remains)v=once(v,"recover");else if((c.material??0)>v.stock.material){const r=api.status(v,"refine");if(r.ready)v=once(v,"refine");else if((r.cost.mana??0)>v.stock.mana)v=once(v,"draw");else v=once(v,"recover")}else throw Error(op+JSON.stringify(q.missing))}throw Error("buy loop")};
-const diff=(a,b)=>Object.fromEntries(Object.keys(a).map(k=>[k,b[k]-a[k]]));
-const metric=(start,v)=>({seconds:(v.now-start.now)/1000,births:v.stats.births-start.stats.births,refiners:(v.assemblyKinds.refiner??0)-(start.assemblyKinds.refiner??0),queued:api.queued(v),delegated:api.delegated(v),stock:{...v.stock},produced:diff(start.stats.produced,v.stats.produced),spent:diff(start.stats.spent,v.stats.spent),lost:diff(start.stats.lost,v.stats.lost),charged:api.chamberStatus(v).completed-api.chamberStatus(start).completed,failed:v.stats.failed-start.stats.failed,interrupted:v.stats.interrupted-start.stats.interrupted});
-const audit=v=>{for(const k of Object.keys(v.stock))if(v.stock[k]!==v.stats.produced[k]-v.stats.spent[k]-v.stats.lost[k])throw Error("stock "+k);if(api.population(v)!==v.stats.births-v.stats.sacrificed)throw Error("population");if(JSON.stringify(api.load(api.save(v)))!==JSON.stringify(v))throw Error("replay")};
-
-
-
-const enabledScreen=process.argv[2]==="--enabled",rows=[],freeze=v=>req(v,{type:"suspendMask",id:"lifecycle",tag:"all",value:true});
-const stage="imprintAssembly";
-function retire(v,withSalvage){const p=api.abandonPreview(v,stage);v=req(v,{type:"abandonArchitecture",stage,assetId:p.assetId});if(withSalvage&&p.salvageMaterial){while(v.stock.mana<p.salvageCost.mana)v=once(v,"draw");v=req(v,{type:"salvageArchitecture",assetId:p.assetId,quantity:p.salvageMaterial});v=api.advanceTo(v,api.lichJob(v).due)}return v}
-function commission(v,method){const op="trialAssembly"+method;for(let i=0;i<8&&!api.status(v,op).trial.qualified;i++){const q=api.status(v,op).trial;if(method==="Thermal"){v=req(v,{type:"modifyTarget",op:"empower",kind:"channeler"});v=buy(v,"empower")}else if(method==="Runic"){if(q.gen<1){v=req(v,{type:"modifyTarget",op:"advance",kind:"channeler"});v=buy(v,"advance")}else {v=req(v,{type:"modifyTarget",op:"empower",kind:"channeler"});v=buy(v,"empower")}}}
- if(!api.status(v,op).trial.qualified)throw Error("underprepared "+op+" "+api.status(v,op).trial.metric);v=buy(v,op);if(v.activeTraits[stage]!==method)throw Error("recommission "+method);return v}
-function wave(v,kind,count,ms,lean){if(lean&&!enabledScreen)v=req(v,{type:"suspend",kind:"channeler",value:true});else if(lean){for(const [k,r] of [["channeler","mana"],["collector","remains"]]){const c=api.storageCaps(v)[r];v=req(v,{type:"productionPolicy",kind:k,output:{resource:r,low:Math.floor(c/4),high:Math.floor(c/2)},inputs:{}})}}v=req(v,{type:"productionPolicy",kind:"refiner",output:{resource:"material",low:8,high:24},inputs:{}});v=req(v,{type:"priority",actor:"assembler",value:2});const before=v;v=req(v,{type:"demand",kind,count});v=req(v,{type:"suspendMask",id:"lifecycle",value:false});for(let i=0;i<ms/4000&&api.queued(v)+api.delegated(v)>0;i++)v=wait(v,4000);const operating=metric(before,v);if(operating.births+api.queued(v)+api.delegated(v)!==count)throw Error("demand ledger");v=freeze(v);v=req(v,{type:"cancelDemand",kind});return {v,operating}}
-for(const sequence of (enabledScreen?[["Runic","Runic","Runic"],["Runic","Binding","Runic"]]:[["Runic","Runic","Runic"]]))for(const mature of [false,true]){
- let origin=containmentTrainedRoute(api,{sequence});origin=wait(freeze(origin),120000);if(!origin.discoveries.lattice)origin=buy(origin,"lattice");if(mature)for(let i=0;i<2;i++)origin=buy(origin,"developAssembly");if(enabledScreen){origin=buy(origin,"expandWorkshop");origin=buy(origin,"createAssembler")}
- for(const mode of ["stay","switch","dip","dip-salvage"]){
-  let v=origin;const initialDiscovery=JSON.stringify(v.discoveries.imprintAssembly);let error=null,first=null,second=null,prep=null,rebuild=null;
-  try{
-   if(mode==="stay")v=buy(v,"developAssembly");else{v=retire(v,mode==="dip-salvage");v=commission(v,"Thermal");v=buy(v,"developAssembly")}
-   prep=metric(origin,v);first=wave(v,"refiner",24,180000,false);v=first.v;const beforeRebuild=v;
-   if(mode.startsWith("dip")){v=retire(v,mode==="dip-salvage");v=commission(v,"Runic");v=buy(v,"developAssembly")}
-   if(v.activeTraits[stage]==="Runic")v=req(v,{type:"patientReplication",enabled:true});
-   rebuild=metric(beforeRebuild,v);second=wave(v,"refiner",30,240000,true);v=second.v;
-   if(JSON.stringify(v.discoveries.imprintAssembly)!==initialDiscovery)throw Error("discovery mutation");audit(v);
-  }catch(e){error=String(e.message);audit(v)}
-  rows.push({...(enabledScreen?{sequence,targets:{firstBodies:24,secondBodies:30,secondGrossManaBudget:120},outcomes:{first:first?.operating.births===24,second:second?.operating.births===30,leanBudget:second?.operating.births===30&&second.operating.spent.mana+4*second.operating.spent.crystal<=120}}:{}),mature,mode,error,prep,first:first?.operating??null,rebuild,second:second?.operating??null,total:metric(origin,v),retained:v.activeTraits,assets:v.commissionLedger.filter(a=>a.stage===stage).map(a=>({id:a.id,method:a.method,at:a.at,retiredAt:a.retiredAt,development:a.development,principal:api.capitalPrincipal(a),salvage:a.salvage??null})),population:api.population(v)});
- }
+const req=(v,r)=>api.submit(v,r);
+const delta=(a,b)=>Object.fromEntries(Object.keys(a).map(k=>[k,b[k]-a[k]]));
+const metric=(a,v)=>({seconds:(v.now-a.now)/1000,births:v.stats.births-a.stats.births,stock:v.stock,produced:delta(a.stats.produced,v.stats.produced),spent:delta(a.stats.spent,v.stats.spent),lost:delta(a.stats.lost,v.stats.lost),population:api.population(v),queued:api.queued(v),delegated:api.delegated(v)});
+function audit(v){
+ for(const k of Object.keys(v.stock))if(k==="mana")assert.equal(BigInt(v.stock.mana)*1000000n+BigInt(v.manaFraction),BigInt(v.stats.produced.mana-v.stats.spent.mana-v.stats.lost.mana)*1000000n+BigInt(v.manaProducedFraction)-BigInt(v.manaSpentFraction),"mana ledger");else assert.equal(v.stock[k],v.stats.produced[k]-v.stats.spent[k]-v.stats.lost[k],"stock "+k);
+ assert.equal(api.population(v),v.stats.births-v.stats.sacrificed,"population");
+ assert.deepEqual(api.load(api.save(v)),v,"replay");
+ for(const a of v.commissionLedger.filter(a=>a.salvage)){const z=a.salvage;assert(z.recovered<=z.bound,"salvage bound");assert.equal(z.recovered,z.settlements.reduce((n,x)=>n+x.quantity,0),"salvage receipts")}
 }
-const result={schema:"lifecycle-trajectory-1",description:enabledScreen?"Matched paid RRR/RBR Foundry origins, assembly levels zero or two and common independent second assembler. Stay, permanent Thermal adoption, temporary dip with/without salvage; 24 then 30 births within 180/240s, all ordinary worker roles enabled; second-wave lower reserve bands and illustrative gross mana-equivalent budget of 120. All transition costs separately and cumulatively reported. Diagnostic budget is not a game gate.":"Matched native pure Runic Foundry origin at assembly level zero or two. Continue depth vs paid permanent Thermal assembly replacement vs temporary Thermal dip and return, with optional bounded material salvage. 24 refiner demand continuous supply followed by 30 demand with channelers suspended. Actual costs, elapsed, failures, replay/conservation; no injected stock, no forced replacement.",rows};console.log(JSON.stringify(result,null,2));
+function buy(v,op){const n=v.civilization.counts[op]??0;for(let i=0;i<60;i++){const q=api.status(v,op);if(q.ready){v=req(v,{type:"invoke",op});assert.equal(api.lichJob(v)?.op,op,"paid admission");v=api.advanceTo(v,api.lichJob(v).due);assert((v.civilization.counts[op]??0)>n,"paid completion "+op);return v}const a=api.available(v),lack=Object.entries(q.cost).find(([k,n])=>a[k]<n);if(!lack)throw Error(op+" "+q.missing);const work={mana:"draw",remains:"recover",material:"refine"}[lack[0]];if(!work||!api.status(v,work).ready)throw Error("supply "+work);v=req(v,{type:"invoke",op:work});v=api.advanceTo(v,api.lichJob(v).due)}throw Error("buy bound "+op)}
+function retire(v,salvage,transitions){const p=api.abandonPreview(v,"imprintAssembly"),start=v;v=req(v,{type:"abandonArchitecture",stage:p.stage,assetId:p.assetId});if(salvage&&p.salvageMaterial){v=req(v,{type:"salvageArchitecture",assetId:p.assetId,quantity:p.salvageMaterial});v=api.advanceTo(v,api.lichJob(v).due)}transitions.push({preview:p,actual:metric(start,v)});return v}
+function commission(v,method){const op="trialAssembly"+method;for(let i=0;i<5&&!api.status(v,op).trial.qualified;i++){if(method!=="Thermal")throw Error("Runic qualification lost");v=req(v,{type:"modifyTarget",op:"empower",kind:"channeler"});v=buy(v,"empower")}assert(api.status(v,op).trial.qualified,"underprepared "+op);v=buy(v,op);assert.equal(v.activeTraits.imprintAssembly,method,"paid commissioning");return v}
+function wave(v,count,horizon){const start=v;v=req(v,{type:"demand",kind:"refiner",count});while(v.now<start.now+horizon&&(api.queued(v)||api.delegated(v)))v=api.advanceTo(v,Math.min(start.now+horizon,v.now+2000));const operating=metric(start,v);assert.equal(operating.births+operating.queued+operating.delegated,count,"demand ledger");v=req(v,{type:"cancelDemand",kind:"refiner"});audit(v);return {v,operating}}
+function run(source){
+ const initial=api.load(JSON.stringify(source.rows.find(r=>r.family==="Runic"&&r.success).save));
+ let origin=initial;for(const op of ["developAssembly","developAssembly","expandWorkshop","createAssembler","crypt"])origin=buy(origin,op);
+ for(const [kind,resource] of [["collector","remains"],["refiner","material"],["channeler","mana"]]){const cap=api.storageCaps(origin)[resource];origin=req(origin,{type:"productionPolicy",kind,output:{resource,low:Math.floor(cap/3),high:Math.floor(cap*.8)},inputs:{}})}
+ audit(origin);const rows=[];
+ for(const mode of ["stay","thermal","dip","dip-salvage"]){
+  let v=origin;const transitions=[];
+  if(mode==="stay"){v=buy(v,"developAssembly");v=req(v,{type:"patientReplication",enabled:true})}else{v=retire(v,mode==="dip-salvage",transitions);v=commission(v,"Thermal");v=buy(v,"developAssembly")}
+  const prep=metric(origin,v),w=wave(v,24,180000);v=w.v;const mid=v;
+  if(mode.startsWith("dip")){v=retire(v,mode==="dip-salvage",transitions);v=commission(v,"Runic");v=buy(v,"developAssembly");v=req(v,{type:"patientReplication",enabled:true})}
+  const rebuild=metric(mid,v),w2=wave(v,30,240000);v=w2.v;
+  assert.deepEqual(v.discoveries.imprintAssembly,origin.discoveries.imprintAssembly,"historical discovery");
+  assert.equal(v.workshopExtra,origin.workshopExtra,"independent station capacity");
+  assert.equal(api.workerStatus(v,"assembler").total,api.workerStatus(origin,"assembler").total,"surviving assemblers");
+  audit(v);
+  rows.push({mode,prep,first:w.operating,rebuild,second:w2.operating,total:metric(origin,v),transitions,retained:v.activeTraits,assets:v.commissionLedger.filter(a=>a.stage==="imprintAssembly"),exactReplay:true,save:JSON.parse(api.save(v))});
+ }
+ return {schema:"lifecycle-trajectory-2",description:"Matched actual mature RRR continuity origin, two paid Runic matrices, independent second assembler and common optional bands. Stay vs permanent Thermal adoption vs temporary dip with and without salvage; 24 then 30 refiner orders at bounded horizons. Commissioning births and all preparation costs included separately. No stock grants, no claim of globally optimal paths.",commonPreparation:metric(initial,origin),origin:JSON.parse(api.save(origin)),rows};
+}
+const source=JSON.parse(await readFile(new URL("./evidence/unmanaged-industrial-schema59.json",import.meta.url),"utf8"));
+console.log(JSON.stringify(run(source),null,2));
