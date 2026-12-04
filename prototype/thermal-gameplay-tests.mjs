@@ -75,6 +75,73 @@ ok(passiveBirths > 0, "unheated construction proceeds");
 eq(passive.thermal.combustion.fuel.crystal, passiveStart.thermal.combustion.fuel.crystal, "waiting with crystals and construction demand leaves forge unheated");
 account(passive);
 
+function compareFoundryFuels(){
+  const original=v;
+  for(const kind of ["collector","refiner","channeler"])send({type:"suspend",kind,value:true});
+  for(const [stage,op] of [["imprintRefine","developTransmutation"],["imprintAssembly","developAssembly"]]){
+    send({type:"developmentMode",stage,mode:"thermal"});
+    fund(op);
+  }
+  eq(api.chamberStatus(v).combustion.cinder,0,"existing experiment residue paid for two first linings");
+  send({type:"thermalForgeBatch",batch:4});
+  for(let i=0;i<40&&v.stock.mana<30;i++)once("draw");
+  const base=v,lining=api.developmentQuote(base,"imprintAssembly");
+  const outcomes=[];
+  for(const [resource,op] of [["crystal","condenseMana"],["compact","compactRemains"],["matrix","densifyMaterial"]]){
+    v=base;
+    send({type:"thermalForgeFuel",resource});
+    eq(api.chamberStatus(v).combustion.selected,"crystal","Foundry fuel belongs to its own policy");
+    const fuelCost=api.status(v,op).cost,stockBefore=v.stock[resource],paidBefore=v.stats.spent,fuelStarted=v.now;
+    if(resource!=="crystal"){
+      send({type:"demand",kind:"collector",count:4});
+      const waiting=api.demandStatus(v,"collector");
+      eq(waiting.queued,4,"unfunded alternate-fuel order remains queued");
+      eq(waiting.committed,0,"missing selected fuel grants no reservation");
+      ok(waiting.missing.includes("Need 2 more "+resource),"actual selected-fuel shortage");
+    }
+    once(op);
+    once(op);
+    const fuelAcquisitionMs=v.now-fuelStarted;
+    eq(v.stock[resource],stockBefore+2,"actual fuel produced twice");
+    for(const [input,price] of Object.entries(fuelCost))eq(v.stats.spent[input]-paidBefore[input],2*price,"gross fuel acquisition paid");
+    if(resource==="crystal")send({type:"demand",kind:"collector",count:4});
+    const job=v.jobs.find(j=>j.pattern?.method==="Thermal");
+    ok(job?.birthCount===4,"actual equal heated order for "+resource);
+    const burn=job.pattern.burn,stats=v.stats;
+    eq(burn.resource,resource,"admission uses selected fuel");
+    eq(job.cost[resource],burn.quantity,"gross quote includes selected fuel");
+    send({type:"thermalForgeFuel",resource:resource==="crystal"?"compact":"crystal"});
+    eq(v.jobs.find(j=>j.id===job.id),job,"policy change preserves the admitted quote");
+    const committed=v;
+    at(job.due);
+    eq(api.advanceTo(api.advanceTo(committed,job.start+173),job.due),v,"fuel settlement partition");
+    eq(v.stats.births-stats.births,4,"actual four forms delivered");
+    eq(v.stats.spent[resource]-stats.spent[resource],burn.quantity,"actual fuel consumed exactly once");
+    eq(v.thermal.combustion.fuel[resource]-base.thermal.combustion.fuel[resource],burn.quantity,"combustion fuel ledger");
+    eq(v.thermal.combustion.releasedMana-base.thermal.combustion.releasedMana,burn.mana,"actual energy released");
+    eq(api.chamberStatus(v).combustion.cinder,burn.cinder,"actual productive residue");
+    account(v);
+    outcomes.push({resource,fuelCostForTwo:Object.fromEntries(Object.entries(fuelCost).map(([k,n])=>[k,2*n])),bodyCost:job.pattern.unit,
+      fuelAcquisitionMs,duration:job.due-job.start,cinder:burn.cinder,releasedMana:burn.mana,canFundNextLining:burn.cinder>=lining.cinderCost});
+    if(resource==="compact"){
+      const spent=v.thermal.combustion.cinderSpent;
+      fund("developAssembly");
+      eq(v.thermal.combustion.cinderSpent,spent+lining.cinderCost,"compact batch funded the next paid lining");
+      account(v);
+    }
+  }
+  const [crystal,compact,matrix]=outcomes;
+  ok(crystal.duration<compact.duration&&compact.duration<matrix.duration,"higher release shortens the same heated work");
+  ok(!crystal.canFundNextLining&&compact.canFundNextLining&&matrix.cinder>compact.cinder,"slower fuels reinvest sooner or retain more residue");
+  v=original;
+  return {nextLiningCost:lining.cinderCost,outcomes};
+}
+const fuelChoice=compareFoundryFuels();
+const archived=api.save(v).replace('"awakening-conversion-65"','"awakening-conversion-64"');
+let rejected=false;
+try{api.load(archived)}catch(error){rejected=error.message==="Incompatible save"}
+ok(rejected,"schema 64 uses its pinned replay engine");
+
 function heatedBatch(){
   for(let i=0;i<50&&v.stock.mana<30;i++)once("draw");
   const beforeBirth = api.population(v);
@@ -111,5 +178,5 @@ eq(improved.cost,forgeQuote.cost,"equivalent batch payment");
 eq(improved.ordinaryDuration,forgeQuote.ordinaryDuration,"equivalent ordinary work");
 eq(improved.retrofitLevel,forgeQuote.retrofitLevel+1,"installed lining used by subsequent forge batch");
 ok(improved.duration<forgeQuote.duration,"lining accelerates paid heated construction");
-return {initial:{weak:weak.metric,hot:hot.metric},developed:prepared.metric,steady,amplified,burst,assembly:{forms:assembly.birthCount,energy:assembly.internalMana,charge:assembly.charge,duration:assembly.duration,at:assemblyAt},foundry:{concentration,fuelShortage,passive:{elapsed:passive.now-passiveStart.now,births:passiveBirths,crystalsBurned:0},forge:forgeQuote,retrofit:{cinder:retrofit.cinderCost,cost:retrofit.cost},improved},elapsed:v.now,workers:api.population(v),remainingRefiners:v.workers.filter(w=>w.kind==="refiner").length,replay:true}}
+return {initial:{weak:weak.metric,hot:hot.metric},developed:prepared.metric,steady,amplified,burst,assembly:{forms:assembly.birthCount,energy:assembly.internalMana,charge:assembly.charge,duration:assembly.duration,at:assemblyAt},foundry:{concentration,fuelShortage,passive:{elapsed:passive.now-passiveStart.now,births:passiveBirths,crystalsBurned:0},fuelChoice,forge:forgeQuote,retrofit:{cinder:retrofit.cinderCost,cost:retrofit.cost},improved},elapsed:v.now,workers:api.population(v),remainingRefiners:v.workers.filter(w=>w.kind==="refiner").length,replay:true}}
 console.log(JSON.stringify(runThermal(),null,2));

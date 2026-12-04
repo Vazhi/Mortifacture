@@ -458,7 +458,7 @@ eq(resumed.titans.lots,over.titans.lots,"reserve wake does not consume structure
 account(resumed);
 
 const save=JSON.parse(api.save(after));
-eq(save.schema,"awakening-conversion-64");
+eq(save.schema,api.start().schema);
 save.schema="awakening-conversion-63";
 let rejected=false;
 try{api.load(JSON.stringify(save))}catch(err){rejected=err.message==="Incompatible save"}
