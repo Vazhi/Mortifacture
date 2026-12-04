@@ -33,9 +33,20 @@ fund("lattice");fund("installCompression");fund("developAssembly");fund("createC
 const second=v.workers.filter(x=>x.kind==="channeler").at(-1);
 const concentrateSecond={type:"thermalFiring",id:second.id,firstMember:second.firstMember,cohortCount:second.count,mode:"concentrate"};
 const fork = v;
-for(let i=0;i<50&&v.stock.mana<30;i++)once("draw");
+// Isolate the fuel-shortage witness from refiner mana consumption, not from channeling.
+send({type:"suspend",kind:"refiner",value:true});
 send({type:"thermalForgeBatch",batch:4});
 send({type:"demand",kind:"collector",count:4});
+// Demand is already armed, but the selected crystal fuel is absent. Pay actual quoted ordinary inputs.
+for(let i=0;i<100;i++){
+  const q=api.demandStatus(v,"collector").nextQuote, av=api.available(v);
+  ok(q?.thermalForge,"heated quote available while funding");
+  const lacking=Object.keys(q.cost).find(k=>k!=="crystal"&&av[k]<q.cost[k]);
+  if(!lacking)break;
+  const op={mana:"draw",remains:"recover",material:"refine"}[lacking];
+  ok(op,"unsupported nonfuel deficit "+lacking);
+  if(api.status(v,op).ready)once(op);else once("draw");
+}
 const blocked = api.demandStatus(v,"collector");
 ok(blocked.queued===4&&blocked.committed===0&&blocked.nextQuote?.thermalForge,"heated demand waits as an uncommitted order");
 ok(blocked.missing.length===1&&blocked.missing[0].includes("crystal"),"sole blocker is crystal fuel: "+blocked.missing);
@@ -83,11 +94,13 @@ account(passive);
 function compareFoundryFuels(){
   const original=v;
   for(const kind of ["collector","refiner","channeler"])send({type:"suspend",kind,value:true});
+  const residueBefore=api.chamberStatus(v).combustion.cinder, spentBefore=v.thermal.combustion.cinderSpent;let liningPrincipal=0;
   for(const [stage,op] of [["imprintRefine","developTransmutation"],["imprintAssembly","developAssembly"]]){
     send({type:"developmentMode",stage,mode:"thermal"});
-    fund(op);
+    const price=api.status(v,op).development.cinderCost;fund(op);liningPrincipal+=price;
   }
-  eq(api.chamberStatus(v).combustion.cinder,0,"existing experiment residue paid for two first linings");
+  eq(v.thermal.combustion.cinderSpent-spentBefore,liningPrincipal,"actual lining principal paid");
+  eq(api.chamberStatus(v).combustion.cinder,residueBefore-liningPrincipal,"unspent pre-existing residue retained");
   send({type:"thermalForgeBatch",batch:4});
   for(let i=0;i<40&&v.stock.mana<30;i++)once("draw");
   const base=v,lining=api.developmentQuote(base,"imprintAssembly");
@@ -124,41 +137,48 @@ function compareFoundryFuels(){
     eq(v.stats.spent[resource]-stats.spent[resource],burn.quantity,"actual fuel consumed exactly once");
     eq(v.thermal.combustion.fuel[resource]-base.thermal.combustion.fuel[resource],burn.quantity,"combustion fuel ledger");
     eq(v.thermal.combustion.releasedMana-base.thermal.combustion.releasedMana,burn.mana,"actual energy released");
-    eq(api.chamberStatus(v).combustion.cinder,burn.cinder,"actual productive residue");
+    eq(api.chamberStatus(v).combustion.cinder,api.chamberStatus(base).combustion.cinder+burn.cinder,"actual incremental productive residue");
     account(v);
     outcomes.push({resource,fuelCostForTwo:Object.fromEntries(Object.entries(fuelCost).map(([k,n])=>[k,2*n])),bodyCost:job.pattern.unit,
-      fuelAcquisitionMs,duration:job.due-job.start,cinder:burn.cinder,releasedMana:burn.mana,canFundNextLining:burn.cinder>=lining.cinderCost});
+      fuelAcquisitionMs,duration:job.due-job.start,cinder:burn.cinder,releasedMana:burn.mana,incrementalCinderCoversLining:burn.cinder>=lining.cinderCost});
     if(resource==="compact"){
       const spent=v.thermal.combustion.cinderSpent;
       fund("developAssembly");
-      eq(v.thermal.combustion.cinderSpent,spent+lining.cinderCost,"compact batch funded the next paid lining");
+      eq(v.thermal.combustion.cinderSpent,spent+lining.cinderCost,"next lining pays actual principal");
+      eq(api.chamberStatus(v).combustion.cinder,api.chamberStatus(base).combustion.cinder+burn.cinder-lining.cinderCost,"post-lining residue preserves paid baseline plus incremental return less principal");
       account(v);
     }
   }
   const [crystal,compact,matrix]=outcomes;
   ok(crystal.duration<compact.duration&&compact.duration<matrix.duration,"higher release shortens the same heated work");
-  ok(!crystal.canFundNextLining&&compact.canFundNextLining&&matrix.cinder>compact.cinder,"slower fuels reinvest sooner or retain more residue");
+  ok(!crystal.incrementalCinderCoversLining&&compact.incrementalCinderCoversLining&&matrix.cinder>compact.cinder,"incremental residue differs at equal batch size");
   v=original;
-  return {nextLiningCost:lining.cinderCost,outcomes};
+  return {residueBeforeFirstLinings:residueBefore,firstLiningPrincipal:liningPrincipal,retainedResidue:api.chamberStatus(base).combustion.cinder,nextLiningCost:lining.cinderCost,outcomes};
 }
 const fuelChoice=compareFoundryFuels();
-const archived=api.save(v).replace('"awakening-conversion-65"','"awakening-conversion-64"');
-let rejected=false;
-try{api.load(archived)}catch(error){rejected=error.message==="Incompatible save"}
-ok(rejected,"schema 64 uses its pinned replay engine");
+for(const version of [65,64]){
+ const saved=api.save(v),archived=saved.replace('"awakening-conversion-66"','"awakening-conversion-'+version+'"');
+ ok(archived!==saved,"actual schema substitution "+version);
+ let rejected=false;try{api.load(archived)}catch(error){rejected=error.message==="Incompatible save"}
+ ok(rejected,"schema "+version+" uses its pinned replay engine");
+}
 
 function heatedBatch(){
-  for(let i=0;i<50&&v.stock.mana<30;i++)once("draw");
+  // Keep channelers producing, isolate competing refiner consumption for matched paid batch comparison.
+  send({type:"suspend",kind:"refiner",value:true});
   const beforeBirth = api.population(v);
   const beforeBurn = v.thermal.combustion.fuel.crystal;
   const beforeCinder = v.thermal.combustion.cinderProduced;
   send({type:"demand",kind:"collector",count:4});
   let forge = v.jobs.find(j=>j.pattern?.method==="Thermal");
-  for(let i=0;i<50&&!forge;i++){
-    at(v.now+2000);
+  for(let i=0;i<100&&!forge;i++){
+    const q=api.demandStatus(v,"collector").nextQuote,av=api.available(v);
+    ok(q?.thermalForge,"heated batch quote while awaiting admission");
+    const lacking=Object.keys(q.cost).find(k=>k!=="crystal"&&av[k]<q.cost[k]);
+    if(lacking){const op={mana:"draw",remains:"recover",material:"refine"}[lacking];ok(op,"unsupported batch deficit "+lacking);if(api.status(v,op).ready)once(op);else once("draw")}else at(v.now+2000);
     forge=v.jobs.find(j=>j.pattern?.method==="Thermal");
   }
-  ok(forge?.birthCount===4,"actual heated industrial batch");
+  ok(forge?.birthCount===4,"actual heated industrial batch: "+api.demandStatus(v,"collector").missing);
   const burn = forge.pattern.burn;
   const result = {count:forge.birthCount,cost:forge.cost,duration:forge.due-forge.start,ordinaryDuration:burn.ordinaryDuration,retrofitLevel:burn.retrofitLevel};
   at(forge.due);
