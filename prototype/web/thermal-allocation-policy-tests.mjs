@@ -18,7 +18,7 @@ let held=at(initial,Math.max(...initial.jobs.filter(j=>j.op==="refine").map(j=>j
 held=once(held,"developTransmutation");
 ok(held.stock.material===17&&policy(held).output.held&&!refining(held),"actual hysteresis interval");
 function mount(state,screen="Work",choice="thermal-allocation"){
- const elements=new Map(),handlers={},storage=new Map([["mortifacture-conversion-66",JSON.stringify({save:api.save(state),ui:{screen,choice,sceneContinued:true,tutorial:false}})]]);
+ const elements=new Map(),handlers={},storage=new Map([["mortifacture-conversion-67",JSON.stringify({save:api.save(state),ui:{screen,choice,sceneContinued:true,tutorial:false}})]]);
  let t=0,tick;
  const el=()=>({innerHTML:"",textContent:"",scrollTop:0,hidden:false,open:false,dataset:{},style:{},classList:{toggle(){}},firstElementChild:{style:{}},contains(){return false},matches(){return false},querySelectorAll(){return []},setAttribute(){},after(){},append(){},addEventListener(type,fn){this[type]=fn},showModal(){this.open=true},close(){this.open=false},focus(){},blur(){}});
  const doc={activeElement:null,getElementById(id){if(!elements.has(id))elements.set(id,el());return elements.get(id)},createElement:el,addEventListener(type,fn){handlers[type]=fn},querySelectorAll(){return []}};
@@ -30,7 +30,7 @@ function mount(state,screen="Work",choice="thermal-allocation"){
  run(()=>mountConversionOpening(api));
  const submit=(values,dataset={policyForm:"thermalAllocation"})=>run(()=>handlers.submit({target:{dataset,values,contains(){return false}},preventDefault(){}}));
  const click=dataset=>run(()=>handlers.click({target:{closest:sel=>sel==="button"?{dataset}:null}}));
- return {submit,click,change:target=>run(()=>handlers.change({target})),advance:ms=>run(()=>{t+=ms;tick()}),escape:()=>run(()=>doc.getElementById("allocation-confirm").cancel({preventDefault(){}})),dialog:()=>doc.getElementById("allocation-confirm").open,detail:()=>doc.getElementById("detail").innerHTML,message:()=>doc.getElementById("current").innerHTML,state:()=>api.load(JSON.parse(storage.get("mortifacture-conversion-66")).save)};
+ return {submit,click,change:target=>run(()=>handlers.change({target})),advance:ms=>run(()=>{t+=ms;tick()}),escape:()=>run(()=>doc.getElementById("allocation-confirm").cancel({preventDefault(){}})),dialog:()=>doc.getElementById("allocation-confirm").open,detail:()=>doc.getElementById("detail").innerHTML,message:()=>doc.getElementById("current").innerHTML,state:()=>api.load(JSON.parse(storage.get("mortifacture-conversion-67")).save)};
 }
 const values=(floor,band="on",low=16,high=20)=>({"mana floor":String(floor),"material band":band,"resume material":String(low),"hold material":String(high)});
 const same=mount(held);same.submit(values(0));eq(same.state(),held,"unchanged Apply has no command, journal or state mutation");ok(!same.dialog(),"no unnecessary confirmation");

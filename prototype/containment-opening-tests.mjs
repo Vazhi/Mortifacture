@@ -1,18 +1,156 @@
-import {containmentOpening as api} from "./containment-opening.mjs";
-import {containmentParameters,containmentRateMicro,containmentLossStep} from "./containment-loss.mjs";
-import {assemblyRoute} from "./assembly-fixtures.mjs";
+import assert from "node:assert/strict";
+import {conversionOpening as api} from "./conversion-opening.mjs";
 import {containmentTrainedRoute} from "./containment-trained-fixtures.mjs";
-const checks=[],ok=(x,m="assertion failed")=>{if(!x)throw Error(m)},eq=(a,b,m)=>ok(JSON.stringify(a)===JSON.stringify(b),m??("expected "+JSON.stringify(b)+" got "+JSON.stringify(a)));
-const test=(name,f)=>{try{checks.push({name,pass:true,result:f()})}catch(e){checks.push({name,pass:false,error:e.message})}};
-const req=(v,r)=>api.submit(v,r),wait=(v,t)=>api.advanceTo(v,v.now+t),mask=v=>req(v,{type:"suspendMask",id:"test",tag:"all",value:true});
-const once=(v,op)=>{const n=v.civilization.counts[op]??0;v=req(v,{type:"invoke",op});v=api.advanceTo(v,api.lichJob(v).due);ok((v.civilization.counts[op]??0)>n,"payment "+op);return v};
-const replay=v=>{eq(api.load(api.save(v)),v,"exact replay");for(const k of Object.keys(v.stock))eq(v.stock[k],v.stats.produced[k]-v.stats.spent[k]-v.stats.lost[k],"stock "+k);eq(v.thermal.feed,v.thermal.waste+v.thermal.preserved+v.thermal.reclaimed+v.thermal.overflowLost+(v.thermal.pending?.mass??0)+v.thermal.lots.reduce((n,l)=>n+l.remaining,0),"substrate accounting");eq(api.population(v),v.stats.births-v.stats.sacrificed)};
-test("exponential rates, integer carry and protected stock",()=>{for(const [k,{a,h}] of Object.entries(containmentParameters)){eq(containmentRateMicro(k,0),0);eq(containmentRateMicro(k,h),a*1e6);eq(containmentRateMicro(k,2*h),3*a*1e6);eq(containmentRateMicro(k,3*h),7*a*1e6);let e=1,f=0;for(let i=0;i<2000&&e;i++){const q=containmentLossStep(k,e,f);ok(q.loss<=e&&q.loss>=0);e-=q.loss;f=q.fraction}eq(e,0);eq(f,0);eq(containmentLossStep(k,0,999999),{loss:0,fraction:0});ok(containmentLossStep(k,1000000,0).loss<=1000000)}});
-test("ordinary production continues at and above nominal; gross production and loss separate",()=>{let v=req(api.start(),{type:"select",op:"draw"});v=wait(v,64000);eq(v.stock.mana,64);eq(v.stats.lost.mana,0);ok(api.status(v,"draw").current);v=wait(v,2000);eq(v.stock.mana,66);ok(api.containmentStatus(v).mana.excess===2);v=wait(v,54000);eq(v.stats.produced.mana,120);eq(v.stats.lost.mana,40);eq(v.stock.mana,80);eq(v.stats.failed,0);replay(v);return api.containmentStatus(v).mana});
-test("arbitrary elapsed partitions and overflow-only idle decay replay exactly",()=>{let v=req(api.start(),{type:"select",op:"draw"});const a=wait(v,120000);let b=v;for(const dt of [1,999,64001,998,12345,41656])b=wait(b,dt);eq(a,b,"active partition");v=req(a,{type:"stop"});const c=wait(v,120000);let d=v;for(const dt of [1,12345,87654,20000])d=wait(d,dt);eq(c,d,"idle partition");eq(c.stock.mana,64);eq(c.containment.fraction.mana,0);eq(c.stats.lost.mana,56);replay(c);return {stock:c.stock.mana,loss:c.stats.lost.mana}});
-test("actual expansion protects excess; concentrated conversion remains paid",()=>{let v=mask(assemblyRoute(api,{method:"Runic"}));let q=api.containmentStatus(v);const old=q.mana.nominal;ok(api.status(v,"vault").ready);v=once(v,"vault");eq(api.storageCaps(v).mana,old+32);ok(v.stock.mana<=api.storageCaps(v).mana);const loss=v.stats.lost.mana;v=wait(v,60000);eq(v.stats.lost.mana,loss);if(!v.discoveries.lattice)v=once(v,"lattice");const prior=v.stock.crystal;v=once(v,"condenseMana");eq(v.stock.crystal,prior+1);replay(v);return {nominal:api.storageCaps(v).mana,crystals:v.stock.crystal}});
-test("challenge budget includes paid-window containment losses even when no jobs settle",()=>{let v=mask(assemblyRoute(api,{method:"Runic"}));const initial={...v.stats.lost};v=req(v,{type:"beginCapability"});v=wait(v,60000);const z=api.capabilityStatus(v).last;ok(!z.success);for(const k of api.raw){eq(z.metrics.loss[k],v.stats.lost[k]-initial[k]+4*(v.stats.lost[api.dense[k]]-initial[api.dense[k]]),"loss "+k)}ok(Object.values(z.metrics.loss).some(n=>n>0));replay(v);return {loss:z.metrics.loss,net:z.net}});
-test("concentrated mana exceeds nominal capacity and loses actual crystals",()=>{let v=mask(containmentTrainedRoute(api,{method:"Runic"}));v=once(v,"lattice");const cap=api.storageCaps(v).crystal;let peak=0;for(let i=0;i<90&&v.stats.lost.crystal<2;i++){while(v.stock.mana<4)v=once(v,"draw");v=once(v,"condenseMana");peak=Math.max(peak,v.stock.crystal)}ok(peak>cap);ok(v.stats.lost.crystal>=2);replay(v);return {cap,peak,lost:v.stats.lost.crystal}});
-test("same-time containment loss precedes paid production and does not block it",()=>{let v=req(api.start(),{type:"select",op:"draw"});v=wait(v,120000);const at=v.events.filter(e=>e.type==="containmentLoss"&&e.resource==="mana").map(e=>e.at).find(t=>v.events.some(e=>e.type==="completed"&&e.op==="draw"&&e.at===t));ok(at!==undefined);const events=v.events.filter(e=>e.at===at);ok(events.findIndex(e=>e.type==="containmentLoss")<events.findIndex(e=>e.type==="completed"&&e.op==="draw"));eq(v.stats.failed,0);replay(v);return at});
-test("24 trained fixed routes and three paid recoveries preserve exact replay and accounting",()=>{let n=0;for(const a of ["Thermal","Binding","Runic"])for(const b of ["Thermal","Binding","Runic"])for(const c of ["Thermal","Binding","Runic"]){const sequence=[a,b,c],conflict=b==="Binding"&&c==="Thermal",v=containmentTrainedRoute(api,{sequence,resolveConflict:conflict});ok(api.macro(v));eq(v.activeTraits.imprintRefine,a);eq(v.activeTraits.imprintChannel,conflict?"Thermal":b);eq(v.activeTraits.imprintAssembly,c);if(conflict){eq(v.discoveries.imprintChannel.method,"Binding");ok(v.commissionLedger.some(x=>x.stage==="imprintChannel"&&x.method==="Binding"&&x.retiredAt!==null))}replay(v);n++}return n});
-const result={passed:checks.filter(x=>x.pass).length,total:checks.length,checks};console.log(JSON.stringify(result,null,2));if(result.passed!==result.total&&typeof process!=="undefined")process.exitCode=1;
+
+const cases=[];
+function test(name,check){
+  try {
+    cases.push({name,pass:true,result:check()});
+  } catch(error) {
+    cases.push({name,pass:false,error:error.stack});
+  }
+}
+
+const submit=(v,request)=>api.submit(v,request);
+const wait=(v,ms)=>api.advanceTo(v,v.now+ms);
+const freeze=v=>submit(v,{type:"suspendMask",id:"inventory-test",tag:"all",value:true});
+const recipes={mana:"draw",remains:"recover",material:"refine",crystal:"condenseMana",compact:"compactRemains",matrix:"densifyMaterial"};
+const oldThresholds={mana:64,remains:64,material:32,crystal:16,compact:16,matrix:8};
+
+function account(v){
+  assert.deepEqual(api.load(api.save(v)),v,"exact journal replay");
+  for(const k of Object.keys(v.stock)){
+    assert.equal(v.stats.lost[k],0,k+" has no general overflow loss");
+    if(k!=="mana")assert.equal(v.stock[k],v.stats.produced[k]-v.stats.spent[k],k+" conservation");
+  }
+  const micro=(whole,fraction)=>BigInt(whole)*1000000n+BigInt(fraction);
+  assert.equal(
+    micro(v.stock.mana,v.manaFraction),
+    micro(v.stats.produced.mana,v.manaProducedFraction)-micro(v.stats.spent.mana,v.manaSpentFraction),
+    "whole and fractional mana conservation"
+  );
+  assert.equal(api.population(v),v.stats.births-v.stats.sacrificed);
+}
+
+function perform(v,op){
+  let quote=api.status(v,op);
+  assert.ok(quote.visible,op+" available");
+  for(let i=0;i<8&&!quote.ready;i++){
+    const lack=Object.entries(quote.cost).find(([k,amount])=>api.available(v)[k]<amount);
+    assert.ok(lack,op+": "+quote.missing.join(", "));
+    v=fund(v,...lack);
+    quote=api.status(v,op);
+  }
+  const count=v.civilization.counts[op]??0;
+  v=submit(v,{type:"invoke",op});
+  v=api.advanceTo(v,api.lichJob(v).due);
+  assert.equal(v.civilization.counts[op],count+1,"paid completion "+op);
+  return v;
+}
+
+function fund(v,resource,amount){
+  for(let i=0;i<1000;i++){
+    if(api.available(v)[resource]>=amount)return v;
+    v=perform(v,recipes[resource]);
+  }
+  throw Error("Supply did not converge for "+resource);
+}
+
+test("six earned stocks exceed former base thresholds and stay intact",()=>{
+  let v=freeze(containmentTrainedRoute(api,{sequence:["Thermal","Runic","Runic"]}));
+  v=perform(v,"lattice");
+  for(const resource of ["crystal","compact","matrix","mana","remains","material"]){
+    v=fund(v,resource,oldThresholds[resource]+1);
+  }
+  v=fund(v,"mana",oldThresholds.mana+1);
+  v=fund(v,"remains",oldThresholds.remains+1);
+  for(const [k,threshold] of Object.entries(oldThresholds)){
+    assert.ok(v.stock[k]>threshold,k+" exceeds "+threshold);
+    assert.equal(api.inventoryStatus(v)[k].owned,v.stock[k]);
+  }
+  for(let i=0;i<4;i++)v=perform(v,"developTransmutation");
+  const gross=api.developmentQuote(v,"imprintRefine").cost;
+  assert.ok(gross.mana>oldThresholds.mana&&gross.material>oldThresholds.material);
+  for(const k of ["material","remains","mana"])v=fund(v,k,gross[k]);
+  const spent={...v.stats.spent};
+  const beforeSpend=v.stock;
+  v=perform(v,"developTransmutation");
+  for(const [k,amount] of Object.entries(gross)){
+    assert.equal(v.stats.spent[k]-spent[k],amount);
+    assert.equal(beforeSpend[k]-v.stock[k],amount);
+  }
+  for(const resource of ["crystal","compact","matrix","material"]){
+    v=fund(v,resource,oldThresholds[resource]+1);
+  }
+  v=fund(v,"mana",oldThresholds.mana+1);
+  v=fund(v,"remains",oldThresholds.remains+1);
+  const stock={...v.stock};
+  v=submit(v,{type:"beginCapability"});
+  const idle=wait(v,120000);
+  assert.deepEqual(idle,wait(wait(wait(v,1),31845),88154));
+  assert.deepEqual(idle.stock,stock);
+  assert.deepEqual(api.capabilityStatus(idle).last.metrics.loss,Object.fromEntries(Object.keys(stock).map(k=>[k,0])));
+  assert.equal(api.capabilityStatus(idle).last.success,false,"idle stock is not paid capability");
+  assert.equal(idle.events.filter(e=>e.type==="containmentLoss").length,0);
+  account(idle);
+  return {stock,gross};
+});
+
+test("opening fractional mana and idle time partition at irregular boundaries",()=>{
+  const start=submit(api.start(),{type:"select",op:"draw"});
+  const whole=wait(start,120137);
+  const part=[1,999,64001,998,12345,41793].reduce(wait,start);
+  assert.deepEqual(part,whole);
+  assert.equal(whole.stock.mana,120);
+  assert.equal(whole.manaFraction,137000);
+  const idle=wait(submit(whole,{type:"stop"}),120000);
+  assert.equal(idle.stock.mana,120);
+  assert.equal(idle.manaFraction,137000);
+  account(idle);
+});
+
+test("all storage-only commands fail without payment and schema66 saves are explicit",()=>{
+  const v=freeze(containmentTrainedRoute(api,{method:"Runic"}));
+  const before=structuredClone(v);
+  const retired=["vault","crypt","ossuary","network","inscribeContainer","installWard"];
+  for(const op of retired){
+    const status=api.status(v,op);
+    assert.ok(!status.visible&&!status.ready,op);
+    assert.ok(!api.defaultOptions(v).includes(op),op+" is not a default");
+    for(const type of ["invoke","select","default","project"]){
+      assert.throws(()=>submit(v,{type,op}),undefined,type+" "+op);
+    }
+  }
+  for(const request of [
+    {type:"reservoirOrder",priority:"capital"},
+    {type:"cancelReservoirOrder"},
+    {type:"wardTarget",resource:"mana"},
+    {type:"invokeStillness",resource:"mana",id:v.workers.find(w=>w.kind==="channeler").id},
+    {type:"chamberRoute",operation:"fabricateReservoir",materialTarget:null}
+  ])assert.throws(()=>submit(v,request),undefined,request.type);
+  assert.deepEqual(v,before);
+  const save=JSON.parse(api.save(v));
+  assert.equal(save.schema,"awakening-conversion-67");
+  assert.throws(()=>api.load(JSON.stringify({...save,schema:"awakening-conversion-66"})),/Incompatible save/);
+  account(v);
+});
+
+test("numeric accounting stops at the exact representability boundary",()=>{
+  // A synthetic ledger near the technical boundary avoids an infeasible opening duration.
+  const v=perform(api.start(),"draw");
+  const max=Number.MAX_SAFE_INTEGER;
+  v.stats.produced.remains=max-1;
+  v.stats.spent.remains=max-2;
+  v.stock.remains=1;
+  const earned=wait(submit(v,{type:"invoke",op:"recover"}),1500);
+  assert.equal(earned.stats.produced.remains,max);
+  assert.equal(earned.stock.remains,2);
+  assert.equal(api.status(earned,"recover").ready,false);
+  assert.throws(()=>submit(earned,{type:"invoke",op:"recover"}),/numeric|accounting/i);
+  assert.equal(earned.stats.produced.remains,max);
+  assert.equal(earned.stock.remains,2);
+});
+
+const result={passed:cases.filter(c=>c.pass).length,total:cases.length,checks:cases};
+console.log(JSON.stringify(result,null,2));
+if(result.passed!==result.total)process.exitCode=1;
