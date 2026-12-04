@@ -10,8 +10,32 @@ const nat=n=>Number.isSafeInteger(n)&&n>=0;
 const copy=x=>JSON.parse(JSON.stringify(x));
 const sum=(a,b)=>{const n=a+b;assert(nat(n),"unsafe capital total");return n};
 const equivalent=(cost,k,d)=>sum(cost[k]??0,4*(cost[d]??0));
+// Reconstruct paid marginals from the frozen inputs, independently of the
+// engine's range summation and salvage implementation.
+function paidMember(range,offset){
+ const n=BigInt(range.first)+BigInt(offset);
+ const nominal=range.kind==="refiner"?[15n+16n*n+8n*n*n,7n+4n*n+2n*n*n,11n+16n*n+13n*n*n]:[90n,45n,62n];
+ return Object.fromEntries(["mana","remains","material"].map((k,i)=>{
+  const surcharge=Number((nominal[i]*BigInt(20-range.discount)+19n)/20n);
+  return [k,sum(range.base?.[k]??0,surcharge)];
+ }));
+}
+function rangedReceipt(e,b,bodyCost){
+ const {range,unit,premium,rune,setupSaved,operatingMana}=e.formation;
+ assert(["refiner","channeler"].includes(range.kind)&&range.kind===b.kind&&nat(range.first)&&nat(range.discount)&&range.discount<=3,"invalid frozen formation interval");
+ const physicalRange={...range,base:{remains:unit.remains+premium.remains,material:unit.material}},gross={mana:0,remains:0,material:0};
+ for(let i=0;i<b.count;i++)for(const [k,n] of Object.entries(paidMember(range,i)))gross[k]=sum(gross[k],n);
+ for(const k of keys){
+  const paid=(gross[k]??0)+((unit[k]??0)+(premium[k]??0)+(rune[k]??0)+(k==="mana"?operatingMana:0))*b.count-(k==="mana"?setupSaved:0);
+  const fuel=e.formationFuel.filter(f=>f.resource===k).reduce((n,f)=>sum(n,f.quantity),0);
+  assert(nat(paid)&&nat(paid+fuel));
+  assert.equal(e.cost[k]??0,paid+fuel,"gross formation payment "+k);
+  assert.equal(bodyCost[k]??0,paid-(rune[k]??0)*b.count,"paid body capital "+k);
+ }
+ return physicalRange;
+}
 export function auditCapital(v,{replay=true}={}){
- const workers=[],infrastructure=[],inscriptions=[],masters=[],removals=[],runesByJob=new Map(),structures=new Map(),totals=Object.fromEntries(keys.map(k=>[k,0]));
+ const workers=[],infrastructure=[],inscriptions=[],masters=[],removals=[],runesByJob=new Map(),structures=new Map(),formationAdmissions=new Map(),totals=Object.fromEntries(keys.map(k=>[k,0]));
  const relayLocal=new Map(v.relays.map(r=>["relay "+r.id,0n]));
  let member=1,pendingBirth=null,pendingReceiver=null;
  for(const [i,e] of v.events.entries()){
@@ -26,6 +50,7 @@ export function auditCapital(v,{replay=true}={}){
   }
   if(["runeEmbedded","masterRuneCreated","runeRemoved"].includes(e.type)){const {type,...receipt}=copy(e);assert(!runesByJob.has(receipt.jobId),"duplicate rune receipt");runesByJob.set(receipt.jobId,receipt);(type==="runeEmbedded"?inscriptions:type==="masterRuneCreated"?masters:removals).push(receipt)}
   if(e.type==="relayExpanded"&&e.structure)structures.set(e.jobId,copy(e.structure));
+  if(e.type==="started"&&e.pattern?.formation)formationAdmissions.set(e.jobId,e);
   if(e.type==="birth"){
    assert(!pendingBirth,"unpaired birth");assert(nat(e.count)&&e.count>0);
    pendingBirth={firstMember:member,count:e.count,kind:e.kind,generation:e.generation};member=sum(member,e.count);
@@ -40,11 +65,20 @@ export function auditCapital(v,{replay=true}={}){
    const exact=ordinary.has(e.op);
    if(mark){assert(inscriptions.includes(mark)&&mark.firstMember===b.firstMember&&mark.count===b.count,"inherited inscription interval");for(const [k,n] of Object.entries(mark.cost)){assert(nat(n)&&nat((cost[k]??0)-n),"inherited inscription payment exceeds birth payment");cost[k]-=n}}
    const physical={remains:0,material:0};
-   if(exact)for(const [k,d] of [["remains","compact"],["material","matrix"]]){
+   let physicalRange;
+   if(e.formation){
+    const admission=formationAdmissions.get(e.jobId);assert(admission&&exact);
+    assert.equal(admission.birthCount,b.count,"frozen formation count");
+    assert.deepEqual(admission.pattern.formation,e.formation,"frozen formation breakdown");
+    assert.deepEqual(admission.cost,grossCost,"frozen formation gross cost");
+    for(const fuel of e.formationFuel){assert(nat(fuel.quantity)&&nat((cost[fuel.resource]??0)-fuel.quantity));cost[fuel.resource]-=fuel.quantity}
+    physicalRange=rangedReceipt(e,b,cost);
+   }
+   if(exact&&!physicalRange)for(const [k,d] of [["remains","compact"],["material","matrix"]]){
     const paid=equivalent(cost,k,d);assert.equal(paid%b.count,0,"nonintegral per-body payment");
     physical[k]=paid/b.count;
    }
-   workers.push({...b,receipt:i+1,jobId:e.jobId,at:e.at,op:e.op,cost,...(mark?{runeReceiptId:e.jobId}:{}),physicalPerBody:physical,attributable:exact});
+   workers.push({...b,receipt:i+1,jobId:e.jobId,at:e.at,op:e.op,cost,...(mark?{runeReceiptId:e.jobId}:{}),...(physicalRange?{physicalRange}:{physicalPerBody:physical}),attributable:exact});
    pendingBirth=null;attributed=true;
   }
   if(fixed.has(e.op)||expansion.has(e.op)){
@@ -77,7 +111,7 @@ export function auditCapital(v,{replay=true}={}){
    assert(steps<workers.length,"source traversal bound");
    const src=workers[cursor];assert(src&&src.firstMember<=left&&left<src.firstMember+src.count,"unattributed live member");
    const next=Math.min(end,src.firstMember+src.count),n=next-left;assert(n>0,"source traversal must advance");
-   matches.push({firstMember:left,count:n,role:w.kind,birthRole:src.kind,receipt:src.receipt,physicalPerBody:src.physicalPerBody});
+   matches.push({firstMember:left,count:n,role:w.kind,birthRole:src.kind,receipt:src.receipt,...(src.physicalRange?{physicalRange:{...src.physicalRange,first:src.physicalRange.first+(left-src.firstMember)}}:{physicalPerBody:src.physicalPerBody})});
    covered=sum(covered,n);left=next;if(left===src.firstMember+src.count)cursor++;
   }
  }
