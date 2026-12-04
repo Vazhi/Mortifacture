@@ -1,5 +1,23 @@
 # Current phase — D-R.13: Integrated Architectural Economy and Developmental Progression
 
+## Apotheosis migration checkpoint
+
+The [Apotheosis Constitution](Apotheosis%20Constitution.md) governs the active milestone. The D-R.13 material below records the prior phase. The [existing tracker #37](https://github.com/Vazhi/Mortifacture/issues/37) carries milestone order and [#54](https://github.com/Vazhi/Mortifacture/issues/54) owns this opening slice.
+
+| Disposition | Current source evidence and dependency |
+| --- | --- |
+| Retain | The conversion engine uses completion-time gross settlement and a deterministic command journal. Concentration trades mana production for crystals, heated assembly pays full body and fuel costs, and Cinder retrofit receipts belong to retained architecture. Reuse these laws and the existing standalone builder. |
+| Extend | Connect the existing cohort, forge and retrofit controls in the browser. Extend the existing paid Thermal witness through the next equivalent batch. This preserves working Binding and Runic content. |
+| Refactor | Schema 63 reconstructs state from the command journal. Future changes to mechanical replay require an explicit version boundary before save-domain separation, offline advancement or Harvest. |
+| Replace | Review destructive overflow paths in the conversion engine before revising settlement. Preserve causal scarcity, completion-time payment and existing saved journals. |
+| Retire | The old recovery-exposure requirements lose governing authority under V6. Audit the live guards and their tests before removing them under a new mechanical version. |
+
+The Thermal milestone starts at `9a186e3` on `milestone/apotheosis-thermal-works`. The archived schema 63 source is `8eb2e9f`. The slice requires a usable browser path, causal feedback, paid fuel and Cinder settlement, an equivalent post-retrofit batch comparison, an unconfigured contrast and deterministic replay. Harvest, legacy risk migration and other discipline redesign are outside this slice. Use this checkpoint on resume because the session has no verified repository heartbeat scheduler. Hosted verification is unapproved.
+
+Open [the standalone playtest](../prototype/web/mortifacture-D-R.13-industrial.html) in a browser. Report whether the Foundry communicates what a heated order commits, where its fuel comes from and what a Cinder lining changes. Human playtest remains pending.
+
+On Node 22.22.1, `node prototype/thermal-gameplay-tests.mjs` passed accounting and exact replay. The ordinary configuration built four forms in the 48-second comparison window and burned zero stored crystals. The first four-form heated commitment took 11.562 seconds against 32 seconds ordinary. The lining cost 2 Cinder, 4 mana and 2 material. The next equivalent heated batch took 10.253 seconds at the same gross batch cost. Standalone build parity passed. The broad portrait smoke stopped before browser launch at an underprepared Assembly fixture in the unchanged mixed-family route.
+
 **Scope adopted from the documentation audit and consolidation request, 2026-12-01.** Current technical target: a coherent, extensible, playable undead industrial economy from phylactery Awakening through repeatable post-Foundry development. This is a bounded subphase of D-R, not the entire game. [Game Design](Game%20Design.md) is governing; [Work Packages](Work%20Packages.md) maps gates to the active issues and dependencies; [Evidence Register](Evidence%20Register.md) records actual status. [Phase tracker #37](https://github.com/Vazhi/Mortifacture/issues/37).
 
 ## Active priority — gameplay-first overhaul (2026-12-03, owner approved)

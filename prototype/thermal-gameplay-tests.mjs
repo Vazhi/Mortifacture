@@ -30,9 +30,48 @@ const second=v.workers.filter(x=>x.kind==="channeler").at(-1);send({type:"therma
 ok(concentration.out.mana===0&&concentration.out.crystal>0,"concentration routes energy into crystal");
 for(let i=0;i<50&&v.stock.crystal<2;i++)at(v.now+2000);ok(v.stock.crystal>=2,"actual independently concentrated fuel");
 ok(v.jobs.some(j=>j.op==="channel"&&j.flow&&j.out.mana>0),"ordinary energy remains supplied");
-send({type:"thermalForgeBatch",batch:4});const beforeBirth=api.population(v),beforeBurn=v.thermal.combustion.fuel.crystal;
-for(let i=0;i<50&&v.stock.mana<30;i++)once("draw");
-send({type:"demand",kind:"collector",count:4});let forge=v.jobs.find(j=>j.pattern?.method==="Thermal");for(let i=0;i<50&&!forge;i++){at(v.now+2000);forge=v.jobs.find(j=>j.pattern?.method==="Thermal")}ok(forge&&forge.birthCount===4,"actual heated industrial batch");
-const forgeQuote={count:forge.birthCount,cost:forge.cost,duration:forge.due-forge.start,ordinaryDuration:forge.pattern.burn.ordinaryDuration};at(forge.due);for(let i=0;i<30&&api.population(v)<beforeBirth+4;i++)at(v.now+2000);ok(api.population(v)===beforeBirth+4,"heated batch settled");ok(v.thermal.combustion.fuel.crystal===beforeBurn+2,"actual crystal fuel consumed");account(v);
-return {initial:{weak:weak.metric,hot:hot.metric},developed:prepared.metric,steady,amplified,burst,assembly:{forms:assembly.birthCount,energy:assembly.internalMana,charge:assembly.charge,duration:assembly.duration,at:assemblyAt},foundry:{concentration,forge:forgeQuote},elapsed:v.now,workers:api.population(v),remainingRefiners:v.workers.filter(w=>w.kind==="refiner").length,replay:true}}
+const passiveStart = api.submit(v, {type:"demand",kind:"collector",count:4});
+const passive = api.advanceTo(passiveStart, passiveStart.now + 48000);
+const passiveBirths = api.population(passive) - api.population(passiveStart);
+ok(passiveBirths > 0, "unheated construction proceeds");
+eq(passive.thermal.combustion.fuel.crystal, passiveStart.thermal.combustion.fuel.crystal, "waiting with crystals and construction demand leaves forge unheated");
+account(passive);
+
+function heatedBatch(){
+  for(let i=0;i<50&&v.stock.mana<30;i++)once("draw");
+  const beforeBirth = api.population(v);
+  const beforeBurn = v.thermal.combustion.fuel.crystal;
+  const beforeCinder = v.thermal.combustion.cinderProduced;
+  send({type:"demand",kind:"collector",count:4});
+  let forge = v.jobs.find(j=>j.pattern?.method==="Thermal");
+  for(let i=0;i<50&&!forge;i++){
+    at(v.now+2000);
+    forge=v.jobs.find(j=>j.pattern?.method==="Thermal");
+  }
+  ok(forge?.birthCount===4,"actual heated industrial batch");
+  const burn = forge.pattern.burn;
+  const result = {count:forge.birthCount,cost:forge.cost,duration:forge.due-forge.start,ordinaryDuration:burn.ordinaryDuration,retrofitLevel:burn.retrofitLevel};
+  at(forge.due);
+  ok(v.events.some(e=>e.type==="combustionSettled"&&e.jobId===forge.id),"heated batch combustion settled");
+  eq(api.population(v),beforeBirth+4,"heated batch settled");
+  eq(v.thermal.combustion.fuel.crystal,beforeBurn+burn.quantity,"actual crystal fuel consumed");
+  eq(v.thermal.combustion.cinderProduced,beforeCinder+burn.cinder,"actual Cinder produced");
+  account(v);
+  return result;
+}
+
+send({type:"thermalForgeBatch",batch:4});
+const forgeQuote = heatedBatch();
+send({type:"developmentMode",stage:"imprintAssembly",mode:"thermal"});
+const retrofit = api.status(v,"developAssembly").development;
+const spentBefore = v.thermal.combustion.cinderSpent;
+ok(retrofit?.cinderCost>0,"forge retrofit costs Cinder");
+fund("developAssembly");
+eq(v.thermal.combustion.cinderSpent,spentBefore+retrofit.cinderCost,"Cinder paid for retrofit");
+const improved = heatedBatch();
+eq(improved.cost,forgeQuote.cost,"equivalent batch payment");
+eq(improved.ordinaryDuration,forgeQuote.ordinaryDuration,"equivalent ordinary work");
+eq(improved.retrofitLevel,forgeQuote.retrofitLevel+1,"installed lining used by subsequent forge batch");
+ok(improved.duration<forgeQuote.duration,"lining accelerates paid heated construction");
+return {initial:{weak:weak.metric,hot:hot.metric},developed:prepared.metric,steady,amplified,burst,assembly:{forms:assembly.birthCount,energy:assembly.internalMana,charge:assembly.charge,duration:assembly.duration,at:assemblyAt},foundry:{concentration,passive:{elapsed:passive.now-passiveStart.now,births:passiveBirths,crystalsBurned:0},forge:forgeQuote,retrofit:{cinder:retrofit.cinderCost,cost:retrofit.cost},improved},elapsed:v.now,workers:api.population(v),remainingRefiners:v.workers.filter(w=>w.kind==="refiner").length,replay:true}}
 console.log(JSON.stringify(runThermal(),null,2));
