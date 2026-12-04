@@ -84,8 +84,8 @@ export function mountConversionOpening(api){
    goLink(v.discoveries.lattice?"installCompression":"lattice","Concentration tooling");
   const tuning=inArchitecture?"":goLink("architecture-Thermal","Forge development and Cinder lining");
   const controls=forge.available?
-   '<label>Forms per heated batch <select id="thermal-forge-batch">'+Array.from({length:Math.min(forge.maximum,100)},(_,i)=>i+1).map(n=>'<option value="'+n+'" '+(forge.batch===n?"selected":"")+'>'+n+'</option>').join("")+'</select></label>'
-   +'<small>At 1, build normally. Heated batches use one crystal per two forms (rounded up) plus the full body cost. Combustion accelerates the batch and leaves Cinder.</small>':
+   '<label>Maximum forms per heated batch <select id="thermal-forge-batch">'+Array.from({length:Math.min(forge.maximum,100)},(_,i)=>i+1).map(n=>'<option value="'+n+'" '+(forge.batch===n?"selected":"")+'>'+n+'</option>').join("")+'</select></label>'
+   +'<small>At 1, build normally. Demand and space can limit batch size. Eligible heated orders wait for crystals, then use the full body cost plus fuel. Combustion speeds up construction and leaves Cinder.</small>':
    '<p>Native Thermal Assembly development unlocks heated batches.</p>'
    +(development&&!development.retrofit?goLink("developAssembly","Review forge development"):"");
   return '<section class="thermal-firing"><h3>Thermal Foundry · heated construction</h3>'

@@ -18,6 +18,8 @@ Open [the standalone playtest](../prototype/web/mortifacture-D-R.13-industrial.h
 
 On Node 22.22.1, `node prototype/thermal-gameplay-tests.mjs` passed accounting and exact replay. The ordinary configuration built four forms in the 48-second comparison window and burned zero stored crystals. The first four-form heated commitment took 11.562 seconds against 32 seconds ordinary. The lining cost 2 Cinder, 4 mana and 2 material. The next equivalent heated batch took 10.253 seconds at the same gross batch cost. Standalone build parity passed. The broad portrait smoke stopped before browser launch at an underprepared Assembly fixture in the unchanged mixed-family route.
 
+Focused Chromium 156 at 360×560 loaded a paid Thermal journal and verified an admitted batch, the firing link and selection, the lining quote, layout and page errors. The [draft PR #56](https://github.com/Vazhi/Mortifacture/pull/56) records the boardroom disposition. Batch performance measures dispatch-to-completion. Economic payback and whether players reach the Foundry without excessive manual Draw remain open.
+
 **Scope adopted from the documentation audit and consolidation request, 2026-12-01.** Current technical target: a coherent, extensible, playable undead industrial economy from phylactery Awakening through repeatable post-Foundry development. This is a bounded subphase of D-R, not the entire game. [Game Design](Game%20Design.md) is governing; [Work Packages](Work%20Packages.md) maps gates to the active issues and dependencies; [Evidence Register](Evidence%20Register.md) records actual status. [Phase tracker #37](https://github.com/Vazhi/Mortifacture/issues/37).
 
 ## Active priority — gameplay-first overhaul (2026-12-03, owner approved)
