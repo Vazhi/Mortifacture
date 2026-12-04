@@ -31,7 +31,7 @@ export function mountConversionOpening(api){
    +"This build uses schema 64 and requires a new civilization or a schema 64 save. To continue a schema 63 run, download and open the ";
   link.href=legacyArtifact;
   link.textContent="schema 63 standalone";
-  note.append(link," and load your schema 63 save.");
+  note.append(link," and load your schema 63 save. If you only have an autosave, reopen your original schema 63 file and export the save there first.");
   $("save-status").after(note);
  }
  function restore(){try{const data=JSON.parse(localStorage.getItem(key)||"null");if(data){restoreSession(api.load(data.save),data.ui)}}catch(e){message="Stored save was not loaded: "+e.message;autosaveBlocked=true;reportAutosave("Stored save could not be loaded. Automatic saving is paused to preserve it. Load a save or explicitly begin again to resume automatic saving.")}}
