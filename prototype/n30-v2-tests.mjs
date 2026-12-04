@@ -24,7 +24,7 @@ const trial=(v,op,options={},forms=active(v,op.includes("Conduction")?"refiner":
  type:"invokeTrial",op,targets:forms.map(w=>target(w,api.stationAllowance(v,w))).filter(x=>x.count),...options
 });
 const receiver=(v,intensity=6,forms)=>trial(v,"trialConductionThermal",{intensity},forms);
-const pilot=(v,forms=active(v,"refiner"))=>({type:"thermalPilot",targets:forms.map(w=>target(w)),intensity:1});
+const pilot=(v,forms=active(v,"refiner"))=>({type:"thermalPilot",targets:forms.map(w=>target(w)),intensity:1,repeat:false});
 const count=(v,op)=>v.civilization.counts[op]??0;
 const mana=v=>v.stock.mana+v.manaFraction/1e6;
 const report=(name,data)=>console.log(name,JSON.stringify(data));
@@ -77,7 +77,7 @@ function funded(v,getQuote,{usePilot=true,channelOnly=false}={}){
    }
    v=work(v,"refine",Math.min(40000,Math.max(4000,Math.ceil((needed-av.material)/personal.workQuote.out.material)*4000)));
   }else if(kind==="remains")v=work(v,"recover",24000);
-  else if(kind==="crystal")v=once(v,"condenseMana");
+  else if(kind==="crystal")v=buy(v,"condenseMana",{usePilot,channelOnly});
   else assert.fail(`Unexpected funding resource: ${kind}`);
  }
  const q=getQuote(v);
@@ -194,6 +194,7 @@ while(levels(a,"imprintRefine")<5){
  a=buy(a,"developTransmutation");
 }
 while(total(a,"refiner")<16)a=buy(a,"forge");
+report("B productive capital", {at:a.now,refiners:total(a,"refiner"),chambers:levels(a,"imprintRefine"),stock:a.stock,pilots:count(a,"thermalPilot")});
 a=wait(a,48000);
 const ready=funded(a,v=>api.trialPlan(v,receiver(v)));
 const c5=api.trialPlan(ready,receiver(ready,5));
@@ -215,6 +216,7 @@ assert.equal(conducted.investments.material-ready.investments.material,128);
 assert.equal(conducted.stats.produced.material-ready.stats.produced.material,0);
 assert.equal(conducted.stats.spent.mana-ready.stats.spent.mana,direct.cost.mana);
 assert.equal(conducted.thermal.combustion.cinderProduced-ready.thermal.combustion.cinderProduced,direct.reaction.cinder);
+report("B receiver", {at:cJob.due,transmutationToConductionMs:cJob.due-tAt,feed:direct.internallyRefined,paid:cJob.cost,principal:direct.receiver.conduitPhysical,gross:direct.reaction.grossMana,load:direct.receiver.load,surplus:direct.receiver.surplus,burn:direct.reaction.burnMana,cinder:direct.reaction.cinder});
 let existing=settleTrial(ready,v=>trial(v,"trialConductionBinding",{},[strongest(v)]));
 assert.equal(existing.activeTraits.imprintChannel,"Binding");
 existing=buy(existing,"conduit");
@@ -240,7 +242,7 @@ assert.deepEqual(api.developmentQuote(independent,"imprintChannel").cost,{mana:9
 
 let flow=pause(pause(pause(energy,"refiner"),"collector"),"channeler");
 flow=stock(flow,{remains:74},{usePilot:false});
-if(flow.stock.remains%72===0)flow=once(flow,"recover");
+while(flow.stock.remains%72>=4)flow=once(flow,"compactRemains");
 flow=pause(flow,"channeler",false);
 const steady=flow.jobs.find(j=>j.op==="channel");
 assert(steady?.flow&&!steady.outputDelay);
@@ -254,7 +256,9 @@ const charged=wait(flow,8000);
 assert.equal(mana(charged),mana(flow),"paid charge produces no early mana");
 assert(charged.stats.spent.remains>flow.stats.spent.remains);
 assert.equal(mana(api.advanceTo(charged,burst.due))-mana(flow),burst.out.mana);
-const dry=wait(flow,Math.ceil(flow.stock.remains/72)*12000+1000);
+const finalBurst=wait(flow,(Math.floor(flow.stock.remains/72)-1)*12000);
+assert(finalBurst.jobs.some(j=>j.op==="channel")&&finalBurst.stock.remains>=72);
+const dry=wait(once(finalBurst,"compactRemains"),12000);
 assert(dry.events.some(e=>e.type==="channelFuelBlocked"&&e.at>=flow.now),"actual ongoing burst runs out of fuel");
 const restarting=pause(dry,"collector",false);
 const resumed=wait(restarting,48000);
@@ -348,7 +352,7 @@ auditCapital(binding,{replay:false});
 
 let runic=req(c,{type:"abandonArchitecture",stage:"imprintAssembly",assetId:api.abandonPreview(c,"imprintAssembly").assetId});
 runic=buy(mod(runic,"advance","collector"),"advance");
-runic=buy(wait(runic,12000),"advance");
+for(let i=0;i<8&&runic.architecture.collector<2;i++)runic=buy(wait(runic,12000),"advance");
 assert.equal(runic.architecture.collector,2,"earned collector template for the Runic remains ratio");
 const runicTrial=v=>{
  const w=active(v,"channeler")[0],q=api.production(w,v,true);
