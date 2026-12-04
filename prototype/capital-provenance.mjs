@@ -35,7 +35,7 @@ function rangedReceipt(e,b,bodyCost){
  return physicalRange;
 }
 export function auditCapital(v,{replay=true}={}){
- const workers=[],infrastructure=[],inscriptions=[],masters=[],removals=[],runesByJob=new Map(),structures=new Map(),formationAdmissions=new Map(),totals=Object.fromEntries(keys.map(k=>[k,0]));
+ const workers=[],infrastructure=[],inscriptions=[],masters=[],removals=[],runesByJob=new Map(),structures=new Map(),formationAdmissions=new Map(),combustion=new Map(),totals=Object.fromEntries(keys.map(k=>[k,0]));
  const relayLocal=new Map(v.relays.map(r=>["relay "+r.id,0n]));
  let member=1,pendingBirth=null,pendingReceiver=null;
  for(const [i,e] of v.events.entries()){
@@ -50,7 +50,8 @@ export function auditCapital(v,{replay=true}={}){
   }
   if(["runeEmbedded","masterRuneCreated","runeRemoved"].includes(e.type)){const {type,...receipt}=copy(e);assert(!runesByJob.has(receipt.jobId),"duplicate rune receipt");runesByJob.set(receipt.jobId,receipt);(type==="runeEmbedded"?inscriptions:type==="masterRuneCreated"?masters:removals).push(receipt)}
   if(e.type==="relayExpanded"&&e.structure)structures.set(e.jobId,copy(e.structure));
-  if(e.type==="started"&&e.pattern?.formation)formationAdmissions.set(e.jobId,e);
+  if(e.type==="started"&&(e.pattern?.formation||e.singleFormation&&e.chamber?.burn))formationAdmissions.set(e.jobId,e);
+  if(e.type==="combustionSettled")combustion.set(e.jobId,e);
   if(e.type==="birth"){
    assert(!pendingBirth,"unpaired birth");assert(nat(e.count)&&e.count>0);
    pendingBirth={firstMember:member,count:e.count,kind:e.kind,generation:e.generation};member=sum(member,e.count);
@@ -66,12 +67,25 @@ export function auditCapital(v,{replay=true}={}){
    if(mark){assert(inscriptions.includes(mark)&&mark.firstMember===b.firstMember&&mark.count===b.count,"inherited inscription interval");for(const [k,n] of Object.entries(mark.cost)){assert(nat(n)&&nat((cost[k]??0)-n),"inherited inscription payment exceeds birth payment");cost[k]-=n}}
    const physical={remains:0,material:0};
    let physicalRange;
+   const admission=formationAdmissions.get(e.jobId);
+   const burn=combustion.get(e.jobId);
+   const ordinaryFuel=!admission?.pattern&&admission?.chamber?.burn&&["compact","matrix"].includes(admission.chamber.burn.resource);
+   if(ordinaryFuel){
+    assert(exact&&b.kind==="refiner"&&b.count===1&&burn,"ordinary formation combustion");
+    const {resource,quantity}=admission.chamber.burn;
+    assert.deepEqual({resource:burn.resource,quantity:burn.quantity},{resource,quantity},"actual formation burn");
+    assert.deepEqual(e.formationFuel,[{resource,quantity}],"ordinary physical fuel");
+    assert.deepEqual(admission.cost,grossCost,"frozen ordinary gross cost");
+   }
+   if(e.formation||ordinaryFuel)for(const fuel of e.formationFuel){
+    assert(nat(fuel.quantity)&&nat((cost[fuel.resource]??0)-fuel.quantity));
+    cost[fuel.resource]-=fuel.quantity;
+   }
    if(e.formation){
-    const admission=formationAdmissions.get(e.jobId);assert(admission&&exact);
+    assert(admission&&exact);
     assert.equal(admission.birthCount,b.count,"frozen formation count");
     assert.deepEqual(admission.pattern.formation,e.formation,"frozen formation breakdown");
     assert.deepEqual(admission.cost,grossCost,"frozen formation gross cost");
-    for(const fuel of e.formationFuel){assert(nat(fuel.quantity)&&nat((cost[fuel.resource]??0)-fuel.quantity));cost[fuel.resource]-=fuel.quantity}
     physicalRange=rangedReceipt(e,b,cost);
    }
    if(exact&&!physicalRange)for(const [k,d] of [["remains","compact"],["material","matrix"]]){
