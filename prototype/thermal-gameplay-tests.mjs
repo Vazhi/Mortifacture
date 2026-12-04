@@ -10,11 +10,16 @@ function runThermal(){let v=api.start();const send=r=>v=api.submit(v,r),at=t=>v=
 for(const [t,type,op] of commands){at(t);send({type,...(op?{op}:{}),...(type==="empowerPolicy"?{mode:"highest"}:{})})}at(482572);
 const trial=(op,intensity,birthGoal)=>{const kind=op==="trialConductionThermal"?"refiner":"channeler",w=v.workers.find(w=>w.kind===kind);return {type:"invokeTrial",op,targets:[{id:w.id,firstMember:w.firstMember,cohortCount:w.count,count:1}],intensity,...(birthGoal?{birthGoal}:{})}};
 const quote=(op,i,n)=>api.trialPlan(v,trial(op,i,n));
-const weak=quote("trialConductionThermal",1),hot=quote("trialConductionThermal",2);ok(!weak.qualified&&!hot.qualified,"undeveloped owner route still qualifies");ok(hot.reaction.duration<weak.reaction.duration&&hot.out.mana<weak.out.mana,"real heat/energy tradeoff");
-once("developTransmutation");const prepared=quote("trialConductionThermal",2);ok(prepared.ready&&prepared.qualified,"paid chamber + heat allocation should enable conduction");
-send(trial("trialConductionThermal",2));at(api.lichJob(v).due);ok(v.activeTraits.imprintChannel==="Thermal","paid conduction settled");
-function fund(op){for(let i=0;i<100&&!api.status(v,op).ready;i++){if(api.status(v,op).missing.some(x=>x.includes("material"))&&api.status(v,"refine").ready)once("refine");else once("draw")}ok(api.status(v,op).ready,"fund "+op+" "+api.status(v,op).missing.join(";"));once(op)}
-fund("conduit");fund("createChanneler");
+const weak=quote("trialConductionThermal",1),hot=quote("trialConductionThermal",2);ok(!weak.qualified&&!hot.qualified,"old shortcut rejected");ok(hot.reaction.duration<weak.reaction.duration&&hot.receiver.delivered<weak.receiver.delivered,"real heat/energy tradeoff");
+function fund(op){for(let i=0;i<200&&!api.status(v,op).ready;i++){const q=api.status(v,op);if(q.missing.some(x=>x.includes("material"))&&api.status(v,"refine").ready)once("refine");else if(q.missing.some(x=>x.includes("remains")))once("recover");else once("draw")}ok(api.status(v,op).ready,"fund "+op+" "+api.status(v,op).missing.join(";"));once(op)}
+send({type:"refinerPolicyPatch",mana:64});
+for(let i=0;i<3;i++)fund("developTransmutation");
+while(api.workerStatus(v,"refiner").total<8)fund("forge");
+const conductionOp="trialConductionThermal",receiver=()=>({type:"invokeTrial",op:conductionOp,intensity:6,targets:api.trialOptions(v,conductionOp).map(w=>({id:w.id,firstMember:w.firstMember,cohortCount:w.cohortCount,count:w.maximum}))});
+for(let i=0;i<200&&!api.trialPlan(v,receiver()).ready;i++){const q=api.trialPlan(v,receiver());ok(q.qualified,q.metric);if(q.missing.some(x=>x.includes("material"))&&api.status(v,"refine").ready)once("refine");else if(q.missing.some(x=>x.includes("remains")))once("recover");else once("draw")}
+const prepared=api.trialPlan(v,receiver());ok(prepared.ready&&prepared.qualified,"paid chamber and parallel feed");
+send(receiver());at(api.lichJob(v).due);ok(v.activeTraits.imprintChannel==="Thermal"&&v.discoveries.conduit,"paid direct receiver settled");
+fund("createChanneler");send({type:"refinerPolicyPatch",mana:0});
 const w=()=>v.workers.find(x=>x.kind==="channeler");
 const steady=api.production(w(),v),early=quote("trialAssemblyThermal",2,6);ok(!early.qualified,"new channeler should not bypass assembly preparation");
 fund("developConduction");const amplified=api.production(w(),v);ok(amplified.out.mana>=2*steady.out.mana,"amplifier pays for material productive growth");

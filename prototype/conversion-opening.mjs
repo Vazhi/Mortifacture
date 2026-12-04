@@ -439,27 +439,13 @@ export function createConversionOpening({technicalCap=256}={}){
  function conductionQuote(v,t,parts,intensity){if(t.method==="Thermal")return thermalFeed(v,parts,intensity??6,true);if(t.method==="Runic")return sustainedConductionQuote(v,t,parts,intensity);
  const ws=parts.map(x=>worker(v,x.id)),w=ws[0],power=w?.power??0,gen=Math.max(0,...ws.map(x=>x.generation)),ids=parts.map(x=>x.id);
  const feed=parts.map(x=>{const w=worker(v,x.id),p=production(w,v);return {member:w.firstMember,count:x.count,cost:Object.fromEntries(Object.entries(p.cost).map(([k,n])=>[k,n*x.count])),material:p.out.material*x.count,duration:p.duration??durations.refine}});
- const sum=(key)=>feed.reduce((n,p)=>n+(p.cost[key]??0),0),yielded=feed.reduce((n,p)=>n+p.material,0);
+ const sum=key=>feed.reduce((n,p)=>n+(p.cost[key]??0),0),yielded=feed.reduce((n,p)=>n+p.material,0);
  const asset=v.commissionLedger.find(a=>a.stage==="imprintRefine"&&a.retiredAt===null)?.id??null;
  const work=Math.max(4000,...feed.map(p=>p.duration)),n=parts.reduce((s,x)=>s+x.count,0),method=t.method;
- let ignition=method==="Runic"?Math.max(1,4-gen):2,reactor=method==="Binding"?2+Math.floor(Math.max(0,n-1)/2):2;
- let cost={mana:sum("mana")+ignition,remains:sum("remains"),material:reactor};if(sum("compact"))cost.compact=sum("compact");const remainsEquivalent=cost.remains+4*(cost.compact??0);
- // Thermal transmutation can concentrate four internally generated mana into one
- // crystal, then expend it in the same paid reaction instead of crediting it to stock.
- // Non-Thermal feed can compensate through its actual throughput, not a family gate.
- const grossMana=(method==="Runic"?4:3)*yielded,internalCrystal=method==="Thermal"?Math.min(intensity??1,Math.floor(grossMana/4)):0,burnMana=internalCrystal*combustionFuels.crystal.mana;
- const reaction=method==="Binding"?4000+1000*n:Math.ceil(4000/(1+1.25*Math.sqrt(burnMana/4))),duration=work+reaction;
- let out={mana:grossMana-burnMana};
- let net=out.mana-cost.mana,qualified=false,metric="";
- // A real paid batch is routed directly to energy. No simultaneous material credit.
- // Qualification measures net energy AFTER commissioning, not just gross output.
- const fee={mana:2,material:3},after=net-fee.mana;
- if(method==="Thermal"){qualified=n>0&&reaction<=1500&&after*12000>=18*duration;metric="Net "+(after*12000/duration).toFixed(2)+" mana per 12s; release "+(reaction/1000).toFixed(3)+"s; "+burnMana+" internally generated mana burned.";}
- if(method==="Binding"){qualified=n>0&&yielded>=8&&after>=12;metric=yielded+"/8 internally refined material; net "+after+"/12 mana";}
- if(method==="Runic"){qualified=yielded>=4&&after>=10&&after>=5*remainsEquivalent;metric=yielded+"/4 refined material; net "+after+" mana / "+remainsEquivalent+" remains equivalent; need ≥10 net and ≥5 per remain";}
- if(qualified||method==="Thermal"){cost.mana+=fee.mana;cost.material+=fee.material}
-
- return {cost,out,birth:null,ids,parts,participantCount:n,method,trait:traitText.imprintChannel[method],power,gen,integrated:true,qualified,metric,duration,required:1,coordination:method==="Binding"?yielded:null,feed,upstreamAsset:asset,netMana:out.mana-cost.mana,internallyRefined:yielded,...(method==="Thermal"?{reaction:{grossMana,burnMana,internalCrystal,cinder:internalCrystal*combustionFuels.crystal.cinder,feedDuration:work,duration:reaction,netPer12s:after*12000/duration}}:{})};
+ const cost={mana:sum("mana")+2,remains:sum("remains"),material:2+Math.floor(Math.max(0,n-1)/2)};if(sum("compact"))cost.compact=sum("compact");
+ const out={mana:3*yielded},duration=work+4000+1000*n,after=out.mana-cost.mana-2,qualified=n>0&&yielded>=8&&after>=12,metric=yielded+"/8 internally refined material; net "+after+"/12 mana";
+ if(qualified){cost.mana+=2;cost.material+=3}
+ return {cost,out,birth:null,ids,parts,participantCount:n,method,trait:traitText.imprintChannel[method],power,gen,integrated:true,qualified,metric,duration,required:1,coordination:yielded,feed,upstreamAsset:asset,netMana:out.mana-cost.mana,internallyRefined:yielded};
  }
  function assemblyQuote(v,t,parts,birthGoal,intensity){
  const ws=parts.map(x=>worker(v,x.id)),w=ws[0],power=w?.power??0,gen=Math.max(0,...ws.map(x=>x.generation)),method=t.method,n=parts.reduce((s,x)=>s+x.count,0),ids=parts.map(x=>x.id);
