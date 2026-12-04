@@ -25,7 +25,45 @@ let assembly=quote("trialAssemblyThermal",2,6);for(let i=0;i<100&&!assembly.read
 const assemblyAt=v.now;
 send({type:"thermalFiring",mode:"steady"});fund("workshop");fund("createAssembler");send({type:"demand",kind:"collector",count:1});for(let i=0;i<100&&!(v.demonstration.assemble>0);i++)at(v.now+2000);ok(v.demonstration.assemble>0,"delegated construction");fund("foundry");for(let i=0;i<20&&!api.macro(v);i++)at(v.now+2000);ok(api.macro(v),"Foundry");
 fund("lattice");fund("installCompression");fund("developAssembly");fund("createChanneler");ok(api.thermalConcentrationReady(v),"industrial concentration available");
-const second=v.workers.filter(x=>x.kind==="channeler").at(-1);send({type:"thermalFiring",id:second.id,firstMember:second.firstMember,cohortCount:second.count,mode:"concentrate"});const concentration=api.production({...second,thermalFiring:"concentrate"},v);
+const second=v.workers.filter(x=>x.kind==="channeler").at(-1);
+const concentrateSecond={type:"thermalFiring",id:second.id,firstMember:second.firstMember,cohortCount:second.count,mode:"concentrate"};
+const fork = v;
+for(let i=0;i<50&&v.stock.mana<30;i++)once("draw");
+send({type:"thermalForgeBatch",batch:4});
+send({type:"demand",kind:"collector",count:4});
+const blocked = api.demandStatus(v,"collector");
+ok(blocked.queued===4&&blocked.committed===0&&blocked.nextQuote?.thermalForge,"heated demand waits as an uncommitted order");
+ok(blocked.missing.length===1&&blocked.missing[0].includes("crystal"),"sole blocker is crystal fuel: "+blocked.missing);
+ok(blocked.nextQuote.count===4&&api.available(v).crystal<blocked.nextQuote.cost.crystal,"heated quote exceeds available fuel");
+const beforeWait = v;
+at(v.now+24000);
+const stillBlocked = api.demandStatus(v,"collector");
+eq(stillBlocked.missing,blocked.missing,"crystal shortage persists without replenishment");
+eq([stillBlocked.queued,stillBlocked.committed],[4,0],"unfunded order remains queued");
+eq(api.population(v),api.population(beforeWait),"waiting preserves existing forms");
+eq(v.thermal.combustion.fuel,beforeWait.thermal.combustion.fuel,"waiting consumes no combustion fuel");
+ok(v.manaProducedFraction!==beforeWait.manaProducedFraction||v.stats.produced.mana>beforeWait.stats.produced.mana,"ordinary mana production continues while the order is blocked");
+account(v);
+
+send(concentrateSecond);
+let resumed = v.jobs.find(j=>j.pattern?.method==="Thermal");
+for(let i=0;i<50&&!resumed;i++){
+  at(v.now+1000);
+  resumed=v.jobs.find(j=>j.pattern?.method==="Thermal");
+}
+ok(resumed?.birthCount===4,"queued heated order automatically resumes after fuel production");
+eq(resumed.cost,blocked.nextQuote.cost,"resumed job honors the blocked quote");
+eq(resumed.due-resumed.start,blocked.nextQuote.duration,"resumed job honors quoted duration");
+at(resumed.due);
+eq(api.population(v),api.population(beforeWait)+4,"resumed batch delivers requested forms");
+eq(v.thermal.combustion.fuel.crystal,beforeWait.thermal.combustion.fuel.crystal+resumed.pattern.burn.quantity,"resume burns exactly the quoted fuel");
+eq(v.thermal.combustion.cinderProduced,beforeWait.thermal.combustion.cinderProduced+resumed.pattern.burn.cinder,"resume settles quoted Cinder");
+account(v);
+const fuelShortage={missing:blocked.missing,quote:blocked.nextQuote,waitMs:24000,resumedAt:resumed.start,settledAt:v.now};
+
+v=fork;
+send(concentrateSecond);
+const concentration=api.production({...second,thermalFiring:"concentrate"},v);
 
 ok(concentration.out.mana===0&&concentration.out.crystal>0,"concentration routes energy into crystal");
 for(let i=0;i<50&&v.stock.crystal<2;i++)at(v.now+2000);ok(v.stock.crystal>=2,"actual independently concentrated fuel");
@@ -73,5 +111,5 @@ eq(improved.cost,forgeQuote.cost,"equivalent batch payment");
 eq(improved.ordinaryDuration,forgeQuote.ordinaryDuration,"equivalent ordinary work");
 eq(improved.retrofitLevel,forgeQuote.retrofitLevel+1,"installed lining used by subsequent forge batch");
 ok(improved.duration<forgeQuote.duration,"lining accelerates paid heated construction");
-return {initial:{weak:weak.metric,hot:hot.metric},developed:prepared.metric,steady,amplified,burst,assembly:{forms:assembly.birthCount,energy:assembly.internalMana,charge:assembly.charge,duration:assembly.duration,at:assemblyAt},foundry:{concentration,passive:{elapsed:passive.now-passiveStart.now,births:passiveBirths,crystalsBurned:0},forge:forgeQuote,retrofit:{cinder:retrofit.cinderCost,cost:retrofit.cost},improved},elapsed:v.now,workers:api.population(v),remainingRefiners:v.workers.filter(w=>w.kind==="refiner").length,replay:true}}
+return {initial:{weak:weak.metric,hot:hot.metric},developed:prepared.metric,steady,amplified,burst,assembly:{forms:assembly.birthCount,energy:assembly.internalMana,charge:assembly.charge,duration:assembly.duration,at:assemblyAt},foundry:{concentration,fuelShortage,passive:{elapsed:passive.now-passiveStart.now,births:passiveBirths,crystalsBurned:0},forge:forgeQuote,retrofit:{cinder:retrofit.cinderCost,cost:retrofit.cost},improved},elapsed:v.now,workers:api.population(v),remainingRefiners:v.workers.filter(w=>w.kind==="refiner").length,replay:true}}
 console.log(JSON.stringify(runThermal(),null,2));

@@ -20,6 +20,12 @@ On Node 22.22.1, `node prototype/thermal-gameplay-tests.mjs` passed accounting a
 
 Focused Chromium 156 at 360×560 loaded a paid Thermal journal and verified an admitted batch, the firing link and selection, the lining quote, layout and page errors. The [draft PR #56](https://github.com/Vazhi/Mortifacture/pull/56) records the boardroom disposition. Batch performance measures dispatch-to-completion. Economic payback and whether players reach the Foundry without excessive manual Draw remain open.
 
+The next independent slice under [#46](https://github.com/Vazhi/Mortifacture/issues/46) starts at `fc47555` on `milestone/apotheosis-thermal-fuel-feedback`. Its goal is to show the existing crystal admission blocker and make the ordinary policy accessible without changing committed terms. Verify lawful resumption, accounting and browser feedback while #42 remains pending.
+
+The paid #46 witness saw an otherwise payable order report `Need 2 more crystal`. The four-form order stayed queued for 24 seconds while ordinary mana production continued. Enabling concentration funded the already queued order and settled it once at its original quote, consuming 2 crystals and leaving 2 Cinder. Accounting and exact replay passed on Node 22.22.1.
+
+For the later V6 migration, the current loss path drains loose stock, routed inventory and then paid Thermal substrate or intact Titan structure. Installed equipment remains. Protection needs one loss basis shared by settlement, forecasts and scheduler wakeups, with occupancy still used for capacity and reserve rules. Keep an exact schema 63 replay artifact and a separate autosave key for revised mechanics. Scope recovery exposure separately.
+
 **Scope adopted from the documentation audit and consolidation request, 2026-12-01.** Current technical target: a coherent, extensible, playable undead industrial economy from phylactery Awakening through repeatable post-Foundry development. This is a bounded subphase of D-R, not the entire game. [Game Design](Game%20Design.md) is governing; [Work Packages](Work%20Packages.md) maps gates to the active issues and dependencies; [Evidence Register](Evidence%20Register.md) records actual status. [Phase tracker #37](https://github.com/Vazhi/Mortifacture/issues/37).
 
 ## Active priority — gameplay-first overhaul (2026-12-03, owner approved)

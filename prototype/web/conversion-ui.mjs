@@ -134,7 +134,21 @@ export function mountConversionOpening(api){
  }
  function orderBlock(d){const first=d.missing[0];if(!d.queued&&d.committed)return "Under construction";if(!first)return d.queued?"Queued — awaiting dispatch":"Ready to request";const summary=d.destination&&d.destination.occupied+d.destination.reserved>=d.destination.total?"Blocked — no vacant "+(d.kind==="assembler"?"workshop":"conduit")+" station":first.startsWith("Need ")?"Awaiting resources":first.includes("suspend")?"Suspended":(first.includes("committed")||first.includes("occupied"))?"Awaiting available assembler":"Blocked";return summary+" · "+first}
  function destinationInfo(d){const x=d.destination;return x?'<p class="ui-note">'+esc(d.kind==="assembler"?"Workshop":"Conduit")+' stations: '+num(x.occupied)+' occupied + '+num(x.reserved)+' reserved / '+num(x.total)+' total</p>':""}
- function orderDetail(d){const q=d.nextQuote,active=(d.active??[]).length?'<p>'+num(d.committed)+' under construction · next delivery in '+seconds(Math.min(...d.active.map(x=>x.remaining)))+'</p>':"",next=q&&(d.queued||!d.committed)?'<p class="ui-note">Next estimated job: '+num(q.count)+' form'+(q.count===1?'':'s')+' · '+esc(money(q.cost))+' · '+seconds(q.duration)+(q.burn?' · '+num(q.burn.quantity)+' '+esc(q.burn.resource)+' combustion · '+num(q.burn.cinder)+' Cinder on completion':q.pressure?' · charged lane':'')+(q.patient?' · patient batch':'')+(q.coordinated?' · coordinated batch':'')+(q.thermalForge?' · '+seconds(q.burn.ordinaryDuration)+' for the same forms at ordinary speed':'')+'</p>':"";return active+'<p class="state '+(!d.missing.length?"ready":"")+'">'+esc(orderBlock(d))+'</p>'+destinationInfo(d)+next+((d.queued||!d.committed)&&d.missing.length>1?'<details data-disclosure="order-'+esc(d.kind)+'"><summary>Other constraints</summary>'+d.missing.slice(1).map(x=>'<p>'+esc(x)+'</p>').join("")+'</details>':"")}
+ function orderDetail(d){
+  const q=d.nextQuote,showQuote=d.queued||!d.committed;
+  const active=(d.active??[]).length?'<p>'+num(d.committed)+' under construction · next delivery in '+seconds(Math.min(...d.active.map(x=>x.remaining)))+'</p>':"";
+  const next=q&&showQuote?'<p class="ui-note">Next estimated job: '+num(q.count)+' form'+(q.count===1?'':'s')+' · '+esc(money(q.cost))+' · '+seconds(q.duration)
+   +(q.burn?' · '+num(q.burn.quantity)+' '+esc(q.burn.resource)+' combustion · '+num(q.burn.cinder)+' Cinder on completion':q.pressure?' · charged lane':'')
+   +(q.patient?' · patient batch':'')+(q.coordinated?' · coordinated batch':'')+(q.thermalForge?' · '+seconds(q.burn.ordinaryDuration)+' for the same forms at ordinary speed':'')+'</p>':"";
+  const fuelBlocker=d.queued&&q?.thermalForge?d.missing.find(reason=>/^Need [0-9]+ more crystal(?: |$)/.test(reason)):null;
+  const fuel=fuelBlocker?
+   (fuelBlocker===d.missing[0]?"":'<p class="state">'+esc(fuelBlocker)+'</p>')
+   +'<p class="ui-note">Turning off heated batches changes future construction across all orders. Committed jobs keep their terms.</p>'
+   +request({type:"thermalForgeBatch",batch:1},"Turn off heated batches"):"";
+  const other=d.missing.slice(1).filter(reason=>reason!==fuelBlocker);
+  const details=showQuote&&other.length?'<details data-disclosure="order-'+esc(d.kind)+'"><summary>Other constraints</summary>'+other.map(reason=>'<p>'+esc(reason)+'</p>').join("")+'</details>':"";
+  return active+'<p class="state '+(!d.missing.length?"ready":"")+'">'+esc(orderBlock(d))+'</p>'+destinationInfo(d)+next+fuel+details;
+ }
  function constructionOverview(){
  const w=api.workerStatus(v,"assembler"),queued=api.queued(v),committed=api.delegated(v),options=Object.entries(api.builds).filter(([op,k])=>api.availableKind(v,k)),orders=options.map(([op,k])=>({op,k,...api.demandStatus(v,k)})),waiting=orders.filter(o=>o.queued>0);
  const state=!w.total?"No assemblers":w.dormant===w.total?"No available workshop stations":w.suspended?"Assembly suspended":committed?"Constructing requested forms":waiting.length?"Orders waiting — see each order below":"No worker orders";
