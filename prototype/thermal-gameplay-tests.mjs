@@ -52,8 +52,8 @@ for(let i=0;i<50&&!resumed;i++){
   resumed=v.jobs.find(j=>j.pattern?.method==="Thermal");
 }
 ok(resumed?.birthCount===4,"queued heated order automatically resumes after fuel production");
-eq(resumed.cost,blocked.nextQuote.cost,"resumed job honors the blocked quote");
-eq(resumed.due-resumed.start,blocked.nextQuote.duration,"resumed job honors quoted duration");
+eq(resumed.cost,blocked.nextQuote.cost,"admitted cost matches estimate with unchanged construction settings");
+eq(resumed.due-resumed.start,blocked.nextQuote.duration,"admitted duration matches estimate with unchanged construction settings");
 at(resumed.due);
 eq(api.population(v),api.population(beforeWait)+4,"resumed batch delivers requested forms");
 eq(v.thermal.combustion.fuel.crystal,beforeWait.thermal.combustion.fuel.crystal+resumed.pattern.burn.quantity,"resume burns exactly the quoted fuel");
