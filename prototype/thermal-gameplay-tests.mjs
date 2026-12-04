@@ -1,4 +1,5 @@
 import {conversionOpening as api} from "./conversion-opening.mjs";
+import {auditCapital} from "./capital-provenance.mjs";
 import {channelDelta} from "./mana-flow.mjs";
 // Focused developmental evidence, not a prescribed player route or balance target.
 // Schema61 owner opening journal through first Transmutation, retained as a counterexample.
@@ -8,6 +9,8 @@ const eq=(a,b,m)=>ok(JSON.stringify(a)===JSON.stringify(b),m);
 const account=v=>{eq(api.load(api.save(v)),v,"exact replay");for(const k of Object.keys(v.stock))if(k==="mana")eq(String(BigInt(v.stock.mana)*1000000n+BigInt(v.manaFraction)),String(BigInt(v.stats.produced.mana-v.stats.spent.mana-v.stats.lost.mana)*1000000n+BigInt(v.manaProducedFraction)-BigInt(v.manaSpentFraction)),"mana accounting");else eq(v.stock[k],v.stats.produced[k]-v.stats.spent[k]-v.stats.lost[k],"stock "+k);eq(api.population(v),v.stats.births-v.stats.sacrificed,"population")};
 function runThermal(){let v=api.start();const send=r=>v=api.submit(v,r),at=t=>v=api.advanceTo(v,t),once=op=>{send({type:"invoke",op});const j=api.lichJob(v);ok(j?.op===op,"start "+op);at(j.due);ok(v.events.some(x=>x.jobId===j.id&&x.type==="completed"),"settle "+op)};
 for(const [t,type,op] of commands){at(t);send({type,...(op?{op}:{}),...(type==="empowerPolicy"?{mode:"highest"}:{})})}at(482572);
+const transmutationAt=v.events.find(e=>e.type==="thermalMatured")?.at;
+ok(Number.isSafeInteger(transmutationAt),"paid Transmutation through the opening journal");
 const trial=(op,intensity,birthGoal)=>{const kind=op==="trialConductionThermal"?"refiner":"channeler",w=v.workers.find(w=>w.kind===kind);return {type:"invokeTrial",op,targets:[{id:w.id,firstMember:w.firstMember,cohortCount:w.count,count:1}],intensity,...(birthGoal?{birthGoal}:{})}};
 const quote=(op,i,n)=>api.trialPlan(v,trial(op,i,n));
 const weak=quote("trialConductionThermal",1),hot=quote("trialConductionThermal",2);ok(!weak.qualified&&!hot.qualified,"old shortcut rejected");ok(hot.reaction.duration<weak.reaction.duration&&hot.receiver.delivered<weak.receiver.delivered,"real heat/energy tradeoff");
@@ -19,6 +22,7 @@ const conductionOp="trialConductionThermal",receiver=()=>({type:"invokeTrial",op
 for(let i=0;i<200&&!api.trialPlan(v,receiver()).ready;i++){const q=api.trialPlan(v,receiver());ok(q.qualified,q.metric);if(q.missing.some(x=>x.includes("material"))&&api.status(v,"refine").ready)once("refine");else if(q.missing.some(x=>x.includes("remains")))once("recover");else once("draw")}
 const prepared=api.trialPlan(v,receiver());ok(prepared.ready&&prepared.qualified,"paid chamber and parallel feed");
 send(receiver());at(api.lichJob(v).due);ok(v.activeTraits.imprintChannel==="Thermal"&&v.discoveries.conduit,"paid direct receiver settled");
+const conductionAt=v.events.find(e=>e.type==="thermalReceiverCommissioned").at;
 fund("createChanneler");send({type:"refinerPolicyPatch",mana:0});
 const w=()=>v.workers.find(x=>x.kind==="channeler");
 const steady=api.production(w(),v),early=quote("trialAssemblyThermal",2,6);ok(!early.qualified,"new channeler should not bypass assembly preparation");
@@ -156,8 +160,8 @@ function compareFoundryFuels(){
   return {residueBeforeFirstLinings:residueBefore,firstLiningPrincipal:liningPrincipal,retainedResidue:api.chamberStatus(base).combustion.cinder,nextLiningCost:lining.cinderCost,outcomes};
 }
 const fuelChoice=compareFoundryFuels();
-for(const version of [65,64]){
- const saved=api.save(v),archived=saved.replace('"awakening-conversion-66"','"awakening-conversion-'+version+'"');
+for(const version of [66,65,64]){
+ const saved=api.save(v),archived=saved.replace('"awakening-conversion-67"','"awakening-conversion-'+version+'"');
  ok(archived!==saved,"actual schema substitution "+version);
  let rejected=false;try{api.load(archived)}catch(error){rejected=error.message==="Incompatible save"}
  ok(rejected,"schema "+version+" uses its pinned replay engine");
@@ -203,5 +207,6 @@ eq(improved.cost,forgeQuote.cost,"equivalent batch payment");
 eq(improved.ordinaryDuration,forgeQuote.ordinaryDuration,"equivalent ordinary work");
 eq(improved.retrofitLevel,forgeQuote.retrofitLevel+1,"installed lining used by subsequent forge batch");
 ok(improved.duration<forgeQuote.duration,"lining accelerates paid heated construction");
-return {initial:{weak:weak.metric,hot:hot.metric},developed:prepared.metric,steady,amplified,burst,assembly:{forms:assembly.birthCount,energy:assembly.internalMana,charge:assembly.charge,duration:assembly.duration,at:assemblyAt},foundry:{concentration,fuelShortage,passive:{elapsed:passive.now-passiveStart.now,births:passiveBirths,crystalsBurned:0},fuelChoice,forge:forgeQuote,retrofit:{cinder:retrofit.cinderCost,cost:retrofit.cost},improved},elapsed:v.now,workers:api.population(v),remainingRefiners:v.workers.filter(w=>w.kind==="refiner").length,replay:true}}
+auditCapital(v);
+return {timing:{awakeningToTransmutationMs:transmutationAt,transmutationToConductionMs:conductionAt-transmutationAt},initial:{weak:weak.metric,hot:hot.metric},developed:prepared.metric,steady,amplified,burst,assembly:{forms:assembly.birthCount,energy:assembly.internalMana,charge:assembly.charge,duration:assembly.duration,at:assemblyAt},foundry:{concentration,fuelShortage,passive:{elapsed:passive.now-passiveStart.now,births:passiveBirths,crystalsBurned:0},fuelChoice,forge:forgeQuote,retrofit:{cinder:retrofit.cinderCost,cost:retrofit.cost},improved},elapsed:v.now,workers:api.population(v),remainingRefiners:v.workers.filter(w=>w.kind==="refiner").length,replay:true}}
 console.log(JSON.stringify(runThermal(),null,2));
