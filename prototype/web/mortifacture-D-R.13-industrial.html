@@ -1273,7 +1273,9 @@ function mountConversionOpening(api){
   if(!refound.paidCost)return count+'<p>Restore your body before animating collectors.</p>';
   const cost='<p>Animating a generation-zero collector costs '+esc(money(refound.paidCost))+'.</p>';
   const room=refound.room<=0?'<p>There is no unreserved body slot.</p>':"";
-  return count+cost+room+(find("animate")?goLink("animate","Review construction"):"");
+  const inheritance=api.inheritanceStatus(v,"collector").generation;
+  const settings=inheritance>0?'<p>Collector construction currently inherits generation '+num(inheritance)+'. Set Collector inheritance to 0 in Production for the quoted cost.</p>'+openPolicy("production","Production settings"):"";
+  return count+cost+room+settings+(find("animate")?goLink("animate","Review construction"):"");
  }
  function thermalAssemblyDetails(c){const q=c.trial,j=c.current?api.lichJob(v):null;return '<section class="experiment-details"><h3>Thermal assembly</h3><p>Channel energy into a six-form construction batch within a 20-second working window. Participating channelers feed the experiment rather than the general mana pool. Burn surplus internal energy to accelerate construction.</p>'+(j?'<div class="heat-cycle"><i style="width:'+Math.min(100,100*(v.now-j.start)/(j.due-j.start))+'%"></i></div><p>'+num(j.integration?.participantCount??0)+' committed · '+seconds(j.due-v.now)+' remaining</p>':'')+'</section>'}
  function isThermalAllocation(op){return op==="trialConductionThermal"||op==="trialAssemblyThermal"}
