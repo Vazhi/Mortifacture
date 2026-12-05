@@ -130,9 +130,7 @@ async function browserCases(browser) {
     const after=await journal(page);
     assert.deepEqual(after.at(-1).request,{type:"invoke",op:"forge"});
     await tick(page,api.durations.forge);
-    // Persist actual elapsed simulation before replaying the persisted journal.
-    await page.locator("#menu-open").click();
-    await page.locator("#save").click();
+    // The 6-second advance crosses the app’s normal autosave interval.
     const saved=await page.evaluate(k=>JSON.parse(localStorage.getItem(k)).save,key);
     const paid=api.load(saved);
     assert(paid.capital.bodies.some(r=>r.op==="forge"),"Actual paid browser construction");

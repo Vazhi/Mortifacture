@@ -1317,9 +1317,9 @@ function createConversionOpening({technicalCap=256}={}){
   const yieldPerMaterial = BigInt(thermalFeedManaPerMaterial);
   const required = BigInt(receiver.load) + BigInt(combustionFuels.crystal.mana) * BigInt(requestedCharge);
   return {
-   ...q, requestedCharge, feedRequired: ((required + yieldPerMaterial - 1n) / yieldPerMaterial).toString(),
+   ...q, cost: copy(receiver.stockCost), requestedCharge, feedRequired: ((required + yieldPerMaterial - 1n) / yieldPerMaterial).toString(),
    releaseLimit: thermalReceiverReleaseLimit,
-   directAfterInput: receiver.delivered - (q.cost.mana ?? 0), stockManaChange: q.netMana,
+   directAfterInput: receiver.delivered - (receiver.stockCost.mana ?? 0), stockManaChange: q.netMana,
   };
  }
  function jobInterruption(j) {
@@ -1418,7 +1418,8 @@ function createConversionOpening({technicalCap=256}={}){
     const part = parts.find(x => x.id === w.id);
     need(part, "Empowerment target is outside the comparison roster");
     const improved = {...w, id: "empowered-member", count: 1, power: w.power + 1};
-    projected = {...view, workers: [...view.workers, improved]};
+    const remaining = w.count===1 ? [] : [{...w, firstMember:w.firstMember+1, count:w.count-1}];
+    projected = {...view, workers: view.workers.flatMap(m => m===w ? [improved,...remaining] : [m])};
     part.count--;
     parts.push({id: improved.id, count: 1});
     affected.push({member: w.firstMember, count: 1, generation: w.generation});
@@ -1487,10 +1488,11 @@ function mountConversionOpening(api){
  function replaceSession(state,u){restoreSession(state,u);autosaveBlocked=false;return persist()}
  // Normalize the incoming simulation before replacing the running civilization.
  function restoreSession(state,u={}){
+  if(!u||typeof u!=="object"||Array.isArray(u))u={};
   workshopPage = workshopDestinations.includes(u.workshopPage) ? u.workshopPage : "Work";
   receiverOpen = workshopPage === "Discoveries" && u.receiverOpen === true;
   receiverTargets = []; receiverCharge = 6; investmentOpen = null; review = null; workshopNotice = "";
-  if(!u||typeof u!=="object"||Array.isArray(u))u={};
+  workshopReturn = null; returnFocus = null;
   if(!state.lichCommitmentProtection)state=api.submit(state,{type:"protectLichCommitment"});
   if(state.suspendAll&&!state.resumeLichDuringAll)state=api.submit(state,{type:"suspendWorkers",value:true});
   allocationConfirmation=null;if($("allocation-confirm").open)$("allocation-confirm").close();
@@ -1546,7 +1548,7 @@ function mountConversionOpening(api){
  const recurringActions=new Set(["draw","recover","refine","empower","advance","condenseMana","compactRemains","densifyMaterial","circulate","expandWorkshop","expandConduit",...Object.keys(api.builds)]);
  const actionMode=c=>recurringActions.has(c.id)&&!c.recoveryExposure&&!c.recurringSuspended?"select":"invoke";
  const actionButton=(c,primary=true)=>'<button '+(primary?'class="primary" ':'')+'data-admit="'+actionMode(c)+'" data-op="'+esc(c.id)+'" '+(!c.ready||c.current||broken?"disabled":"")+'>'+esc(c.current?"In progress":c.title)+'</button>';
- function admit(type,op){if(op==="empower"&&!v.empowerPolicy){v=api.submit(v,{type:"empowerPolicy",mode:"highest"});persist()}const s=api.status(v,op);const r={type,op};if(s.recoveryExposure){if(!confirm(s.recoveryExposure.reason+". Proceed with this paid action on member "+s.recoveryExposure.member+"?"))return false;r.acceptExposure=true}return send(r)}
+ function admit(type,op){const s=api.status(v,op);const r={type,op};if(s.recoveryExposure){if(!confirm(s.recoveryExposure.reason+". Proceed with this paid action on member "+s.recoveryExposure.member+"?"))return false;r.acceptExposure=true}return send(r)}
  function completedChoice(id,e){return !!e&&["discovered","architectureChanged"].includes(e.type)&&e.op!=="embody"&&(id===e.op||id==="trialTransmutationThermal"&&e.op==="imprintRefine"&&e.method==="Thermal"||api.trials[id]?.imprint===e.op&&api.trials[id]?.method===e.method)}
  function recordGain(e){if(e.type==="failed"&&e.actor!=="lich")lastWorkerFailure[e.op]=e;if(e.type==="completed")for(const [k,n] of Object.entries(e.out??{}))if(n>0&&!(k==="mana"&&["draw","channel"].includes(e.op)))lastGain[k]={amount:n,op:e.op,at:e.at}}
  function events(){for(let i=eventIndex;i<v.events.length;i++){const e=v.events[i];recordGain(e);if(completedChoice(choice,e)){completion={event:i,source:choice,category:screen};persist()}if(["titanCapacityUnlocked","discovered","commissioned","architectureDeveloped","architectureAbandoned","recoveryCertified","recoveryExposed","phaseChanged","workforceDismantled","workforceDepowered","workforceRepurposed","infrastructureRetired"].includes(e.type)){notice=e.type==="titanCapacityUnlocked"?"Titan capacity unlocked: "+num(e.capacity)+" constituents":e.type==="phaseChanged"?"Foundry established":e.type==="recoveryCertified"?"Independent remains anchor witnessed":e.type==="recoveryExposed"?"Recovery anchor exposed":(e.label??e.name??e.method??e.type)+" · recorded"}}eventIndex=v.events.length}
@@ -1559,7 +1561,7 @@ function mountConversionOpening(api){
  function collectorInfo(c){if(c.id==="empower"&&c.targetKind!=="collector")return "";if(c.id!=="animate"&&c.id!=="empower"&&c.id!=="developExcavation"&&c.id!=="developExcavationTools")return "";return (c.id==="animate"?'<p>New collectors start unpowered and gather remains without mana. Empowerment may add a recurring mana cost.</p>':"")+workerRates("collector")}
  function empowermentControls(c){if(c.id!=="empower")return "";const q=api.empowermentPlan(v),labels={highest:"Highest",lowest:"Lowest",equalize:"Equalize"},explain={highest:"Improve the highest-power form. Stop if its next upgrade is unaffordable.",lowest:"Improve the lowest-power form first.",equalize:"Raise the closest form below the rounded-down average; then catch up toward the next level.",legacy:"Previously selected behavior prioritizes the highest affordable form. Choose a policy to use strict targeting."};return '<section class="empower-policy"><b>Power targeting</b><div class="controls">'+Object.entries(labels).map(([mode,label])=>'<button data-empower-policy="'+mode+'" aria-pressed="'+(q.mode===mode)+'">'+label+'</button>').join("")+'</div><p>'+esc(explain[q.mode])+'</p>'+(q.mode==="equalize"?'<p>Average floor '+num(q.floor)+' · '+num(q.count)+' forms · current leveling goal '+num(q.goal??q.floor)+'</p>':"")+'</section>'}
  function empowerPreview(c){if(c.id!=="empower")return "";const w=v.workers.find(w=>w.id===c.target);if(!w)return "";const before=quoteRate(w),after=quoteRate({...w,power:w.power+1}),line=q=>w.kind==="channeler"?"Channels "+rate((q.out.mana??0)/q.seconds)+" mana/s; uses "+money(q.cost).replace("No resource cost","no fuel")+" per "+rate(q.seconds)+"s of work":"Consumes "+money(q.cost).replace("No resource cost","nothing")+"; produces "+money(q.out).replace("No resource cost","no resource output")+" every "+rate(q.seconds)+"s";return '<section class="flow-preview"><b>Power '+num(w.power)+' → '+num(w.power+1)+'</b><p>Target cannot produce while being empowered. Repeating may keep it out of production. Each successive power level costs more.</p><b>Recurring operation (per form)</b><p>Before: '+esc(line(before))+'.</p><p>After: '+esc(line(after))+'.</p>'+(w.kind==="collector"&&(after.cost.mana??0)>0?'<p class="risk">This collector will consume mana every productive cycle, even while the lich is idle. The empowerment price above is separate.</p>':"")+'</section>'}
- function resourceFlows(){const now=v.now,last=flowSamples.at(-1);if(!last||now<last.at)flowSamples=[];if(!flowSamples.length||now-flowSamples.at(-1).at>=1000){flowSamples.push({at:now,stock:{...v.stock},stockFraction:v.manaFraction,produced:{...v.stats.produced},spent:{...v.stats.spent},lost:{...v.stats.lost},producedFraction:v.manaProducedFraction??0,spentFraction:v.manaSpentFraction??0});while(flowSamples.length>25)flowSamples.shift()}const first=flowSamples[0],elapsed=(now-first.at)/1000,actual={},possible={},committed={};for(const r of Object.keys(v.stock)){actual[r]={input:elapsed?(v.stats.spent[r]-first.spent[r]+(r==="mana"?((v.manaSpentFraction??0)-first.spentFraction)/1000000:0))/elapsed:0,output:elapsed?(v.stats.produced[r]-first.produced[r]+(r==='mana'?((v.manaProducedFraction??0)-first.producedFraction)/1000000:0))/elapsed:0,loss:elapsed?(v.stats.lost[r]-first.lost[r])/elapsed:0};possible[r]={input:0,output:0};committed[r]={input:0,output:0}}for(const w of v.workers){if(w.kind==="assembler")continue;const q=quoteRate(w),n=api.stationAllowance(v,w);for(const r of Object.keys(possible)){possible[r].input+=(q.cost[r]??0)*n/q.seconds;possible[r].output+=(q.out[r]??0)*n/q.seconds}}for(const j of v.jobs){const dt=(j.due-j.start)/1000;if(dt<=0)continue;for(const r of Object.keys(committed)){committed[r].input+=(j.cost[r]??0)/dt;committed[r].output+=(j.out[r]??0)/dt}}const channeling=v.jobs.filter(j=>j.flow).reduce((n,j)=>{const delay=j.integration?.sustain?.warmup??j.outputDelay??0;return n+(v.now<j.start+delay?0:(j.out.mana??0)*1000/(j.due-j.start-delay))},0);const drain=v.jobs.filter(j=>j.flow).reduce((n,j)=>n+(j.cost.mana??0)*1000/(j.due-j.start),0);return {actual,possible,committed,elapsed,channeling,drain}}
+ function resourceFlows(){const now=v.now,last=flowSamples.at(-1);if(!last||now<last.at)flowSamples=[];if(!flowSamples.length||now-flowSamples.at(-1).at>=1000){flowSamples.push({at:now,eventCount:v.events.length,stock:{...v.stock},stockFraction:v.manaFraction,produced:{...v.stats.produced},spent:{...v.stats.spent},lost:{...v.stats.lost},producedFraction:v.manaProducedFraction??0,spentFraction:v.manaSpentFraction??0});while(flowSamples.length>25)flowSamples.shift()}const first=flowSamples[0],elapsed=(now-first.at)/1000,actual={},possible={},committed={};for(const r of Object.keys(v.stock)){actual[r]={input:elapsed?(v.stats.spent[r]-first.spent[r]+(r==="mana"?((v.manaSpentFraction??0)-first.spentFraction)/1000000:0))/elapsed:0,output:elapsed?(v.stats.produced[r]-first.produced[r]+(r==='mana'?((v.manaProducedFraction??0)-first.producedFraction)/1000000:0))/elapsed:0,loss:elapsed?(v.stats.lost[r]-first.lost[r])/elapsed:0};possible[r]={input:0,output:0};committed[r]={input:0,output:0}}for(const w of v.workers){if(w.kind==="assembler")continue;const q=quoteRate(w),n=api.stationAllowance(v,w);for(const r of Object.keys(possible)){possible[r].input+=(q.cost[r]??0)*n/q.seconds;possible[r].output+=(q.out[r]??0)*n/q.seconds}}for(const j of v.jobs){const dt=(j.due-j.start)/1000;if(dt<=0)continue;for(const r of Object.keys(committed)){committed[r].input+=(j.cost[r]??0)/dt;committed[r].output+=(j.out[r]??0)/dt}}const channeling=v.jobs.filter(j=>j.flow).reduce((n,j)=>{const delay=j.integration?.sustain?.warmup??j.outputDelay??0;return n+(v.now<j.start+delay?0:(j.out.mana??0)*1000/(j.due-j.start-delay))},0);const drain=v.jobs.filter(j=>j.flow).reduce((n,j)=>n+(j.cost.mana??0)*1000/(j.due-j.start),0);return {actual,possible,committed,elapsed,channeling,drain}}
  function quantity(k,n){const fraction=k==="mana"?v.manaFraction:0;return num(n)+(fraction?"."+String(fraction).padStart(6,"0").replace(/0+$/,""):"")}
  function stockSummary(k,x){
   const protectedLabel=k==="remains"?"intact remains":k==="material"?"Thermal substrate":"protected";
@@ -1931,6 +1933,13 @@ function mountConversionOpening(api){
   const lost=amount(v.stats.lost[k])-amount(first.lost[k]);
   const stockChange=amount(v.stock[k],fractional?v.manaFraction:0)-amount(first.stock[k],fractional?first.stockFraction:0);
   const net=grossOut-grossIn-lost;
+  let receiverOut=0n, receiverIn=0n;
+  for (let i=first.eventCount;i<v.events.length;i++) {
+   const e=v.events[i];
+   if (e.type !== "thermalReceiverCommissioned") continue;
+   receiverIn+=amount(e.stockCost[k]??0);
+   if (fractional) receiverOut+=amount(e.surplus);
+  }
   const format=n=>{
    const absolute=n<0n?-n:n, fraction=absolute%1000000n;
    return (n<0n?"−":"")+num(absolute/1000000n)+(fraction?"."+String(fraction).padStart(6,"0").replace(/0+$/,""):"")+" "+k;
@@ -1939,7 +1948,10 @@ function mountConversionOpening(api){
    measurement("Gross produced",format(grossOut))+measurement("Gross spent",format(grossIn))+
    measurement("Gross lost",format(lost))+measurement("Net recorded",format(net))+
    measurement("Stock change",format(stockChange))+
-   measurement("Unattributed production",format(grossOut))+measurement("Unattributed spending",format(grossIn))+
+   (receiverOut ? measurement("Receiver stock surplus",format(receiverOut)) : "")+
+   (receiverIn ? measurement("Receiver gross payment",format(receiverIn)) : "")+
+   measurement("Unattributed production",format(grossOut-receiverOut))+
+   measurement("Unattributed spending",format(grossIn-receiverIn))+
    measurement("Unattributed loss",format(lost))+measurement("Stock reconciliation residual",format(stockChange-net))+
    '</dl></section>';
  }
@@ -2008,7 +2020,7 @@ function mountConversionOpening(api){
    (editable ? '<details data-disclosure="receiver-participants"><summary>Participants and working charge</summary>'+
     '<label>Requested working charge <input id="receiver-charge" type="number" min="1" value="'+receiverCharge+'"></label>'+
     members+workshopButton("clear-roster","Clear selection")+'</details>'+
-    '<button data-workshop="review:receiver" aria-describedby="receiver-blockers" '+(instrument.ready&&!broken?"":"disabled")+
+    '<button data-workshop="review:receiver" '+(feedback.length?'aria-describedby="receiver-blockers" ':"")+(instrument.ready&&!broken?"":"disabled")+
      '>Review commission</button>' : '')+
    '<div class="workshop-actions">'+Object.entries(investmentNames).map(([op,label])=>workshopButton("investment:"+op,label)).join("")+'</div>'+
    workshopButton("back-work","Back to Work")+'</section>';
@@ -2088,7 +2100,7 @@ function mountConversionOpening(api){
   $("screen").hidden=true;
   if (intro) return;
   const relevant = entries.filter(c => workshopDestination(c) === workshopPage);
-  const catalog = relevant.length ? '<details data-disclosure="workshop-catalog"'+(workshopPage==="Develop"?" open":"")+
+  const catalog = relevant.length ? '<details data-disclosure="workshop-catalog-'+workshopPage+'"'+(workshopPage==="Develop"?" open":"")+
    '><summary>'+esc(workshopPage==="Discoveries"?"Known inquiries":"Other "+workshopPage.toLowerCase()+" actions")+'</summary>'+
    '<div class="workshop-actions">'+relevant.map(c=>goLink(c.id,c.title)).join("")+'</div></details>' : '';
   const hasDetail = cardItem && workshopDestination(cardItem)===workshopPage &&

@@ -1107,9 +1107,9 @@ export function createConversionOpening({technicalCap=256}={}){
   const yieldPerMaterial = BigInt(thermalFeedManaPerMaterial);
   const required = BigInt(receiver.load) + BigInt(combustionFuels.crystal.mana) * BigInt(requestedCharge);
   return {
-   ...q, requestedCharge, feedRequired: ((required + yieldPerMaterial - 1n) / yieldPerMaterial).toString(),
+   ...q, cost: copy(receiver.stockCost), requestedCharge, feedRequired: ((required + yieldPerMaterial - 1n) / yieldPerMaterial).toString(),
    releaseLimit: thermalReceiverReleaseLimit,
-   directAfterInput: receiver.delivered - (q.cost.mana ?? 0), stockManaChange: q.netMana,
+   directAfterInput: receiver.delivered - (receiver.stockCost.mana ?? 0), stockManaChange: q.netMana,
   };
  }
  function jobInterruption(j) {
@@ -1208,7 +1208,8 @@ export function createConversionOpening({technicalCap=256}={}){
     const part = parts.find(x => x.id === w.id);
     need(part, "Empowerment target is outside the comparison roster");
     const improved = {...w, id: "empowered-member", count: 1, power: w.power + 1};
-    projected = {...view, workers: [...view.workers, improved]};
+    const remaining = w.count===1 ? [] : [{...w, firstMember:w.firstMember+1, count:w.count-1}];
+    projected = {...view, workers: view.workers.flatMap(m => m===w ? [improved,...remaining] : [m])};
     part.count--;
     parts.push({id: improved.id, count: 1});
     affected.push({member: w.firstMember, count: 1, generation: w.generation});
