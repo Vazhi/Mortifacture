@@ -29,7 +29,14 @@ export function mountConversionOpening(api){
    const next=candidates(fresh).filter(node=>focusKey(node)===focus)[Math.max(0,ordinal)];
    if (next) {
     const update=(oldParent,newParent)=>{
-     if(oldParent===active)return;
+     if(oldParent===active){
+      // Preserve the live edit, not obsolete constraints or ARIA state.
+      if(receiverField(active))for(const key of ["min","max","step","required","disabled","aria-invalid","aria-describedby"]){
+       if(newParent.hasAttribute(key))oldParent.setAttribute(key,newParent.getAttribute(key));
+       else oldParent.removeAttribute(key);
+      }
+      return;
+     }
      const oldChild=[...oldParent.childNodes].find(n=>n===active||n.contains?.(active));
      const newChild=[...newParent.childNodes].find(n=>n===next||n.contains?.(next));
      if(!oldChild||!newChild)return;
@@ -61,7 +68,7 @@ export function mountConversionOpening(api){
   if(!u||typeof u!=="object"||Array.isArray(u))u={};
   workshopPage = workshopDestinations.includes(u.workshopPage) ? u.workshopPage : "Work";
   receiverOpen = workshopPage === "Discoveries" && u.receiverOpen === true;
-  receiverTargets = []; receiverCharge = 6; investmentOpen = null; review = null; workshopNotice = "";
+  receiverTargets = []; receiverCharge = 6; receiverInputDrafts.clear(); investmentOpen = null; review = null; workshopNotice = "";
   workshopReturn = null; returnFocus = null; investmentConfig = null;
   if(!state.lichCommitmentProtection)state=api.submit(state,{type:"protectLichCommitment"});
   if(state.suspendAll&&!state.resumeLichDuringAll)state=api.submit(state,{type:"suspendWorkers",value:true});
@@ -426,6 +433,7 @@ export function mountConversionOpening(api){
  let workshopPage = "Work", receiverOpen = false, investmentOpen = null, review = null;
  let workshopReturn = null, investmentConfig = null;
  let receiverTargets = [], receiverCharge = 6, returnFocus = null, workshopNotice = "";
+ const receiverInputDrafts=new Map();
  function workshopDestination(card) {
   if (card.trial || card.thermal || card.proof || card.result ||
       card.category === "Discover" || card.id === "ledger" || card.id.startsWith("trial")) return "Discoveries";
@@ -558,6 +566,60 @@ export function mountConversionOpening(api){
    measurement("Ignition",money(r.ignition))+measurement("Direct feed inputs",money(r.feedCost))+
    '</dl>';
  }
+ // Invalid drafts are separate from the last explicitly valid quote.
+ function receiverField(x){return x?.id==="receiver-charge"||!!x?.dataset.receiverMember}
+ function receiverFieldKey(x){return x.id==="receiver-charge"?"charge":[x.dataset.receiverMember,x.dataset.first,x.dataset.cohort].join(":")}
+ function receiverMemberKey(w){return [w.id,w.firstMember,w.cohortCount].join(":")}
+ function receiverFieldValue(x){
+  return x.id==="receiver-charge"?receiverCharge:receiverTargets.find(t=>receiverMemberKey(t)===receiverFieldKey(x))?.count??0;
+ }
+ function receiverFieldProblem(x){
+  const n=x.valueAsNumber, charge=x.id==="receiver-charge";
+  if(charge)return x.value===""||x.validity.badInput||!Number.isSafeInteger(n)||n<1?"Working charge: enter a positive whole number.":"";
+  const w=api.trialOptions(v,receiverAction).find(w=>receiverMemberKey(w)===receiverFieldKey(x));
+  const label="Refiner #"+x.dataset.first+" (cohort "+x.dataset.receiverMember+")";
+  if(!w||x.disabled)return label+": interval no longer available; clear the selection or explicitly revert the edit.";
+  return x.value===""||x.validity.badInput||!Number.isSafeInteger(n)||n<0||n>w.maximum?
+    label+": enter a whole count from 0 to "+num(w.maximum)+".":"";
+ }
+ function receiverInputEdit(x){
+  // Input fires before change/blur, so unfinished edits disarm immediately.
+  if(review)workshopNotice="Quote changed. Review the updated terms before confirming.";
+  review=null;
+  const k=receiverFieldKey(x),problem=receiverFieldProblem(x);
+  if(problem)receiverInputDrafts.set(k,{value:x.value,reason:problem});
+  else{
+   receiverInputDrafts.delete(k);
+   const n=x.valueAsNumber;
+   if(k==="charge")receiverCharge=n;
+   else{
+    const member=Number(x.dataset.receiverMember),target={id:member,firstMember:Number(x.dataset.first),cohortCount:Number(x.dataset.cohort),count:n};
+    const ix=receiverTargets.findIndex(t=>t.id===member);
+    if(ix<0){if(n)receiverTargets.push(target)}
+    else if(n)receiverTargets[ix]=target;
+    else receiverTargets.splice(ix,1);
+   }
+  }
+  render();
+ }
+ function receiverInputsValid(){
+  // Recheck the actual DOM too, including changes with no dispatched event.
+  for(const x of document.querySelectorAll("#workshop #receiver-charge,#workshop [data-receiver-member]")){
+   const k=receiverFieldKey(x),problem=receiverFieldProblem(x);
+   if(problem||x.valueAsNumber!==receiverFieldValue(x)){
+    receiverInputDrafts.set(k,{value:x.value,reason:problem||"Displayed input differs from the last valid quote. Edit it explicitly or revert inputs."});
+   }
+  }
+  return receiverInputDrafts.size===0;
+ }
+ function receiverDraftAttrs(k,value){
+  const d=receiverInputDrafts.get(k);
+  return ' required step="1" value="'+esc(d?.value??value)+'"'+(d?' aria-invalid="true" aria-describedby="receiver-input-errors"':"");
+ }
+ function receiverInputNotice(){
+  return receiverInputDrafts.size?'<div id="receiver-input-errors" class="risk" role="alert"><p>Unresolved receiver input. Figures reflect the last valid configuration, not these edits. Review and confirmation are unavailable.</p><ul>'+
+   [...receiverInputDrafts.values()].map(d=>'<li>'+esc(d.reason)+'</li>').join("")+'</ul>'+workshopButton("revert-inputs","Revert invalid edits to last valid inputs")+'</div>':"";
+ }
  function receiverPanel() {
   const target = receiverTargets.length ? receiverTargets : null;
   const instrument = api.receiverInstrument(v, target, receiverCharge);
@@ -569,8 +631,8 @@ export function mountConversionOpening(api){
   const editable = !["committed","settled","undiscovered"].includes(instrument.kind);
   const members = (instrument.options ?? []).map(w => {
    const n = receiverTargets.find(t => t.id === w.id && t.firstMember === w.firstMember && t.cohortCount === w.cohortCount)?.count ?? 0;
-   return '<label>Refiner #'+num(w.firstMember)+' <input type="number" min="0" max="'+w.maximum+'" value="'+n+
-    '" data-receiver-member="'+w.id+'" data-first="'+w.firstMember+'" data-cohort="'+w.cohortCount+'"></label>';
+   return '<label>Refiner #'+num(w.firstMember)+' <input type="number" min="0" max="'+w.maximum+'"'+receiverDraftAttrs(receiverMemberKey(w),n)+
+    ' data-receiver-member="'+w.id+'" data-first="'+w.firstMember+'" data-cohort="'+w.cohortCount+'"></label>';
   }).join("");
   const stale=receiverTargets.filter(t=>!(instrument.options??[]).some(w=>w.id===t.id&&w.firstMember===t.firstMember&&w.cohortCount===t.cohortCount&&t.count<=w.maximum));
   const staleText=editable&&stale.length?'<p class="risk">Stale selected intervals (not substituted): '+esc(stale.map(t=>"#"+t.firstMember+"–"+(t.firstMember+t.cohortCount-1)+"; selected "+t.count+"; cohort "+t.id).join(" · "))+'</p>':'';
@@ -597,11 +659,11 @@ export function mountConversionOpening(api){
    (instrument.lichInterruption ? '<p>Commission replaces lich work · '+esc(name(instrument.lichInterruption.op))+'</p>' : '')+
    (instrument.lastAttempt ? '<p>Last attempt '+esc(instrument.lastAttempt.type === "failed" ? "failed" : "cancelled")+
     ' · '+esc(instrument.lastAttempt.reason)+' · no receiver settlement: no receiver payment or stock surplus recorded. Current quote is separate.</p>' : '')+
-   (feedback.length ? '<ul id="receiver-blockers" tabindex="0">'+feedback.map(x => '<li>'+esc(x)+'</li>').join("")+'</ul>' : instrument.ready ? '<p class="state ready">Qualified and admissible at current gross funding.</p>' : '')+
+   (feedback.length ? '<ul id="receiver-blockers" tabindex="0">'+feedback.map(x => '<li>'+esc(x)+'</li>').join("")+'</ul>' : instrument.ready&&!receiverInputDrafts.size ? '<p class="state ready">Qualified and admissible at current gross funding.</p>' : '')+
    (editable ? '<details data-disclosure="receiver-participants"><summary>Participants and working charge</summary>'+
-    '<label>Requested working charge <input id="receiver-charge" type="number" min="1" value="'+receiverCharge+'"></label>'+
-    members+workshopButton("clear-roster","Clear selection")+'</details>'+
-    '<button data-workshop="review:receiver" '+(feedback.length?'aria-describedby="receiver-blockers" ':"")+(instrument.ready&&!broken?"":"disabled")+
+    '<label>Requested working charge <input id="receiver-charge" type="number" min="1"'+receiverDraftAttrs("charge",receiverCharge)+'></label>'+
+    members+workshopButton("clear-roster","Clear selection")+'</details>'+receiverInputNotice()+
+    '<button data-workshop="review:receiver" '+(receiverInputDrafts.size?'aria-describedby="receiver-input-errors" ':feedback.length?'aria-describedby="receiver-blockers" ':"")+(instrument.ready&&!broken&&!receiverInputDrafts.size?"":"disabled")+
      '>Review commission</button>' : '')+
    '<div class="workshop-actions">'+Object.entries(investmentNames).map(([op,label])=>workshopButton("investment:"+op,label)).join("")+'</div>'+
    workshopButton("back-work","Back to Work")+'</section>';
@@ -626,8 +688,8 @@ export function mountConversionOpening(api){
     (p.powerBefore!=null?measurement("Target power",num(p.powerBefore)+" → "+num(p.powerAfter)):"")+
     '</dl><section class="investment-cycles"><h4>Recurring quoted production (comparison roster)</h4><p>Base production terms, not observed rates or pressure-modified scheduled work. Fuel is additional to the purchase.</p>'+
     '<h4>Current cycles</h4><ul>'+recurring(p.recurringBefore)+'</ul><h4>After completion</h4><ul>'+recurring(p.recurringAfter)+'</ul></section>' : '')+
-   '<p id="investment-blocker" tabindex="0">'+esc(p.missing.join(" · "))+'</p>'+
-   '<button data-workshop="review:investment" aria-describedby="investment-blocker" '+(p.ready&&!broken?"":"disabled")+'>Review paid investment</button>'+
+   '<p id="investment-blocker" tabindex="0">'+esc(p.missing.join(" · "))+'</p>'+receiverInputNotice()+
+   '<button data-workshop="review:investment" aria-describedby="'+(receiverInputDrafts.size?"receiver-input-errors":"investment-blocker")+'" '+(p.ready&&!broken&&!receiverInputDrafts.size?"":"disabled")+'>Review paid investment</button>'+
    (investmentOpen==="empower" ? '<p>Current target role: '+esc(v.modifyTarget.empower??"Any eligible")+' · policy: '+esc(api.empowermentPlan(v).mode)+' · energy: '+esc(v.compression.empowerMode)+'</p>'+workshopButton("configure:empower","Empowerment targets and modes") :
     investmentOpen==="developTransmutation"?workshopButton("configure:architecture-Thermal","Native / retrofit settings"):workshopButton("configure:forge","Other construction options"))+
    workshopButton("back-preview","Back")+'</section>';
@@ -656,7 +718,17 @@ export function mountConversionOpening(api){
   }
   if (verb === "prepare" || verb === "prepare-refiners") {investmentConfig=null;workshopReturn={action,top:window.scrollY};workshopPage="Discoveries";receiverOpen=true}
   if (verb === "investment") {returnFocus={action,top:window.scrollY};investmentOpen=value}
-  if (verb === "clear-roster") {receiverTargets=[];review=null}
+  if (verb === "clear-roster") {
+   receiverTargets=[];review=null;
+   for(const k of receiverInputDrafts.keys())if(k!=="charge")receiverInputDrafts.delete(k);
+   for(const x of document.querySelectorAll("#workshop [data-receiver-member]"))x.value="0";
+   delete rendered.workshop;workshopNotice="Selection cleared. Select participants and review again.";
+  }
+  if (verb === "revert-inputs") {
+   receiverInputDrafts.clear();review=null;
+   for(const x of document.querySelectorAll("#workshop #receiver-charge,#workshop [data-receiver-member]"))x.value=String(receiverFieldValue(x));
+   delete rendered.workshop;workshopNotice="Invalid edits reverted to last valid inputs. Review again.";
+  }
   if (verb === "back-work") {
    showWorkshop("Work",false);
    if (workshopReturn) window.scrollTo(0,workshopReturn.top);
@@ -664,15 +736,18 @@ export function mountConversionOpening(api){
   }
   if (verb === "back-preview") {investmentOpen=null;review=null}
   if (verb === "review") {
+   review=null;
+   if(!receiverInputsValid()){render();return}
    const q = workshopReviewQuote(value);
    if (q.ready) review={kind:value,identity:quoteIdentity(q),payment:money(q.cost??q.quote?.cost),duration:q.duration??q.quote?.duration};
    else workshopNotice=q.missing.join(" · ");
   }
   if (verb === "confirm" && review) {
-   const q = workshopReviewQuote(review.kind);
-   if (!q.ready || quoteIdentity(q)!==review.identity) workshopNotice="Quote changed. Review the updated terms before confirming.";
+   if(!receiverInputsValid()){review=null;render();return}
+   const q = workshopReviewQuote(review.kind), identity=review.identity;
+   review=null; // send() renders synchronously: do not validate a consumed review against the new contract.
+   if (!q.ready || quoteIdentity(q)!==identity) workshopNotice="Quote changed. Review the updated terms before confirming.";
    else if (send(q.request)) {investmentOpen=null;workshopNotice="Action admitted"}
-   review=null;
   }
   if (verb === "cancel-review") review=null;
   render();
@@ -694,7 +769,7 @@ export function mountConversionOpening(api){
   if (intro) return;
   if(review) {
    const current=workshopReviewQuote(review.kind);
-   if(!current.ready||quoteIdentity(current)!==review.identity){review=null;workshopNotice="Quote changed. Review the updated terms before confirming."}
+   if(!receiverInputsValid()||!current.ready||quoteIdentity(current)!==review.identity){review=null;workshopNotice="Quote changed. Review the updated terms before confirming."}
   }
   const relevant = entries.filter(c => workshopDestination(c) === workshopPage);
   const catalog = relevant.length ? '<details data-disclosure="workshop-catalog-'+workshopPage+'"'+(workshopPage==="Develop"?" open":"")+
@@ -750,18 +825,8 @@ export function mountConversionOpening(api){
  document.addEventListener("click",e=>{const r=e.target.closest("[data-resource]");if(r){openResourceInfo(r.dataset.resource);return}const b=e.target.closest("button");if(!b)return;const d=b.dataset;if(d.workshop){workshopAction(d.workshop);return}if(d.resourceView){openResourceInfo(d.resourceView,d.detailed==="true");return}if(d.tutorial||b.id==="tutorial-toggle"){tutorial=d.tutorial?d.tutorial==="on":!tutorial;render();persist();return}if(d.allocationConfirm==="reopen"){confirmRefinerPolicy();return}if(d.allocationConfirm==="cancel"){closeAllocationConfirmation();render();return}if(d.close){$(d.close).close();return}if(d.policyOpen){openPolicies(d.policyOpen);return}if(d.runeOrder){try{const r={type:"runeOrder",...JSON.parse($("rune-target").value),quantity:Number($("rune-quantity").value)};if(d.runeOrder==="master"){r.mode="master";r.quantity=1}else if(d.runeOrder==="copy"){r.mode="embed";r.masterId=api.runeStatus(v).master?.jobId}const q=api.runeQuote(v,r);if(!q.ready)throw Error(q.missing.join(" · "));if(confirm((q.mode==="master"?"Create master from ":q.mode==="embed"?"Embed Temperance in ":"Remove inscription from ")+num(q.count)+" forms. Pay "+money(q.cost)+". "+(q.mode==="erase"?"Recover "+money(q.out)+". ":"")+seconds(q.duration)+". Interrupt selected unpaid work?"))send(r)}catch(e){message=e.message;render()}return}if(d.correction){try{const target=JSON.parse($("correction-cohort").value),quantity=Number($("correction-quantity").value),mode=d.correction,power=Number($("correction-power")?.value??0),to=$("correction-role")?.value,technique=d.technique??"basic",r={type:"workforceOrder",technique,...(target.kind?{targets:api.workforceTargets(v,target.kind,quantity,mode,power,to)}:{...target,quantity}),mode,...(mode==="depower"?{power}:mode==="repurpose"?{to}:{})},q=api.workforceQuote(v,r);const consequence=q.mode==="depower"?"Reduce power of "+num(q.count)+" forms to "+q.power:q.mode==="repurpose"?"Repurpose "+num(q.count)+" "+q.kind+" as "+q.to+"; keep body and power, reset role mastery and incompatible inherited practice; "+(q.parts.some(p=>p.retainedGeneration)?"retain compatible generation "+q.parts.map(p=>p.retainedGeneration).join(", "):"reset lineage")+". Pay "+money(q.cost)+"; reuse "+money(q.reused)+" physical capital."+q.parts.map(p=>p.conversionPreview?"\n"+p.count+" × member #"+p.firstMember+": "+money(p.conversionPreview.before.out)+" / "+rate(p.conversionPreview.before.duration/1000)+"s (inputs "+money(p.conversionPreview.before.cost)+") → "+money(p.conversionPreview.after.out)+" / "+rate(p.conversionPreview.after.duration/1000)+"s (inputs "+money(p.conversionPreview.after.cost)+")"+(p.handlingPractice?"; retain material handling "+p.handlingPractice+" from actual extraction work":""):"").join(""):"Permanently remove "+num(q.count)+" "+q.kind+" forms; lose their mastery, power and lineage. Reclaim "+money(q.output);if(!confirm(consequence+". "+q.technique.name+". Paid inputs: "+money(q.cost)+". "+q.parts.length+" selected cohort interval(s). "+seconds(q.duration)+". Affected unpaid work will be interrupted."+(q.recoveryExposure?" "+q.recoveryExposure.reason+". Explicitly accept exposure?":" Continue?")))return;if(q.recoveryExposure)r.acceptExposure=true;send(r)}catch(e){message=e.message;render()}return}if(d.retireInfrastructure){try{const q=api.infrastructureQuote(v,d.retireInfrastructure,Number(d.receipt));if(confirm(q.effect+". Lose "+money(q.capacityLoss)+" capacity, reclaim "+money(q.output)+". "+seconds(q.duration)+". Workers without a station become dormant. Continue?")){if(send({type:"retireInfrastructure",op:q.op,jobId:q.jobId}))updatePolicies()}}catch(e){message=e.message;render()}return}if(d.request){const r=JSON.parse(d.request);if(send(r))updatePolicies();else if($("policies").open)$("policy-error").textContent=message;return}if(d.experimentDetail){expandedExperiment=expandedExperiment===d.experimentDetail?null:d.experimentDetail;render();return}if(d.participantGo){participantReturn={source:choice,target:d.participantGo};go(d.participantGo);return}if(d.go){if($("policies").open)$("policies").close();if($("info").open)$("info").close();if(d.method&&!send({type:"imprintChoice",op:d.go,method:d.method}))return;go(d.go);return}if(d.tab){const t=tabs().find(x=>x.name===d.tab);if(t)go(t.items.find(c=>c.actionable)?.id??t.items[0].id);return}if(d.choice){go(d.choice);return}if(d.empowerPolicy){send({type:"empowerPolicy",mode:d.empowerPolicy});return}if(d.mute){if(muted.has(d.mute))muted.delete(d.mute);else muted.add(d.mute);persist();render();return}if(d.fragmentStructure){try{const id=Number(d.fragmentStructure),q=api.structureQuote(v,id);if(!q.ready)throw Error(q.missing.join(" · "));if(confirm("Destroy structural integrity. Pay "+money(q.cost)+"; recover "+money(q.out)+" in "+seconds(q.duration)+"?"))send({type:"fragmentStructure",id})}catch(err){message=err.message;render()}return}if(d.titanJoin||d.titanSeparate){try{const r=d.titanJoin?{type:"titanOrder",mode:"join",targets:[...document.querySelectorAll("input[data-titan-target]")].map(x=>{const w=api.titanStatus(v).targets.find(w=>w.id===Number(x.dataset.titanTarget));if(!w)throw Error("Constituents changed; review again");return {id:w.id,firstMember:w.firstMember,cohortCount:w.cohortCount,count:Number(x.value)}}).filter(x=>x.count!==0),...($("titan-lot").value?{lotId:Number($("titan-lot").value)}:{})}:{type:"titanOrder",mode:"separate",id:Number(d.titanSeparate)},q=api.titanQuote(v,r);if(!q.ready)throw Error(q.missing.join(" · "));if(confirm((q.mode==="join"?"Bind ":"Separate ")+q.count+" constituent forms. Pay "+money(q.cost)+". "+seconds(q.duration)+". "+(q.reused?"Consume "+q.reused+" intact remains. ":"")+(q.recoveryExposure?q.recoveryExposure.reason+". Accept exposure?":"Interrupt affected unpaid work?"))){if(q.recoveryExposure)r.acceptExposure=true;send(r)}}catch(err){message=err.message;render()}return}if(d.titanPolicy){const id=Number(d.titanPolicy);send({type:"titanPolicy",id,span:Number($("titan-span-"+id).value),enabled:true});return}if(d.pilot){try{if(document.activeElement?.matches("input,select"))document.activeElement.blur();send(pilotRequest(d.pilot==="repeat"))}catch(e){message=e.message;render()}return}if(d.thermalExperiment){try{send(thermalTrialRequest(d.thermalExperiment))}catch(e){message=e.message;render()}return}if(d.customTrial){try{const op=d.customTrial,options=api.trialOptions(v,op),targets=[...document.querySelectorAll("input[data-trial-op]")].filter(x=>x.dataset.trialOp===op).map(x=>{const w=options.find(w=>w.id===Number(x.dataset.trialId));if(!w)throw Error("Allocation changed; review again");return {id:w.id,firstMember:w.firstMember,cohortCount:w.cohortCount,count:Number(x.value)}}).filter(x=>x.count!==0),r={type:"invokeTrial",op,targets,...($("trial-birth-goal")?{birthGoal:Number($("trial-birth-goal").value)}:{}),...($("trial-intensity")?{intensity:Number($("trial-intensity").value)}:{}),...($("trial-framework")?.value?{lotId:Number($("trial-framework").value)}:{})},q=api.trialPlan(v,r);if(!q.ready)throw Error(q.missing.join(" · "));if(confirm((q.qualified?"Projected breakthrough. ":"Projected partial result. ")+q.metric+". Pay "+money(q.cost)+". "+(q.structure?"Consume intact structure #"+q.structure.lotId+" ("+q.structure.mass+" remains); save "+q.structure.materialSaved+" setup material and "+rate(q.structure.timeSaved/1000)+"s. ":"")+seconds(q.duration)+". Commit selected forms?"))send(r)}catch(err){message=err.message;render()}return}if(d.admit){admit(d.admit,d.op);return}if(d.demand){const n=Number($("demand-count").value);if(send({type:"demand",kind:d.demand,count:n}))batches[d.demand]=n;return}if(d.retire){const p=api.abandonPreview(v,d.retire);if(confirm("Retire "+p.method+"? Lose "+p.developmentLost+" development levels, "+money(p.principalLost)+" paid principal, "+p.bonusStationsLost+" bonus stations and interrupt "+p.dependentJobs.length+" jobs. "+p.salvageMaterial+" material recoverable only through paid salvage."))send({type:"abandonArchitecture",stage:d.retire,assetId:Number(d.asset)});return}
  if(b.id==="enter-founding"){sceneContinued=true;go("animate")}else if(b.id==="stop")send({type:"stop"});else if(b.id==="suspend-all")send({type:"suspendWorkers",value:!v.suspendAll});else if(b.id==="tasks-open"){$("tasks").showModal();render()}else if(b.id==="menu-open"){$("save-status").textContent="";$("session").showModal()}else if(b.id==="save"){download("mortifacture-D-R.13-save.json",{...JSON.parse(api.save(v)),ui:saveUI()});$("save-status").textContent="Save exported."}else if(b.id==="export"){exportPlaytest()}else if(b.id==="new"&&confirm("Begin a new civilization?"+(autosaveBlocked?" This will replace the unreadable stored save if saving succeeds.":""))){replaceSession(api.start());$("session").close();render()}});
  document.addEventListener("submit",e=>{const f=e.target;if(!f.dataset.policyForm)return;e.preventDefault();try{const r=policyRequest(f);if(r.type==="productionPolicy"&&r.kind==="refiner"){const source=f.dataset.policyForm==="thermalAllocation"?"allocation":"policies";if(f.contains(document.activeElement))document.activeElement.blur();applyRefinerPolicy(r,source);return}if(r.type==="expandRelayWithStructure"){const q=api.relayFrameworkQuote(v,r.id,r.lotId);if(!confirm("Expand relay "+r.id+" for "+money(q.cost)+" and "+q.structure.mass+" intact remains. "+seconds(q.duration)+". Consume framework on completion?"))return}if(send(r))updatePolicies();else $("policy-error").textContent=message}catch(x){if(f.dataset.policyForm==="thermalAllocation"){message=x.message;render()}else $("policy-error").textContent=x.message}});
- document.addEventListener("change",e=>{const x=e.target;if(x.id==="receiver-charge"||x.dataset.receiverMember){
- const n=Number(x.value), member=Number(x.dataset.receiverMember);
- if(Number.isSafeInteger(n)&&n>=Number(x.min)){
-  if(x.id==="receiver-charge")receiverCharge=n;
-  else {
-   receiverTargets=receiverTargets.filter(t=>t.id!==member);
-   if(n)receiverTargets.push({id:member,firstMember:Number(x.dataset.first),cohortCount:Number(x.dataset.cohort),count:n});
-  }
-  if(review)workshopNotice="Quote changed. Review the updated terms before confirming.";
-  review=null;
- }
- render();return;
+ document.addEventListener("input",e=>{if(receiverField(e.target))receiverInputEdit(e.target)});
+ document.addEventListener("change",e=>{const x=e.target;if(receiverField(x)){receiverInputEdit(x);return;
 }if(x.dataset.firing){const r={type:"thermalFiring",...JSON.parse(x.dataset.firing),mode:x.value};if(choice==="thermal-allocation")x.blur();send(r);return}if(x.id==="thermal-forge-batch"){send({type:"thermalForgeBatch",batch:Number(x.value)});return}
  if(x.id==="thermal-forge-fuel"){
   x.blur();

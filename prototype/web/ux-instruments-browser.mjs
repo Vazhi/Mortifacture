@@ -43,7 +43,7 @@ function clock({saved,ui}) {
 async function browserCases(browser) {
   let fixtureId=0;
   const phone={width:360,height:560}, desktop={width:1280,height:800};
-  const setup=async ({checkpoint=null,fixture=null,viewport=phone,baseline=false}={})=>{
+  const setup=async ({checkpoint=null,fixture=null,viewport=phone,baseline=false,mutateOnAdvance=null,observeState=false}={})=>{
     const context=await browser.newContext({viewport,hasTouch:viewport===phone,reducedMotion:"reduce"});
     await context.route(/^https?:/,route=>route.abort());
     const page=await context.newPage();
@@ -51,12 +51,20 @@ async function browserCases(browser) {
     page.on("pageerror",e=>errors.push(e.message));
     await page.addInitScript(clock,{saved:checkpoint?.save,ui:{sceneContinued:true}});
     let url=artifact;
-    if(fixture || baseline){
+    if(fixture || baseline || observeState){
       const source=baseline?execFileSync("git",["show",pin+":"+playtest],{encoding:"utf8",maxBuffer:4000000}):candidate;
       const entry="mountConversionOpening(conversionOpening);";
       assert(source.includes(entry),"Standalone mount");
-      const html=fixture?source.replace(entry,
-        "mountConversionOpening({...conversionOpening,start:()=>"+JSON.stringify(fixture)+"});"):source;
+      // Test-only state observation; explicit isolated mutation is used solely
+      // to reach stale/failed rendering, never claimed as a legal progression.
+      const html=(fixture||observeState)?source.replace(entry,()=>`{
+        const original=conversionOpening, mutation=${mutateOnAdvance?mutateOnAdvance.toString():"null"};
+        const remember=state=>(window.uxFixtureState=state,state);
+        mountConversionOpening({...original,start:()=>remember(${fixture?JSON.stringify(fixture):"original.start()"}),
+          load:raw=>remember(original.load(raw)),
+          submit:(state,request)=>remember(original.submit(state,request)),
+          advanceTo:(state,t)=>remember(original.advanceTo(mutation?mutation(structuredClone(state),t,original):state,t))});
+      }`):source;
       url=new URL("ux-a-isolated-"+(++fixtureId)+".html",output);
       writeFileSync(url,html);
     }
@@ -67,7 +75,17 @@ async function browserCases(browser) {
   async function noOverflow(page){
     assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),"Horizontal viewport clipping");
   }
-  const journal=async page=>page.evaluate(storageKey=>JSON.parse(JSON.parse(localStorage.getItem(storageKey)).save).journal,key);
+  const journal=async page=>page.evaluate(storageKey=>window.uxFixtureState?.journal??JSON.parse(JSON.parse(localStorage.getItem(storageKey)).save).journal,key);
+  const fixtureState=page=>page.evaluate(()=>window.uxFixtureState);
+  const inspectorRow=(page,label)=>page.locator("#info-content .instrument-data > div").filter({has:page.getByText(label,{exact:true})}).locator("dd");
+  const assertRow=async(page,label,value)=>assert.equal(await inspectorRow(page,label).innerText(),value,label);
+  const openReceiver=async page=>{
+    await locator(page,"prepare").click();
+    await page.getByText("Participants and working charge",{exact:true}).click();
+    const member=page.locator("[data-receiver-member]").first();
+    await member.fill("1");await member.press("Tab");
+    return member;
+  };
   {
     const {page,close}=await setup();
     await visible(page.locator("#phylactery-scene"),"Awakening phylactery");
@@ -109,6 +127,12 @@ async function browserCases(browser) {
   {
     const {page,close}=await setup({checkpoint:checkpoints.fundedForge});
     const before=await journal(page);
+    await locator(page,"prepare").scrollIntoViewIfNeeded();
+    const sourceScroll=await page.evaluate(()=>scrollY);
+    await locator(page,"prepare").tap();
+    await locator(page,"back-work").press("Enter");
+    assert(await locator(page,"prepare").evaluate(x=>x===document.activeElement));
+    assert(Math.abs(await page.evaluate(()=>scrollY)-sourceScroll)<=2,"Prepare Back restores scroll");
     await locator(page,"prepare").tap();
     await visible(page.getByText("Reference capacity",{exact:true}),"Reference distinct from selection");
     await visible(page.locator(".receiver-instrument .analog-needle"),"Receiver analog needle");
@@ -152,6 +176,82 @@ async function browserCases(browser) {
     console.log("PASS paid post-T path at 360×560; touch Prepare, no-spend comparisons, keyboard Back and actual forge settlement");
     await close();
   }
+  // Stable isolated exact-load fixture: real input/change/keyboard events,
+  // including attempted confirmation without blur and a direct DOM edit.
+  {
+    const {page,close}=await setup({fixture:isolatedReceiver(),viewport:desktop});
+    const member=await openReceiver(page),charge=page.locator("#receiver-charge");
+    const before=await journal(page);
+    await charge.focus();await tick(page,100);
+    assert(await charge.evaluate(x=>x===document.activeElement),"Focused charge survives live refresh");
+    const arm=async()=>{await locator(page,"review:receiver").click();await visible(locator(page,"confirm"),"Fresh review armed")};
+    const rejected=async(field,bad,valid,reason,blur)=>{
+      await arm();
+      await field.fill(bad);
+      assert.equal(await locator(page,"confirm").count(),0,"Every input event disarms before blur");
+      await visible(page.locator("#receiver-input-errors"),"Actionable invalid input feedback");
+      assert.match(await page.locator("#receiver-input-errors").innerText(),reason);
+      assert.equal(await field.getAttribute("aria-invalid"),"true");
+      if(blur){await field.press("Tab");assert(!(await field.evaluate(x=>x===document.activeElement)),"Tab leaves the edited input")}
+      assert(await locator(page,"review:receiver").isDisabled());
+      // Exercise the review handler even if the disabled control is invoked by script.
+      await locator(page,"review:receiver").dispatchEvent("click");
+      assert.equal(await locator(page,"confirm").count(),0);
+      assert.deepEqual(await journal(page),before,"Invalid edit cannot submit any command");
+      await field.fill(valid);await field.press("Tab");
+      assert.equal(await page.locator("#receiver-input-errors").count(),0);
+      assert.equal(await locator(page,"confirm").count(),0,"Correction is not renewed review");
+      assert(!(await locator(page,"review:receiver").isDisabled()));
+    };
+    for(const bad of ["","0","6.5","-1"])await rejected(charge,bad,"6",/positive whole number/,bad!=="0");
+    for(const bad of ["","0.5","-1","2"])await rejected(member,bad,"1",/whole count from 0 to 1/,true);
+    // Zero is a valid participant count, but explicitly deselects the roster.
+    await arm();await member.fill("0");await member.press("Tab");
+    assert.equal(await locator(page,"confirm").count(),0);assert(await locator(page,"review:receiver").isDisabled());
+    assert.deepEqual(await journal(page),before);
+    await member.fill("1");await member.press("Tab");
+    await arm();
+    await charge.evaluate(el=>el.value="0"); // deliberately no event
+    await locator(page,"confirm").dispatchEvent("click");
+    await visible(page.locator("#receiver-input-errors"),"Final DOM guard catches unreported invalid edit");
+    assert.deepEqual(await journal(page),before);
+    await locator(page,"revert-inputs").click();
+    assert.equal(await charge.inputValue(),"6");
+    assert.equal(await locator(page,"confirm").count(),0);
+    await arm();await locator(page,"confirm").click();
+    const committed=await fixtureState(page);
+    assert.equal(committed.journal.at(-1).request.op,"trialConductionThermal");
+    assert.equal(committed.journal.at(-1).request.intensity,6);
+    assert.deepEqual(committed.journal.at(-1).request.targets,receiverTargets(isolatedReceiver()));
+    await visible(page.getByText("Committed contract",{exact:true}),"Lawful admission after explicit renewal");
+    assert.equal(await page.locator("#receiver-input-errors").count(),0);
+    console.log("PASS isolated invalid/uncommitted charge and count edits, Tab, final DOM guard, revert and fresh lawful admission");
+    await close();
+  }
+  // Stale cohort identity/count while focused; no auto-substitution.
+  {
+    const fixture=isolatedReceiver();fixture.workers[0].count=2;fixture.nextMember++;
+    const {page,close}=await setup({fixture,viewport:desktop,mutateOnAdvance:(state,t)=>{
+      if(state.now===0&&t>0)state.workers[0].count=1;
+      return state;
+    }});
+    const member=await openReceiver(page);
+    await member.fill("2");await member.press("Tab");
+    assert.equal(await member.getAttribute("max"),"2");
+    await locator(page,"review:receiver").click();
+    await member.focus();await tick(page,200);
+    assert.equal(await locator(page,"confirm").count(),0);
+    assert.match(await page.locator(".receiver-instrument").innerText(),/Stale selected intervals \(not substituted\).*selected 2/s);
+    assert.equal(await member.getAttribute("max"),"1");
+    assert.equal(await member.getAttribute("data-cohort"),"1");
+    assert(await locator(page,"review:receiver").isDisabled());
+    assert(!(await journal(page)).some(x=>x.request.op==="trialConductionThermal"));
+    await locator(page,"clear-roster").click();
+    assert.equal(await member.inputValue(),"0");
+    await member.fill("1");await member.press("Tab");
+    assert(!(await locator(page,"review:receiver").isDisabled()));
+    await close();
+  }
   {
     const fixture=isolatedReceiver();
     const {page,close}=await setup({fixture,viewport:desktop});
@@ -162,19 +262,38 @@ async function browserCases(browser) {
     await member.press("Tab");
     await visible(page.getByText("Selected quote",{exact:true}),"Selection label");
     assert.match(await page.locator(".receiver-value").innerText(),/1,152 \/ 1,152 mana/);
+    await page.setViewportSize(phone);await noOverflow(page);await page.setViewportSize(desktop);
     await locator(page,"review:receiver").click();
     await locator(page,"confirm").click();
     await visible(page.getByText("Committed contract",{exact:true}),"Admitted receiver");
+    await page.setViewportSize(phone);await noOverflow(page);await visible(page.getByText("Committed contract",{exact:true}),"Mobile committed contract");await page.setViewportSize(desktop);
     assert.match(await page.locator(".receiver-instrument").innerText(),/Payment due at settlement/);
     assert.equal(await page.locator("#receiver-charge").count(),0);
     await tick(page,4985);
     await visible(page.getByText("Settled delivery",{exact:true}),"Receiver result");
+    await page.setViewportSize(phone);await noOverflow(page);await visible(page.getByText("Settled delivery",{exact:true}),"Mobile settled receiver");await page.setViewportSize(desktop);
+    assert.match(await page.locator(".receiver-instrument").innerText(),/actual stock net -198 mana/);
+    const settled=await fixtureState(page);
+    const receipt=settled.events.find(e=>e.type==="thermalReceiverCommissioned");
+    assert.deepEqual(receipt.stockCost,{mana:198,material:130,remains:98});
+    assert.equal(receipt.surplus,0);
+    for(const k of ["mana","remains","material"]){
+      assert.equal(settled.stock[k],fixture.stock[k]-receipt.stockCost[k]);
+      await page.locator("#resource-"+k).click();
+      await assertRow(page,"Gross spent",String(receipt.stockCost[k])+" "+k);
+      await assertRow(page,"Receiver gross payment",String(receipt.stockCost[k])+" "+k);
+      await assertRow(page,"Stock change","−"+receipt.stockCost[k]+" "+k);
+      await assertRow(page,"Stock reconciliation residual","0 "+k);
+      if(k==="mana")await assertRow(page,"Receiver stock surplus","0 mana");
+      await page.locator("#info").press("Escape");
+    }
     await locator(page,"back-work").click();
     await page.locator('.workshop-lane [data-go="createChanneler"]').click();
     await page.locator('[data-card="createChanneler"] [data-admit]').click();
     await tick(page,api.durations.createChanneler);
     await locator(page,"page:Work").click();
     assert.match(await page.locator(".workshop-lane").filter({hasText:"Generate mana"}).innerText(),/1 installed/);
+    await page.setViewportSize(phone);await noOverflow(page);await visible(page.getByText("Generate mana",{exact:true}),"Mobile channeler lane");await page.setViewportSize(desktop);
     await noOverflow(page);
     console.log("PASS isolated c6 render fixture: selected → committed → settled; first paid channeler lane at 1280×800; no pilot");
     await close();
@@ -267,6 +386,138 @@ async function browserCases(browser) {
     assert(!paid.activeTraits.imprintChannel);
     await close();
   }
+  // Actual mode commands on an expressly isolated equipped checkpoint.
+  {
+    const fixture=isolatedReceiver({yielded:7});
+    fixture.discoveries.lattice={at:0};fixture.stock.crystal=1000;
+    fixture.modifyTarget.empower=null;
+    fixture.compression.installation={jobId:1000,at:0,cost:{mana:0,remains:0,material:0}};
+    const {page,close}=await setup({fixture,viewport:desktop});
+    const member=await openReceiver(page);
+    await page.locator("#receiver-charge").fill("7");await page.locator("#receiver-charge").press("Tab");
+    const before=await journal(page),stock=fixture.stock;
+    const configuration=async()=>{
+      await locator(page,"configure:empower").click();
+      await page.locator('[data-card="empower"] [data-modify="empower"]').selectOption("refiner");
+      await page.locator('[data-card="empower"] [data-empower-policy="lowest"]').click();
+      await page.locator('#workshop [data-policy-open="equipment"]').click();
+    };
+    await locator(page,"investment:empower").click();
+    for(const mode of ["crystal","pressure","raw"]){
+      await configuration();
+      const form=page.locator('#policies form[data-policy-form="empowerMode"]');
+      await form.locator('select[name="mode"]').selectOption(mode);
+      await form.getByRole("button",{name:"Set empowerment energy"}).click();
+      assert.equal((await fixtureState(page)).compression.empowerMode,mode,"Actual energy mode applied");
+      await page.locator("#policies").press("Escape");
+      await locator(page,"return-config").click();
+      assert(await locator(page,"configure:empower").evaluate(x=>x===document.activeElement),"Focus returns to configuration source");
+      assert.match(await page.locator("#workshop").innerText(),new RegExp("energy: "+mode));
+      await visible(page.getByText("Direct feed",{exact:true}),"Same comparison survives mode change");
+      const state=await fixtureState(page);
+      assert.deepEqual(state.stock,stock,"Mode choices spend no stock");
+      assert.equal(state.modifyTarget.empower,"refiner");
+      assert.equal(state.empowerPolicy,"lowest");
+    }
+    await locator(page,"back-preview").click();
+    assert.equal(await member.inputValue(),"1");
+    assert.equal(await page.locator("#receiver-charge").inputValue(),"7");
+    assert.deepEqual((await fixtureState(page)).stock,stock);
+    const commands=(await journal(page)).slice(before.length).map(x=>x.request.type);
+    assert(commands.every(x=>["empowerPolicy","modifyTarget","empowerMode"].includes(x)),"Only configuration commands submitted");
+    await close();
+  }
+  {
+    const fixture=isolatedReceiver({yielded:7,existing:true});
+    fixture.discoveries.imprintChannel={at:0,method:"Thermal"};
+    fixture.activeTraits.imprintChannel="Thermal";
+    fixture.commissionLedger.push({id:2,stage:"imprintChannel",method:"Thermal",at:0,retiredAt:null,development:[],bonusStations:0});
+    fixture.nextCommission=3;
+    const {page,close}=await setup({fixture,viewport:desktop});
+    const before=await journal(page),stock=fixture.stock;
+    await locator(page,"prepare").click();
+    await locator(page,"investment:developTransmutation").click();
+    for(const mode of ["thermal","native"]){
+      await locator(page,"configure:architecture-Thermal").click();
+      await page.locator('[data-card="architecture-Thermal"]').getByRole("button",{name:mode==="thermal"?"Select Cinder retrofit":"Select native development",exact:true}).click();
+      assert.equal((await fixtureState(page)).developmentModes.imprintRefine,mode);
+      await locator(page,"return-config").click();
+      assert(await locator(page,"configure:architecture-Thermal").evaluate(x=>x===document.activeElement));
+      if(mode==="thermal"){
+        assert.match(await page.locator("#investment-blocker").innerText(),/Choose Native development/);
+        assert(await locator(page,"review:investment").isDisabled());
+      }else await visible(page.getByText("Direct feed",{exact:true}),"Restored native comparison");
+    }
+    assert.deepEqual((await fixtureState(page)).stock,stock);
+    const commands=(await journal(page)).slice(before.length).map(x=>x.request.type);
+    assert(commands.every(x=>x==="developmentMode"),"Only explicit architecture configuration commands submitted");
+    await close();
+  }
+  // Failure rendering uses an explicit detached stock-shortage injection at
+  // settlement. Engine itself decides failure; no fabricated event.
+  {
+    const {page,close}=await setup({fixture:isolatedReceiver(),viewport:desktop,mutateOnAdvance:(state,t,engine)=>{
+      if(engine.lichJob(state)?.op==="trialConductionThermal")state.stock.mana=0;
+      return state;
+    }});
+    await openReceiver(page);await locator(page,"review:receiver").click();await locator(page,"confirm").click();
+    await tick(page,4985);
+    await visible(page.getByText(/Last attempt failed/),"Actual failed receiver state");
+    assert.match(await page.locator(".receiver-instrument").innerText(),/no receiver payment or stock surplus recorded/);
+    const state=await fixtureState(page);
+    assert(state.events.some(e=>e.type==="failed"&&e.op==="trialConductionThermal"));
+    assert(!state.events.some(e=>e.type==="thermalReceiverCommissioned"));
+    assert.equal(state.stats.spent.mana,0);
+    await close();
+  }
+  // Zero-elapsed actual point payment (family research), plus fractional
+  // actual Draw on the legal opening. Compare the inspector to actual state,
+  // not a projected production rate. No economic route search.
+  {
+    const fixture=isolatedReceiver({yielded:7});
+    const {page,close}=await setup({fixture,viewport:desktop});
+    const before=await fixtureState(page);
+    const research=api.familyResearchStatus(before).find(x=>x.ready);
+    assert(research,"Isolated research payment available");
+    await locator(page,"page:Develop").click();
+    await page.locator('[data-go="research-'+research.family+'"]').click();
+    await page.locator('[data-card="research-'+research.family+'"]').getByRole("button",{name:"Purchase",exact:true}).click();
+    const after=await fixtureState(page);
+    assert.equal(after.now,before.now);
+    assert(after.events.some(e=>e.type==="familyResearchPurchased"));
+    const resource=Object.keys(research.cost).find(k=>research.cost[k]>0&&["mana","material","remains"].includes(k));
+    assert(resource);
+    await page.locator("#resource-"+resource).click();
+    assert.match(await page.locator("#info-content").innerText(),/Zero elapsed: amounts since baseline, no rate/);
+    await assertRow(page,"Gross spent",research.cost[resource]+" "+resource);
+    await assertRow(page,"Stock change","−"+research.cost[resource]+" "+resource);
+    await assertRow(page,"Unattributed spending",research.cost[resource]+" "+resource);
+    await assertRow(page,"Stock reconciliation residual","0 "+resource);
+    await close();
+  }
+  {
+    const {page,close}=await setup({checkpoint:checkpoints.embodied,viewport:desktop,observeState:true});
+    const before=await fixtureState(page);
+    await page.locator('#workshop .workshop-personal [data-op="draw"]').click();
+    await tick(page,137);
+    await page.locator("#resource-mana").click();
+    const after=await fixtureState(page);
+    const micro=(whole,fraction)=>BigInt(whole)*1000000n+BigInt(fraction);
+    const produced=micro(after.stats.produced.mana,after.manaProducedFraction)-micro(before.stats.produced.mana,before.manaProducedFraction);
+    const stockDelta=micro(after.stock.mana,after.manaFraction)-micro(before.stock.mana,before.manaFraction);
+    const amount=n=>(n<0n?"−":"")+((n<0n?-n:n)/1000000n).toLocaleString("en-US")+((n<0n?-n:n)%1000000n?"."+String((n<0n?-n:n)%1000000n).padStart(6,"0").replace(/0+$/,""):"")+" mana";
+    assert(produced>0n&&produced%1000000n!==0n,"Actual fractional Draw accrual");
+    const displayed=amount(produced);
+    await assertRow(page,"Gross produced",displayed);
+    await assertRow(page,"Stock change",amount(stockDelta));
+    await assertRow(page,"Stock reconciliation residual","0 mana");
+    assert.match(await page.locator("#info-content").innerText(),/attribution incomplete/i);
+    const refresh=page.getByRole("button",{name:"Refresh readings",exact:true});
+    await refresh.click();
+    assert(await refresh.evaluate(x=>x===document.activeElement),"Inspector refresh keeps focus");
+    assert.equal(await inspectorRow(page,"Gross produced").innerText(),displayed);
+    await close();
+  }
   const results={};
   for(const baseline of [true,false]){
     const fixture=isolatedReceiver({yielded:392,groups:16});
@@ -284,6 +535,9 @@ async function browserCases(browser) {
       await participant.fill("1");
       await participant.press("Tab");
     }
+    const initial=await fixtureState(page);
+    const workload={cohorts:initial.workers.length,members:initial.workers.reduce((sum,w)=>sum+w.count,0),jobs:initial.jobs.length,now:initial.now};
+    assert.equal(workload.cohorts,16);
     const timings=await page.evaluate(b=>{
       document.activeElement?.blur();
       const refresh=Array.from({length:20},()=>window.uxAdvance(200));
@@ -307,12 +561,15 @@ async function browserCases(browser) {
       const ordered=xs.slice().sort((a,b)=>a-b);
       return {n:xs.length,median:(ordered[(xs.length-1)>>1]+ordered[xs.length>>1])/2,p95:ordered[Math.ceil(.95*xs.length)-1]};
     };
+    const final=await fixtureState(page);
+    assert.equal(final.now-initial.now,6000,"Matched simulated refresh and preview interval");
     results[baseline?"baseline":"candidate"]={
-      refresh:describe(timings.refresh),preview:describe(timings.preview),
+      workload,refresh:describe(timings.refresh),preview:describe(timings.preview),
     };
     await close();
   }
-  console.log("Chromium 1280×800 isolated 16-cohort DOM performance (ms): "+JSON.stringify(results));
+  assert.deepEqual(results.candidate.workload,results.baseline.workload,"Matched isolated workload");
+  console.log("Chromium 1280×800 isolated 16-cohort DOM performance (ms), simulated 200ms ticks: "+JSON.stringify(results));
   assert(results.candidate.refresh.p95<100,"Refresh p95 target");
   assert(results.candidate.preview.p95<200,"Preview p95 target");
   assert(results.candidate.refresh.p95<=2*results.baseline.refresh.p95,"Refresh p95 relative baseline");
