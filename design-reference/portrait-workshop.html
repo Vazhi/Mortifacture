@@ -1,0 +1,348 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Mortifacture — approved Workshop visual reference</title>
+<style>body{margin:0;padding:12px 6px;background:#10151c;color:#e5dfd3}</style>
+<!-- Reference only. Transcribed from the owner-approved interactive Workshop mockup, 2026-12-05. No game engine. Example stocks and actions are not gameplay specifications. -->
+<div id="mw">
+<style>
+#mw{--gold:#d7b780;--edge:#6c5941;--cyan:#9ae5ee;--muted:#a0aeb9;max-width:430px;margin:auto;color:#e5dfd3;font-family:Georgia,serif}
+#mw *{box-sizing:border-box}
+#mw button{font:inherit;cursor:pointer;color:inherit;touch-action:manipulation}
+#mw button:focus-visible{outline:2px solid #8debf4;outline-offset:2px}
+#mw .screen{position:relative;background:#10161e;border:1px solid #6f5d45;border-radius:13px;overflow:hidden;box-shadow:0 12px 40px #0004}
+#mw .header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px 14px;background:linear-gradient(110deg,#26242b,#121820);border-bottom:1px solid #6d5d46}
+#mw .wordmark{font-size:19px;letter-spacing:2px;color:#e4c18a}
+#mw .era{font:9px system-ui;letter-spacing:1.8px;color:#ac9f8b;margin-top:5px}
+#mw .mode{display:flex;gap:8px;align-items:center;border:1px solid #93734c;background:linear-gradient(#42352a,#252323);padding:9px 10px;border-radius:5px;font:10px system-ui;letter-spacing:.8px;color:#f3cd92}
+#mw .mode svg{width:18px;height:21px}
+#mw .mode-menu{position:absolute;right:12px;top:62px;width:207px;z-index:10;background:#181f27;border:1px solid #9b8059;border-radius:6px;box-shadow:0 10px 25px #000b;padding:5px}
+#mw .mode-menu button{display:flex;align-items:center;gap:10px;text-align:left;width:100%;padding:12px;border:0;border-radius:3px;background:transparent;color:#d8d7d0}
+#mw .mode-menu button.chosen{background:#9d81552b;color:#f6d399}
+#mw .mode-menu small{display:block;font:10px system-ui;color:#a3aeb7;margin-top:4px}
+#mw .stockbar{display:grid;grid-template-columns:repeat(3,1fr);background:#141c23;border-bottom:1px solid #64523b;padding:10px 5px}
+#mw .stock{display:flex;align-items:center;justify-content:center;gap:8px;border-right:1px solid #394048;font:10px system-ui;color:#a8b4bf}
+#mw .stock:last-child{border:0}
+#mw .stock svg{width:24px;height:30px}
+#mw .stock strong{display:block;font:600 19px system-ui;color:#e9e6df}
+#mw .stock small{color:#91cbb9;font-size:10px}
+#mw .scene{position:relative;background:#181d26}
+#mw .scene>svg{display:block;width:100%;height:auto}
+#mw .scene-head{position:absolute;top:12px;left:14px;pointer-events:none}
+#mw .scene-head h2{font-size:23px;font-weight:normal;margin:4px 0;color:#e9c99a;text-shadow:0 2px 7px #000}
+#mw .scene-head small{font:9px system-ui;letter-spacing:2px;color:#c5b390}
+#mw .hotspot{position:absolute;display:flex;align-items:center;gap:5px;background:#111922e8;border:1px solid #84765f;border-radius:4px;padding:6px 7px;font:9px system-ui;letter-spacing:.3px;box-shadow:0 2px 7px #0008;white-space:nowrap}
+#mw .hotspot.active{border-color:#f3c77f;color:#ffe4b4;background:#392d20f0;box-shadow:0 0 14px #e0b26944}
+#mw .dot{height:6px;width:6px;border-radius:50%;background:#91d9c1;box-shadow:0 0 5px #84e5d5}
+#mw .dot.amber{background:#e2ac63;box-shadow:0 0 6px #dca157}
+#mw .workspace{background:linear-gradient(145deg,#24292d,#131b23);border-top:1px solid #a88b63;padding:11px 12px 14px;min-height:248px}
+#mw .tools{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:13px}
+#mw .tools button{border:1px solid #4c4b43;background:linear-gradient(#242c32,#151d24);border-radius:5px;display:flex;align-items:center;justify-content:center;gap:5px;padding:9px 3px;font:11px system-ui;color:#b8c3ca}
+#mw .tools button.active{background:#3b3025;border-color:#c3a16a;color:#f6d9a8}
+#mw .tools svg{width:16px;height:16px;flex-shrink:0}
+#mw .sectionlabel{display:flex;align-items:center;justify-content:space-between;font:9px system-ui;letter-spacing:1.5px;text-transform:uppercase;color:#bda987;margin-bottom:7px}
+#mw .shared{font:9px system-ui;letter-spacing:.5px;color:#a8bbc3;border:1px solid #485b64;background:#25343e;padding:3px 6px;border-radius:3px}
+#mw h3{font-weight:normal;font-size:19px;margin:0;color:#ead2a5}
+#mw .desc{font:11px/1.5 system-ui;color:#abb8c1;margin:6px 0 10px}
+#mw .metrics{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin:10px 0}
+#mw .metric{background:#111b23;border:1px solid #455057;border-radius:5px;padding:9px}
+#mw .metric small{display:block;font:10px system-ui;color:#a6b6bf}
+#mw .metric strong{display:block;font:500 19px system-ui;color:#bce3d7;margin-top:4px}
+#mw .action{width:100%;border:1px solid #a98b5d;border-radius:5px;background:linear-gradient(#51432e,#2c261f);font:600 12px system-ui;color:#f1d7a9;padding:11px;letter-spacing:.4px}
+#mw .secondary{width:100%;margin-top:6px;border:1px solid #53544c;border-radius:5px;background:#202a32;padding:9px;font:11px system-ui;color:#c0cbd0}
+#mw .choice{display:flex;align-items:center;gap:10px;text-align:left;width:100%;border:1px solid #4d5355;background:linear-gradient(110deg,#283139,#171f27);border-radius:5px;padding:9px;margin-top:7px}
+#mw .choice-icon{width:33px;height:34px;flex-shrink:0;background:#101a22;border:1px solid #69604e;border-radius:5px;display:flex;align-items:center;justify-content:center;color:#d1bb93}
+#mw .choice-icon svg{width:26px;height:27px}
+#mw .choice strong{display:block;font-weight:normal;font-size:14px;color:#dfd4bf}
+#mw .choice small{display:block;font:10px/1.4 system-ui;color:#a6b5bf;margin-top:4px}
+#mw .choice .end{margin-left:auto;color:#cbb084;font:11px system-ui;white-space:nowrap}
+#mw .choice.selected{border-color:#c6a46c;background:#3c352c}
+#mw .detail{padding:9px 10px;border:1px solid #61543d;background:#171e24;margin-top:6px;border-radius:5px;font:11px/1.5 system-ui;color:#c5c7c4}
+#mw .detail strong{color:#efd1a0}
+#mw .detail .cost{display:flex;justify-content:space-between;gap:6px;margin:8px 0}
+#mw .detail .cost span{color:#b8cbd1}
+#mw .back{border:0;background:transparent;padding:0;color:#c5b58e;font:11px system-ui}
+#mw .nav{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid #67573f;background:#111922}
+#mw .nav button{display:flex;flex-direction:column;align-items:center;gap:5px;border:0;background:transparent;color:#a3b1ba;padding:11px 4px;font:10px system-ui}
+#mw .nav button.active{color:#edcb90;background:linear-gradient(#a5864f18,transparent);box-shadow:inset 0 2px #c8a16c}
+#mw .nav svg{width:24px;height:24px}
+#mw .note{font:11px/1.55 system-ui;padding:9px 4px;opacity:.72}
+#mw .stream{stroke-dasharray:4 9;animation:mwflow 1.9s linear infinite}
+#mw .float{animation:mwfloat 3s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:center}
+#mw .worker{animation:mwwork 1.8s ease-in-out infinite alternate}
+#mw .flame{animation:mwflame 1.5s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:bottom center}
+@keyframes mwflow{to{stroke-dashoffset:-39}}
+@keyframes mwfloat{to{transform:translateY(-6px)}}
+@keyframes mwwork{to{transform:translateY(-2px)}}
+@keyframes mwflame{to{transform:scale(.9,1.12)}}
+@media(prefers-reduced-motion:reduce){#mw *{animation:none!important}}
+</style>
+<div class="screen">
+<div class="header">
+<div><div class="wordmark">MORTIFACTURE</div><div class="era">FOUNDING ERA</div></div>
+<button class="mode" id="mw-mode" aria-expanded="false"><svg viewBox="0 0 20 24"><path id="mw-mode-icon" d="M10 1Q19 11 17 17Q15 24 8 22Q-1 20 4 11L6 16Q10 10 10 1Z" fill="currentColor"/></svg><span id="mw-mode-name">THERMAL</span><span style="font-size:12px">⌄</span></button>
+</div>
+<div class="mode-menu" id="mw-mode-menu" hidden>
+<button data-mode="Thermal" class="chosen"><span style="font-size:21px;color:#efb56b">♨</span><div>Thermal<small>Heat and energy</small></div></button>
+<button data-mode="Binding"><span style="font-size:21px;color:#bcd6b1">⬡</span><div>Binding<small>Structure and connection</small></div></button>
+<button data-mode="Runic"><span style="font-size:21px;color:#b9b1ec">ᛟ</span><div>Runic<small>Inscriptions and sustain</small></div></button>
+<div style="padding:8px;font:10px/1.5 system-ui;color:#a9b5bf;border-top:1px solid #4a4f52">Changes the displayed strategy, not your retained capabilities.</div>
+</div>
+<div class="stockbar">
+<div class="stock"><svg viewBox="0 0 30 34"><path d="M15 1L26 17 20 31 10 32 4 17Z" fill="#377eac" stroke="#a9e8fa"/><path d="M15 1V18L4 17ZM15 18L26 17 20 31 15 32Z" fill="#79deeb"/><path d="M15 9L20 17 15 26 10 17Z" fill="#e3ffff"/></svg><div>Mana<strong>26.4</strong><small>Available</small></div></div>
+<div class="stock"><svg viewBox="0 0 30 34"><path d="M5 22Q-1 21 3 15Q6 12 10 16L18 6Q15 0 21 1Q25 0 26 5Q32 9 27 13Q24 15 21 12L14 24Q17 29 12 32Q8 33 6 28Q0 29 1 25Z" fill="#c7b58e" stroke="#e3d5b6"/><path d="M11 21L20 9" stroke="#f3e1bb" stroke-width="2"/></svg><div>Remains<strong>48</strong><small>Available</small></div></div>
+<div class="stock"><svg viewBox="0 0 30 32"><path d="M2 17L8 7H22L28 17 23 26H7Z" fill="#50606a" stroke="#a7b6be"/><path d="M2 17H28L23 26H7Z" fill="#293641"/><path d="M8 7L5 13H25L22 7Z" fill="#85949b"/></svg><div>Material<strong>0</strong><small style="color:#8d9aa3">Available</small></div></div>
+</div>
+<div class="scene">
+<div class="scene-head"><small>ESTABLISHED DOMAIN</small><h2>The Workshop</h2></div>
+<svg viewBox="0 0 390 352" role="img" aria-label="A shared necromantic workshop with phylactery, excavation area, skeletal collectors and Thermal experimental equipment">
+<defs>
+<linearGradient id="mwsky" x2="0" y2="1"><stop stop-color="#1d2033"/><stop offset=".6" stop-color="#434255"/><stop offset="1" stop-color="#222b32"/></linearGradient>
+<linearGradient id="mwfloor" x1="0" y1="0" x2=".6" y2="1"><stop stop-color="#555159"/><stop offset="1" stop-color="#202832"/></linearGradient>
+<linearGradient id="mwmetal"><stop stop-color="#18232b"/><stop offset=".3" stop-color="#63717b"/><stop offset=".7" stop-color="#353f46"/><stop offset="1" stop-color="#182128"/></linearGradient>
+<linearGradient id="mwbrass"><stop stop-color="#362e29"/><stop offset=".25" stop-color="#a18b67"/><stop offset=".6" stop-color="#594b3d"/><stop offset=".85" stop-color="#977b57"/><stop offset="1" stop-color="#332c2c"/></linearGradient>
+<linearGradient id="mwcrystal" x2="1" y2="1"><stop stop-color="#d9ffff"/><stop offset=".35" stop-color="#6cbfdc"/><stop offset=".7" stop-color="#5266b3"/><stop offset="1" stop-color="#7043a3"/></linearGradient>
+<radialGradient id="mwmana"><stop stop-color="#72e3fa" stop-opacity=".5"/><stop offset="1" stop-color="#398bc5" stop-opacity="0"/></radialGradient>
+<radialGradient id="mwfire"><stop stop-color="#ffbf66" stop-opacity=".55"/><stop offset="1" stop-color="#d06a28" stop-opacity="0"/></radialGradient>
+<radialGradient id="mwshade"><stop offset=".6" stop-color="#111620" stop-opacity="0"/><stop offset="1" stop-color="#0e121b" stop-opacity=".4"/></radialGradient>
+<pattern id="mwstone" width="44" height="22" patternUnits="userSpaceOnUse"><rect width="44" height="22" fill="#353c46"/><path d="M0 0H44M0 11H44M0 22H44M23 0V11M9 11V22" stroke="#1b232d" stroke-width="1.5"/><path d="M2 2H42M2 13H42" stroke="#60636b" stroke-width=".7"/></pattern>
+<g id="mwbone" stroke-linecap="round"><path d="M-6 4L7 -4" stroke="#d2c3a7" stroke-width="3"/><circle cx="-6" cy="4" r="2.2" fill="#d3c5ad"/><circle cx="7" cy="-4" r="2.2" fill="#d3c5ad"/></g>
+<g id="mwskel" stroke-linecap="round" stroke-linejoin="round">
+<ellipse cx="0" cy="49" rx="17" ry="4" fill="#0a1118" opacity=".7"/>
+<path d="M-3 25L-9 37 -11 47M5 25L8 37 13 47" stroke="#cfc1a5" stroke-width="3.5" fill="none"/>
+<path d="M-11 47L-15 48M13 47L17 48" stroke="#e2d2b4" stroke-width="2.5"/>
+<path d="M-7 5L-8 19 -3 27 6 26 9 18 6 5Z" fill="#38474a" stroke="#8f9585"/>
+<path d="M0 6V25M-5 11L7 12M-6 15L7 17M-4 20L5 22" stroke="#d0bfa2" stroke-width="1.7"/>
+<path d="M-7 7L-13 16 -5 23M7 8L15 16 26 13" stroke="#cbbfa8" stroke-width="3" fill="none"/>
+<path d="M-2 0L2 6" stroke="#cfc2ac" stroke-width="3"/>
+<path d="M-7 -7Q-9 -17 1 -18Q12 -18 11 -8L6 -2 6 2 -3 2 -5 -3Z" fill="#dbcfb6" stroke="#8f8776"/>
+<ellipse cx="4" cy="-10" rx="2.7" ry="3.2" fill="#1a2933"/><circle cx="4" cy="-10" r="1.4" fill="#8eefff"/>
+<path d="M-1 -1H6M1 -2V2M4 -2V2" stroke="#81796a" stroke-width=".8"/>
+<path d="M-6 4Q-12 10 -9 18" stroke="#70cfdc" stroke-width="1.6" fill="none"/>
+</g>
+<g id="mwcart">
+<ellipse cx="19" cy="28" rx="23" ry="4" fill="#10151c"/>
+<path d="M-3 5H40L36 22H1Z" fill="#624d3b" stroke="#a48a69"/>
+<path d="M0 11H38M2 17H37M11 6V22M25 6V22" stroke="#2b2829" stroke-width="2"/>
+<use href="#mwbone" x="6" y="0"/><use href="#mwbone" x="21" y="2" transform="rotate(-30 21 2)"/><use href="#mwbone" x="31" y="-1"/>
+<circle cx="6" cy="24" r="6" fill="#222831" stroke="#9e886b" stroke-width="2"/><circle cx="31" cy="24" r="6" fill="#222831" stroke="#9e886b" stroke-width="2"/>
+<path d="M2 24H10M6 20V28M27 24H35M31 20V28" stroke="#74654f"/>
+</g>
+</defs>
+<rect width="390" height="352" fill="url(#mwsky)"/>
+<!-- Distant ruins -->
+<circle cx="302" cy="45" r="21" fill="#b2a8bd" opacity=".58"/><circle cx="295" cy="39" r="20" fill="#242637"/>
+<path d="M0 140L35 101 76 131 119 92 154 129 195 85 238 128 285 100 333 130 390 93V189H0Z" fill="#343a48"/>
+<path d="M242 160V57L259 37 276 57V92H291V70L306 52 321 70V160Z" fill="#242b37" stroke="#4e505d"/>
+<path d="M255 67V83M255 104V126M304 83V98M304 113V139" stroke="#5d576b" stroke-width="4"/>
+<!-- Workshop architecture -->
+<path d="M0 41L20 32V186L0 191ZM369 29L390 38V190L369 182Z" fill="url(#mwstone)" stroke="#777985"/>
+<path d="M23 178V92Q23 47 83 17Q143 47 143 92V178" stroke="#6c707b" stroke-width="15" fill="none"/>
+<path d="M23 178V92Q23 47 83 17Q143 47 143 92V178" stroke="#353e48" stroke-width="9" fill="none"/>
+<path d="M33 178V94Q33 56 83 32Q133 56 133 94V178" stroke="#98949b" stroke-width="1.1" fill="none"/>
+<path d="M151 178V107L162 95V61L174 55V101L185 107V178" fill="url(#mwstone)" stroke="#6e6d73"/>
+<path d="M332 172V96L344 85V65L357 57V172" fill="url(#mwstone)" stroke="#73717b"/>
+<path d="M19 111L37 107V146L28 141 19 148Z" fill="#5d4059" stroke="#a18a86"/>
+<path d="M27 116V136M22 124H33" stroke="#d0ad7b"/>
+<!-- Isometric courtyard -->
+<path d="M0 180L183 151 390 191V352H0Z" fill="url(#mwfloor)"/>
+<g stroke="#8c8790" stroke-width=".8" opacity=".38">
+<path d="M0 190L183 160 390 199M0 210L183 180 390 219M0 239L183 209 390 248M0 275L183 245 390 285M0 319L183 289 390 329"/>
+<path d="M0 289L170 155M27 352L173 155M110 352L180 155M205 352L188 155M293 352L195 155M383 352L202 155"/>
+</g>
+<!-- Excavation ground -->
+<path d="M17 263L73 228 139 240 173 276 114 316 49 305Z" fill="#3d302e" stroke="#8b7c65" stroke-width="2"/>
+<path d="M26 264L77 239 134 249 160 277 109 305 53 296Z" fill="#24252a" stroke="#665b50"/>
+<path d="M28 264L51 271 65 262 82 276 98 262 125 273 147 262" stroke="#716354" stroke-width="2" fill="none"/>
+<use href="#mwbone" x="59" y="275"/><use href="#mwbone" x="80" y="290" transform="rotate(47 80 290)"/><use href="#mwbone" x="117" y="277"/><use href="#mwbone" x="106" y="259"/>
+<path d="M94 280Q92 271 100 268Q111 268 111 277L106 282 104 286H98Z" fill="#b9ab91" stroke="#756b5d"/><circle cx="98" cy="275" r="2" fill="#353638"/><circle cx="106" cy="275" r="2" fill="#353638"/>
+<!-- Phylactery -->
+<ellipse cx="82" cy="137" rx="78" ry="91" fill="url(#mwmana)"/>
+<ellipse cx="83" cy="200" rx="56" ry="10" fill="#0b141d" opacity=".8"/>
+<path d="M30 171L83 154 136 171 132 187 83 207 34 187Z" fill="url(#mwmetal)" stroke="#87919a"/>
+<path d="M30 171L83 154 136 171 83 190Z" fill="#65727d" stroke="#a0a9b2"/>
+<ellipse cx="83" cy="172" rx="31" ry="9" fill="#17323e" stroke="#7fe5f6" stroke-width="1.6"/>
+<ellipse cx="83" cy="171" rx="23" ry="6" stroke="#a2f0ff" fill="none" stroke-dasharray="4 5"/>
+<g class="float">
+<path d="M83 68L108 111 99 144 83 160 64 143 57 111Z" fill="url(#mwcrystal)" stroke="#bcecff" stroke-width="1.5"/>
+<path d="M83 68V111L57 111ZM83 111L108 111 99 144 83 160Z" fill="#407db1"/>
+<path d="M83 111V160L64 143 57 111Z" fill="#8d7bc6"/>
+<path d="M83 68L94 111H83Z" fill="#dbffff"/>
+<path d="M83 92L94 112 83 139 74 112Z" fill="#d4ffff"/>
+<g fill="#b1f7ff"><circle cx="51" cy="101" r="1.5"/><circle cx="117" cy="119" r="1.7"/><circle cx="99" cy="83" r="1.4"/></g>
+</g>
+<!-- Rail and magical network -->
+<g fill="none" stroke="#776452" stroke-width="2.5"><path d="M0 310L155 270 253 224 390 215M0 323L162 282 260 237 390 228"/></g>
+<g stroke="#373332" stroke-width="4"><path d="M16 306L22 319M49 298L55 311M86 289L92 302M124 279L130 293M157 269L166 283M195 250L203 263M230 234L237 247M268 225V239M313 220V235M355 217V231"/></g>
+<path d="M84 172Q137 159 177 199T283 161M84 172Q98 219 140 245" fill="none" stroke="#6ad1e9" stroke-width="6" opacity=".17"/>
+<path class="stream" d="M84 172Q137 159 177 199T283 161M84 172Q98 219 140 245" fill="none" stroke="#a1f1ff" stroke-width="1.6"/>
+<!-- Shared architectural workbench -->
+<g transform="translate(200 280)">
+<ellipse cx="34" cy="56" rx="70" ry="8" fill="#10161c" opacity=".8"/>
+<path d="M-16 8L-3 40V54L3 55V35L-8 8M77 8L69 34V53L77 53L85 8M25 17V60L32 60V17" fill="#625545" stroke="#9a886f"/>
+<path d="M-22 6L31 -16 88 -1 36 24Z" fill="#766553" stroke="#b19a7c" stroke-width="1.5"/>
+<path d="M-22 6L36 24V30L-22 12ZM36 24L88 -1V5L36 30Z" fill="#433c36" stroke="#a08869"/>
+<path d="M-7 4L30 -10 65 0 28 15Z" fill="#425f68" stroke="#9cc0bc"/>
+<path d="M5 3L28 -6 47 0 25 10ZM28 -6V5M12 0L31 6" fill="none" stroke="#adcbd0" stroke-width=".9"/>
+<path d="M55 4L63 -1 78 3 69 9Z" fill="#8e8f8b" stroke="#c6bdab"/>
+<path d="M72 -13L78 -10 58 6 54 4Z" fill="#b9aa92" stroke="#594d42"/>
+<path d="M67 -17L84 -11 81 -6 63 -12Z" fill="url(#mwmetal)" stroke="#b6b0a0"/>
+</g>
+<!-- Thermal apparatus -->
+<g id="mw-apparatus">
+<ellipse cx="292" cy="222" rx="77" ry="10" fill="#0d151b" opacity=".8"/>
+<path d="M238 212H340L353 223H223Z" fill="#777870" stroke="#ad9a7e"/>
+<path d="M223 223H353V230H223Z" fill="#353a3e" stroke="#746451"/>
+<path d="M291 130V83Q291 72 304 72H331V109" stroke="#171b23" stroke-width="16" fill="none"/>
+<path d="M291 130V83Q291 72 304 72H331V109" stroke="url(#mwbrass)" stroke-width="11" fill="none"/>
+<path d="M284 90H298M313 65V79M325 100H337" stroke="#ab9475" stroke-width="4"/>
+<path d="M243 207V129Q290 101 337 129V207Z" fill="url(#mwmetal)" stroke="#ab967a" stroke-width="2"/>
+<ellipse cx="290" cy="129" rx="47" ry="11" fill="url(#mwbrass)" stroke="#c0a887" stroke-width="1.6"/>
+<path d="M249 143H331M248 199H332M255 145V196M325 145V196" stroke="#998467" stroke-width="4"/>
+<path d="M270 150Q290 132 310 150V194H270Z" fill="#211b21" stroke="#ab9271" stroke-width="2"/>
+<ellipse cx="290" cy="176" rx="65" ry="57" fill="url(#mwfire)" opacity=".8"/>
+<g class="flame"><path d="M274 192Q269 180 282 165Q278 179 287 182Q299 166 292 151Q311 168 304 180Q315 174 309 192Z" fill="#d77b35"/><path d="M282 192Q280 181 290 174Q288 185 295 186Q302 178 300 169Q309 184 301 192Z" fill="#ffe0a0"/></g>
+<path d="M270 170H310M283 146V195M297 146V195" stroke="#8e7558" stroke-width="1.5"/>
+<path d="M243 173H228V199" fill="none" stroke="#172027" stroke-width="10"/><path d="M243 173H228V199" fill="none" stroke="url(#mwbrass)" stroke-width="7"/>
+</g>
+<!-- Active collectors -->
+<g transform="translate(156 210) scale(.83)"><g class="worker"><use href="#mwskel"/><use href="#mwcart" x="29" y="20"/></g></g>
+<g transform="translate(61 295) scale(.85)"><g class="worker" style="animation-delay:-.8s"><use href="#mwskel"/><use href="#mwcart" x="28" y="20"/></g></g>
+<g transform="translate(190 155) scale(.64)"><g class="worker" style="animation-delay:-1.3s"><use href="#mwskel"/><use href="#mwcart" x="28" y="20"/></g></g>
+<g transform="translate(339 258) scale(.73)"><g class="worker" style="animation-delay:-.4s"><use href="#mwskel"/><use href="#mwcart" x="-46" y="20"/></g></g>
+<g transform="translate(347 314)"><path d="M-20 -7L7 -18 31 -7 4 7Z" fill="#77634a" stroke="#ab9474"/><path d="M-20 -7L4 7V28L-20 15ZM4 7L31 -7V15L4 28Z" fill="#514438" stroke="#8d775d"/><path d="M-15 -4V17M-7 1V21M12 2V23M23 -3V18" stroke="#2c2928" stroke-width="2"/><use href="#mwbone" x="0" y="-15"/><use href="#mwbone" x="14" y="-11"/></g>
+<rect width="390" height="352" fill="url(#mwshade)" pointer-events="none"/>
+</svg>
+<button class="hotspot active" data-select="lich" style="top:53%;left:8%"><span class="dot"></span>Phylactery</button>
+<button class="hotspot" data-select="workers" style="top:68%;left:39%"><span class="dot"></span>Collectors · 4</button>
+<button class="hotspot" data-select="excavation" style="top:87%;left:7%"><span class="dot"></span>Excavation</button>
+<button class="hotspot" data-select="inquiry" id="mw-thermal-spot" style="top:62%;right:5%"><span class="dot amber"></span><span id="mw-spot-label">Thermal inquiry</span></button>
+<button class="hotspot" data-select="architecture" style="top:89%;left:50%">Architecture</button>
+</div>
+<div class="workspace">
+<div class="tools">
+<button data-tool="lich" class="active"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M12 2L20 9 16 22H8L4 9Z M12 2V16M4 9L12 16 20 9"/></svg>Lich</button>
+<button data-tool="workers"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M5 10Q4 2 12 2T19 10L17 16 15 17V21H9V17L7 16Z"/><circle cx="9" cy="11" r="2"/><circle cx="15" cy="11" r="2"/><path d="M11 17V21M13 17V21"/></svg>Workers</button>
+<button data-tool="architecture"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M3 22V9L12 3 21 9V22M1 22H23M7 22V12H17V22M7 17H17M12 12V22"/></svg>Architecture</button>
+</div>
+<div id="mw-content">
+<div class="sectionlabel">Personal work <span class="shared">NEUTRAL</span></div>
+<h3>The Phylactery</h3>
+<div class="desc">Your personal mana source. Direct your lich's work or develop its productive capabilities.</div>
+<div class="metrics"><div class="metric"><small>Mana per draw</small><strong>2</strong></div><div class="metric"><small>Base draw duration</small><strong>2s</strong></div></div>
+<button class="action" data-inspect="draw">Draw mana</button>
+<button class="secondary" data-inspect="deepen">Develop mana channel</button>
+<button class="secondary" data-inspect="recover">Recover remains</button>
+</div>
+</div>
+<div class="nav">
+<button class="active" data-nav="work"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M3 22V9L12 2 21 9V22M1 22H23M7 22V12H17V22M7 17H17M12 12V22"/></svg>Workshop</button>
+<button data-nav="inquiry"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M8 3H16M10 3V10L4 19Q3 22 7 22H17Q21 22 20 19L14 10V3M7 16H17M10 19H14"/></svg>Inquiry</button>
+<button data-nav="journal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M12 5Q7 2 2 4V20Q7 18 12 21Q17 18 22 20V4Q17 2 12 5ZM12 5V21M5 8L9 9M5 12L9 13M15 9L19 8M15 13L19 12"/></svg>Journal</button>
+</div>
+</div>
+<div class="note">Interactive visual mockup. Select scene objects, inspect workers or architecture, and use the upper-right strategy selector. No purchases or gameplay changes are executed.</div>
+</div>
+<script>
+(()=>{
+const root=document.getElementById("mw");if(!root)return;
+const $=s=>root.querySelector(s);
+let mode="Thermal",selection="lich",expanded=null;
+const icons={
+skull:'<svg viewBox="0 0 28 30" fill="none" stroke="currentColor"><path d="M6 12Q4 2 14 2T22 12L20 19 17 20V26H11V20L8 19Z"/><circle cx="10" cy="13" r="2.5"/><circle cx="18" cy="13" r="2.5"/><path d="M14 15L12 18H16ZM13 21V26M15 21V26"/></svg>',
+hammer:'<svg viewBox="0 0 28 30" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 25L19 8 23 12 8 29ZM12 4L17 1 28 11 23 15Z"/></svg>',
+crystal:'<svg viewBox="0 0 28 30" fill="none" stroke="currentColor"><path d="M14 2L24 12 20 28H8L4 12ZM14 2V20M4 12L14 20 24 12M8 28L14 20 20 28"/></svg>',
+fire:'<svg viewBox="0 0 28 30" fill="none" stroke="currentColor"><path d="M14 2Q25 13 24 21Q21 31 11 28Q0 24 6 12L9 18Q14 12 14 2Z"/><path d="M14 17Q22 24 14 27Q7 25 14 17Z"/></svg>',
+structure:'<svg viewBox="0 0 28 30" fill="none" stroke="currentColor"><path d="M3 28V10L14 3 25 10V28M1 28H27M9 28V14H19V28M9 20H19"/></svg>'
+};
+function header(label,title,description,shared=true){
+return `<div class="sectionlabel">${label}<span class="shared">${shared?"NEUTRAL":mode.toUpperCase()}</span></div><h3>${title}</h3><div class="desc">${description}</div>`;
+}
+function choice(key,icon,title,desc,end="›"){
+return `<button class="choice ${expanded===key?"selected":""}" data-inspect="${key}" aria-expanded="${expanded===key}"><span class="choice-icon">${icons[icon]}</span><span><strong>${title}</strong><small>${desc}</small></span><span class="end">${end}</span></button>`+(expanded===key?`<div class="detail">${details[key]||"Additional information would be supplied by the actual engine."}</div>`:"");
+}
+const details={
+draw:"<strong>Personal mana production</strong><div class='cost'><span>Output</span>2 mana</div><div class='cost'><span>Duration</span>2 seconds</div>Repeats when selected in the actual game.",
+deepen:"<strong>Deepen mana channel · Level 0 → 1</strong><div class='cost'><span>Cost</span>6 mana · 4 remains</div><div class='cost'><span>Output per draw</span>2 → 4 mana</div>Base neutral investment. Actual availability and quote come from the engine.",
+recover:"<strong>Recover remains</strong><div class='cost'><span>Base output</span>1 remains</div><div class='cost'><span>Duration</span>1.5 seconds</div>Personal work, independent of the selected strategy.",
+animate:"<strong>Animate collector</strong><div class='cost'><span>Base cost</span>3 mana · 2 remains</div><div class='cost'><span>Base duration</span>3 seconds</div>Creates a permanent collector. Actual formation costs depend on current state.",
+collector1:"<strong>Collector I</strong><div class='cost'><span>Illustrated power</span>2</div><div class='cost'><span>Experience</span>Experienced</div>Worker detail would expose actual production, empowerment and lineage choices.",
+collector2:"<strong>Collector II</strong><div class='cost'><span>Illustrated power</span>1</div>Inspect productive work and individual development.",
+collector3:"<strong>Collector III</strong><div class='cost'><span>Illustrated power</span>1</div>Inspect productive work and individual development.",
+collector4:"<strong>Collector IV</strong><div class='cost'><span>Illustrated power</span>1</div>Inspect productive work and individual development.",
+excavate:"<strong>Develop excavation method</strong><div class='cost'><span>First investment</span>9 mana · 6 remains</div><div class='cost'><span>Base multiplier</span>1 → 2</div>Develops shared collection productivity.",
+tooling:"<strong>Develop excavation tooling</strong><div class='cost'><span>First investment</span>8 mana · 4 remains · 6 material</div>Accelerates collection. This example has no material yet.",
+lattice:"<strong>Concentration lattice</strong><br>Future shared architecture for dense-resource conversion. Availability follows actual discoveries and prerequisites.",
+logistics:"<strong>Circulation and logistics</strong><br>Dedicated paid resource delivery apparatus. Future options depend on the actual unlocked architecture.",
+reaction:"<strong>Thermal reaction chamber</strong><br>Productive development of retained Thermal Transmutation. Not yet available in this pre-Transmutation example."
+};
+function render(){
+root.querySelectorAll("[data-select]").forEach(b=>b.classList.toggle("active",b.dataset.select===selection));
+root.querySelectorAll("[data-tool]").forEach(b=>b.classList.toggle("active",b.dataset.tool===selection||(selection==="excavation"&&b.dataset.tool==="architecture")));
+root.querySelectorAll("[data-nav]").forEach(b=>b.classList.toggle("active",selection==="inquiry"?b.dataset.nav==="inquiry":selection==="journal"?b.dataset.nav==="journal":b.dataset.nav==="work"));
+let html="";
+if(selection==="lich"){
+html=header("Personal work","The Phylactery","Direct your lich's work or develop its productive capabilities.");
+html+='<div class="metrics"><div class="metric"><small>Mana per draw</small><strong>2</strong></div><div class="metric"><small>Base draw duration</small><strong>2s</strong></div></div>';
+html+='<button class="action" data-inspect="draw">Draw mana</button>';
+if(expanded==="draw")html+=`<div class="detail">${details.draw}</div>`;
+html+=choice("deepen","crystal","Deepen mana channel","Improve personal mana production");
+html+=choice("recover","skull","Recover remains","Personal collection");
+}else if(selection==="workers"){
+html=header("Shared workforce","Collectors","Workers remain accessible in every strategy view.");
+html+=choice("collector1","skull","Collector I","Experienced · Power 2","Active");
+html+=choice("collector2","skull","Collector II","Power 1","Active");
+html+=choice("collector3","skull","Collector III","Power 1","Active");
+html+=choice("collector4","skull","Collector IV","Power 1","Active");
+html+='<button class="action" style="margin-top:10px" data-inspect="animate">Animate collector</button>';
+if(expanded==="animate")html+=`<div class="detail">${details.animate}</div>`;
+}else if(selection==="excavation"){
+html=header("Shared architecture","Excavation","Increase the productive capacity of your collectors.");
+html+=choice("excavate","hammer","Excavation method","Increase collection output");
+html+=choice("tooling","hammer","Excavation tooling","Accelerate collection","Inspect");
+html+='<button class="secondary" data-select="architecture">View all architecture</button>';
+}else if(selection==="architecture"){
+html=header("Productive infrastructure","Architecture","Shared infrastructure is not hidden when a strategy is selected.");
+html+=choice("excavate","hammer","Excavation method","Shared productive development");
+html+=choice("tooling","hammer","Excavation tooling","Shared collection speed");
+html+=choice("lattice","crystal","Concentration lattice","Future shared architecture");
+html+=choice("logistics","structure","Logistics apparatus","Future shared architecture");
+html+='<div class="sectionlabel" style="margin-top:15px">'+mode+' development</div>';
+if(mode==="Thermal")html+=choice("reaction","fire","Reaction chamber","Requires retained Thermal Transmutation","Later");
+else html+=`<div class="desc">${mode}-specific architecture would appear here as it becomes available. No new abilities are granted by switching the view.</div>`;
+}else if(selection==="inquiry"){
+html=header("Research frontier",mode+" Transmutation",mode==="Thermal"?"Sustain a productive reaction using an experienced collector.":"Explore the corresponding approach to Transmutation.",false);
+if(mode==="Thermal"){
+html+=`<div style="background:#111920;border:1px solid #65563f;border-radius:6px;padding:10px;text-align:center"><svg viewBox="0 0 240 134" style="width:100%;max-width:240px;margin:auto;display:block"><defs><radialGradient id="mwmini"><stop stop-color="#303941"/><stop offset="1" stop-color="#10151c"/></radialGradient></defs><circle cx="120" cy="73" r="61" fill="url(#mwmini)" stroke="#bca077" stroke-width="2"/><path d="M83.2 109.8A52 52 0 0 1 104.9 23.2" fill="none" stroke="#4c8999" stroke-width="7"/><path d="M104.9 23.2A52 52 0 0 1 133.2 22.7" fill="none" stroke="#70b894" stroke-width="7"/><path d="M133.2 22.7A52 52 0 0 1 156.8 109.8" fill="none" stroke="#c3ac64" stroke-width="7"/><g transform="rotate(-135 120 73)"><path d="M117 81L120 26 123 81Z" fill="#ffe0a1"/><circle cx="120" cy="73" r="5" fill="#8d7453" stroke="#dcc39a"/></g><text x="120" y="106" text-anchor="middle" font-size="12" fill="#dfc59e">0.0</text><text x="120" y="120" text-anchor="middle" font-size="8" fill="#a7b9c2">REACTION INACTIVE</text></svg><div style="font:10px system-ui;color:#b7c5ca">Productive heat begins at 14</div></div>`;
+html+='<div class="desc" style="margin-top:10px">This is the workshop overview. The full inquiry screen retains the selected large analog gauge and three pulse indicators.</div>';
+}else html+='<div class="desc">The dedicated mechanic-specific instrument is not designed in this prototype.</div>';
+html+='<button class="secondary" data-select="workers">Inspect potential participants</button>';
+}else{
+html=header("Recorded knowledge","Journal","A contextual record of discoveries and experimental results.");
+html+='<div class="detail"><strong>Founding</strong><br>Physical body restored.<br>Collector workforce established.</div><div class="detail"><strong>Transmutation</strong><br>Inquiry not yet resolved in this example.</div>';
+}
+$("#mw-content").innerHTML=html;
+}
+function select(key){selection=key;expanded=null;render()}
+root.addEventListener("click",e=>{
+const b=e.target.closest("button");if(!b||!root.contains(b))return;
+if(b.id==="mw-mode"){
+const menu=$("#mw-mode-menu");menu.hidden=!menu.hidden;b.setAttribute("aria-expanded",String(!menu.hidden));return;
+}
+if(b.dataset.mode){
+mode=b.dataset.mode;
+$("#mw-mode-name").textContent=mode.toUpperCase();
+$("#mw-mode").style.color={Thermal:"#f3cd92",Binding:"#bad9b0",Runic:"#c9b8f4"}[mode];
+$("#mw-mode-icon").setAttribute("d",mode==="Thermal"?"M10 1Q19 11 17 17Q15 24 8 22Q-1 20 4 11L6 16Q10 10 10 1Z":mode==="Binding"?"M10 1L19 6V18L10 23 1 18V6ZM10 5L5 9V15L10 19 15 15V9Z":"M10 1L18 10 12 17V23H8V17L2 10ZM10 6L6 10 10 14 14 10Z");
+root.querySelectorAll("[data-mode]").forEach(x=>x.classList.toggle("chosen",x.dataset.mode===mode));
+$("#mw-mode-menu").hidden=true;$("#mw-mode").setAttribute("aria-expanded","false");
+$("#mw-spot-label").textContent=mode+" inquiry";
+expanded=null;render();return;
+}
+if(b.dataset.select){select(b.dataset.select);return}
+if(b.dataset.tool){select(b.dataset.tool);return}
+if(b.dataset.nav){select(b.dataset.nav==="work"?"lich":b.dataset.nav);return}
+if(b.dataset.inspect){expanded=expanded===b.dataset.inspect?null:b.dataset.inspect;render()}
+});
+render();
+})();
+</script>
+</html>
