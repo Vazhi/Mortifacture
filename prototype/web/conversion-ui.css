@@ -79,3 +79,13 @@ main#game > [hidden], main#game.intro > #tabs, main#game.intro > #workshop { dis
 @media (prefers-reduced-motion: reduce) {
  #game *, #game *::before, #game *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
 }
+
+/* Fixed-scale analog readout and compact Workshop hierarchy. */
+.analog-dial{margin:.35rem 0;color:#e7d6bc;max-width:300px;text-align:center}
+.analog-dial svg{display:block;width:100%;height:auto;overflow:visible}
+.analog-dial figcaption{font-variant-numeric:tabular-nums;overflow-wrap:anywhere;font-size:.85rem}
+.compact-dial{max-width:150px}.compact-dial figcaption{font-size:.76rem}
+.workshop-lane .lane-reason{font-size:.83rem;overflow-wrap:anywhere}
+.investment-cycles{border-top:1px solid var(--border);padding-top:.6rem}.investment-cycles li{overflow-wrap:anywhere}
+#info.resource-overview{max-height:calc(100dvh - 24px);overflow:auto}
+@media(max-width:519px){.workshop-personal,.workshop-goal,.workshop-lane,.receiver-instrument{padding:.6rem}.workshop-work,.workshop-lanes{gap:.5rem}.compact-dial{max-width:125px}}

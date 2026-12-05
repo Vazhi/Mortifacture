@@ -128,6 +128,59 @@ function checkBoundaries() {
   assert(short.missing.some(x=>/mana/.test(x)));
 }
 
+function checkMixedAndAccounting(legal) {
+  const v=legal.fundedForge, op="trialConductionBinding", w=api.trialOptions(v,op)[0];
+  const request={type:"invokeTrial",op,targets:[{id:w.id,firstMember:w.firstMember,cohortCount:w.cohortCount,count:1}]};
+  const q=api.trialPlan(v,request);
+  assert(q.ready&&!q.qualified,"Lawful mixed-family underprepared attempt");
+  const a=api.submit(v,request),j=api.lichJob(a),next=api.advanceTo(a,j.due);
+  assert.equal(j.op,op);
+  const receipt=next.events.find(x=>x.type==="completed"&&x.jobId===j.id);
+  assert(receipt);assert.deepEqual(receipt.cost,q.cost);
+  assert.deepEqual(receipt.out,q.out);
+  assert(!next.activeTraits.imprintChannel,"Partial attempt is not a breakthrough");
+  assert.deepEqual(api.load(api.save(next)),next);
+  console.log("PASS legally progressed Thermal/Binding paid partial inquiry; no mandatory pilot");
+  const iso=isolatedReceiver(),i=api.receiverInstrument(iso,receiverTargets(iso)),c=api.submit(iso,i.request);
+  const done=api.advanceTo(c,api.lichJob(c).due),ev=done.events.find(x=>x.type==="thermalReceiverCommissioned");
+  assert(ev);assert.equal(ev.surplus,0);
+  assert.deepEqual(ev.stockCost,i.quote.cost);
+  for(const k of Object.keys(iso.stock)){
+    const paid=ev.stockCost[k]??0;
+    assert.equal(done.stats.spent[k]-iso.stats.spent[k],paid);
+    assert.equal(done.stats.produced[k]-iso.stats.produced[k],0);
+    assert.equal(done.stock[k]-iso.stock[k],paid?-paid:0);
+  }
+  console.log("PASS isolated zero-surplus receiver exact counter and stock reconciliation");
+}
+function checkMatchedPaid(legal) {
+  for (const op of ["empower","developTransmutation"]) {
+    let v=legal.fundedForge;
+    v=withFunds(v,api.status(v,op).cost);
+    const chosen=api.receiverInstrument(v).parts.find(x=>x.id===api.status(v,op).target)??api.receiverInstrument(v).parts[0];
+    const targets=[{...chosen,count:1}];
+    const p=api.receiverInvestment(v,op,targets,6);
+    assert(p.ready,p.missing.join(" · "));
+    const a=api.submit(v,p.request),j=api.lichJob(a);
+    assert.equal(j.op,op);assert.deepEqual(j.cost,p.cost);assert.equal(j.due-j.start,p.duration);
+    const next=api.advanceTo(a,j.due);
+    const receipt=next.events.find(x=>x.type==="completed"&&x.jobId===j.id);
+    assert(receipt,"Actual paid "+op);assert.deepEqual(receipt.cost,p.cost);
+    const member=chosen.firstMember;
+    const w=next.workers.find(x=>x.kind==="refiner"&&x.firstMember===member);
+    assert(w,"Exact selected member retained");
+    if(op==="empower") assert.equal(w.power,p.powerAfter);
+    else {assert.equal(api.developmentLevel(next,"imprintRefine"),p.levelAfter);
+      assert(next.events.some(x=>x.type==="architectureDeveloped"&&x.jobId===j.id&&x.level===p.levelAfter));}
+    const actual=api.receiverInstrument(next,[{id:w.id,firstMember:w.firstMember,cohortCount:w.count,count:1}],6);
+    assert(actual.quote,actual.missing.join(" · "));
+    assert.deepEqual([actual.quote.internallyRefined,actual.quote.receiver.delivered,actual.quote.feed],[p.after.internallyRefined,p.after.receiver.delivered,p.after.feed]);
+    const q=api.production(w,next);
+    assert.deepEqual(p.recurringAfter,[{member:w.firstMember,count:1,input:q.cost,output:q.out,duration:q.duration??api.durations.refine}]);
+    assert.deepEqual(api.load(api.save(next)),next);
+    console.log("PASS matched paid "+op+" member #"+member+" feed "+p.before.internallyRefined+" → "+p.after.internallyRefined+" delivery "+p.before.receiver.delivered+" → "+p.after.receiver.delivered+" cost "+JSON.stringify(p.cost));
+  }
+}
 function checkInvestmentsAndStates(legal) {
   const v=legal.fundedForge, reference=api.receiverInstrument(v);
   assert.equal(reference.kind,"reference");
@@ -193,6 +246,8 @@ function run() {
   console.log("PASS isolated receiver boundaries and gross/direct/stock accounting");
   const legal=legalCheckpoints();
   checkInvestmentsAndStates(legal);
+  checkMatchedPaid(legal);
+  checkMixedAndAccounting(legal);
   console.log("PASS three paired quotes, paid construction, exact schema69 replay, schema68 rejection, empty/locked/stale/committed/cancelled/settled");
   mkdirSync(outputDirectory,{recursive:true});
   const states=Object.fromEntries(Object.entries(legal).map(([key,v])=>[key,{save:api.save(v),now:v.now}]));

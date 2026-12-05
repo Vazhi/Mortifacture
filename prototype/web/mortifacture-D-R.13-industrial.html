@@ -131,6 +131,16 @@ main#game > [hidden], main#game.intro > #tabs, main#game.intro > #workshop { dis
 @media (prefers-reduced-motion: reduce) {
  #game *, #game *::before, #game *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
 }
+
+/* Fixed-scale analog readout and compact Workshop hierarchy. */
+.analog-dial{margin:.35rem 0;color:#e7d6bc;max-width:300px;text-align:center}
+.analog-dial svg{display:block;width:100%;height:auto;overflow:visible}
+.analog-dial figcaption{font-variant-numeric:tabular-nums;overflow-wrap:anywhere;font-size:.85rem}
+.compact-dial{max-width:150px}.compact-dial figcaption{font-size:.76rem}
+.workshop-lane .lane-reason{font-size:.83rem;overflow-wrap:anywhere}
+.investment-cycles{border-top:1px solid var(--border);padding-top:.6rem}.investment-cycles li{overflow-wrap:anywhere}
+#info.resource-overview{max-height:calc(100dvh - 24px);overflow:auto}
+@media(max-width:519px){.workshop-personal,.workshop-goal,.workshop-lane,.receiver-instrument{padding:.6rem}.workshop-work,.workshop-lanes{gap:.5rem}.compact-dial{max-width:125px}}
 </style></head><body><main id="game">
 <header><div class="brand"><svg id="phylactery" viewBox="0 0 280 165" role="img" aria-label="Violet faceted phylactery containing your essence"><ellipse cx="140" cy="144" rx="65" ry="8" fill="#77738e" opacity=".15"/><ellipse cx="140" cy="79" rx="59" ry="59" fill="#8873bc" opacity=".06"/><ellipse cx="140" cy="79" rx="43" ry="43" fill="#8873bc" opacity=".09"/><path d="M140 20 L168 52 L159 109 L140 133 L121 109 L112 52 Z" fill="#302641" stroke="#a596c6" stroke-width="2"/><path d="M140 20 L140 133 M112 52 L168 52 M121 109 L159 109" stroke="#ab9ad7" stroke-width="1" fill="none"/><path d="M140 42 L155 68 L140 108 L125 68 Z" fill="#b9a4ea" opacity=".75"/><g fill="#b9a4ea" opacity=".6"><circle cx="80" cy="57" r="1.7"/><circle cx="193" cy="77" r="1.7"/><circle cx="96" cy="116" r="1.7"/><circle cx="178" cy="30" r="1.7"/><circle cx="205" cy="117" r="1.7"/><circle cx="73" cy="92" r="1.7"/></g></svg><div><h1>Mortifacture</h1><span id="phase">Awakening</span></div></div><div class="header-actions"><button id="tasks-open">Tasks</button><button id="menu-open" aria-label="Session options">⋯</button></div></header>
 <section id="resources" aria-label="Resources"></section>
@@ -1437,6 +1447,7 @@ function createConversionOpening({technicalCap=256}={}){
     return {member: w.firstMember, count: x.count, input: q.cost, output: q.out, duration: q.duration ?? durations.refine};
    });
    return {op, cost, duration, mode: op === "empower" ? v.compression.empowerMode : op === "forge" ? "manual" : "native",
+    comparisonKind: separate ? "separate" : reference.kind, powerBefore:op==="empower"?worker(view,p.target).power:null, powerAfter:op==="empower"?worker(view,p.target).power+1:null, levelBefore:p.development?.level??null, levelAfter:p.development?.nextLevel??null,
     pressure: copy(p.pressure ?? null), affected, missing, ready: !missing.length, lichInterruption, interruption,
     before: reference.quote ?? null, after: receiverReadout(thermalFeed(projected, roster, charge, true), charge),
     recurringBefore: recurring(v, original), recurringAfter: recurring(projected, roster),
@@ -1465,19 +1476,41 @@ function mountConversionOpening(api){
  const name=op=>api.ops[op]?.[1]??op,request=(r,label,disabled=false)=>'<button data-request="'+esc(JSON.stringify(r))+'" '+(disabled?"disabled":"")+'>'+esc(label)+'</button>',goLink=(op,label)=>'<button data-go="'+esc(op)+'">'+esc(label??name(op))+'</button>',openPolicy=(section,label)=>'<button data-policy-open="'+esc(section)+'">'+esc(label)+'</button>';
  function setHTML(id, markup) {
   const el = $(id), active = document.activeElement;
-  if (!el || rendered[id] === markup || el.contains(active) && active.matches("input,select,textarea")) return;
-  const focusAttributes = ["data-workshop","data-go","data-request","data-admit","data-op","data-resource","data-disclosure"];
+  if (!el || rendered[id] === markup) return;
+  const editing = el.contains(active) && active.matches("input,select,textarea");
+  if (editing && id !== "workshop") return;
+  const focusAttributes = ["data-workshop","data-go","data-request","data-admit","data-op","data-resource","data-disclosure","data-receiver-member","data-first","data-cohort","data-modify","data-firing","data-trial-id","data-trial-op","data-resource-view","data-detailed","data-policy-open","data-custom-trial"];
   const focusKey = node => JSON.stringify([node.id,node.tagName,...focusAttributes.map(key=>node.getAttribute(key))]);
   const focus = el.contains(active) ? focusKey(active) : null;
   const scrollTop = el.scrollTop;
   const open = new Map([...el.querySelectorAll("details[data-disclosure]")].map(d=>[d.dataset.disclosure,d.open]));
-  el.innerHTML = markup;
+  const candidates = node => [...node.querySelectorAll("button,summary,input,select,textarea,[tabindex]")];
+  const ordinal = focus ? candidates(el).filter(node=>focusKey(node)===focus).indexOf(active) : -1;
+  if (editing) {
+   // Preserve the focused editable node in place while updating its live surroundings.
+   const fresh=document.createElement("div"); fresh.innerHTML=markup;
+   const next=candidates(fresh).filter(node=>focusKey(node)===focus)[Math.max(0,ordinal)];
+   if (next) {
+    const update=(oldParent,newParent)=>{
+     if(oldParent===active)return;
+     const oldChild=[...oldParent.childNodes].find(n=>n===active||n.contains?.(active));
+     const newChild=[...newParent.childNodes].find(n=>n===next||n.contains?.(next));
+     if(!oldChild||!newChild)return;
+     const before=[],after=[];let passed=false;
+     for(const n of [...newParent.childNodes]){if(n===newChild){passed=true;continue}(passed?after:before).push(n)}
+     for(const n of [...oldParent.childNodes])if(n!==oldChild)n.remove();
+     oldChild.before(...before);oldChild.after(...after);
+     update(oldChild,newChild);
+    };
+    update(el,fresh);
+   } else {el.innerHTML=markup; $("workshop-heading")?.focus({preventScroll:true})}
+  } else el.innerHTML = markup;
   for (const d of el.querySelectorAll("details[data-disclosure]")) {
    if (open.has(d.dataset.disclosure)) d.open = open.get(d.dataset.disclosure);
   }
   el.scrollTop = scrollTop;
-  if (focus && !$("info").open) {
-   const restored = [...el.querySelectorAll("button,summary,[tabindex]")].find(node => focusKey(node) === focus);
+  if (focus && !editing && (!$("info").open||id==="info-content")) {
+   const restored = candidates(el).filter(node => focusKey(node) === focus)[Math.max(0,ordinal)];
    restored?.focus({preventScroll:true});
   }
   rendered[id] = markup;
@@ -1492,7 +1525,7 @@ function mountConversionOpening(api){
   workshopPage = workshopDestinations.includes(u.workshopPage) ? u.workshopPage : "Work";
   receiverOpen = workshopPage === "Discoveries" && u.receiverOpen === true;
   receiverTargets = []; receiverCharge = 6; investmentOpen = null; review = null; workshopNotice = "";
-  workshopReturn = null; returnFocus = null;
+  workshopReturn = null; returnFocus = null; investmentConfig = null;
   if(!state.lichCommitmentProtection)state=api.submit(state,{type:"protectLichCommitment"});
   if(state.suspendAll&&!state.resumeLichDuringAll)state=api.submit(state,{type:"suspendWorkers",value:true});
   allocationConfirmation=null;if($("allocation-confirm").open)$("allocation-confirm").close();
@@ -1532,7 +1565,7 @@ function mountConversionOpening(api){
   if(v.activeTraits.imprintRefine==="Thermal")cards.unshift({id:"thermal-allocation",title:"Thermal allocation",category:"Work",fresh:!seen.has("thermal-allocation"),actionable:false});
   if(v.discoveries.embody){
    for(const [id,title] of [["direction","Industrial direction"],["recovery","Collector recovery"],["architectures","Family overview"]])cards.push({id,title,category:"Strategy",fresh:!seen.has(id),actionable:false});
-   for(const family of families){const id="architecture-"+family,q=api.familyResearchStatus(v).find(x=>x.family===family),rid="research-"+family;cards.unshift({id,title:"Architecture",category:family,family,fresh:!seen.has(id),actionable:false},{id:rid,title:"Research",category:family,researchUpgrade:q,fresh:!seen.has(rid),actionable:q.ready})}
+   for(const family of families){const id="architecture-"+family,q=api.familyResearchStatus(v).find(x=>x.family===family),rid="research-"+family;cards.unshift({id,title:family+" Architecture",category:family,family,fresh:!seen.has(id),actionable:false},{id:rid,title:family+" Research",category:family,researchUpgrade:q,fresh:!seen.has(rid),actionable:q.ready})}
    const titans=api.titanStatus(v);if(titans.eligible||titans.groups.length||titans.stock)cards.push({id:"titans",title:"Titans and intact remains",category:"Binding",titans:true,fresh:!seen.has("titans"),actionable:false});const runes=api.runeStatus(v);if(runes.eligible||runes.installed)cards.push({id:"runes",title:"Worker inscriptions",category:"Runic",runes:true,fresh:!seen.has("runes"),actionable:false});
    if(api.population(v)>0){for(const [id,title,mode] of [["release","Dismantle form","discard"],["reclaimForm","Reclaim form","reclaim"],["depowerForm","Reduce power","depower"],["repurposeForm","Repurpose form","repurpose"]])if(mode!=="depower"||api.cohortStatus(v).some(w=>w.power>0))if(mode!=="repurpose"||roles.filter(x=>api.availableKind(v,x)).length>1)cards.push(correctionCard(id,title,"Evolve",mode));
     for(const q of api.workforceTechniques(v).filter(x=>x.id!=="basic"))cards.push(correctionCard("correction-"+q.id,q.name,families.find(f=>f.toLowerCase()===q.id),q.mode,q.id))}
@@ -1542,7 +1575,7 @@ function mountConversionOpening(api){
  }
  function find(id){return tabs().flatMap(t=>t.items).find(x=>x.id===id)}
  function revealChoice(){const nav=$("subnav"),b=[...nav.querySelectorAll("[data-choice]")].find(x=>x.dataset.choice===choice);if(!b)return;const r=b.getBoundingClientRect(),n=nav.getBoundingClientRect();if(r.top<n.top)nav.scrollTop+=r.top-n.top;else if(r.bottom>n.bottom)nav.scrollTop+=r.bottom-n.bottom}
- function go(id){let c=find(id);if(!c){message="This opportunity is not currently available.";render();return}if(completion&&id!==completion.source)completion=null;const changed=id!==choice;if(changed){expandedExperiment=null;if(participantReturn&&id!==participantReturn.target)participantReturn=null;}screen=c.category;choice=id;workshopPage=workshopDestination(c);receiverOpen=id===receiverAction;investmentOpen=null;review=null;workshopNotice="";seen.add(id);render();if(changed)$("detail").scrollTop=0;revealChoice();persist()}
+ function go(id){let c=find(id);if(!c){message="This opportunity is not currently available.";render();return}if(completion&&id!==completion.source)completion=null;const changed=id!==choice;if(changed){expandedExperiment=null;if(participantReturn&&id!==participantReturn.target)participantReturn=null;}screen=c.category;choice=id;workshopPage=workshopDestination(c);receiverOpen=id===receiverAction;investmentOpen=null;review=null;workshopNotice="";seen.add(id);render();if(changed)$("workshop-heading")?.focus();persist()}
  function send(r){if(broken)return false;try{v=api.submit(v,r);if(["select","invoke","project","stop","default"].includes(r.type))repeatStop=null;message="";persist();events();render();return true}catch(e){message=e.message;render();return false}}
  // A single canonical entry chooses ordinary recurring work or a deliberate finite action.
  const recurringActions=new Set(["draw","recover","refine","empower","advance","condenseMana","compactRemains","densifyMaterial","circulate","expandWorkshop","expandConduit",...Object.keys(api.builds)]);
@@ -1587,13 +1620,13 @@ function mountConversionOpening(api){
   const view=(resource,label,isDetailed=false)=>'<button data-resource-view="'+esc(resource)+'" data-detailed="'+isDetailed+'">'+esc(label)+'</button>';
   const gross = resourceReadings(k,f.elapsed);
   if(detailed){
-   setHTML("info-content",'<div class="resource-detail">'+gross+view(k,"Back to resource overview")+'</div>');
+   setHTML("info-content",'<div class="resource-detail">'+gross+view(k,"Refresh readings",true)+view(k,"Back to resource overview")+'</div>');
   }else{
    const related=dense&&v.discoveries.lattice?view(dense,num(v.stock[dense])+" "+dense+" owned"):raw?view(raw,"View "+raw):find("lattice")?goLink("lattice","Concentrated resources"):"";
    setHTML("info-content",'<div class="resource-summary"><div class="resource-summary-stats">'+stockSummary(k,x)+gross+
     (k==="mana"?'<p>Active channeling: +'+rate(f.channeling)+'/s</p>':"")+(f.elapsed?'<p>Recent net: '+rate(a.output-a.input-a.loss)+'/s</p>':"")+
     '</div><div class="resource-summary-actions"><div class="controls">'+(find(op)?goLink(op,name(op)):"")+related+'</div>'+
-    view(k,"Detailed resource flows",true)+'<p class="ui-note">Snapshot when opened. Tap outside above or close to dismiss.</p></div></div>');
+    view(k,"Refresh readings")+view(k,"Detailed resource flows",true)+'<p class="ui-note">Snapshot at last refresh. Tap Refresh readings for the current observation window.</p></div></div>');
   }
   if(!$("info").open)$("info").showModal();
  }
@@ -1742,7 +1775,7 @@ function mountConversionOpening(api){
  function thermalAssemblyDetails(c){const q=c.trial,j=c.current?api.lichJob(v):null;return '<section class="experiment-details"><h3>Thermal assembly</h3><p>Channel energy into a six-form construction batch within a 20-second working window. Participating channelers feed the experiment rather than the general mana pool. Burn surplus internal energy to accelerate construction.</p>'+(j?'<div class="heat-cycle"><i style="width:'+Math.min(100,100*(v.now-j.start)/(j.due-j.start))+'%"></i></div><p>'+num(j.integration?.participantCount??0)+' committed · '+seconds(j.due-v.now)+' remaining</p>':'')+'</section>'}
  function isThermalAllocation(op){return op==="trialConductionThermal"||op==="trialAssemblyThermal"}
  function thermalTrialRequest(op){const options=api.trialOptions(v,op),edit=trialEdits[op]??{},targets=options.map(w=>({id:w.id,firstMember:w.firstMember,cohortCount:w.cohortCount,count:Math.min(w.maximum,edit[w.firstMember]??0)})).filter(w=>w.count>0);return {type:"invokeTrial",op,targets,intensity:edit.intensity??1,...(op==="trialAssemblyThermal"?{birthGoal:edit.goal??6}:{})}}
- function thermalTrialAllocation(c){const op=c.id,r=thermalTrialRequest(op),options=api.trialOptions(v,op),edit=trialEdits[op]??{};let preview='<p>Select participating forms to see the actual fuel and release.</p>';if(r.targets.length){try{const q=api.trialPlan(v,r),reaction=q.reaction,energy=reaction?.grossMana??0,burn=reaction?.burnMana??0;preview='<div class="thermal-energy"><div class="heat-cycle"><i style="width:'+(energy?100*burn/energy:0)+'%"></i></div><p>'+num(energy)+' internal mana · '+num(burn)+' burned · '+rate((reaction?.duration??0)/1000)+'s release</p><p>Inputs: '+esc(money(q.cost))+' · '+seconds(q.duration)+'</p><p>Output: '+esc(q.receiver?num(q.out.mana)+" mana surplus":q.birth?num(q.birthCount)+' forms':money(q.out))+'</p>'+(q.receiver?'<p><b>Receiver:</b> '+num(q.receiver.delivered)+' / '+num(q.receiver.load)+' mana delivered · '+num(q.receiver.release)+' / 1000 ms · '+num(q.receiver.surplus)+' spendable surplus if commissioned.</p><p>'+num(q.receiver.delivered-(q.cost.mana??0))+' direct energy after paid mana input (must be positive; not spendable profit). '+num(q.receiver.load)+' mana committed to receiver work; stock mana change from this job alone: '+num(q.out.mana-(q.cost.mana??0))+' before concurrent work.</p><p>'+esc(q.receiver.conduitNeeded?"Installs two conduit stations; includes 8 remains and 4 material principal.":"Existing conduit retained; no duplicate principal.")+'</p>':"")+(q.missing.length?'<p class="risk">'+esc(q.missing.join(" · "))+'</p>':'')+'</div><button class="primary" data-thermal-experiment="'+op+'" '+(!q.ready||broken?"disabled":"")+'>'+ (q.receiver?"Commission receiver":"Run experiment")+'</button>'}catch(e){preview='<p class="risk">'+esc(e.message)+'</p>'}}return '<section class="thermal-firing"><h3>Configure reaction</h3><p>More internal combustion accelerates release but leaves less energy for useful work.</p>'+options.map(w=>'<label>Form #'+num(w.firstMember)+' · power '+num(w.power)+' · mastery '+num(w.mastery)+'<input type="number" min="0" max="'+w.maximum+'" step="1" data-trial-op="'+op+'" data-trial-id="'+w.id+'" value="'+Math.min(w.maximum,edit[w.firstMember]??0)+'"></label>').join("")+'<label>Working charge (4 internal mana each)<input type="number" id="trial-intensity" min="1" step="1" data-trial-intensity="'+op+'" value="'+r.intensity+'"></label>'+(op==="trialAssemblyThermal"?'<label>Target forms<input type="number" id="trial-birth-goal" min="1" step="1" data-trial-goal="'+op+'" value="'+r.birthGoal+'"></label>':'')+preview+'</section>'}
+ function thermalTrialAllocation(c){const op=c.id,r=thermalTrialRequest(op),options=api.trialOptions(v,op),edit=trialEdits[op]??{};let preview='<p>Select participating forms to see the actual fuel and release.</p>';if(r.targets.length){try{const q=api.trialPlan(v,r),reaction=q.reaction,energy=reaction?.grossMana??0,burn=reaction?.burnMana??0;preview='<div class="thermal-energy"><div class="heat-cycle"><i style="width:'+(energy?100*burn/energy:0)+'%"></i></div><p>'+num(energy)+' internal mana · '+num(burn)+' burned · '+rate((reaction?.duration??0)/1000)+'s release</p><p>Inputs: '+esc(money(q.cost))+' · '+seconds(q.duration)+'</p><p>Output: '+esc(q.receiver?num(q.out.mana)+" mana surplus":q.birth?num(q.birthCount)+' forms':money(q.out))+'</p>'+(q.receiver?'<p><b>Receiver:</b> '+num(q.receiver.delivered)+' / '+num(q.receiver.load)+' mana delivered · '+num(q.receiver.release)+' / 1000 ms · '+num(q.receiver.surplus)+' spendable surplus if commissioned.</p><p>'+num(q.receiver.delivered-(q.cost.mana??0))+' direct energy after paid mana input (must be positive; not spendable profit). '+num(q.receiver.load)+' mana committed to receiver work; stock mana change from this job alone: '+num(q.out.mana-(q.cost.mana??0))+' before concurrent work.</p><p>'+esc(q.receiver.conduitNeeded?"Installs conduit stations; physical principal "+money(q.receiver.conduitPhysical)+".":"Existing conduit retained; no duplicate principal.")+'</p>':"")+(q.missing.length?'<p class="risk">'+esc(q.missing.join(" · "))+'</p>':'')+'</div><button class="primary" data-thermal-experiment="'+op+'" '+(!q.ready||broken?"disabled":"")+'>'+ (q.receiver?"Commission receiver":"Run experiment")+'</button>'}catch(e){preview='<p class="risk">'+esc(e.message)+'</p>'}}return '<section class="thermal-firing"><h3>Configure reaction</h3><p>More internal combustion accelerates release but leaves less energy for useful work.</p>'+options.map(w=>'<label>Form #'+num(w.firstMember)+' · power '+num(w.power)+' · mastery '+num(w.mastery)+'<input type="number" min="0" max="'+w.maximum+'" step="1" data-trial-op="'+op+'" data-trial-id="'+w.id+'" value="'+Math.min(w.maximum,edit[w.firstMember]??0)+'"></label>').join("")+'<label>Working charge (4 internal mana each)<input type="number" id="trial-intensity" min="1" step="1" data-trial-intensity="'+op+'" value="'+r.intensity+'"></label>'+(op==="trialAssemblyThermal"?'<label>Target forms<input type="number" id="trial-birth-goal" min="1" step="1" data-trial-goal="'+op+'" value="'+r.birthGoal+'"></label>':'')+preview+'</section>'}
  function trialAllocationCard(c){if(c.current||!c.trial.integrated)return "";const options=api.trialOptions(v,c.id),edit=trialEdits[c.id]??{};return options.length?'<details data-disclosure="allocation"><summary>Choose experiment allocation</summary><p>Suggested quantities are optional. Select any available forms. Costs, output and qualification use the actual allocation.</p>'+options.map(w=>'<label>Form #'+num(w.firstMember)+' · power '+num(w.power)+' · lineage '+num(w.generation)+' · mastery '+num(w.mastery)+'<input type="number" min="0" max="'+w.maximum+'" step="1" data-trial-op="'+esc(c.id)+'" data-trial-id="'+w.id+'" value="'+Math.min(w.maximum,edit[w.firstMember]??w.suggested)+'"></label>').join("")+(c.trial.sustain?'<label>Ritual intensity <input type="number" id="trial-intensity" min="1" step="1" data-trial-intensity="'+esc(c.id)+'" value="'+(edit.intensity??c.trial.sustain.intensity)+'"></label><p>Increasing intensity raises conversion capacity with diminishing returns, at higher continuous mana drain.</p>':"")+(c.trial.birthGoal!=null?'<label>Target forms <input id="trial-birth-goal" type="number" min="1" step="1" data-trial-goal="'+esc(c.id)+'" value="'+(edit.goal??Math.max(1,c.trial.birthGoal))+'"></label>':"")+((["trialConductionBinding","trialAssemblyBinding"].includes(c.id)&&api.titanStatus(v).lots.some(l=>l.remaining===l.mass&&l.mass>0))?'<label>Optional intact framework <select id="trial-framework" data-trial-framework="'+esc(c.id)+'"><option value="">Ordinary setup</option>'+api.titanStatus(v).lots.filter(l=>l.remaining===l.mass&&l.mass>0).map(l=>'<option value="'+l.id+'" '+(String(edit.lot??"")===String(l.id)?"selected":"")+'>Structure #'+l.id+' · '+num(l.mass)+' remains</option>').join("")+'</select></label><p>Replaces setup material and shortens setup. Maximum mass depends on the selected allocation; productive inputs remain unchanged.</p>':"")+'<button data-custom-trial="'+esc(c.id)+'">Review selected experiment</button></details>':""}
  function experimentDisclosure(op){const expanded=expandedExperiment===op;return '<button data-experiment-detail="'+esc(op)+'" aria-expanded="'+expanded+'">'+(expanded?"Hide calculations":"View calculations")+'</button>'}
  function thermalAssemblyChecks(q,duration){
@@ -1826,7 +1859,7 @@ function mountConversionOpening(api){
  if(c.id==="thermalReclaim")return h+benefit+c.lots.map(l=>'<p>Lot '+l.id+' · '+l.remaining+' material · '+(l.eligible?"eligible":"ordinary substrate")+'</p>'+request({type:"reclaim",lotId:l.id,quantity:l.remaining},"Reclaim all · 2s",c.current)).join("")+end;
  let extra=(v.activeTraits.imprintRefine==="Thermal"&&["refine","forge","draw","empower","developTransmutation","trialConductionThermal","conduit","createChanneler","developConduction","expandConduit"].includes(c.id)?goLink("thermal-allocation","Thermal production and allocation"):"")+participantContext(c)+(c.development?.retrofit?'<p class="cost">'+num(c.development.cinderCost)+' Cinder in addition to physical inputs</p><p class="ui-note">Retiring the host loses this investment; Cinder is not recoverable.</p>'+goLink("architecture-"+c.development.hostMethod,"View retained host"):""),controls="",kind=api.builds[c.id],s=c;
  if(c.id==="foundry"&&!c.complete&&c.facts?.some(f=>!f.met&&f.action==="assembly"))extra+='<p class="ui-note">Independent construction requires an installed workshop and an assembler. A completed delegated order demonstrates this capability; personal construction does not.</p>'+(!api.workerStatus(v,"assembler").total?goLink("createAssembler","Construct assembler"):goLink("assembly","Independent construction"));
- if(c.thermal){const t=c.thermal;extra+='<label>Participant <select id="thermal-participant" '+(v.project?"disabled":"")+'><option value="">Auto</option>'+t.participants.map(w=>'<option value="'+w.id+'" '+(t.chosen===w.id?"selected":"")+'>'+"Collector #"+w.member+" · power "+w.power+'</option>').join("")+'</select></label><p>Heat '+t.heat.toFixed(1)+' · cycle minimum '+t.minimum.toFixed(1)+'/14 · '+t.streak+'/3 paid productive pulses · '+t.pending+' unfinished substrate.</p><p>Success converts the participant into a refiner. Cancellation loses unfinished substrate.</p>';controls='<button class="primary" data-admit="project" data-op="'+c.id+'" '+(!c.ready||broken?"disabled":"")+'>Sustain burn</button>'}
+ if(c.thermal){const t=c.thermal;extra+=analogDial(t.heat,t.threshold,"Actual crucible heat against the pulse threshold",false,n=>n.toFixed(1))+'<label>Participant <select id="thermal-participant" '+(v.project?"disabled":"")+'><option value="">Auto</option>'+t.participants.map(w=>'<option value="'+w.id+'" '+(t.chosen===w.id?"selected":"")+'>'+"Collector #"+w.member+" · power "+w.power+'</option>').join("")+'</select></label><p>Heat '+t.heat.toFixed(1)+' · cycle minimum '+t.minimum.toFixed(1)+'/14 · '+t.streak+'/3 paid productive pulses · '+t.pending+' unfinished substrate.</p><p>Success converts the participant into a refiner. Cancellation loses unfinished substrate.</p>';controls='<button class="primary" data-admit="project" data-op="'+c.id+'" '+(!c.ready||broken?"disabled":"")+'>Sustain burn</button>'}
  else if(c.trial&&isThermalAllocation(c.id)){extra+=c.id==="trialAssemblyThermal"?thermalAssemblyDetails(c):'<p>Refine material and direct it into an energy-producing reaction. Working charge accelerates release at the cost of internal mana. Commission the actual Thermal receiver with '+num(api.thermalReceiverCore+api.thermalConduit.mana)+' delivered mana ('+num(api.thermalReceiverCore)+' with an installed conduit), release within 1s, and positive direct energy after feed and ignition. Receiver work consumes the required load; only surplus returns to stock, and paid mana inputs still reduce stock. The first channeler is a separate paid construction.</p>';extra+=(c.current?"":thermalTrialAllocation(c))+experimentHistory(c);controls=""}else if(c.trial){extra+=c.id==="trialAssemblyThermal"?thermalAssemblyDetails(c):'<p>Participants '+num(c.trial.participantCount??c.trial.ids.length)+' · '+esc(c.trial.metric??(c.trial.qualified?"Qualified":"Inspect preparation"))+'</p><p>Actual quoted output: '+esc(c.trial.birth?(c.trial.birthCount??1)+" "+c.trial.birth:money(c.trial.out))+'</p>';if(c.trial.sustain){const z=c.trial.sustain,j=c.current?api.lichJob(v):null;extra+='<p>Warm-up '+seconds(z.warmup)+' · sustained conversion '+seconds(z.window)+' · intensity '+num(z.intensity)+' · '+rate(c.trial.cost.mana*1000/c.trial.duration)+' mana/s total drain. '+num(c.trial.internallyRefined)+' internally refined material; '+num(z.transformed)+' transformed, '+num(z.unusedMaterial)+' unused and discarded. Physical inputs paid at each batch start; mana accrues only after warm-up. Projected opening mana '+num(z.openingMana)+' (concurrent supply can offset drain).</p>'+(j?.flow?'<p>Funded '+seconds(j.flow.elapsed)+' / '+seconds(j.due-j.start)+'. Interruption retains actual paid output but cannot commission a breakthrough.</p>':"")}const framework=c.current?api.lichJob(v)?.integration?.structure:null;if(framework)extra+='<p>Committed intact framework #'+framework.lotId+' · '+num(framework.mass)+' remains consumed only on completion.</p>';extra+=trialAllocationCard(c)+experimentHistory(c);controls='<button class="primary" data-admit="invoke" data-op="'+c.id+'" '+(!c.ready||c.current||broken?"disabled":"")+'>'+(c.trial.integrated&&!c.trial.qualified?"Run suggested partial experiment":"Use suggested allocation")+'</button>'}
  else if(kind&&api.workerStatus(v,"assembler").total){const d=c.demand,w=api.workerStatus(v,kind);extra+='<p>'+num(w.total)+' '+esc(kind)+'s · '+num(d.queued)+' queued · '+num(d.committed)+' under construction</p><p><b>Next ordinary form estimate:</b> '+esc(money(d.cost))+'</p>'+orderDetail(d)+'<label>Additional forms <input id="demand-count" type="number" min="1" step="1" inputmode="numeric" value="'+(batches[kind]??1)+'" data-batch="'+kind+'"></label>';controls='<button class="primary" data-demand="'+kind+'" '+(!d.canRequest||broken?"disabled":"")+'>Queue '+esc(kind)+'s</button>'+request({type:"cancelDemand",kind},"Cancel unpaid",!d.queued&&!d.committed)+'<button data-admit="invoke" data-op="'+c.id+'" '+(!c.ready||broken?"disabled":"")+'>Build personally</button>'}
  else {if(["empower","advance","release"].includes(c.id))extra+='<label>Target type <select id="modify-target" data-modify="'+c.id+'"><option value="">Any eligible</option>'+roles.filter(k=>api.availableKind(v,k)).map(k=>'<option value="'+k+'" '+(v.modifyTarget[c.id]===k?"selected":"")+'>'+k+'</option>').join("")+'</select></label>';controls=actionButton(c)}
@@ -1854,7 +1887,7 @@ function mountConversionOpening(api){
  const receiverAction = "trialConductionThermal";
  const investmentNames = {forge:"Construct refiner", empower:"Empower a refiner", developTransmutation:"Shared Thermal refinement"};
  let workshopPage = "Work", receiverOpen = false, investmentOpen = null, review = null;
- let workshopReturn = null;
+ let workshopReturn = null, investmentConfig = null;
  let receiverTargets = [], receiverCharge = 6, returnFocus = null, workshopNotice = "";
  function workshopDestination(card) {
   if (card.trial || card.thermal || card.proof || card.result ||
@@ -1866,6 +1899,7 @@ function mountConversionOpening(api){
   return '<button data-workshop="'+esc(action)+'">'+esc(label)+'</button>';
  }
  function showWorkshop(page, focus) {
+  investmentConfig = null;
   workshopPage = page;
   receiverOpen = page === "Discoveries" && choice === receiverAction;
   investmentOpen = null;
@@ -1887,13 +1921,12 @@ function mountConversionOpening(api){
   const worker = v.workers.find(w => w.kind === kind);
   const cycle = worker && quoteRate(worker);
   return '<section class="workshop-lane"><h3>'+esc(label)+'</h3><p>'+num(state.active)+' active / '+num(state.total)+' installed</p>'+
-   (cycle ? '<p>Member #'+num(worker.firstMember)+' · '+esc(money(cycle.cost))+' → '+esc(money(cycle.out))+
+   (state.reason ? '<p class="lane-reason">'+esc(state.reason)+'</p>' : state.total ? '<p>Working</p>' : '<p>None installed</p>')+
+   (cycle ? '<p>Sample member #'+num(worker.firstMember)+' · '+esc(money(cycle.cost))+' → '+esc(money(cycle.out))+
     ' per '+esc(seconds(cycle.seconds * 1000))+' cycle</p>' : '')+
-   (kind === "channeler" ? thermalFiringControl() : '')+
    goLink(op, terminal)+
-   (kind === "refiner" && v.activeTraits.imprintRefine === "Thermal"
-    ? workshopButton("investment:forge","Preview construction")+workshopButton("investment:empower","Improve existing")+workshopButton("investment:developTransmutation","Develop refinement")+
-      goLink("thermal-allocation","React and allocate") : '')+'</section>';
+   (kind === "channeler" && v.activeTraits.imprintChannel==="Thermal" && worker ? '<p>Mode: '+esc(api.thermalChannelMode(v,worker))+' (sample member)</p><details data-disclosure="channeler-modes"><summary>Firing modes and cohorts</summary>'+thermalFiringControl()+'</details>' : '')+
+   (kind === "refiner" && v.activeTraits.imprintRefine==="Thermal" ? '<details data-disclosure="refiner-lane-details"><summary>Other improvements and optional reactions</summary>'+workshopButton("prepare-refiners","Compare refiner investments")+goLink("thermal-allocation","React and allocate")+'</details>' : '')+'</section>';
  }
  function receiverAvailable() {
   return v.activeTraits.imprintRefine && (api.status(v, receiverAction).visible ||
@@ -1905,9 +1938,9 @@ function mountConversionOpening(api){
   const q = receiver?.quote, blockers = receiver ? receiverBlockers(receiver) : [];
   const upgrade = improve.productiveInvestment, drawSeconds = api.durations.draw / 1000;
   const drawRates = upgrade ? '<p>'+rate(upgrade.current/drawSeconds)+' → '+rate(upgrade.next/drawSeconds)+
-   ' mana/s while drawing · '+esc(seconds(upgrade.duration))+' to deepen</p>' : '';
+   ' mana/s while drawing · '+esc(money(improve.cost))+' · '+esc(seconds(upgrade.duration))+' lich occupation</p>' : '';
   const goal = receiver ? '<section class="workshop-goal"><h3>Conduction receiver</h3><p>Unlock independent mana production. Refiners supply the direct reaction feed.</p>'+
-   (q?.receiver ? '<p>'+esc(receiver.kind === "settled" ? "Settled delivery" : receiver.kind === "committed" ? "Committed contract" : "Reference capacity")+
+   (q?.receiver ? analogDial(q.receiver.delivered,q.receiver.load,receiver.kind==="settled"?"Settled delivery":receiver.kind==="committed"?"Committed contractual delivery":"Reference capacity",true)+'<p>'+esc(receiver.kind === "settled" ? "Settled delivery" : receiver.kind === "committed" ? "Committed contract" : "Reference capacity")+
     ' · '+num(q.internallyRefined)+' / '+num(BigInt(q.feedRequired))+' Mat per reaction</p>' : '')+
    (blockers.length ? '<p>'+esc(blockers.join(" · "))+'</p>' : '')+
    workshopButton("prepare",receiver.kind === "settled" ? "Receiver result" : receiver.kind === "committed" ? "View contract" : "Prepare")+'</section>' : '<section class="workshop-goal"><h3>Known inquiries</h3>'+
@@ -1916,40 +1949,46 @@ function mountConversionOpening(api){
    actionButton(draw)+actionButton(api.status(v,"recover"))+
    (api.status(v,"refine").visible ? actionButton(api.status(v,"refine")) : '')+
    (improve.visible ? goLink("deepenDraw","Improve Draw")+drawRates : '')+'</section>'+goal+
-   '<div class="workshop-lanes">'+workshopLane("collector","animate","Collect remains","Construct collector")+
+   '<div class="workshop-lanes">'+(api.workerStatus(v,"channeler").total?workshopLane("channeler","createChanneler","Generate mana","Construct channeler"):"")+workshopLane("collector","animate","Collect remains","Construct collector")+
    workshopLane("refiner","forge","Refine material","Construct refiner")+
-   workshopLane("channeler","createChanneler","Generate mana","Construct channeler")+
+   (!api.workerStatus(v,"channeler").total?workshopLane("channeler","createChanneler","Generate mana","Construct channeler"):"")+
    workshopLane("assembler","createAssembler","Independent construction","Construct assembler")+'</div></div>';
+ }
+ // Fixed ratio scale from zero to twice the target, with exact overshoot retained.
+ function analogDial(value,target,label,compact=false,format=num) {
+  const fraction=Math.max(0,Math.min(2,value/target)),angle=-90+90*fraction;
+  const exact=format(value)+" / "+format(target),extra=value>target?" · "+format(value-target)+" above target":"";
+  return '<figure class="analog-dial '+(compact?'compact-dial':'')+'"><svg viewBox="0 0 220 125" role="img" aria-label="'+esc(label+' · '+exact+extra)+'"><path d="M20 105 A90 90 0 0 1 110 15" fill="none" stroke="#b88d58" stroke-width="9"/><path d="M110 15 A90 90 0 0 1 200 105" fill="none" stroke="#76b59b" stroke-width="9"/><g stroke="currentColor" stroke-width="1.5"><path d="M20 105H32 M110 10V28 M188 105H200"/><path d="M46 41l9 9 M174 41l-9 9"/></g><g transform="rotate('+angle+' 110 105)" class="analog-needle"><path d="M107 105 L110 29 L113 105Z" fill="#f4d698"/><circle cx="110" cy="105" r="5" fill="#f4d698"/></g><g fill="currentColor" font-size="10" text-anchor="middle"><text x="19" y="120">0</text><text x="110" y="9">target</text><text x="199" y="120">2×</text></g></svg><figcaption>'+esc(exact+extra+(fraction===2&&value>target*2?" · beyond scale":""))+'</figcaption></figure>';
  }
  function measurement(label, value) {
   return '<div><dt>'+esc(label)+'</dt><dd>'+esc(value)+'</dd></div>';
  }
  function resourceReadings(k, elapsed) {
   const first=flowSamples[0], fractional=k==="mana";
-  if (!first || !elapsed) return '<p>Waiting for a complete observation interval. Attribution incomplete.</p>';
+  if (!first) return '<p>No observation baseline. Attribution incomplete.</p>';
   const amount=(n,f=0)=>BigInt(n)*1000000n+BigInt(f);
   const grossOut=amount(v.stats.produced[k],fractional?v.manaProducedFraction:0)-amount(first.produced[k],fractional?first.producedFraction:0);
   const grossIn=amount(v.stats.spent[k],fractional?v.manaSpentFraction:0)-amount(first.spent[k],fractional?first.spentFraction:0);
   const lost=amount(v.stats.lost[k])-amount(first.lost[k]);
   const stockChange=amount(v.stock[k],fractional?v.manaFraction:0)-amount(first.stock[k],fractional?first.stockFraction:0);
   const net=grossOut-grossIn-lost;
-  let receiverOut=0n, receiverIn=0n;
+  let receiverOut=0n, receiverIn=0n, receiverCount=0;
   for (let i=first.eventCount;i<v.events.length;i++) {
    const e=v.events[i];
    if (e.type !== "thermalReceiverCommissioned") continue;
-   receiverIn+=amount(e.stockCost[k]??0);
+   receiverCount++;receiverIn+=amount(e.stockCost[k]??0);
    if (fractional) receiverOut+=amount(e.surplus);
   }
   const format=n=>{
    const absolute=n<0n?-n:n, fraction=absolute%1000000n;
    return (n<0n?"−":"")+num(absolute/1000000n)+(fraction?"."+String(fraction).padStart(6,"0").replace(/0+$/,""):"")+" "+k;
   };
-  return '<section><h3>Recorded resource flows</h3><p>Last '+rate(elapsed)+' s · attribution incomplete</p><dl class="instrument-data">'+
+  return '<section><h3>Recorded resource flows</h3><p>'+(elapsed?"Last "+rate(elapsed)+" s":"Zero elapsed: amounts since baseline, no rate")+' · attribution incomplete</p><dl class="instrument-data">'+
    measurement("Gross produced",format(grossOut))+measurement("Gross spent",format(grossIn))+
    measurement("Gross lost",format(lost))+measurement("Net recorded",format(net))+
    measurement("Stock change",format(stockChange))+
-   (receiverOut ? measurement("Receiver stock surplus",format(receiverOut)) : "")+
-   (receiverIn ? measurement("Receiver gross payment",format(receiverIn)) : "")+
+   (receiverCount && fractional ? measurement("Receiver stock surplus",format(receiverOut)) : "")+
+   (receiverCount ? measurement("Receiver gross payment",format(receiverIn)) : "")+
    measurement("Unattributed production",format(grossOut-receiverOut))+
    measurement("Unattributed spending",format(grossIn-receiverIn))+
    measurement("Unattributed loss",format(lost))+measurement("Stock reconciliation residual",format(stockChange-net))+
@@ -1968,16 +2007,16 @@ function mountConversionOpening(api){
   }
   return feedback;
  }
- function receiverReadings(q) {
+ function receiverReadings(q,kind) {
   const r = q.receiver, charge = q.requestedCharge;
   return '<dl class="instrument-data">'+
-   measurement("Direct feed",num(q.internallyRefined)+" / "+num(BigInt(q.feedRequired))+" Mat per reaction")+
+   measurement("Direct feed / required at requested charge",num(q.internallyRefined)+" / "+num(BigInt(q.feedRequired))+" Mat per reaction")+
    measurement("Synchronized feed period",seconds(q.reaction.feedDuration))+
    measurement("Working charge",charge+" requested · "+num(q.reaction.internalCrystal)+" effective")+
    measurement("Release",num(r.release)+" / "+num(q.releaseLimit)+" ms")+
    measurement("Useful direct energy after input",num(q.directAfterInput ?? r.delivered-(q.cost.mana??0))+" mana")+
-   measurement("Stock change",num(q.stockManaChange ?? q.netMana)+" mana")+
-   measurement("Gross payment",money(q.cost))+
+   measurement(kind==="settled"?"Actual receiver-only stock change":"Conditional receiver-only stock change",num(q.stockManaChange ?? q.netMana)+" mana")+
+   measurement(kind==="settled"?"Actual gross payment":"Gross payment due on settlement",money(q.cost))+
    measurement("Conduit physical principal",money(r.conduitPhysical))+
    measurement("Ignition",money(r.ignition))+measurement("Direct feed inputs",money(r.feedCost))+
    '</dl>';
@@ -1988,7 +2027,7 @@ function mountConversionOpening(api){
   const q = instrument.quote;
   const labels = {reference:"Reference capacity", selected:"Selected quote", committed:"Committed contract",
    settled:"Settled delivery", empty:"No refiners installed", locked:"No available participants",
-   invalid:"Unavailable quote", unavailable:"No retained refinement", undiscovered:"Inquiry unavailable"};
+   invalid:"Unavailable quote", unselected:"No participants selected", unavailable:"No retained refinement", undiscovered:"Inquiry unavailable"};
   const feedback = receiverBlockers(instrument);
   const editable = !["committed","settled","undiscovered"].includes(instrument.kind);
   const members = (instrument.options ?? []).map(w => {
@@ -1996,11 +2035,16 @@ function mountConversionOpening(api){
    return '<label>Refiner #'+num(w.firstMember)+' <input type="number" min="0" max="'+w.maximum+'" value="'+n+
     '" data-receiver-member="'+w.id+'" data-first="'+w.firstMember+'" data-cohort="'+w.cohortCount+'"></label>';
   }).join("");
+  const stale=receiverTargets.filter(t=>!(instrument.options??[]).some(w=>w.id===t.id&&w.firstMember===t.firstMember&&w.cohortCount===t.cohortCount&&t.count<=w.maximum));
+  const staleText=editable&&stale.length?'<p class="risk">Stale selected intervals (not substituted): '+esc(stale.map(t=>"#"+t.firstMember+"–"+(t.firstMember+t.cohortCount-1)+"; selected "+t.count+"; cohort "+t.id).join(" · "))+'</p>':'';
   const r = q?.receiver;
   const data = r ? '<p class="receiver-value">'+num(r.delivered)+' / '+num(r.load)+' mana'+
    (r.delivered > r.load ? ' · '+num(r.delivered-r.load)+' above load' : '')+'</p>'+
-   '<meter aria-label="Energy delivered against receiver load" min="0" max="'+r.load+'" value="'+Math.min(r.load,r.delivered)+'"></meter>'+
-   receiverReadings(q) : '';
+   analogDial(r.delivered,r.load,labels[instrument.kind]+" · energy against receiver load")+
+   '<p>Direct feed '+num(q.internallyRefined)+' / '+num(BigInt(q.feedRequired))+' Mat per reaction at requested charge · release '+num(r.release)+' / '+num(q.releaseLimit)+' ms.</p>'+
+   '<p>Useful direct energy after input: '+num(q.directAfterInput)+' mana · gross '+esc(money(q.cost))+' · '+(instrument.kind==="settled"?"actual":"conditional")+' stock net '+num(q.stockManaChange)+' mana.</p>'+
+   '<details data-disclosure="receiver-terms"><summary>Charge, payment and reaction terms</summary>'+receiverReadings(q,instrument.kind)+'</details>' :
+   '<p>Required delivery: '+num(api.thermalReceiverCore+(v.discoveries.conduit?0:api.thermalConduit.mana))+' mana. No valid delivery estimate.</p>';
   let phase = '';
   if (instrument.kind === "committed") {
    const feedEnd = instrument.start + q.reaction.feedDuration;
@@ -2011,12 +2055,12 @@ function mountConversionOpening(api){
   const interruptions = instrument.interruptions?.map(x => "#"+x.member+" "+name(x.op)+" × "+x.count).join(", ");
   return '<section class="receiver-instrument"><h3>Conduction receiver</h3><p>Unlock independent mana production. Refine material directly into reaction feed.</p>'+
    '<h4>'+esc(labels[instrument.kind] ?? instrument.kind)+'</h4>'+data+phase+
-   (roster ? '<p>Roster '+esc(roster)+'</p>' : '')+
+   (roster ? '<p>'+esc(instrument.kind==="reference"?"Suggested bounded roster (not installed maximum)":instrument.kind==="committed"?"Locked roster":"Selected/recorded roster")+' · '+esc(roster)+'</p>' : '')+staleText+
    (interruptions ? '<p>Unpaid member work interrupted on commission · '+esc(interruptions)+'</p>' : '')+
    (instrument.lichInterruption ? '<p>Commission replaces lich work · '+esc(name(instrument.lichInterruption.op))+'</p>' : '')+
    (instrument.lastAttempt ? '<p>Last attempt '+esc(instrument.lastAttempt.type === "failed" ? "failed" : "cancelled")+
-    ' · '+esc(instrument.lastAttempt.reason)+' · no receiver delivery settled</p>' : '')+
-   (feedback.length ? '<ul id="receiver-blockers" tabindex="0">'+feedback.map(x => '<li>'+esc(x)+'</li>').join("")+'</ul>' : '')+
+    ' · '+esc(instrument.lastAttempt.reason)+' · no receiver settlement: no receiver payment or stock surplus recorded. Current quote is separate.</p>' : '')+
+   (feedback.length ? '<ul id="receiver-blockers" tabindex="0">'+feedback.map(x => '<li>'+esc(x)+'</li>').join("")+'</ul>' : instrument.ready ? '<p class="state ready">Qualified and admissible at current gross funding.</p>' : '')+
    (editable ? '<details data-disclosure="receiver-participants"><summary>Participants and working charge</summary>'+
     '<label>Requested working charge <input id="receiver-charge" type="number" min="1" value="'+receiverCharge+'"></label>'+
     members+workshopButton("clear-roster","Clear selection")+'</details>'+
@@ -2031,21 +2075,24 @@ function mountConversionOpening(api){
   const recurring = entries => entries.map(x => '<li>'+esc(String(x.member).startsWith("Additional") ? x.member : "Member #"+x.member)+
    ' × '+num(x.count)+' · '+esc(money(x.input))+' → '+esc(money(x.output))+' per '+seconds(x.duration)+'</li>').join("");
   return '<section><h3>'+esc(investmentNames[investmentOpen])+'</h3>'+
-   (p.after ? '<p>Conditional after payment and completion, at the same requested charge.</p><dl class="instrument-data">'+
+   (p.after ? '<p>'+esc(p.comparisonKind==="separate"?"Separate current reference comparison; the historical receiver contract is unchanged.":p.comparisonKind==="selected"?"Selected comparison roster.":"Suggested bounded reference roster.")+' Conditional after payment and completion, at the same requested charge.</p><dl class="instrument-data">'+
     measurement("Direct feed",pair(p.before?.internallyRefined,p.after.internallyRefined,"Mat/reaction"))+
     measurement("Energy delivered",pair(p.before?.receiver.delivered,p.after.receiver.delivered,"mana"))+
     measurement("Effective charge",pair(p.before?.reaction.internalCrystal,p.after.reaction.internalCrystal,"charge"))+
     measurement("Paid investment",money(p.cost)+" · "+seconds(p.duration)+" lich occupation · "+p.mode)+
-    measurement("Affected roster",p.affected.map(x => x.member+" × "+x.count+
+    measurement("Affected investment scope",p.affected.map(x => x.member+" × "+x.count+
       (x.generation != null ? " (generation "+x.generation+")" : "")).join(", "))+
     (p.pressure ? measurement("Pressure charge",num(p.pressure.charge)+" / "+num(p.pressure.capacity)) : "")+
     (p.lichInterruption ? measurement("Lich work replaced",name(p.lichInterruption.op)) : "")+
     (p.interruption ? measurement("Member work interrupted",name(p.interruption.op)) : "")+
-    '</dl><details data-disclosure="investment-cycles"><summary>Recurring fuel and output</summary>'+
-    '<h4>Current cycles</h4><ul>'+recurring(p.recurringBefore)+'</ul><h4>After completion</h4><ul>'+recurring(p.recurringAfter)+'</ul></details>' : '')+
+    (p.levelBefore!=null?measurement("Shared level",num(p.levelBefore)+" → "+num(p.levelAfter)):"")+
+    (p.powerBefore!=null?measurement("Target power",num(p.powerBefore)+" → "+num(p.powerAfter)):"")+
+    '</dl><section class="investment-cycles"><h4>Recurring quoted production (comparison roster)</h4><p>Base production terms, not observed rates or pressure-modified scheduled work. Fuel is additional to the purchase.</p>'+
+    '<h4>Current cycles</h4><ul>'+recurring(p.recurringBefore)+'</ul><h4>After completion</h4><ul>'+recurring(p.recurringAfter)+'</ul></section>' : '')+
    '<p id="investment-blocker" tabindex="0">'+esc(p.missing.join(" · "))+'</p>'+
    '<button data-workshop="review:investment" aria-describedby="investment-blocker" '+(p.ready&&!broken?"":"disabled")+'>Review paid investment</button>'+
-   (investmentOpen==="empower" ? goLink("empower","Empowerment targets and modes") : goLink(investmentOpen,"Other construction and development options"))+
+   (investmentOpen==="empower" ? '<p>Current target role: '+esc(v.modifyTarget.empower??"Any eligible")+' · policy: '+esc(api.empowermentPlan(v).mode)+' · energy: '+esc(v.compression.empowerMode)+'</p>'+workshopButton("configure:empower","Empowerment targets and modes") :
+    investmentOpen==="developTransmutation"?workshopButton("configure:architecture-Thermal","Native / retrofit settings"):workshopButton("configure:forge","Other construction options"))+
    workshopButton("back-preview","Back")+'</section>';
  }
  function workshopReviewQuote(kind) {
@@ -2061,18 +2108,27 @@ function mountConversionOpening(api){
  function workshopAction(action) {
   const [verb, value] = action.split(":");
   if (verb === "page") {showWorkshop(value,true);return}
-  if (verb === "prepare") {workshopReturn={action,top:window.scrollY};workshopPage="Discoveries";receiverOpen=true}
+  if (verb === "configure") {
+   investmentConfig={op:investmentOpen,page:workshopPage,receiver:receiverOpen,top:window.scrollY,action};
+   investmentOpen=null;review=null;go(value);return;
+  }
+  if (verb === "return-config" && investmentConfig) {
+   const previous=investmentConfig;investmentConfig=null;workshopPage=previous.page;receiverOpen=previous.receiver;
+   investmentOpen=previous.op;review=null;render();window.scrollTo(0,previous.top);
+   document.querySelector('[data-workshop="'+previous.action+'"]')?.focus({preventScroll:true});return;
+  }
+  if (verb === "prepare" || verb === "prepare-refiners") {investmentConfig=null;workshopReturn={action,top:window.scrollY};workshopPage="Discoveries";receiverOpen=true}
   if (verb === "investment") {returnFocus={action,top:window.scrollY};investmentOpen=value}
   if (verb === "clear-roster") {receiverTargets=[];review=null}
   if (verb === "back-work") {
    showWorkshop("Work",false);
    if (workshopReturn) window.scrollTo(0,workshopReturn.top);
-   document.querySelector('[data-workshop="prepare"]')?.focus({preventScroll:true});return;
+   const source=document.querySelector('[data-workshop="'+(workshopReturn?.action??"prepare")+'"]');if(source?.closest("details"))source.closest("details").open=true;source?.focus({preventScroll:true});return;
   }
   if (verb === "back-preview") {investmentOpen=null;review=null}
   if (verb === "review") {
    const q = workshopReviewQuote(value);
-   if (q.ready) review={kind:value,identity:quoteIdentity(q)};
+   if (q.ready) review={kind:value,identity:quoteIdentity(q),payment:money(q.cost??q.quote?.cost),duration:q.duration??q.quote?.duration};
    else workshopNotice=q.missing.join(" · ");
   }
   if (verb === "confirm" && review) {
@@ -2083,11 +2139,11 @@ function mountConversionOpening(api){
   }
   if (verb === "cancel-review") review=null;
   render();
-  if (verb === "prepare" || verb === "back-preview") persist();
+  if (verb === "prepare" || verb === "prepare-refiners" || verb === "back-preview") persist();
   if (verb === "back-preview" && returnFocus) {
    window.scrollTo(0,returnFocus.top);
    [...document.querySelectorAll("[data-workshop]")].find(el=>el.dataset.workshop===returnFocus.action)?.focus({preventScroll:true});
-  } else if (["prepare","investment","review","confirm"].includes(verb)) {
+  } else if (["prepare","prepare-refiners","investment","review","confirm"].includes(verb)) {
    (verb === "review" ? document.querySelector('[data-workshop="confirm"]') : $("workshop-heading"))?.focus();
   }
  }
@@ -2099,6 +2155,10 @@ function mountConversionOpening(api){
   $("workshop").hidden=intro;
   $("screen").hidden=true;
   if (intro) return;
+  if(review) {
+   const current=workshopReviewQuote(review.kind);
+   if(!current.ready||quoteIdentity(current)!==review.identity){review=null;workshopNotice="Quote changed. Review the updated terms before confirming."}
+  }
   const relevant = entries.filter(c => workshopDestination(c) === workshopPage);
   const catalog = relevant.length ? '<details data-disclosure="workshop-catalog-'+workshopPage+'"'+(workshopPage==="Develop"?" open":"")+
    '><summary>'+esc(workshopPage==="Discoveries"?"Known inquiries":"Other "+workshopPage.toLowerCase()+" actions")+'</summary>'+
@@ -2107,11 +2167,11 @@ function mountConversionOpening(api){
    (workshopPage!=="Work" || !["draw","recover","refine"].includes(choice));
   const body = investmentOpen ? workshopInvestment() : workshopPage==="Work" ? workshopWork() :
    workshopPage==="Discoveries" && (receiverOpen || cardItem?.id===receiverAction) ? receiverPanel() :
-   hasDetail ? card(cardItem) : "";
+   hasDetail ? card(cardItem) : workshopPage==="Develop"?"<p>Choose a development or construction opportunity below.</p>":"<p>Choose an inquiry below to inspect its requirements and rewards.</p>";
   const detail = !investmentOpen && workshopPage==="Work" && hasDetail ? card(cardItem) : "";
   setHTML("workshop",'<h2 id="workshop-heading" tabindex="-1">'+esc(workshopPage)+'</h2>'+
-   body+detail+(investmentOpen?"":catalog)+
-   (review ? '<section class="workshop-confirm"><p>Confirm the displayed payment and commitment.</p>'+
+   body+detail+(investmentConfig?(investmentConfig.op==="empower"?openPolicy("equipment","Energy and pressure modes"):"")+workshopButton("return-config","Return to same investment comparison"):"")+(investmentOpen?"":catalog)+
+   (review ? '<section class="workshop-confirm"><p>Reviewed payment: '+esc(review.payment)+' · '+esc(seconds(review.duration))+' occupation. Confirm these unchanged terms.</p>'+
     workshopButton("confirm","Confirm paid action")+workshopButton("cancel-review","Cancel")+'</section>' : '')+
    '<p role="status">'+esc(workshopNotice)+'</p>');
  }
@@ -2120,6 +2180,7 @@ function mountConversionOpening(api){
  const flows=resourceFlows(),reservations=api.lichReservation(v);setHTML("resources",workshopResources().map(k=>{
   const x=stock[k],a=flows.actual[k],net=a.output-a.input-a.loss;
   return '<div class="resource" id="resource-'+k+'" data-resource="'+k+'" role="button" aria-haspopup="dialog" tabindex="0" aria-label="'+esc(k)+' · '+quantity(k,x.owned)+' owned · '+num(x.available)+' available"><span>'+esc(k)+'</span><strong>'+quantity(k,x.owned)+'</strong>'+
+   (x.available!==x.owned?'<small>'+num(x.available)+' available</small>':"")+
    (k==="mana"?'<small>+'+rate(flows.channeling)+'/s · −'+rate(flows.drain)+'/s channels</small>':"")+
    (flows.elapsed?'<small>Net '+(net>=0?"+":"")+rate(net)+'/s'+(k==="mana"?' (recent)':'')+'</small>':k==="mana"?"<small>Net rate measuring</small>":"")+
    ((reservations[k]??0)>0?'<small class="dense-stock">'+num(reservations[k])+' reserved for lich</small>':"")+
@@ -2160,11 +2221,10 @@ function mountConversionOpening(api){
    receiverTargets=receiverTargets.filter(t=>t.id!==member);
    if(n)receiverTargets.push({id:member,firstMember:Number(x.dataset.first),cohortCount:Number(x.dataset.cohort),count:n});
   }
-  if(review)workshopNotice="Quote changed. Review again before confirming.";
+  if(review)workshopNotice="Quote changed. Review the updated terms before confirming.";
   review=null;
  }
- const field=x.id?"#receiver-charge":'[data-receiver-member="'+member+'"]';
- x.blur();render();document.querySelector(field)?.focus({preventScroll:true});return;
+ render();return;
 }if(x.dataset.firing){const r={type:"thermalFiring",...JSON.parse(x.dataset.firing),mode:x.value};if(choice==="thermal-allocation")x.blur();send(r);return}if(x.id==="thermal-forge-batch"){send({type:"thermalForgeBatch",batch:Number(x.value)});return}
  if(x.id==="thermal-forge-fuel"){
   x.blur();

@@ -14,7 +14,7 @@ const output=new URL("./test-output/",import.meta.url);
 const checkpoints=JSON.parse(readFileSync(new URL("ux-a-paid-checkpoints.json",output),"utf8"));
 const key="mortifacture-conversion-69";
 const errors=[];
-const locator=(page,action)=>page.locator('[data-workshop="'+action+'"]');
+const locator=(page,action)=>page.locator((action.startsWith("page:")?"#tabs ":"")+'[data-workshop="'+action+'"]');
 const tick=(page,ms)=>page.evaluate(dt=>window.uxAdvance(dt),ms);
 
 function clock({saved,ui}) {
@@ -101,7 +101,7 @@ async function browserCases(browser) {
     await locator(page,"page:Discoveries").tap();
     await page.getByText("Known inquiries",{exact:true}).click();
     await page.locator('[data-go="trialTransmutationThermal"]').click();
-    await visible(page.locator('[aria-label="Actual crucible heat against the pulse threshold"]'),"One heat instrument");
+    await visible(page.locator('svg[aria-label^="Actual crucible heat against the pulse threshold"] .analog-needle'),"Actual heat needle geometry");
     await visible(page.getByRole("button",{name:"Sustain burn"}),"Thermal inquiry action");
     await noOverflow(page);
     await close();
@@ -111,6 +111,7 @@ async function browserCases(browser) {
     const before=await journal(page);
     await locator(page,"prepare").tap();
     await visible(page.getByText("Reference capacity",{exact:true}),"Reference distinct from selection");
+    await visible(page.locator(".receiver-instrument .analog-needle"),"Receiver analog needle");
     assert(await locator(page,"review:receiver").isDisabled());
     await page.locator("#receiver-blockers").focus();
     assert.match(await page.locator("#receiver-blockers").innerText(),/Select participants/);
@@ -124,6 +125,19 @@ async function browserCases(browser) {
       await locator(page,"back-preview").click();
     }
     assert.deepEqual(await journal(page),before,"Routes and previews do not submit commands");
+    await locator(page,"investment:empower").click();
+    await locator(page,"configure:empower").click();
+    await visible(page.locator('[data-card="empower"]'),"Actual empowerment controls");
+    await visible(page.locator('[data-policy-open="equipment"]'),"Retained energy controls");
+    await locator(page,"return-config").click();
+    await visible(page.getByText("Direct feed",{exact:true}),"Return to paired empowerment comparison");
+    await locator(page,"back-preview").click();
+    await locator(page,"investment:developTransmutation").click();
+    await locator(page,"configure:architecture-Thermal").click();
+    await visible(page.locator('[data-card="architecture-Thermal"]'),"Native and retrofit controls");
+    await locator(page,"return-config").click();
+    await locator(page,"back-preview").click();
+    assert.deepEqual(await journal(page),before,"Context navigation does not spend or silently select");
     await locator(page,"investment:forge").click();
     await locator(page,"review:investment").click();
     await locator(page,"confirm").click();
@@ -176,8 +190,8 @@ async function browserCases(browser) {
     await page.locator("[data-receiver-member]").press("Tab");
     await locator(page,"review:receiver").click();
     await tick(page,4000);
-    await locator(page,"confirm").click();
-    await visible(page.getByText("Quote changed. Review the updated terms before confirming."),"Stale quote feedback");
+    await visible(page.getByText("Quote changed. Review the updated terms before confirming."),"Proactive stale quote feedback");
+    assert.equal(await locator(page,"confirm").count(),0,"Stale review disarmed before click");
     assert(!(await journal(page)).some(x=>x.request.op==="trialConductionThermal"),"Stale quote submits no commission");
     await close();
   }
@@ -196,6 +210,63 @@ async function browserCases(browser) {
     await close();
   }
 
+  // Isolated fixtures only: render independent qualification and funding checks.
+  for(const [label,fixture,charge,expected] of [
+    ["underload",isolatedReceiver({yielded:391}),6,/Delivery below receiver load/],
+    ["slow release",isolatedReceiver({yielded:420}),5,/Release exceeds/],
+    ["qualified unfunded",isolatedReceiver({funded:false}),6,/mana/i],
+    ["clamped",isolatedReceiver({yielded:1}),6,/Delivery below receiver load/],
+  ]){
+    const {page,close}=await setup({fixture,viewport:desktop});
+    await locator(page,"prepare").click();
+    await page.getByText("Participants and working charge",{exact:true}).click();
+    await page.locator("#receiver-charge").fill(String(charge));
+    await page.locator("#receiver-charge").press("Tab");
+    await page.locator("[data-receiver-member]").first().fill("1");
+    await page.locator("[data-receiver-member]").first().press("Tab");
+    assert(await locator(page,"review:receiver").isDisabled(),label);
+    assert.match(await page.locator("#receiver-blockers").innerText(),expected);
+    assert(!(await journal(page)).some(x=>x.request.op==="trialConductionThermal"));
+    await close();
+  }
+  for(const label of ["empty","locked"]){
+    const fixture=isolatedReceiver();
+    if(label==="empty")fixture.workers=[];else fixture.workers[0].titanId=1;
+    const {page,close}=await setup({fixture,viewport:desktop});
+    await locator(page,"prepare").click();
+    await visible(page.getByText(label==="empty"?"No refiners installed":"No available participants",{exact:true}).first(),label);
+    assert(await locator(page,"review:receiver").isDisabled());
+    assert.match(await page.locator(".receiver-instrument").innerText(),/Required delivery: 1,152 mana/);
+    await close();
+  }
+  {
+    const {page,close}=await setup({fixture:isolatedReceiver(),viewport:desktop});
+    await locator(page,"prepare").click();
+    await page.getByText("Participants and working charge",{exact:true}).click();
+    await page.locator("[data-receiver-member]").first().fill("1");
+    await page.locator("[data-receiver-member]").first().press("Tab");
+    await locator(page,"review:receiver").click();
+    await locator(page,"confirm").click();
+    await page.locator("#stop").click();
+    await visible(page.getByText(/Last attempt cancelled/),"Cancelled receiver, no settlement");
+    assert.match(await page.locator(".receiver-instrument").innerText(),/no receiver payment or stock surplus recorded/);
+    await close();
+  }
+  {
+    const {page,close}=await setup({checkpoint:checkpoints.fundedForge,viewport:desktop});
+    await locator(page,"page:Discoveries").click();
+    await page.getByText("Known inquiries",{exact:true}).click();
+    await page.locator('[data-go="trialConductionBinding"]').click();
+    const trial=page.locator('[data-card="trialConductionBinding"] [data-admit]');
+    assert(!(await trial.isDisabled()),"Legally accessible underprepared mixed inquiry");
+    await trial.click();
+    await tick(page,9000);
+    const saved=await page.evaluate(k=>JSON.parse(localStorage.getItem(k)).save,key);
+    const paid=api.load(saved);
+    assert(paid.events.some(e=>e.type==="completed"&&e.op==="trialConductionBinding"),"Actual paid mixed-family partial action");
+    assert(!paid.activeTraits.imprintChannel);
+    await close();
+  }
   const results={};
   for(const baseline of [true,false]){
     const fixture=isolatedReceiver({yielded:392,groups:16});
@@ -214,15 +285,20 @@ async function browserCases(browser) {
       await participant.press("Tab");
     }
     const timings=await page.evaluate(b=>{
+      document.activeElement?.blur();
       const refresh=Array.from({length:20},()=>window.uxAdvance(200));
       const preview=Array.from({length:10},(_,i)=>{
         const el=document.getElementById(b?"trial-intensity":"receiver-charge");
         if(!el) throw Error("Missing working charge control");
+        const panel=b?".thermal-energy":".receiver-instrument .receiver-value";
+        const previous=document.querySelector(panel)?.textContent;
         const start=window.uxRealNow();
-        el.value=String(6+i%2);
+        el.value=String(7-i%2);
         el.dispatchEvent(new Event("change",{bubbles:true}));
-        if(b) window.uxAdvance(200);
+        window.uxAdvance(200);
         document.documentElement.getBoundingClientRect();
+        if(document.getElementById(b?"trial-intensity":"receiver-charge")?.value!==String(7-i%2))throw Error("Preview did not retain updated charge");
+        if(!previous||document.querySelector(panel)?.textContent===previous)throw Error("Visible preview did not change");
         return window.uxRealNow()-start;
       });
       return {refresh,preview};

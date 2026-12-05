@@ -1227,6 +1227,7 @@ export function createConversionOpening({technicalCap=256}={}){
     return {member: w.firstMember, count: x.count, input: q.cost, output: q.out, duration: q.duration ?? durations.refine};
    });
    return {op, cost, duration, mode: op === "empower" ? v.compression.empowerMode : op === "forge" ? "manual" : "native",
+    comparisonKind: separate ? "separate" : reference.kind, powerBefore:op==="empower"?worker(view,p.target).power:null, powerAfter:op==="empower"?worker(view,p.target).power+1:null, levelBefore:p.development?.level??null, levelAfter:p.development?.nextLevel??null,
     pressure: copy(p.pressure ?? null), affected, missing, ready: !missing.length, lichInterruption, interruption,
     before: reference.quote ?? null, after: receiverReadout(thermalFeed(projected, roster, charge, true), charge),
     recurringBefore: recurring(v, original), recurringAfter: recurring(projected, roster),
