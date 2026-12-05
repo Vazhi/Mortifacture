@@ -1165,8 +1165,8 @@ export function createConversionOpening({technicalCap=256}={}){
   }
   if (!visible(v, receiverOp)) return {kind: "undiscovered", missing: ["Receiver inquiry unavailable"]};
   const reference = receiverReference(v,targets,charge);
-  const last = v.events.findLast(e => e.op === receiverOp && ["canceled","completed","failed"].includes(e.type));
-  if (last?.type === "canceled" || last?.type === "failed") {
+  const last = v.events.findLast(e => e.op === receiverOp && ["stopped","completed","failed"].includes(e.type));
+  if (last?.type === "stopped" || last?.type === "failed") {
    reference.lastAttempt = {type:last.type,reason:last.reason ?? "Payment or settlement did not complete"};
   }
   return reference;
