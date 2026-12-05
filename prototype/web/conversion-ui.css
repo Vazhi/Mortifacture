@@ -43,3 +43,49 @@
 
 /* Early Thermal allocation: one scrolling decision, compact responsive rows. */
 .allocation-panel{display:grid;gap:7px;border-top:1px solid var(--border);padding:8px 0;min-width:0}.allocation-panel h3{font-size:.95rem;color:var(--accent);margin:0}.allocation-panel p{overflow-wrap:anywhere;margin:0}.allocation-panel form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;align-items:end}.allocation-panel form label{display:grid;gap:4px;min-width:0;font-size:.82rem}.allocation-panel form input,.allocation-panel form select{width:100%;min-width:0;max-width:100%}.allocation-panel form button{grid-column:1/-1}.allocation-role,.allocation-investment{display:grid;gap:4px;border-top:1px solid var(--border);padding:7px 0;min-width:0}.allocation-role .worker-top{display:flex;align-items:center;gap:6px;flex-wrap:wrap;justify-content:space-between}.allocation-investment button,.allocation-panel button{white-space:normal;min-height:36px}.allocation-table{width:100%;table-layout:fixed;font-size:.74rem;border-collapse:collapse}.allocation-table th,.allocation-table td{padding:3px 2px;text-align:right;overflow-wrap:anywhere}.allocation-table th:first-child{text-align:left;width:25%}.allocation-table tr+tr{border-top:1px solid var(--border)}
+
+/* Evolving Workshop */
+main#game { height: auto; min-height: 100dvh; max-height: none; overflow: visible; display: flex; flex-direction: column; }
+body { overflow-y: auto; }
+main#game > #resources { display: flex; flex-wrap: wrap; gap: .45rem; }
+main#game > #resources .resource { flex: 1 1 7rem; min-width: 0; }
+main#game > #activity { position: static; }
+main#game > #tabs { position: static; display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); }
+main#game > [hidden], main#game.intro > #tabs, main#game.intro > #workshop { display: none; }
+#workshop { padding: .65rem; min-width: 0; }
+#workshop h2 { margin: 0 0 .75rem; }
+#workshop h3, #workshop h4 { margin: 0 0 .5rem; }
+#workshop button, #tabs button { min-height: 44px; white-space: normal; }
+#workshop :focus-visible, #tabs :focus-visible { outline: 2px solid #f0ca8d; outline-offset: 2px; }
+#workshop input { min-height: 44px; max-width: 8rem; }
+.workshop-work, .workshop-lanes { display: grid; gap: .75rem; }
+.workshop-personal, .workshop-goal, .workshop-lane, .receiver-instrument, .workshop-confirm {
+ border: 1px solid #63556d; border-radius: 8px; padding: .85rem; min-width: 0;
+}
+.workshop-actions { display: flex; flex-wrap: wrap; gap: .4rem; margin: .45rem 0; }
+#workshop details { margin: .65rem 0; }
+#workshop details summary { cursor: pointer; min-height: 44px; display: flex; align-items: center; }
+#workshop details label { display: flex; gap: .5rem; align-items: center; margin: .25rem 0; flex-wrap: wrap; }
+.receiver-value { font-size: clamp(1.2rem, 3vw, 1.8rem); font-variant-numeric: tabular-nums; }
+.receiver-instrument meter { display: block; width: 100%; min-height: 20px; accent-color: #d8ad68; }
+.instrument-data { display: grid; gap: .4rem; }
+.instrument-data > div { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: .6rem; }
+.instrument-data dd { margin: 0; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+@media (min-width: 760px) {
+ .workshop-work { grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); }
+ .workshop-lanes { grid-column: 1; grid-row: 2; }
+ .workshop-goal { grid-column: 2; grid-row: 1 / span 2; align-self: start; }
+}
+@media (prefers-reduced-motion: reduce) {
+ #game *, #game *::before, #game *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+}
+
+/* Fixed-scale analog readout and compact Workshop hierarchy. */
+.analog-dial{margin:.35rem 0;color:#e7d6bc;max-width:300px;text-align:center}
+.analog-dial svg{display:block;width:100%;height:auto;overflow:visible}
+.analog-dial figcaption{font-variant-numeric:tabular-nums;overflow-wrap:anywhere;font-size:.85rem}
+.compact-dial{max-width:150px}.compact-dial figcaption{font-size:.76rem}
+.workshop-lane .lane-reason{font-size:.83rem;overflow-wrap:anywhere}
+.investment-cycles{border-top:1px solid var(--border);padding-top:.6rem}.investment-cycles li{overflow-wrap:anywhere}
+#info.resource-overview{max-height:calc(100dvh - 24px);overflow:auto}
+@media(max-width:519px){.workshop-personal,.workshop-goal,.workshop-lane,.receiver-instrument{padding:.6rem}.workshop-work,.workshop-lanes{gap:.5rem}.compact-dial{max-width:125px}}
