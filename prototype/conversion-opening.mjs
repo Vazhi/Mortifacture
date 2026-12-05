@@ -1097,6 +1097,125 @@ export function createConversionOpening({technicalCap=256}={}){
  function workerActivity(v,w,allowance,j){if(w.titanId){const g=titanBy(v,w.titanId);return {state:j?.titanHarvest?"working":"occupied",reason:"Titan #"+w.titanId+(j?.titanHarvest?" excavating intact structure":!g||!titanActive(v,g)?" dormant":" constituent")}}if(j)return j.actor===w.id?{state:"working",reason:"Working: "+(ops[j.op]?.[1]??j.op)+(j.chamber?.burn?" · "+j.chamber.burn.quantity+" "+j.chamber.burn.resource+" combustion":"")}:{state:"occupied",reason:"Occupied by lich action: "+(ops[j.op]?.[1]??j.op)};if(v.migration)return {state:"blocked",reason:"Foundry transition pending"};if(!allowance)return {state:"dormant",reason:"No retained station capacity"};if(workerPaused(v,w))return {state:"suspended",reason:"Suspended"};try{const op=workerOperation(v,w);if(op==="assemble"&&!queued(v))return {state:"idle",reason:"No construction orders"};const p=describe(v,op,w.id);p.scope="recurring";const reasons=admissionReasons(v,p);return reasons.length?{state:reasons[0]==="Suspended"?"suspended":"blocked",reason:reasons.join(" · ")}:{state:"waiting",reason:"Awaiting dispatch — no current admission blocker identified"}}catch(e){return {state:"blocked",reason:"Cannot quote next operation: "+e.message}}}
  function workerStatus(v,k){v=workerQueryView(v);const members=v.workers.filter(w=>w.kind===k),total=members.reduce((n,w)=>n+w.count,0),ids=new Set(members.map(w=>w.id)),jobs=v.jobs.filter(j=>ids.has(j.actor)),active=jobs.reduce((a,j)=>a+(j.titanHarvest?.count??j.n),0),groups=new Map(),allowances=stationProjection(v,k,members),{participant}=jobProjection(v);for(const w of members){const allowance=allowances.get(w),x=workerActivity(v,w,allowance,participant.get(w.id)),n=w.titanId||x.state==="dormant"?w.count:Math.min(w.count,allowance),add=(state,reason,count)=>{if(!count)return;const key=state+"|"+reason;const prior=groups.get(key);groups.set(key,{state,reason,count:count+(prior?.count??0)})};add(x.state,x.reason,n);add("dormant","No retained station capacity",w.count-n)}const activity=[...groups.values()],pending=activity.filter(x=>x.state!=="working"),suspended=!!total&&members.every(w=>workerPaused(v,w)),reason=suspended?"Suspended":pending.map(x=>x.reason).filter((x,i,a)=>a.indexOf(x)===i).join(" · ");return {kind:k,total,active,waiting:Math.max(0,total-active),failedCycles:v.stats.failedByOp[kinds[k]]??0,reserved:pendingBirth(v,k),inheritance:inheritanceStatus(v,k),patientProcess:patientProcessStatus(v,k),suspended:suspended||reason==="Suspended",mastery:members.reduce((n,w)=>Math.max(n,w.mastery),0),limit:limit(v,k),dormant:Math.max(0,total-limit(v,k)),reason,activity}}
  function capitalActivity(v,op){v=workerQueryView(v);if(v.migration)return {state:"blocked",reason:"Foundry transition pending"};const all=v.workers.filter(w=>w.kind==="assembler"),allowances=stationProjection(v,"assembler",all),staff=all.filter(w=>allowances.get(w)>0),free=staff.filter(w=>!job(v,w.id));if(!staff.length)return {state:"blocked",reason:all.length?"No stationed assemblers":"No assemblers"};if(!free.length)return {state:"waiting",reason:"Awaiting available assembler"};const blocked=[];for(const w of free){try{const p=describe(v,op,w.id);p.scope="recurring";const r=admissionReasons(v,p);if(r.length){blocked.push(r.join(" · "));continue}const chosen=workerOperation(v,w);if(chosen===op)return {state:"waiting",reason:"Awaiting dispatch — no current admission blocker identified"};blocked.push("Competing work selected: "+(ops[chosen]?.[1]??chosen))}catch(e){blocked.push("Cannot quote next operation: "+e.message)}}return {state:"blocked",reason:[...new Set(blocked)].join(" · ")}}
- return Object.freeze({start,submit,advanceTo:(v,t)=>advance(copy(v),t),save,load,status,actions,objectives,workerStatus,navigation,available,inventoryStatus,population,count,lichJob,durations,macro,ops,kinds,recipes,collectorProficiency,availableKind,defaultOptions,limit,pendingBirth,recipe,queued,delegated,demandStatus,production,thermalConcentrationReady,thermalChannelMode,thermalForgeStatus,thermalReceiverCore,thermalConduit,raw,dense,builds,legacyInheritanceTier,inheritanceStatus,strategyOf,choices,guidance,trials,traitText,trialQuote,trialOptions,trialPlan,pilotOptions,pilotPlan,pilotStatus,selectedProof,architectureStatus,abandonPreview,commissionedFamilies,stationAllowance,developmentQuote,developmentLevel,capitalPrincipal,capabilityStatus,chamberStatus,productionPolicyStatus,circulationStatus,relayStatus,relayFrameworkQuote,patientStatus,bindingAssemblyStatus,patientProcessStatus,industrialStatus,salvageStatus,salvageQuote,stationOrderStatus,recoveryStatus,technicalStatus,cohortStatus,workforceQuote,workforceTargets,workforceTechniques,infrastructureQuote,infrastructureOptions,runeStatus,runeQuote,titanStatus,titanQuote,titanTargets,structureQuote,familyResearchStatus,lichReservation,uncommitted,empowermentPlan});
+
+ // Workshop instruments use the same production and admission builders as paid commands.
+ const receiverOp = "trialConductionThermal";
+ const projectionOps = ["forge", "empower", "developTransmutation"];
+ function receiverReadout(q, requestedCharge) {
+  const {receiver} = q;
+  const feedRequired = (BigInt(receiver.load) + 4n * BigInt(requestedCharge) + 2n) / 3n;
+  return {
+   ...q, requestedCharge, feedRequired: feedRequired.toString(),
+   directAfterInput: receiver.delivered - (q.cost.mana ?? 0),
+   stockManaChange: q.netMana,
+  };
+ }
+ function receiverInterruptions(v, parts) {
+  return parts.flatMap(part => {
+   const j = job(v, part.id), w = worker(v, part.id);
+   return j ? [{member: w.firstMember, count: part.count, op: j.op, due: j.due}] : [];
+  });
+ }
+ function receiverInstrument(v, targets = null, charge = 6) {
+  const validCharge = nat(charge) && charge > 0;
+  if (!validCharge) return {kind: "invalid", missing: ["Choose a positive whole working charge"]};
+  const active = lichJob(v);
+  if (active?.op === receiverOp && active.integration?.receiver) {
+   return {kind: "committed", quote: copy(active.integration), participants: copy(active.participantState),
+    start: active.start, due: active.due, now: v.now, missing: []};
+  }
+  if (v.activeTraits.imprintChannel) {
+   const settled = v.events.findLast(e => e.op === receiverOp && e.proof?.integration?.receiver);
+   if (settled) return {kind: "settled", event: copy(settled), missing: []};
+  }
+  if (!visible(v, receiverOp)) return {kind: "undiscovered", missing: ["Receiver inquiry unavailable"]};
+  const options = trialOptions(v, receiverOp);
+  const parts = targets ?? options.filter(w => w.suggested > 0).map(w => ({
+   id: w.id, firstMember: w.firstMember, cohortCount: w.cohortCount, count: w.suggested,
+  }));
+  const installed = nkind(v, "refiner");
+  if (!parts.length) {
+   const kind = installed === 0 ? "empty" : options.length === 0 ? "locked" : "unselected";
+   const reason = {empty:"No refiners installed", locked:"No available refiner participants", unselected:"Select participants"}[kind];
+   return {kind, options, parts, installed, missing: [reason]};
+  }
+  try {
+   const request = {type: "invokeTrial", op: receiverOp, targets: parts, intensity: charge};
+   const q = trialPlan(v, request);
+   const interruptions = receiverInterruptions(v, parts);
+   const suspended = parts.filter(part => {
+    const w = worker(v, part.id);
+    return isPaused(v, {actor: w.id, op: "refine", scope: "recurring"});
+   }).map(part => part.firstMember);
+   return {
+    kind: targets ? "selected" : "reference", quote: receiverReadout(q, charge),
+    ready: !!targets && q.ready, request, options, parts: copy(parts), missing: q.missing,
+    interruptions, suspended, installed,
+   };
+  } catch (e) {
+   return {kind: "invalid", options, parts: copy(parts), installed, missing: [e.message]};
+  }
+ }
+ function receiverInvestment(v, op, targets = null, charge = 6) {
+  need(projectionOps.includes(op), "Unknown receiver investment");
+  const reference = receiverInstrument(v, targets, charge);
+  if (!["reference", "selected", "empty", "locked"].includes(reference.kind)) {
+   return {op, missing: reference.missing.length ? reference.missing : ["Receiver comparison unavailable in this view"]};
+  }
+  let view = v;
+  const blocked = [], parts = reference.parts.map(x => ({...x})), original = parts.map(x => ({...x}));
+  const affected = [];
+  if (op === "developTransmutation") {
+   if (developmentMode(v, "imprintRefine") !== "native") blocked.push("Choose Native development to purchase this quote");
+   view = {...v, developmentModes: {...v.developmentModes, imprintRefine: "native"}};
+  }
+  try {
+   const query = op === "forge" ? withoutLichJob(view) : view;
+   const p = describe(query, op);
+   const cost = copy(p.cost), duration = p.due - p.start;
+   const missing = [...blocked, ...admissionReasons(query, p)];
+   if (lichJob(v)?.op === op) missing.push("Investment already in progress");
+   let projected;
+   if (op === "forge") {
+    // The hypothetical identity is only used in this detached production view.
+    const w = {id: "extra-refiner", firstMember: "Additional refiner", count: 1, kind: "refiner",
+     generation: p.inheritedGeneration, inheritedPractice: p.inheritedPractice, mastery: 0, power: 0};
+    projected = {...view, workers: [...view.workers, w]};
+    parts.push({id: w.id, count: 1});
+    affected.push({member: w.firstMember, count: 1, generation: w.generation});
+   } else if (op === "empower") {
+    const w = worker(view, p.target);
+    need(w?.kind === "refiner", "Choose a refiner in the empowerment target controls");
+    const part = parts.find(x => x.id === w.id);
+    need(part, "Empowerment target is outside the comparison roster");
+    const improved = {...w, id: "empowered-member", count: 1, power: w.power + 1};
+    projected = {...view, workers: [...view.workers, improved]};
+    part.count--;
+    parts.push({id: improved.id, count: 1});
+    affected.push({member: w.firstMember, count: 1, generation: w.generation});
+   } else {
+    const d = p.development;
+    need(d.method === "Thermal" && !d.retrofit, "Retained Thermal refinement required for shared development");
+    projected = {...view, commissionLedger: view.commissionLedger.map(a => a.id === d.assetId
+     ? {...a, development: [...a.development, {level: d.nextLevel}]} : a)};
+    for (const w of view.workers) if (w.kind === "refiner") affected.push({member: w.firstMember, count: w.count});
+    need(parts.length > 0, "No available refiners for the feed comparison");
+   }
+   const roster = parts.filter(x => x.count > 0);
+   const recurring = (state, entries) => entries.map(x => {
+    const w = worker(state, x.id), q = production(w, state);
+    return {member: w.firstMember, count: x.count, input: q.cost, output: q.out, duration: q.duration ?? durations.refine};
+   });
+   return {op, cost, duration, mode: op === "empower" ? v.compression.empowerMode : op === "forge" ? "manual" : "native",
+    pressure: copy(p.pressure ?? null), affected, missing, ready: !missing.length,
+    before: reference.quote ?? null, after: receiverReadout(thermalFeed(projected, roster, charge, true), charge),
+    recurringBefore: recurring(v, original), recurringAfter: recurring(projected, roster),
+    request: {type: "invoke", op},
+   };
+  } catch (e) {
+   return {op, missing: [e.message]};
+  }
+ }
+ return Object.freeze({start,submit,advanceTo:(v,t)=>advance(copy(v),t),save,load,status,actions,objectives,workerStatus,navigation,available,inventoryStatus,population,count,lichJob,durations,macro,ops,kinds,recipes,collectorProficiency,availableKind,defaultOptions,limit,pendingBirth,recipe,queued,delegated,demandStatus,production,thermalConcentrationReady,thermalChannelMode,thermalForgeStatus,thermalReceiverCore,thermalConduit,raw,dense,builds,legacyInheritanceTier,inheritanceStatus,strategyOf,choices,guidance,trials,traitText,trialQuote,trialOptions,trialPlan,receiverInstrument,receiverInvestment,pilotOptions,pilotPlan,pilotStatus,selectedProof,architectureStatus,abandonPreview,commissionedFamilies,stationAllowance,developmentQuote,developmentLevel,capitalPrincipal,capabilityStatus,chamberStatus,productionPolicyStatus,circulationStatus,relayStatus,relayFrameworkQuote,patientStatus,bindingAssemblyStatus,patientProcessStatus,industrialStatus,salvageStatus,salvageQuote,stationOrderStatus,recoveryStatus,technicalStatus,cohortStatus,workforceQuote,workforceTargets,workforceTechniques,infrastructureQuote,infrastructureOptions,runeStatus,runeQuote,titanStatus,titanQuote,titanTargets,structureQuote,familyResearchStatus,lichReservation,uncommitted,empowermentPlan});
 }
 export const conversionOpening=createConversionOpening();
