@@ -1,3 +1,4 @@
+import {createFlowObservation} from "../flow-observation.mjs";
 export function mountConversionOpening(api){
  const $=id=>document.getElementById(id),esc=x=>String(x??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])),num=x=>(typeof x==="bigint"?x:Number(x)).toLocaleString("en-US"),money=c=>Object.entries(c??{}).filter(([,n])=>n).map(([k,n])=>num(n)+" "+k).join(" + ")||"No resource cost",seconds=n=>Math.max(0,Math.ceil(n/1000))+"s",roles=Object.keys(api.kinds),glyph={Work:"◆",Build:"▦",Discover:"✧",Evolve:"⟲",Strategy:"≋",Thermal:"♨",Binding:"◇",Runic:"✧"};
  const saveVersion=69,saveSchema="awakening-conversion-"+saveVersion,key="mortifacture-conversion-"+saveVersion;
@@ -9,7 +10,8 @@ export function mountConversionOpening(api){
   63:"https://github.com/Vazhi/Mortifacture/blob/160c5fe5ef273dbdc8297d20380498a308c3573e/prototype/web/mortifacture-D-R.13-industrial.html",
   64:"https://github.com/Vazhi/Mortifacture/blob/06217f0ab840acd32c8c48872cfbc2380fa0d964/prototype/web/mortifacture-D-R.13-industrial.html"
  };
- let v=api.submit(api.start(),{type:"protectLichCommitment"}),screen="Work",choice="draw",seen=new Set(["draw"]),muted=new Set(),sceneContinued=false,broken=false,message="",last=performance.now(),lastSave=0,eventIndex=0,notice="",rendered={},batches={},flowSamples=[],completion=null,tutorial=false,expandedExperiment=null,repeatStop=null,lastGain={},lastWorkerFailure={},participantReturn=null,resourceInfoKey=null,trialEdits={},titanEdits={},titanLot="",titanSpans={},autosaveBlocked=false,autosaveProblem="",allocationConfirmation=null;
+ let v=api.submit(api.start(),{type:"protectLichCommitment"}),screen="Work",choice="draw",seen=new Set(["draw"]),muted=new Set(),sceneContinued=false,broken=false,message="",last=performance.now(),lastSave=0,eventIndex=0,notice="",rendered={},batches={},completion=null,tutorial=false,expandedExperiment=null,repeatStop=null,lastGain={},lastWorkerFailure={},participantReturn=null,resourceInfoKey=null,trialEdits={},titanEdits={},titanLot="",titanSpans={},autosaveBlocked=false,autosaveProblem="",allocationConfirmation=null;
+ const observation=createFlowObservation(v,Object.keys(api.ops));
  const name=op=>api.ops[op]?.[1]??op,request=(r,label,disabled=false)=>'<button data-request="'+esc(JSON.stringify(r))+'" '+(disabled?"disabled":"")+'>'+esc(label)+'</button>',goLink=(op,label)=>'<button data-go="'+esc(op)+'">'+esc(label??name(op))+'</button>',openPolicy=(section,label)=>'<button data-policy-open="'+esc(section)+'">'+esc(label)+'</button>';
  function setHTML(id, markup) {
   const el = $(id), active = document.activeElement;
@@ -73,10 +75,10 @@ export function mountConversionOpening(api){
   if(!state.lichCommitmentProtection)state=api.submit(state,{type:"protectLichCommitment"});
   if(state.suspendAll&&!state.resumeLichDuringAll)state=api.submit(state,{type:"suspendWorkers",value:true});
   allocationConfirmation=null;if($("allocation-confirm").open)$("allocation-confirm").close();
-  v=state;participantReturn=null;expandedExperiment=null;resourceInfoKey=null;trialEdits={};titanEdits={};titanLot="";titanSpans={};rendered={};
+  v=state;observation.reset(v,"Observation began at restored session; earlier history is not attributed");participantReturn=null;expandedExperiment=null;resourceInfoKey=null;trialEdits={};titanEdits={};titanLot="";titanSpans={};rendered={};
   repeatStop=u.repeatStop&&Object.hasOwn(api.ops,u.repeatStop.op)&&typeof u.repeatStop.reason==="string"?{op:u.repeatStop.op,reason:u.repeatStop.reason}:null;
   lastGain={};lastWorkerFailure={};for(const e of v.events)recordGain(e);
-  if(typeof u.tutorial==="boolean")tutorial=u.tutorial;flowSamples=[];screen=typeof u.screen==="string"?u.screen:"Work";choice=typeof u.choice==="string"?u.choice:"draw";completion=null;
+  if(typeof u.tutorial==="boolean")tutorial=u.tutorial;screen=typeof u.screen==="string"?u.screen:"Work";choice=typeof u.choice==="string"?u.choice:"draw";completion=null;
   const saved=u.completion;if(saved&&Number.isSafeInteger(saved.event)&&saved.source===choice&&[...sharedTabs,...families].includes(saved.category)&&completedChoice(choice,v.events[saved.event]))completion={event:saved.event,source:saved.source,category:saved.category};
   seen=new Set(Array.isArray(u.ack)?u.ack.filter(x=>typeof x==="string"):[]);muted=new Set(Array.isArray(u.muted)?u.muted.filter(x=>typeof x==="string"):[]);sceneContinued=!!u.sceneContinued;batches={};for(const k of roles){let n=u.batches?.[k];if(Number.isSafeInteger(n)&&n>0)batches[k]=n}
   eventIndex=v.events.length;broken=false;message="";notice="";last=performance.now();lastSave=last;
@@ -120,7 +122,7 @@ export function mountConversionOpening(api){
  function find(id){return tabs().flatMap(t=>t.items).find(x=>x.id===id)}
  function revealChoice(){const nav=$("subnav"),b=[...nav.querySelectorAll("[data-choice]")].find(x=>x.dataset.choice===choice);if(!b)return;const r=b.getBoundingClientRect(),n=nav.getBoundingClientRect();if(r.top<n.top)nav.scrollTop+=r.top-n.top;else if(r.bottom>n.bottom)nav.scrollTop+=r.bottom-n.bottom}
  function go(id){let c=find(id);if(!c){message="This opportunity is not currently available.";render();return}if(completion&&id!==completion.source)completion=null;const changed=id!==choice;if(changed){expandedExperiment=null;if(participantReturn&&id!==participantReturn.target)participantReturn=null;}screen=c.category;choice=id;workshopPage=workshopDestination(c);receiverOpen=id===receiverAction;investmentOpen=null;review=null;workshopNotice="";seen.add(id);render();if(changed)$("workshop-heading")?.focus();persist()}
- function send(r){if(broken)return false;try{v=api.submit(v,r);if(["select","invoke","project","stop","default"].includes(r.type))repeatStop=null;message="";persist();events();render();return true}catch(e){message=e.message;render();return false}}
+ function send(r){if(broken)return false;try{v=api.submit(v,r,observation);if(["select","invoke","project","stop","default"].includes(r.type))repeatStop=null;message="";persist();events();render();return true}catch(e){message=e.message;render();return false}}
  // A single canonical entry chooses ordinary recurring work or a deliberate finite action.
  const recurringActions=new Set(["draw","recover","refine","empower","advance","condenseMana","compactRemains","densifyMaterial","circulate","expandWorkshop","expandConduit",...Object.keys(api.builds)]);
  const actionMode=c=>recurringActions.has(c.id)&&!c.recoveryExposure&&!c.recurringSuspended?"select":"invoke";
@@ -138,7 +140,19 @@ export function mountConversionOpening(api){
  function collectorInfo(c){if(c.id==="empower"&&c.targetKind!=="collector")return "";if(c.id!=="animate"&&c.id!=="empower"&&c.id!=="developExcavation"&&c.id!=="developExcavationTools")return "";return (c.id==="animate"?'<p>New collectors start unpowered and gather remains without mana. Empowerment may add a recurring mana cost.</p>':"")+workerRates("collector")}
  function empowermentControls(c){if(c.id!=="empower")return "";const q=api.empowermentPlan(v),labels={highest:"Highest",lowest:"Lowest",equalize:"Equalize"},explain={highest:"Improve the highest-power form. Stop if its next upgrade is unaffordable.",lowest:"Improve the lowest-power form first.",equalize:"Raise the closest form below the rounded-down average; then catch up toward the next level.",legacy:"Previously selected behavior prioritizes the highest affordable form. Choose a policy to use strict targeting."};return '<section class="empower-policy"><b>Power targeting</b><div class="controls">'+Object.entries(labels).map(([mode,label])=>'<button data-empower-policy="'+mode+'" aria-pressed="'+(q.mode===mode)+'">'+label+'</button>').join("")+'</div><p>'+esc(explain[q.mode])+'</p>'+(q.mode==="equalize"?'<p>Average floor '+num(q.floor)+' · '+num(q.count)+' forms · current leveling goal '+num(q.goal??q.floor)+'</p>':"")+'</section>'}
  function empowerPreview(c){if(c.id!=="empower")return "";const w=v.workers.find(w=>w.id===c.target);if(!w)return "";const before=quoteRate(w),after=quoteRate({...w,power:w.power+1}),line=q=>w.kind==="channeler"?"Channels "+rate((q.out.mana??0)/q.seconds)+" mana/s; uses "+money(q.cost).replace("No resource cost","no fuel")+" per "+rate(q.seconds)+"s of work":"Consumes "+money(q.cost).replace("No resource cost","nothing")+"; produces "+money(q.out).replace("No resource cost","no resource output")+" every "+rate(q.seconds)+"s";return '<section class="flow-preview"><b>Power '+num(w.power)+' → '+num(w.power+1)+'</b><p>Target cannot produce while being empowered. Repeating may keep it out of production. Each successive power level costs more.</p><b>Recurring operation (per form)</b><p>Before: '+esc(line(before))+'.</p><p>After: '+esc(line(after))+'.</p>'+(w.kind==="collector"&&(after.cost.mana??0)>0?'<p class="risk">This collector will consume mana every productive cycle, even while the lich is idle. The empowerment price above is separate.</p>':"")+'</section>'}
- function resourceFlows(){const now=v.now,last=flowSamples.at(-1);if(!last||now<last.at)flowSamples=[];if(!flowSamples.length||now-flowSamples.at(-1).at>=1000){flowSamples.push({at:now,eventCount:v.events.length,stock:{...v.stock},stockFraction:v.manaFraction,produced:{...v.stats.produced},spent:{...v.stats.spent},lost:{...v.stats.lost},producedFraction:v.manaProducedFraction??0,spentFraction:v.manaSpentFraction??0});while(flowSamples.length>25)flowSamples.shift()}const first=flowSamples[0],elapsed=(now-first.at)/1000,actual={},possible={},committed={};for(const r of Object.keys(v.stock)){actual[r]={input:elapsed?(v.stats.spent[r]-first.spent[r]+(r==="mana"?((v.manaSpentFraction??0)-first.spentFraction)/1000000:0))/elapsed:0,output:elapsed?(v.stats.produced[r]-first.produced[r]+(r==='mana'?((v.manaProducedFraction??0)-first.producedFraction)/1000000:0))/elapsed:0,loss:elapsed?(v.stats.lost[r]-first.lost[r])/elapsed:0};possible[r]={input:0,output:0};committed[r]={input:0,output:0}}for(const w of v.workers){if(w.kind==="assembler")continue;const q=quoteRate(w),n=api.stationAllowance(v,w);for(const r of Object.keys(possible)){possible[r].input+=(q.cost[r]??0)*n/q.seconds;possible[r].output+=(q.out[r]??0)*n/q.seconds}}for(const j of v.jobs){const dt=(j.due-j.start)/1000;if(dt<=0)continue;for(const r of Object.keys(committed)){committed[r].input+=(j.cost[r]??0)/dt;committed[r].output+=(j.out[r]??0)/dt}}const channeling=v.jobs.filter(j=>j.flow).reduce((n,j)=>{const delay=j.integration?.sustain?.warmup??j.outputDelay??0;return n+(v.now<j.start+delay?0:(j.out.mana??0)*1000/(j.due-j.start-delay))},0);const drain=v.jobs.filter(j=>j.flow).reduce((n,j)=>n+(j.cost.mana??0)*1000/(j.due-j.start),0);return {actual,possible,committed,elapsed,channeling,drain}}
+ function resourceFlows(){
+  const observed=observation.read(),elapsed=observed.totals?observed.elapsed/1000:0,actual={},possible={},committed={};
+  for(const k of [...Object.keys(v.stock),"cinder"]){
+   const t=observed.totals?.[k];
+   actual[k]={input:elapsed?Number(t.spent)/1000000/elapsed:0,output:elapsed?Number(t.produced)/1000000/elapsed:0,loss:elapsed?Number(t.lost)/1000000/elapsed:0};
+   possible[k]={input:0,output:0};committed[k]={input:0,output:0};
+  }
+  for(const w of v.workers){if(w.kind==="assembler")continue;const q=quoteRate(w),n=api.stationAllowance(v,w);for(const k of Object.keys(v.stock)){possible[k].input+=(q.cost[k]??0)*n/q.seconds;possible[k].output+=(q.out[k]??0)*n/q.seconds}}
+  for(const j of v.jobs){const dt=(j.due-j.start)/1000;if(dt<=0)continue;for(const k of Object.keys(v.stock)){committed[k].input+=(j.cost[k]??0)/dt;committed[k].output+=(j.out[k]??0)/dt}}
+  const channeling=v.jobs.filter(j=>j.flow).reduce((n,j)=>{const delay=j.integration?.sustain?.warmup??j.outputDelay??0;return n+(v.now<j.start+delay?0:(j.out.mana??0)*1000/(j.due-j.start-delay))},0);
+  const drain=v.jobs.filter(j=>j.flow).reduce((n,j)=>n+(j.cost.mana??0)*1000/(j.due-j.start),0);
+  return {actual,possible,committed,elapsed,channeling,drain,observed};
+ }
  function quantity(k,n){const fraction=k==="mana"?v.manaFraction:0;return num(n)+(fraction?"."+String(fraction).padStart(6,"0").replace(/0+$/,""):"")}
  function stockSummary(k,x){
   const protectedLabel=k==="remains"?"intact remains":k==="material"?"Thermal substrate":"protected";
@@ -147,29 +161,20 @@ export function mountConversionOpening(api){
    (x.protected?'<p>'+num(x.protected)+' '+protectedLabel+' held separately</p>':"")+
    ((api.lichReservation(v)[k]??0)>0?'<p>'+num(api.lichReservation(v)[k])+' reserved for the lich · '+num(x.uncommitted)+' after lich reserve</p>':"");
  }
- function flowTooltip(k,f,x){
-  const a=f.actual[k],p=f.possible[k],c=f.committed[k],last=lastGain[k],next=v.jobs.filter(j=>(j.out[k]??0)>0&&!(k==="mana"&&j.flow)).reduce((a,b)=>!a||b.due<a.due?b:a,null),source=op=>Object.keys(api.kinds).find(r=>api.kinds[r]===op)??name(op),fmt=q=>"Input "+rate(q.input)+"/s · Output "+rate(q.output)+"/s";
-  return '<div class="flow-tooltip" role="tooltip"><b>'+esc(k)+' flows</b>'+stockSummary(k,x)+
-   (last?'<p>Last paid output: +'+num(last.amount)+' '+esc(k)+' · '+esc(source(last.op))+' · '+seconds(v.now-last.at)+' ago</p>':"")+
-   (next?'<p>Next scheduled output: +'+num(next.out[k])+' '+esc(k)+' · '+esc(source(next.op))+' in '+seconds(next.due-v.now)+' (if settled)</p>':"")+
-   (k==="mana"?'<p>Active channels: +'+rate(f.channeling)+' / −'+rate(f.drain)+' mana/s · net '+rate(f.channeling-f.drain)+'/s. Mana flows continuously; purchases use whole units.</p>':"")+
-   '<p>Actual paid flows · last '+rate(f.elapsed)+'s</p><p>'+esc(f.elapsed?fmt(a):"Collecting samples")+'</p><p>Net '+rate(a.output-a.input-a.loss)+'/s</p><hr><p><b>Possible flows</b> · installed resource producers at full operation</p><p>'+esc(fmt(p))+'</p><p>Currently committed jobs: '+esc(fmt(c))+'</p><p class="ui-note">Potential ignores resource shortages and suspension, excludes construction, lich work and optional relay/pressure effects. Committed work may fail.</p></div>';
- }
  function openResourceInfo(k,detailed=false){
-  if(!Object.hasOwn(v.stock,k))return;
-  const f=resourceFlows(),x=api.inventoryStatus(v)[k],a=f.actual[k],dense=api.dense[k],raw=api.raw.find(r=>api.dense[r]===k);
+  if(!Object.hasOwn(v.stock,k)&&k!=="cinder")return;
+  const f=resourceFlows(),x=api.inventoryStatus(v)[k],dense=api.dense[k],raw=api.raw.find(r=>api.dense[r]===k);
   const op={mana:"draw",remains:"recover",material:"refine",crystal:"condenseMana",compact:"compactRemains",matrix:"densifyMaterial"}[k];
   resourceInfoKey=raw??k;
   $("info").classList.toggle("resource-overview",!detailed);$("info").classList.toggle("resource-detail-mode",detailed);$("info-title").textContent=k.charAt(0).toUpperCase()+k.slice(1)+(detailed?" · resource flows":" · overview");
   const view=(resource,label,isDetailed=false)=>'<button data-resource-view="'+esc(resource)+'" data-detailed="'+isDetailed+'">'+esc(label)+'</button>';
-  const gross = resourceReadings(k,f.elapsed);
+  const gross = resourceReadings(k,f.observed,detailed);
   if(detailed){
-   setHTML("info-content",'<div class="resource-detail">'+gross+view(k,"Refresh readings",true)+view(k,"Back to resource overview")+'</div>');
+   setHTML("info-content",'<div class="resource-detail">'+gross+resourceProjections(k,f)+view(k,"Refresh readings",true)+view(k,"Back to resource overview")+'</div>');
   }else{
-   const related=dense&&v.discoveries.lattice?view(dense,num(v.stock[dense])+" "+dense+" owned"):raw?view(raw,"View "+raw):find("lattice")?goLink("lattice","Concentrated resources"):"";
-   setHTML("info-content",'<div class="resource-summary"><div class="resource-summary-stats">'+stockSummary(k,x)+gross+
-    (k==="mana"?'<p>Active channeling: +'+rate(f.channeling)+'/s</p>':"")+(f.elapsed?'<p>Recent net: '+rate(a.output-a.input-a.loss)+'/s</p>':"")+
-    '</div><div class="resource-summary-actions"><div class="controls">'+(find(op)?goLink(op,name(op)):"")+related+'</div>'+
+   const related=k==="cinder"?"":dense&&v.discoveries.lattice?view(dense,num(v.stock[dense])+" "+dense+" owned"):raw?view(raw,"View "+raw):find("lattice")?goLink("lattice","Concentrated resources"):"";
+   setHTML("info-content",'<div class="resource-summary"><div class="resource-summary-stats">'+(k==="cinder"?'<p><b>'+num(v.thermal.combustion.cinderProduced-v.thermal.combustion.cinderSpent)+' Cinder owned</b> · separate combustion ledger, not general stock.</p>':stockSummary(k,x))+gross+
+    '</div><div class="resource-summary-actions"><div class="controls">'+(op&&find(op)?goLink(op,name(op)):"")+related+'</div>'+
     view(k,"Refresh readings")+view(k,"Detailed resource flows",true)+'<p class="ui-note">Snapshot at last refresh. Tap Refresh readings for the current observation window.</p></div></div>');
   }
   if(!$("info").open)$("info").showModal();
@@ -468,7 +473,7 @@ export function mountConversionOpening(api){
   return '<section class="workshop-lane"><h3>'+esc(label)+'</h3><p>'+num(state.active)+' active / '+num(state.total)+' installed</p>'+
    (state.reason ? '<p class="lane-reason">'+esc(state.reason)+'</p>' : state.total ? '<p>Working</p>' : '<p>None installed</p>')+
    (cycle ? '<p>Sample member #'+num(worker.firstMember)+' · '+esc(money(cycle.cost))+' → '+esc(money(cycle.out))+
-    ' per '+esc(seconds(cycle.seconds * 1000))+' cycle</p>' : '')+
+    ' per '+esc(seconds(cycle.seconds * 1000))+' cycle</p>' : '')+measuredRoleFlow(kind)+
    goLink(op, terminal)+
    (kind === "channeler" && v.activeTraits.imprintChannel==="Thermal" && worker ? '<p>Mode: '+esc(api.thermalChannelMode(v,worker))+' (sample member)</p><details data-disclosure="channeler-modes"><summary>Firing modes and cohorts</summary>'+thermalFiringControl()+'</details>' : '')+
    (kind === "refiner" && v.activeTraits.imprintRefine==="Thermal" ? '<details data-disclosure="refiner-lane-details"><summary>Other improvements and optional reactions</summary>'+workshopButton("prepare-refiners","Compare refiner investments")+goLink("thermal-allocation","React and allocate")+'</details>' : '')+'</section>';
@@ -508,36 +513,91 @@ export function mountConversionOpening(api){
  function measurement(label, value) {
   return '<div><dt>'+esc(label)+'</dt><dd>'+esc(value)+'</dd></div>';
  }
- function resourceReadings(k, elapsed) {
-  const first=flowSamples[0], fractional=k==="mana";
-  if (!first) return '<p>No observation baseline. Attribution incomplete.</p>';
-  const amount=(n,f=0)=>BigInt(n)*1000000n+BigInt(f);
-  const grossOut=amount(v.stats.produced[k],fractional?v.manaProducedFraction:0)-amount(first.produced[k],fractional?first.producedFraction:0);
-  const grossIn=amount(v.stats.spent[k],fractional?v.manaSpentFraction:0)-amount(first.spent[k],fractional?first.spentFraction:0);
-  const lost=amount(v.stats.lost[k])-amount(first.lost[k]);
-  const stockChange=amount(v.stock[k],fractional?v.manaFraction:0)-amount(first.stock[k],fractional?first.stockFraction:0);
-  const net=grossOut-grossIn-lost;
-  let receiverOut=0n, receiverIn=0n, receiverCount=0;
-  for (let i=first.eventCount;i<v.events.length;i++) {
-   const e=v.events[i];
-   if (e.type !== "thermalReceiverCommissioned") continue;
-   receiverCount++;receiverIn+=amount(e.stockCost[k]??0);
-   if (fractional) receiverOut+=amount(e.surplus);
+ const attributionLabels={work:"Productive work / operating fuel",conversion:"Conversion / experiments",capital:"Capital investment",research:"Research",recovery:"Dismantle / reclamation",transfer:"Transfer service fuel",other:"Other recorded settlement"};
+ const attributionNames={collect:"Gather remains",channel:"Generate mana",assemble:"Assemble forms",familyResearch:"Family research",relay:"Relay service",workforceOrder:"Workforce order",repurposeForm:"Repurpose form",reclaimForm:"Reclaim form",discardForm:"Discard form",depowerForm:"Depower form",retireInfrastructure:"Retire equipment",unknown:"Unclassified action"};
+ function observedAmount(n,k){
+  const a=n<0n?-n:n,f=a%1000000n;
+  return (n<0n?"−":"")+num(a/1000000n)+(f?"."+String(f).padStart(6,"0").replace(/0+$/,""):"")+" "+(k==="cinder"?"Cinder":k);
+ }
+ function observedRate(n,k,elapsed){
+  if(!elapsed)return "";
+  const numerator=n*1000n,denominator=BigInt(elapsed);
+  return (numerator%denominator?"≈":"")+observedAmount(numerator/denominator,k)+"/s";
+ }
+ function observedSigned(n,k,elapsed){
+  const sign=n>0n?"+":"";
+  return sign+observedAmount(n,k)+(elapsed?" · "+sign+observedRate(n,k,elapsed):"");
+ }
+ function observedAction(row){return attributionNames[row.op]??name(row.op)}
+ function observedSpan(report){
+  return report.elapsed?"Observed "+rate(report.elapsed/1000)+" s (simulation "+rate(report.start/1000)+"–"+rate(report.end/1000)+" s)":"Zero elapsed: amounts since baseline, no rate";
+ }
+ function resourceReadings(k,report,detailed=false){
+  const total=report.totals?.[k],residual=report.residual[k];
+  const heading='<section class="causal-observation"><h3>Actual sources and sinks</h3><p>'+esc(observedSpan(report))+'</p><p class="ui-note">'+esc(report.reason)+(report.evicted?" · older history excluded":"")+'. No retroactive history.</p>';
+  if(!total)return heading+'<p class="risk">Independent counter baseline unavailable; actual rates unknown.</p></section>';
+  const format=n=>observedAmount(n,k),signed=n=>observedSigned(n,k,report.elapsed);
+  const net=total.produced-total.spent-total.lost;
+  const rows=report.rows.filter(row=>{const q=row.resources[k];return q&&(q.produced||q.spent||q.lost||row.op==="trialConductionThermal"&&row.count)});
+  const groups=Object.entries(attributionLabels).map(([category,label])=>{
+   const relevant=rows.filter(r=>r.kind===category);if(!relevant.length)return "";
+   return '<section class="causal-category"><h4>'+esc(label)+'</h4>'+relevant.map(r=>{
+    const q=r.resources[k],label=r.role+" · "+observedAction(r)+(r.op==="trialConductionThermal"&&r.kind==="capital"?" (conduit principal)":"");
+    return '<div class="causal-row" data-flow-role="'+esc(r.role)+'" data-flow-op="'+esc(r.op)+'" data-flow-category="'+esc(r.kind)+'"><b>'+esc(label)+'</b>'+
+     (q.produced?'<span class="flow-source">'+esc(signed(q.produced))+'</span>':"")+
+     (q.spent?'<span class="flow-sink">'+esc(signed(-q.spent))+'</span>':"")+
+     (q.lost?'<span class="flow-loss">Lost '+esc(signed(-q.lost))+'</span>':"")+
+     (!q.produced&&!q.spent&&!q.lost?'<span>'+esc(format(0n))+'</span>':"")+
+     '<small>'+(r.count?num(r.count)+' settled unit(s) · ':"")+(r.memberMs?num(r.memberMs/1000n)+(r.memberMs%1000n?"."+String(r.memberMs%1000n).padStart(3,"0").replace(/0+$/,""):"")+' funded member-seconds · ':"")+'actual observed amounts</small></div>';
+   }).join("")+'</section>';
+  }).join("");
+  const uncovered=Object.values(residual).some(n=>n!==0n),uncategorized=rows.some(r=>r.op==="unknown"||r.kind==="other"||r.role==="other");
+  const status=report.fault?"Observation fault: "+report.fault:uncovered?"Unreconciled amounts — attribution incomplete.":uncategorized?"Some actions have unclassified provenance.":"Recorded gross directions and stock reconcile for this window.";
+  const receiver=rows.filter(r=>r.op==="trialConductionThermal").reduce((a,r)=>({produced:a.produced+r.resources[k].produced,spent:a.spent+r.resources[k].spent,count:a.count+r.count}),{produced:0n,spent:0n,count:0n});
+  const gross='<dl class="instrument-data">'+measurement("Gross produced",format(total.produced))+measurement("Gross spent",format(total.spent))+
+   measurement("Gross lost",format(total.lost))+measurement("Net recorded",format(net))+measurement("Stock change",format(total.stock))+
+   (receiver.count&&k==="mana"?measurement("Receiver stock surplus",format(receiver.produced)):"")+
+   (receiver.count?measurement("Receiver gross payment",format(receiver.spent)):"")+
+   measurement("Unattributed production",format(residual.produced))+measurement("Unattributed spending",format(residual.spent))+
+   measurement("Unattributed loss",format(residual.lost))+measurement("Stock reconciliation residual",format(residual.stock))+'</dl>';
+  const recent=detailed?'<details data-disclosure="flow-paid-terms" open><summary>Recent actual paid terms (bounded records)</summary>'+
+   report.details.filter(d=>d.resources[k]&&(d.resources[k].produced||d.resources[k].spent||d.resources[k].lost)).slice().reverse().map(d=>{
+    const x=d.resources[k],q=d.quote,m=d.frozen?.modifiers;
+    const terms=q?.cost&&q?.out?money(q.cost)+" → "+money(q.out)+" · "+rate(q.duration/1000)+"s · "+(q.count??1)+" quoted unit(s)"+(q.outputDelay?" · output delay "+rate(q.outputDelay/1000)+"s":""):q?.family?"Family "+q.family:q?.direction?"Relay "+q.direction+" · "+q.quantity+" units · "+q.fuel+" remains fuel":"Frozen details unavailable";
+    const special=(q?.chamber?" · chamber "+(q.chamber.burn?"combustion: "+q.chamber.burn.quantity+" "+q.chamber.burn.resource+" → "+q.chamber.burn.cinder+" Cinder; retrofit level "+q.chamber.burn.retrofitLevel:"working charge "+q.chamber.charge+"; fuel "+q.chamber.fuel+" crystal(s)"):"")+(q?.cinderCost?" · "+q.cinderCost+" Cinder paid":"")+(q?.level!=null?" · development "+q.level+" → "+q.nextLevel:"")+(q?.investment?" · investment "+q.investment.level+" → "+q.investment.nextLevel:"")+(q?.pulse?" · pulse power "+q.pulse.power+" · internal substrate feed "+q.pulse.feed:"")+(q?.affected?" · "+q.affected+" affected forms ("+q.workforceMode+")":"");
+    const reaction=q?.reaction?" · "+(q.participantCount??"?")+" selected forms · "+(q.internalFeed??"?")+" internal material · "+q.reaction.burnMana+" internal mana burned"+(q.receiverLoad!=null?" · "+q.receiverLoad+" receiver load · "+q.stockSurplus+" stock surplus":"")+" · "+q.reaction.cinder+" Cinder (separate ledger)":"";
+    const modifiers=m?(m.role?m.role+" #"+m.member+" · power "+m.power+" · mastery "+m.mastery+" · lineage "+m.generation+" · inherited practice "+m.inheritedPractice+" · shared level "+m.sharedLevel+" · "+(m.retainedMethod??"neutral")+(m.firing?" · "+m.firing:"")+" · base "+money(m.base.cost)+" → "+money(m.base.out):"Personal Draw level "+m.personalDraw+" · Recovery "+m.personalRecovery+" · refinement "+(m.retainedRefinement??"neutral")+" level "+m.refinementLevel)+" · excavation "+m.excavation+" / tooling "+m.excavationTools+" · research "+(Object.entries(m.research).filter(([,on])=>on).map(([f])=>f).join(", ")||"none")+(m.energyMode?" · energy "+m.energyMode:""):"Admission modifiers not retained; quoted job terms remain actual.";
+    return '<div class="causal-detail"><b>'+esc(d.role+" · "+observedAction(d))+'</b> · '+esc(rate(d.at/1000)+" s · record "+d.sequence)+
+     '<p>'+esc((x.produced?signed(x.produced):"")+(x.produced&&x.spent?" / ":"")+(x.spent?signed(-x.spent):"")+(x.lost?" / lost "+format(x.lost):""))+'</p>'+
+     '<p>Actual '+(d.from!=null?esc(rate(d.from/1000)+"–"+rate(d.to/1000)+" s funded interval") :d.count?num(d.count)+" settled unit(s)":"Component of the same settlement")+'</p><p>Frozen job terms: '+esc(terms+reaction+special)+'</p><small>'+esc(modifiers)+'</small></div>';
+   }).join("")+'<p class="ui-note">Recent records are capped; aggregate rows include all retained activity. Admission factors unavailable for jobs already running at load or evicted from the bounded metadata cache. Internal reaction feed and allocated transfers are not extra stock.</p></details>':"";
+  return heading+'<p class="'+(report.fault||uncovered||uncategorized?"risk":"ui-note")+'">'+esc(status)+'</p>'+
+   '<p><b>Net '+esc(signed(net))+'</b></p>'+(groups||'<p>No recorded source or sink in this interval.</p>')+
+   (detailed?gross:'<details data-disclosure="flow-gross"><summary>Gross totals and reconciliation</summary>'+gross+'</details>')+
+   recent+'<p class="ui-note">Scope: exact observed payment paths; full causal verification is bounded to early Thermal. Outside-scope or unmatched amounts remain explicit. Local allocation is not a second payment.</p></section>';
+ }
+ function resourceProjections(k,f){
+  if(k==="cinder")return '<p class="ui-note">Cinder is produced and spent by actual combustion/development. No general-stock rate forecast.</p>';
+  const p=f.possible[k],c=f.committed[k];
+  const fmt=q=>"Input "+rate(q.input)+" "+k+"/s · output "+rate(q.output)+" "+k+"/s";
+  const samples=["collector","refiner","channeler"].map(role=>{
+   const w=v.workers.find(w=>w.kind===role);if(!w)return "";
+   const base=api.production(w),effective=api.production(w,v),stage={refiner:"imprintRefine",channeler:"imprintChannel"}[role];
+   return '<p><b>'+esc(role+" sample #"+w.firstMember)+'</b> · '+esc("power "+w.power+" · mastery "+w.mastery+" · lineage "+w.generation+" · inherited practice "+(w.inheritedPractice??0)+(stage?" · "+(v.activeTraits[stage]??"neutral")+" shared level "+api.developmentLevel(v,stage):"")+(role==="channeler"?" · "+api.thermalChannelMode(v,w):""))+
+    '<br>Base '+esc(money(base.cost)+" → "+money(base.out))+'<br>Current effective '+esc(money(effective.cost)+" → "+money(effective.out)+" per "+rate((effective.duration??api.durations[api.kinds[role]])/1000)+"s")+'</p>';
+  }).join("");
+  const personal=api.status(v,"deepenDraw").productiveInvestment,recovery=api.status(v,"deepenRecovery").productiveInvestment,excavation=api.status(v,"developExcavation").productiveInvestment,tooling=api.status(v,"developExcavationTools").productiveInvestment,research=api.familyResearchStatus(v).filter(x=>x.active).map(x=>x.title).join(", ");
+  return '<section class="causal-projections"><h3>Conditional and committed — not actual</h3><p>Installed producers at full operation: '+esc(fmt(p))+'</p><p>Committed job cycle average: '+esc(fmt(c))+'</p><p class="ui-note">Possible ignores suspension, shortages, construction and optional apparatus. Committed jobs can be interrupted or fail; averages are not release timing.</p>'+
+   '<details data-disclosure="flow-current-modifiers"><summary>Current effective modifiers (not historical)</summary><p>Current personal Draw '+esc(personal?("level "+personal.level+" · "+personal.current+" mana per Draw cycle"):"not available before embodiment")+" · Recovery "+esc(recovery?("level "+recovery.level+" · "+recovery.current+" remains per cycle"):"not available")+" · excavation level "+esc(excavation?.level??0)+" · tooling level "+esc(tooling?.level??0)+" · paid productive research "+esc(research||"none")+'</p>'+samples+'<p>These are current sample terms, not a retrospective decomposition of interacting modifiers. See individual work and equipment controls for all available configurations.</p></details></section>';
+ }
+ function measuredRoleFlow(kind){
+  const report=observation.read();if(!report.totals)return "";
+  const rows=report.rows.filter(r=>r.role===kind&&r.kind==="work"),totals={};
+  for(const r of rows)for(const [k,x] of Object.entries(r.resources)){
+   const t=totals[k]??={produced:0n,spent:0n,lost:0n};t.produced+=x.produced;t.spent+=x.spent;t.lost+=x.lost;
   }
-  const format=n=>{
-   const absolute=n<0n?-n:n, fraction=absolute%1000000n;
-   return (n<0n?"−":"")+num(absolute/1000000n)+(fraction?"."+String(fraction).padStart(6,"0").replace(/0+$/,""):"")+" "+k;
-  };
-  return '<section><h3>Recorded resource flows</h3><p>'+(elapsed?"Last "+rate(elapsed)+" s":"Zero elapsed: amounts since baseline, no rate")+' · attribution incomplete</p><dl class="instrument-data">'+
-   measurement("Gross produced",format(grossOut))+measurement("Gross spent",format(grossIn))+
-   measurement("Gross lost",format(lost))+measurement("Net recorded",format(net))+
-   measurement("Stock change",format(stockChange))+
-   (receiverCount && fractional ? measurement("Receiver stock surplus",format(receiverOut)) : "")+
-   (receiverCount ? measurement("Receiver gross payment",format(receiverIn)) : "")+
-   measurement("Unattributed production",format(grossOut-receiverOut))+
-   measurement("Unattributed spending",format(grossIn-receiverIn))+
-   measurement("Unattributed loss",format(lost))+measurement("Stock reconciliation residual",format(stockChange-net))+
-   '</dl></section>';
+  const pieces=Object.entries(totals).flatMap(([k,x])=>[...(x.produced?[observedSigned(x.produced,k,report.elapsed)]:[]),...(x.spent?[observedSigned(-x.spent,k,report.elapsed)]:[]),...(x.lost?["Lost "+observedSigned(-x.lost,k,report.elapsed)]:[])]);
+  return pieces.length?'<p class="role-measured">Actual · '+esc(rate(report.elapsed/1000)+" s · "+pieces.join(" / "))+'</p>':"";
  }
  function receiverBlockers(instrument) {
   const feedback = instrument.missing.filter(x => !x.startsWith("Receiver underprepared:"));
@@ -793,12 +853,12 @@ export function mountConversionOpening(api){
   const x=stock[k],a=flows.actual[k],net=a.output-a.input-a.loss;
   return '<div class="resource" id="resource-'+k+'" data-resource="'+k+'" role="button" aria-haspopup="dialog" tabindex="0" aria-label="'+esc(k)+' · '+quantity(k,x.owned)+' owned · '+num(x.available)+' available"><span>'+esc(k)+'</span><strong>'+quantity(k,x.owned)+'</strong>'+
    (x.available!==x.owned?'<small>'+num(x.available)+' available</small>':"")+
-   (k==="mana"?'<small>+'+rate(flows.channeling)+'/s · −'+rate(flows.drain)+'/s channels</small>':"")+
-   (flows.elapsed?'<small>Net '+(net>=0?"+":"")+rate(net)+'/s'+(k==="mana"?' (recent)':'')+'</small>':k==="mana"?"<small>Net rate measuring</small>":"")+
+   (k==="mana"?'<small>+'+rate(flows.channeling)+'/s · −'+rate(flows.drain)+'/s committed channels</small>':"")+
+   (flows.observed.totals?'<small>Actual '+esc(observedSigned(flows.observed.totals[k].produced-flows.observed.totals[k].spent-flows.observed.totals[k].lost,k,flows.observed.elapsed))+'</small>':"<small>Observation unavailable</small>")+
    ((reservations[k]??0)>0?'<small class="dense-stock">'+num(reservations[k])+' reserved for lich</small>':"")+
    (v.discoveries.lattice?'<small class="dense-stock">'+num(stock[api.dense[k]].owned)+' '+esc(api.dense[k])+'</small>':"")+
    '</div>';
- }).join(""));
+ }).join("")+(v.thermal.combustion.cinderProduced||v.thermal.combustion.cinderSpent?'<div class="resource" id="resource-cinder" data-resource="cinder" role="button" aria-haspopup="dialog" tabindex="0" aria-label="Cinder ledger"><span>Cinder</span><strong>'+num(v.thermal.combustion.cinderProduced-v.thermal.combustion.cinderSpent)+'</strong><small>Separate ledger</small></div>':""));
  const dest=o.id==="expansion"?"direction":find(o.id)?o.id:o.steps?.find(x=>find(x.id))?.id;
  setHTML("objective",o.id==="expansion"?'<div class="objective-head"><small>Playtest endpoint</small>'+goLink("direction","Industrial direction")+'</div><div class="objective-title">'+esc(o.title)+'</div><p class="frontier-note">Further expansion is playable. No later major breakpoint is implemented.</p>':tutorial?'<div class="objective-head"><small>Optional tutorial</small><div class="objective-actions">'+(dest?goLink(dest,"View guidance"):"")+'<button data-tutorial="off" aria-label="Hide tutorial">Hide</button></div></div><div class="objective-title">'+esc(o.title)+'</div><p class="objective-benefit">'+esc(o.benefit)+' · Suggestions, not required tasks.</p>':"");
  renderWorkshop(intro,c,ts.flatMap(t=>t.items));
@@ -836,5 +896,5 @@ export function mountConversionOpening(api){
  }
  if(x.dataset.titanTarget){const w=v.workers.find(w=>w.id===Number(x.dataset.titanTarget)),n=Number(x.value);if(w&&Number.isSafeInteger(n)&&n>=0&&n<=w.count)titanEdits[w.firstMember]=n;return}if(x.id==="titan-lot"){titanLot=x.value;return}if(x.dataset.titanSpan){const n=Number(x.value);if(Number.isSafeInteger(n)&&n>=2)titanSpans[x.dataset.titanSpan]=n;return}if(x.dataset.trialOp){const w=v.workers.find(w=>w.id===Number(x.dataset.trialId)),n=Number(x.value);if(w&&Number.isSafeInteger(n)&&n>=0)(trialEdits[x.dataset.trialOp]??={})[w.firstMember]=n;return}if(x.dataset.trialFramework){(trialEdits[x.dataset.trialFramework]??={}).lot=x.value;return}if(x.dataset.trialIntensity){const n=Number(x.value);if(Number.isSafeInteger(n)&&n>0)(trialEdits[x.dataset.trialIntensity]??={}).intensity=n;return}if(x.dataset.trialGoal){const n=Number(x.value);if(Number.isSafeInteger(n)&&n>0)(trialEdits[x.dataset.trialGoal]??={}).goal=n;return}if(x.id==="default-select")send({type:"default",op:x.value||null});else if(x.id==="thermal-participant")send({type:"thermalParticipant",id:x.value?Number(x.value):null});else if(x.dataset.modify)send({type:"modifyTarget",op:x.dataset.modify,kind:x.value||null});else if(x.dataset.priority)send({type:"priority",actor:x.dataset.priority,value:Number(x.value)});else if(x.dataset.batch){const n=Number(x.value);if(Number.isSafeInteger(n)&&n>0)batches[x.dataset.batch]=n;persist()}});
  $("load").addEventListener("change",async e=>{try{const file=e.target.files[0];if(!file)return;const raw=await file.text(),d=JSON.parse(raw);const prior=Object.keys(legacyArtifacts).find(version=>d?.schema==="awakening-conversion-"+version);if(prior)throw Error("Schema "+prior+" save. Open the schema "+prior+" standalone below to continue this run.");if(d?.schema&&d.schema!==saveSchema)throw Error("This save requires its original build. This build uses schema "+saveVersion+".");const state=api.load(raw),stored=replaceSession(state,d.ui??{sceneContinued:!!state.discoveries.embody});$("save-status").textContent=stored?"Save restored.":"Save restored in this session; automatic save failed.";render()}catch(x){$("save-status").textContent=x.message}finally{$("load").value=""}});
- showSaveCompatibility();restore();render();setInterval(()=>{const now=performance.now(),dt=Math.floor(now-last);last+=dt;if(document.hidden||broken||dt<=0)return;try{const prior=v.selected,phase=v.phase;v=api.advanceTo(v,v.now+dt);if(prior&&!v.selected&&phase===v.phase){const q=api.status(v,prior);if(!q.complete){repeatStop={op:prior,reason:q.recoveryExposure?"Further work requires explicit acceptance":q.missing?.length?q.missing.join(" · "):"Next cycle is currently available"};persist()}}events();render();if(now-lastSave>3000){persist();lastSave=now}}catch(e){broken=true;message="Simulation stopped: "+e.message;render()}},100);document.addEventListener("visibilitychange",()=>{last=performance.now();persist()});window.addEventListener("pagehide",persist);window.addEventListener("resize",render);
+ showSaveCompatibility();restore();render();setInterval(()=>{const now=performance.now(),dt=Math.floor(now-last);last+=dt;if(document.hidden||broken||dt<=0)return;try{const prior=v.selected,phase=v.phase;v=api.advanceTo(v,v.now+dt,observation);if(prior&&!v.selected&&phase===v.phase){const q=api.status(v,prior);if(!q.complete){repeatStop={op:prior,reason:q.recoveryExposure?"Further work requires explicit acceptance":q.missing?.length?q.missing.join(" · "):"Next cycle is currently available"};persist()}}events();render();if(now-lastSave>3000){persist();lastSave=now}}catch(e){broken=true;message="Simulation stopped: "+e.message;render()}},100);document.addEventListener("visibilitychange",()=>{last=performance.now();persist()});window.addEventListener("pagehide",persist);window.addEventListener("resize",render);
 }
