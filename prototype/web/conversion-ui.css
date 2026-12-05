@@ -89,3 +89,19 @@ main#game > [hidden], main#game.intro > #tabs, main#game.intro > #workshop { dis
 .investment-cycles{border-top:1px solid var(--border);padding-top:.6rem}.investment-cycles li{overflow-wrap:anywhere}
 #info.resource-overview{max-height:calc(100dvh - 24px);overflow:auto}
 @media(max-width:519px){.workshop-personal,.workshop-goal,.workshop-lane,.receiver-instrument{padding:.6rem}.workshop-work,.workshop-lanes{gap:.5rem}.compact-dial{max-width:125px}}
+
+/* Actual observation: signed stock sources/sinks share one simulated window. */
+.causal-observation,.causal-projections,.causal-category{display:grid;gap:.4rem;min-width:0}
+.causal-observation h3,.causal-observation h4,.causal-projections h3{margin:.25rem 0;font-size:.95rem}
+.causal-observation p,.causal-projections p{margin:.25rem 0;overflow-wrap:anywhere}
+.causal-category{border-top:1px solid var(--border);padding:.35rem 0}
+.causal-category h4{color:var(--muted);font-size:.82rem}
+.causal-row,.causal-detail{display:grid;gap:.2rem;padding:.35rem 0;border-bottom:1px solid var(--border);min-width:0;overflow-wrap:anywhere}
+.causal-row span,.causal-row small,.causal-detail p{font-variant-numeric:tabular-nums}
+.causal-row .flow-source{color:#9fd5a4}.causal-row .flow-sink,.causal-row .flow-loss{color:#efba94}
+.causal-row small,.causal-detail small,.role-measured{font-size:.78rem;color:var(--muted)}
+#info .causal-observation details>summary,#info .causal-projections details>summary{cursor:pointer;padding:.45rem 0;min-height:40px}
+#info button{min-height:44px;white-space:normal}
+#info :focus-visible{outline:2px solid #f0ca8d;outline-offset:2px}
+#info.resource-overview,#info.resource-detail-mode{max-height:calc(100dvh - 24px);overflow:auto;overscroll-behavior:contain}
+#resources .resource small{overflow-wrap:anywhere}
