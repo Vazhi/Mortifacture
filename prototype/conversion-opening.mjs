@@ -33,7 +33,7 @@ export function createConversionOpening({technicalCap=256}={}){
  // Transient context is keyed by the actual copied state, never the forecasting
  // shadow or serialized game. Observer faults cannot reject a lawful command.
  const observationContexts=new WeakMap();
- function observing(v,callback){const tx=observationContexts.get(v);if(tx)try{callback(tx)}catch(error){tx.fail(error)}}
+ function observing(v,callback){const tx=observationContexts.get(v);if(tx)try{callback(tx)}catch(error){try{tx.fail(error)}catch{}}}
  function observedTransaction(v,observer,operation){
   const x=copy(v);
   if(!observer)return operation(x);

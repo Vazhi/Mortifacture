@@ -44,7 +44,7 @@ export function createFlowObservation(initial,operationNames=[]){
   const touched=new Set();
   const trim=t=>{
    const floor=observationFloor(t);
-   for(const end of s.buckets.keys())if(end<=floor)s.buckets.delete(end);
+   for(const end of s.buckets.keys())if(end<=floor){s.buckets.delete(end);touched.delete(end)}
    for(const at of s.boundaries.keys())if(at<floor)s.boundaries.delete(at);
    s.details=s.details.filter(d=>observationBucket(d.at)>floor);
   };
