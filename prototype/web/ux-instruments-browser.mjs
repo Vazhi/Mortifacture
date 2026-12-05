@@ -14,6 +14,7 @@ const output=new URL("./test-output/",import.meta.url);
 const checkpoints=JSON.parse(readFileSync(new URL("ux-a-paid-checkpoints.json",output),"utf8"));
 const key="mortifacture-conversion-69";
 const errors=[];
+const emptyOnly=process.argv.length===3&&process.argv[2]==="--empty-receiver-only";
 const locator=(page,action)=>page.locator((action.startsWith("page:")?"#tabs ":"")+'[data-workshop="'+action+'"]');
 const tick=(page,ms)=>page.evaluate(dt=>window.uxAdvance(dt),ms);
 
@@ -43,10 +44,11 @@ function clock({saved,ui}) {
 async function browserCases(browser) {
   let fixtureId=0;
   const failures=[];
-  let passed=0;
+  let passed=0, skipped=0;
   // Independent scenarios: preserve every assertion, but collect failures
   // across fresh contexts instead of stopping at the first locator error.
   async function runCase(label,fn){
+    if(emptyOnly&&label!=="receiver availability empty"){skipped++;return}
     const before=errors.length;
     let failure=null;
     try{
@@ -383,6 +385,12 @@ async function browserCases(browser) {
     const fixture=isolatedReceiver();
     if(label==="empty")fixture.workers=[];else fixture.workers[0].titanId=1;
     const {page,close}=await setup({fixture,viewport:desktop});
+    if(label==="empty"){
+      // No workers and no restored sceneContinued UI state: the real UI
+      // intentionally opens the embodied scene. Enter Founding normally.
+      await visible(page.getByRole("button",{name:"Enter Founding",exact:true}),"Embodied zero-worker entry");
+      await page.getByRole("button",{name:"Enter Founding",exact:true}).click();
+    }
     await locator(page,"prepare").click();
     await visible(page.getByText(label==="empty"?"No refiners installed":"No available participants",{exact:true}).first(),label);
     assert(await locator(page,"review:receiver").isDisabled());
@@ -607,12 +615,13 @@ async function browserCases(browser) {
   assert(results.candidate.preview.p95<200,"Preview p95 target");
   assert(results.candidate.refresh.p95<=2*results.baseline.refresh.p95,"Refresh p95 relative baseline");
   });
-  console.log("UX-A Chromium scenario summary: "+JSON.stringify({passed,failed:failures.length,failures:failures.map(x=>x.label),uncaughtPageErrors:errors}));
+  console.log("UX-A Chromium scenario summary: "+JSON.stringify({scope:emptyOnly?"empty receiver only":"all scenarios",passed,failed:failures.length,skipped,failures:failures.map(x=>x.label),uncaughtPageErrors:errors}));
+  assert.equal(passed+failures.length,emptyOnly?1:24,"Expected scenario count");
   assert.equal(failures.length,0,"Failed scenarios: "+failures.map(x=>x.label).join("; "));
   assert.deepEqual(errors,[],"Uncaught Chromium page errors");
 }
 
-assert.equal(process.argv.length,2,"This finite entry point takes no suite selectors");
+assert(process.argv.length===2||emptyOnly,"Only the explicit --empty-receiver-only evidence continuation is supported");
 const browser=await chromium.launch({headless:true,timeout:15000});
 try{
   console.log("Local Chromium "+browser.version()+" · "+process.platform+" "+process.arch+" · "+fileURLToPath(artifact));
