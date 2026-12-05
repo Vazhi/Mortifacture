@@ -4,12 +4,13 @@ The [Apotheosis Constitution](../docs/Apotheosis%20Constitution.md) governs the 
 
 ## Current and historical candidates
 
-- **N30-v2 Thermal growth (schema 68).** Open [the standalone HTML](web/mortifacture-D-R.13-industrial.html) and start a fresh run. Paid Thermal refiners and chambers increase output before Conduction. The receiver runs on direct refinement feed. Channelers have steady and burst modes with distinct fuel needs.
+- **Thermal liquidity (schema 69).** Open [the standalone HTML](web/mortifacture-D-R.13-industrial.html) and start a fresh run. Retained Thermal Transmutation increases active personal draw by 1 mana/s; the paid upgrade increment is unchanged. Paid Thermal refiners and chambers increase output before Conduction. The receiver runs on direct refinement feed. Channelers have steady and burst modes with distinct fuel needs.
+- **N30-v2 Thermal growth (schema 68).** [Pinned engine](https://github.com/Vazhi/Mortifacture/blob/f9f896f7ca124fabda1e98e44039b3972eabe56c/prototype/conversion-opening.mjs) · [pinned standalone](https://github.com/Vazhi/Mortifacture/blob/f9f896f7ca124fabda1e98e44039b3972eabe56c/prototype/web/mortifacture-D-R.13-industrial.html). The staged n30-v2-tests.mjs witness and its saved checkpoints are specific to that original build, not schema 69. Keep the original source revision when reproducing them.
 - **Scale-based inventory (schema 67).** [Pinned engine](https://github.com/Vazhi/Mortifacture/blob/7a4a8dae80e36ae67885a23e634bd9488ba00e72/prototype/conversion-opening.mjs) · [pinned standalone](https://github.com/Vazhi/Mortifacture/blob/7a4a8dae80e36ae67885a23e634bd9488ba00e72/prototype/web/mortifacture-D-R.13-industrial.html). Use these versions to replay schema 67 journals.
 - **Integrated schema 66 (historical replay):** [immutable base](https://github.com/Vazhi/Mortifacture/commit/d1306403196f599257d7e887799449a9c8617633) · [engine](https://github.com/Vazhi/Mortifacture/blob/d1306403196f599257d7e887799449a9c8617633/prototype/conversion-opening.mjs) · [standalone HTML](https://github.com/Vazhi/Mortifacture/blob/d1306403196f599257d7e887799449a9c8617633/prototype/web/mortifacture-D-R.13-industrial.html). Schema 67 rejects schema 66 journals. Keep prior downloads and records for replay with their original version.
 - **Historical developmental baseline (owner record analyzed):** [schema 52 / c9db442](https://github.com/Vazhi/Mortifacture/commit/c9db44294d4cf76dfd2851533504d84d8fbfa3c1) · [standalone HTML](https://github.com/Vazhi/Mortifacture/blob/c9db44294d4cf76dfd2851533504d84d8fbfa3c1/prototype/web/mortifacture-D-R.13-industrial.html) · [owner playtest #42](https://github.com/Vazhi/Mortifacture/issues/42), branch `d2-13-thermal-conversion`, [draft PR #30](https://github.com/Vazhi/Mortifacture/pull/30). Engine `conversion-opening.mjs`; UI `web/conversion-ui.mjs`; standalone `web/mortifacture-D-R.13-industrial.html` (relative to prototype). Engine 117/117 groups in flattened-source V8, seven selected Foundry routes exact replay. Actual owner browser play/export and exact engine-side replay evidenced; broad browser/mobile and import verification remain open. Redesign pending; see Current Phase and Evidence Register.
 - Historical schema 28 owner candidate [850cbbc](https://github.com/Vazhi/Mortifacture/commit/850cbbcae93a07c72379c597acbd2c5e5863dfd6) has scoped Chromium portrait evidence in [run 46628870304](https://github.com/Vazhi/Mortifacture/actions/runs/46628870304). This evidence applies to the pinned candidate.
-- Main contains older workshop and Awakening candidates. Run `node prototype/web/serve.mjs` (Node 22) from repository root and use http://127.0.0.1:4173/ for the historical default; open the schema 68 HTML directly for the current industrial candidate. Historical workshop: /web/index.html.
+- Main contains older workshop and Awakening candidates. Run `node prototype/web/serve.mjs` (Node 22) from repository root and use http://127.0.0.1:4173/ for the historical default; open the schema 69 HTML directly for the current industrial candidate. Historical workshop: /web/index.html.
 - Save schemas are candidate-specific. Preserve earlier artifacts and records; never silently migrate incompatible exports. Formal AE12 and AE13 remain open.
 
 ### Owner handoff (uncoached)
@@ -20,7 +21,12 @@ Historical legacy regression only (not a routine current gate):
 ```sh
 node prototype/run-tests.mjs
 ```
-On the latest active branch, see [Hybrid Development Cycle](../docs/Hybrid%20Development%20Cycle.md) and [Verification Policy](../docs/Verification%20Policy.md). Routine local checks:
+On the latest active branch, see [Hybrid Development Cycle](../docs/Hybrid%20Development%20Cycle.md) and [Verification Policy](../docs/Verification%20Policy.md). Focused schema 69 liquidity check (run only when authorized):
+```sh
+node prototype/thermal-liquidity-tests.mjs
+node prototype/web/build-conversion-opening.mjs --check
+```
+Other existing scoped checks (not all rerun for schema 69; use the relevant dispatch):
 ```sh
 node prototype/web/build-conversion-opening.mjs --check
 node prototype/containment-opening-tests.mjs
