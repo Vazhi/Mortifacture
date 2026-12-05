@@ -42,6 +42,31 @@ function clock({saved,ui}) {
 
 async function browserCases(browser) {
   let fixtureId=0;
+  const failures=[];
+  let passed=0;
+  // Independent scenarios: preserve every assertion, but collect failures
+  // across fresh contexts instead of stopping at the first locator error.
+  async function runCase(label,fn){
+    const before=errors.length;
+    let failure=null;
+    try{
+      await fn();
+      assert.deepEqual(errors.slice(before),[],"Uncaught Chromium page errors in "+label);
+    }catch(e){failure=e;}
+    finally{
+      for(const context of browser.contexts()){
+        try{await context.close()}catch(e){failure??=e}
+      }
+    }
+    if(failure){
+      const detail=String(failure?.stack??failure);
+      failures.push({label,detail});
+      console.error("FAIL CASE "+label+"\n"+detail);
+    }else{
+      passed++;
+      console.log("PASS CASE "+label);
+    }
+  }
   const phone={width:360,height:560}, desktop={width:1280,height:800};
   const setup=async ({checkpoint=null,fixture=null,viewport=phone,baseline=false,mutateOnAdvance=null,observeState=false}={})=>{
     const context=await browser.newContext({viewport,hasTouch:viewport===phone,reducedMotion:"reduce"});
@@ -86,7 +111,7 @@ async function browserCases(browser) {
     await member.fill("1");await member.press("Tab");
     return member;
   };
-  {
+  await runCase("opening / historical save rejection",async()=>{
     const {page,close}=await setup();
     await visible(page.locator("#phylactery-scene"),"Awakening phylactery");
     assert.equal(await page.locator("#tabs button:visible").count(),0);
@@ -102,8 +127,9 @@ async function browserCases(browser) {
     assert.match(await page.locator('#session a[href*="f9f896f7"]').getAttribute("href"),/mortifacture-D-R\.13-industrial\.html/);
     console.log("PASS opening at 360×560; schema68 rejected with pinned historical artifact");
     await close();
-  }
+  });
   for(const viewport of [phone,desktop]){
+    await runCase("embodied viewport"+" "+(viewport.width+'x'+viewport.height),async()=>{
     const {page,close}=await setup({checkpoint:checkpoints.embodied,viewport});
     assert.deepEqual(await page.locator("#tabs button").allTextContents(),["Work","Discoveries","Develop"]);
     await visible(page.getByRole("button",{name:"Improve Draw",exact:true}),"Contextual Improve Draw");
@@ -113,18 +139,19 @@ async function browserCases(browser) {
     await page.getByRole("button",{name:"Improve Draw",exact:true}).click();
     await visible(page.locator('[data-card="deepenDraw"]'),"Dedicated Draw quote");
     await close();
+  });
   }
-  {
+  await runCase("Thermal inquiry",async()=>{
     const {page,close}=await setup({checkpoint:checkpoints.inquiry});
     await locator(page,"page:Discoveries").tap();
     await page.getByText("Known inquiries",{exact:true}).click();
-    await page.locator('[data-go="trialTransmutationThermal"]').click();
+    await page.locator('[data-disclosure="workshop-catalog-Discoveries"] [data-go="trialTransmutationThermal"]').click();
     await visible(page.locator('svg[aria-label^="Actual crucible heat against the pulse threshold"] .analog-needle'),"Actual heat needle geometry");
     await visible(page.getByRole("button",{name:"Sustain burn"}),"Thermal inquiry action");
     await noOverflow(page);
     await close();
-  }
-  {
+  });
+  await runCase("post-T investment navigation and paid forge",async()=>{
     const {page,close}=await setup({checkpoint:checkpoints.fundedForge});
     const before=await journal(page);
     await locator(page,"prepare").scrollIntoViewIfNeeded();
@@ -152,7 +179,8 @@ async function browserCases(browser) {
     await locator(page,"investment:empower").click();
     await locator(page,"configure:empower").click();
     await visible(page.locator('[data-card="empower"]'),"Actual empowerment controls");
-    await visible(page.locator('[data-policy-open="equipment"]'),"Retained energy controls");
+    await visible(page.locator('[data-card="empower"] [data-policy-open="equipment"]'),"Retained equipment card control");
+    await visible(page.getByRole("button",{name:"Energy and pressure modes",exact:true}),"Retained contextual energy control");
     await locator(page,"return-config").click();
     await visible(page.getByText("Direct feed",{exact:true}),"Return to paired empowerment comparison");
     await locator(page,"back-preview").click();
@@ -175,10 +203,10 @@ async function browserCases(browser) {
     assert.equal(await page.evaluate(()=>matchMedia("(prefers-reduced-motion: reduce)").matches),true);
     console.log("PASS paid post-T path at 360×560; touch Prepare, no-spend comparisons, keyboard Back and actual forge settlement");
     await close();
-  }
+  });
   // Stable isolated exact-load fixture: real input/change/keyboard events,
   // including attempted confirmation without blur and a direct DOM edit.
-  {
+  await runCase("invalid receiver edits and lawful renewed admission",async()=>{
     const {page,close}=await setup({fixture:isolatedReceiver(),viewport:desktop});
     const member=await openReceiver(page),charge=page.locator("#receiver-charge");
     const before=await journal(page);
@@ -227,9 +255,9 @@ async function browserCases(browser) {
     assert.equal(await page.locator("#receiver-input-errors").count(),0);
     console.log("PASS isolated invalid/uncommitted charge and count edits, Tab, final DOM guard, revert and fresh lawful admission");
     await close();
-  }
+  });
   // Stale cohort identity/count while focused; no auto-substitution.
-  {
+  await runCase("stale cohort identity",async()=>{
     const fixture=isolatedReceiver();fixture.workers[0].count=2;fixture.nextMember++;
     const {page,close}=await setup({fixture,viewport:desktop,mutateOnAdvance:(state,t)=>{
       if(state.now===0&&t>0)state.workers[0].count=1;
@@ -251,8 +279,8 @@ async function browserCases(browser) {
     await member.fill("1");await member.press("Tab");
     assert(!(await locator(page,"review:receiver").isDisabled()));
     await close();
-  }
-  {
+  });
+  await runCase("receiver settlement, inspector and channeler",async()=>{
     const fixture=isolatedReceiver();
     const {page,close}=await setup({fixture,viewport:desktop});
     await locator(page,"prepare").click();
@@ -297,8 +325,8 @@ async function browserCases(browser) {
     await noOverflow(page);
     console.log("PASS isolated c6 render fixture: selected → committed → settled; first paid channeler lane at 1280×800; no pilot");
     await close();
-  }
-  {
+  });
+  await runCase("stale confirmation",async()=>{
     const fixture=isolatedReceiver({yielded:393});
     fixture.suspendAll=false;
     fixture.workers[0].mastery=5;
@@ -313,21 +341,21 @@ async function browserCases(browser) {
     assert.equal(await locator(page,"confirm").count(),0,"Stale review disarmed before click");
     assert(!(await journal(page)).some(x=>x.request.op==="trialConductionThermal"),"Stale quote submits no commission");
     await close();
-  }
-  {
+  });
+  await runCase("mixed Runic/Binding navigation",async()=>{
     const fixture=isolatedReceiver({yielded:1});
     const {page,close}=await setup({fixture});
     await locator(page,"page:Develop").click();
-    await page.locator('[data-go="architecture-Runic"]').click();
+    await page.locator('[data-disclosure="workshop-catalog-Develop"] [data-go="architecture-Runic"]').click();
     await visible(page.locator('[data-card="architecture-Runic"]'),"Retained Runic development access");
     await locator(page,"page:Discoveries").click();
     await page.getByText("Known inquiries",{exact:true}).click();
-    await page.locator('[data-go="trialConductionBinding"]').click();
+    await page.locator('[data-disclosure="workshop-catalog-Discoveries"] [data-go="trialConductionBinding"]').click();
     await visible(page.locator('[data-card="trialConductionBinding"] [data-admit]'),"Mixed Runic/Binding legal operation surface");
     await noOverflow(page);
     console.log("PASS stale confirmation and representative mixed Runic/Binding navigation");
     await close();
-  }
+  });
 
   // Isolated fixtures only: render independent qualification and funding checks.
   for(const [label,fixture,charge,expected] of [
@@ -336,6 +364,7 @@ async function browserCases(browser) {
     ["qualified unfunded",isolatedReceiver({funded:false}),6,/mana/i],
     ["clamped",isolatedReceiver({yielded:1}),6,/Delivery below receiver load/],
   ]){
+    await runCase("receiver qualification"+" "+(label),async()=>{
     const {page,close}=await setup({fixture,viewport:desktop});
     await locator(page,"prepare").click();
     await page.getByText("Participants and working charge",{exact:true}).click();
@@ -347,8 +376,10 @@ async function browserCases(browser) {
     assert.match(await page.locator("#receiver-blockers").innerText(),expected);
     assert(!(await journal(page)).some(x=>x.request.op==="trialConductionThermal"));
     await close();
+  });
   }
   for(const label of ["empty","locked"]){
+    await runCase("receiver availability"+" "+(label),async()=>{
     const fixture=isolatedReceiver();
     if(label==="empty")fixture.workers=[];else fixture.workers[0].titanId=1;
     const {page,close}=await setup({fixture,viewport:desktop});
@@ -357,8 +388,9 @@ async function browserCases(browser) {
     assert(await locator(page,"review:receiver").isDisabled());
     assert.match(await page.locator(".receiver-instrument").innerText(),/Required delivery: 1,152 mana/);
     await close();
+  });
   }
-  {
+  await runCase("cancelled receiver",async()=>{
     const {page,close}=await setup({fixture:isolatedReceiver(),viewport:desktop});
     await locator(page,"prepare").click();
     await page.getByText("Participants and working charge",{exact:true}).click();
@@ -370,12 +402,12 @@ async function browserCases(browser) {
     await visible(page.getByText(/Last attempt cancelled/),"Cancelled receiver, no settlement");
     assert.match(await page.locator(".receiver-instrument").innerText(),/no receiver payment or stock surplus recorded/);
     await close();
-  }
-  {
+  });
+  await runCase("paid mixed-family partial inquiry",async()=>{
     const {page,close}=await setup({checkpoint:checkpoints.fundedForge,viewport:desktop});
     await locator(page,"page:Discoveries").click();
     await page.getByText("Known inquiries",{exact:true}).click();
-    await page.locator('[data-go="trialConductionBinding"]').click();
+    await page.locator('[data-disclosure="workshop-catalog-Discoveries"] [data-go="trialConductionBinding"]').click();
     const trial=page.locator('[data-card="trialConductionBinding"] [data-admit]');
     assert(!(await trial.isDisabled()),"Legally accessible underprepared mixed inquiry");
     await trial.click();
@@ -385,9 +417,9 @@ async function browserCases(browser) {
     assert(paid.events.some(e=>e.type==="completed"&&e.op==="trialConductionBinding"),"Actual paid mixed-family partial action");
     assert(!paid.activeTraits.imprintChannel);
     await close();
-  }
+  });
   // Actual mode commands on an expressly isolated equipped checkpoint.
-  {
+  await runCase("empowerment energy mode configuration",async()=>{
     const fixture=isolatedReceiver({yielded:7});
     fixture.discoveries.lattice={at:0};fixture.stock.crystal=1000;
     fixture.modifyTarget.empower=null;
@@ -400,7 +432,7 @@ async function browserCases(browser) {
       await locator(page,"configure:empower").click();
       await page.locator('[data-card="empower"] [data-modify="empower"]').selectOption("refiner");
       await page.locator('[data-card="empower"] [data-empower-policy="lowest"]').click();
-      await page.locator('#workshop [data-policy-open="equipment"]').click();
+      await page.getByRole("button",{name:"Energy and pressure modes",exact:true}).click();
     };
     await locator(page,"investment:empower").click();
     for(const mode of ["crystal","pressure","raw"]){
@@ -426,8 +458,8 @@ async function browserCases(browser) {
     const commands=(await journal(page)).slice(before.length).map(x=>x.request.type);
     assert(commands.every(x=>["empowerPolicy","modifyTarget","empowerMode"].includes(x)),"Only configuration commands submitted");
     await close();
-  }
-  {
+  });
+  await runCase("native / retrofit development configuration",async()=>{
     const fixture=isolatedReceiver({yielded:7,existing:true});
     fixture.discoveries.imprintChannel={at:0,method:"Thermal"};
     fixture.activeTraits.imprintChannel="Thermal";
@@ -452,10 +484,10 @@ async function browserCases(browser) {
     const commands=(await journal(page)).slice(before.length).map(x=>x.request.type);
     assert(commands.every(x=>x==="developmentMode"),"Only explicit architecture configuration commands submitted");
     await close();
-  }
+  });
   // Failure rendering uses an explicit detached stock-shortage injection at
   // settlement. Engine itself decides failure; no fabricated event.
-  {
+  await runCase("failed receiver settlement",async()=>{
     const {page,close}=await setup({fixture:isolatedReceiver(),viewport:desktop,mutateOnAdvance:(state,t,engine)=>{
       if(engine.lichJob(state)?.op==="trialConductionThermal")state.stock.mana=0;
       return state;
@@ -469,18 +501,18 @@ async function browserCases(browser) {
     assert(!state.events.some(e=>e.type==="thermalReceiverCommissioned"));
     assert.equal(state.stats.spent.mana,0);
     await close();
-  }
+  });
   // Zero-elapsed actual point payment (family research), plus fractional
   // actual Draw on the legal opening. Compare the inspector to actual state,
   // not a projected production rate. No economic route search.
-  {
+  await runCase("same-time research inspector",async()=>{
     const fixture=isolatedReceiver({yielded:7});
     const {page,close}=await setup({fixture,viewport:desktop});
     const before=await fixtureState(page);
     const research=api.familyResearchStatus(before).find(x=>x.ready);
     assert(research,"Isolated research payment available");
     await locator(page,"page:Develop").click();
-    await page.locator('[data-go="research-'+research.family+'"]').click();
+    await page.locator('[data-disclosure="workshop-catalog-Develop"] [data-go="research-'+research.family+'"]').click();
     await page.locator('[data-card="research-'+research.family+'"]').getByRole("button",{name:"Purchase",exact:true}).click();
     const after=await fixtureState(page);
     assert.equal(after.now,before.now);
@@ -494,8 +526,8 @@ async function browserCases(browser) {
     await assertRow(page,"Unattributed spending",research.cost[resource]+" "+resource);
     await assertRow(page,"Stock reconciliation residual","0 "+resource);
     await close();
-  }
-  {
+  });
+  await runCase("fractional Draw inspector",async()=>{
     const {page,close}=await setup({checkpoint:checkpoints.embodied,viewport:desktop,observeState:true});
     const before=await fixtureState(page);
     await page.locator('#workshop .workshop-personal [data-op="draw"]').click();
@@ -517,7 +549,8 @@ async function browserCases(browser) {
     assert(await refresh.evaluate(x=>x===document.activeElement),"Inspector refresh keeps focus");
     assert.equal(await inspectorRow(page,"Gross produced").innerText(),displayed);
     await close();
-  }
+  });
+  await runCase("matched DOM performance",async()=>{
   const results={};
   for(const baseline of [true,false]){
     const fixture=isolatedReceiver({yielded:392,groups:16});
@@ -573,6 +606,9 @@ async function browserCases(browser) {
   assert(results.candidate.refresh.p95<100,"Refresh p95 target");
   assert(results.candidate.preview.p95<200,"Preview p95 target");
   assert(results.candidate.refresh.p95<=2*results.baseline.refresh.p95,"Refresh p95 relative baseline");
+  });
+  console.log("UX-A Chromium scenario summary: "+JSON.stringify({passed,failed:failures.length,failures:failures.map(x=>x.label),uncaughtPageErrors:errors}));
+  assert.equal(failures.length,0,"Failed scenarios: "+failures.map(x=>x.label).join("; "));
   assert.deepEqual(errors,[],"Uncaught Chromium page errors");
 }
 
