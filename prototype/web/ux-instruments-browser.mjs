@@ -390,6 +390,25 @@ async function browserCases(browser) {
       // intentionally opens the embodied scene. Enter Founding normally.
       await visible(page.getByRole("button",{name:"Enter Founding",exact:true}),"Embodied zero-worker entry");
       await page.getByRole("button",{name:"Enter Founding",exact:true}).click();
+      // Enter Founding calls go("animate"), whose destination is Develop.
+      // Prepare belongs to Work, not to the construction detail.
+      const navigationState=()=>page.evaluate(()=>({
+        heading:document.querySelector("#workshop-heading")?.textContent,
+        active:[...document.querySelectorAll("#tabs [aria-current='page']")].map(x=>x.textContent),
+        workshopHidden:document.querySelector("#workshop")?.hidden,
+        buttons:[...document.querySelectorAll("#workshop button")].map(x=>x.textContent),
+        current:document.querySelector("#current")?.textContent,
+      }));
+      const entered=await navigationState();
+      assert.equal(entered.heading,"Develop","Enter Founding destination: "+JSON.stringify(entered));
+      assert.deepEqual(entered.active,["Develop"],"Active destination");
+      assert.equal(entered.workshopHidden,false,"Workshop visible");
+      await locator(page,"page:Work").click();
+      const work=await navigationState();
+      assert.equal(work.heading,"Work","Work destination: "+JSON.stringify(work));
+      assert.deepEqual(work.active,["Work"]);
+      assert(await locator(page,"prepare").isVisible(),"Receiver goal missing in Work: "+JSON.stringify(work));
+      console.log("PASS zero-worker navigation: Enter Founding → Develop → Work → receiver Prepare");
     }
     await locator(page,"prepare").click();
     await visible(page.getByText(label==="empty"?"No refiners installed":"No available participants",{exact:true}).first(),label);
