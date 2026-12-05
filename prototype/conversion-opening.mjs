@@ -33,6 +33,7 @@ export function createConversionOpening({technicalCap=256}={}){
  const need=(x,m)=>{if(!x)throw Error(m)},nat=x=>Number.isSafeInteger(x)&&x>=0,copy=x=>JSON.parse(JSON.stringify(x)),raw=["mana","remains","material"],dense={mana:"crystal",remains:"compact",material:"matrix"},keys=[...raw,...Object.values(dense)],blank=()=>Object.fromEntries(keys.map(k=>[k,0]));
  const timeLimit=1e12,timeSupported=t=>nat(t)&&t<=timeLimit,timeBlocker="Completion exceeds supported simulation time";
  need(nat(technicalCap)&&technicalCap>=8&&technicalCap<=256,"Invalid cap");
+ const thermalFeedManaPerMaterial=3,thermalReceiverReleaseLimit=1000;
  const thermalReceiverCore=1056,thermalConduit=Object.freeze({mana:96,remains:96,material:128});
  const conduitRecipe=v=>v.activeTraits.imprintChannel==="Thermal"?{...thermalConduit}:{mana:6,remains:8,material:4};
  const kinds={collector:"collect",refiner:"refine",channeler:"channel",assembler:"assemble"},builds={animate:"collector",forge:"refiner",createChanneler:"channeler",createAssembler:"assembler"},recipes={collector:{remains:2,mana:3},refiner:{remains:3,mana:5,material:1},channeler:{remains:3,mana:6,material:2},assembler:{remains:4,mana:8,material:3}};
@@ -493,7 +494,7 @@ export function createConversionOpening({technicalCap=256}={}){
   need(nat(intensity)&&intensity>0,"Choose positive working charge");
   const feed=parts.map(x=>{const w=worker(v,x.id),p=production(w,v);return {member:w.firstMember,count:x.count,cost:Object.fromEntries(Object.entries(p.cost).map(([k,n])=>[k,n*x.count])),material:p.out.material*x.count,duration:p.duration??durations.refine}});
   const cost={mana:2,material:2};let yielded=0;for(const f of feed){yielded+=f.material;for(const [k,n] of Object.entries(f.cost))cost[k]=(cost[k]??0)+n;need(nat(f.material)&&nat(f.duration)&&Object.values(f.cost).every(nat),"Feed exceeds supported accounting range")}
-  const grossMana=3*yielded,internalCrystal=Math.min(intensity,Math.floor(grossMana/4)),burnMana=4*internalCrystal,release=Math.ceil(4000/(1+1.25*Math.sqrt(internalCrystal))),work=Math.max(4000,...feed.map(f=>f.duration)),duration=work+release,delivered=grossMana-burnMana,net=delivered-cost.mana,asset=retainedAsset(v,"imprintRefine"),conduitNeeded=commission&&!done(v,"conduit"),load=commission?thermalReceiverCore+(conduitNeeded?thermalConduit.mana:0):0,qualified=parts.length>0&&!!asset&&(!commission||delivered>=load&&release<=1000&&net>0);
+  const grossMana=thermalFeedManaPerMaterial*yielded,burnPerCrystal=combustionFuels.crystal.mana,internalCrystal=Math.min(intensity,Math.floor(grossMana/burnPerCrystal)),burnMana=burnPerCrystal*internalCrystal,release=Math.ceil(4000/(1+1.25*Math.sqrt(internalCrystal))),work=Math.max(4000,...feed.map(f=>f.duration)),duration=work+release,delivered=grossMana-burnMana,net=delivered-cost.mana,asset=retainedAsset(v,"imprintRefine"),conduitNeeded=commission&&!done(v,"conduit"),load=commission?thermalReceiverCore+(conduitNeeded?thermalConduit.mana:0):0,qualified=parts.length>0&&!!asset&&(!commission||delivered>=load&&release<=thermalReceiverReleaseLimit&&net>0);
   const feedCost=copy(cost);feedCost.mana-=2;feedCost.material-=2;
   if(conduitNeeded){cost.remains=(cost.remains??0)+thermalConduit.remains;cost.material+=thermalConduit.material}
   const surplus=commission?Math.max(0,delivered-load):delivered;
@@ -1103,32 +1104,25 @@ export function createConversionOpening({technicalCap=256}={}){
  const projectionOps = ["forge", "empower", "developTransmutation"];
  function receiverReadout(q, requestedCharge) {
   const {receiver} = q;
-  const feedRequired = (BigInt(receiver.load) + 4n * BigInt(requestedCharge) + 2n) / 3n;
+  const yieldPerMaterial = BigInt(thermalFeedManaPerMaterial);
+  const required = BigInt(receiver.load) + BigInt(combustionFuels.crystal.mana) * BigInt(requestedCharge);
   return {
-   ...q, requestedCharge, feedRequired: feedRequired.toString(),
-   directAfterInput: receiver.delivered - (q.cost.mana ?? 0),
-   stockManaChange: q.netMana,
+   ...q, requestedCharge, feedRequired: ((required + yieldPerMaterial - 1n) / yieldPerMaterial).toString(),
+   releaseLimit: thermalReceiverReleaseLimit,
+   directAfterInput: receiver.delivered - (q.cost.mana ?? 0), stockManaChange: q.netMana,
   };
+ }
+ function jobInterruption(j) {
+  return j ? {id:j.id, op:j.op, due:j.due, source:j.source} : null;
  }
  function receiverInterruptions(v, parts) {
   return parts.flatMap(part => {
-   const j = job(v, part.id), w = worker(v, part.id);
-   return j ? [{member: w.firstMember, count: part.count, op: j.op, due: j.due}] : [];
+   const interruption = jobInterruption(job(v, part.id));
+   return interruption ? [{...interruption, member:part.firstMember, count:part.count}] : [];
   });
  }
- function receiverInstrument(v, targets = null, charge = 6) {
-  const validCharge = nat(charge) && charge > 0;
-  if (!validCharge) return {kind: "invalid", missing: ["Choose a positive whole working charge"]};
-  const active = lichJob(v);
-  if (active?.op === receiverOp && active.integration?.receiver) {
-   return {kind: "committed", quote: copy(active.integration), participants: copy(active.participantState),
-    start: active.start, due: active.due, now: v.now, missing: []};
-  }
-  if (v.activeTraits.imprintChannel) {
-   const settled = v.events.findLast(e => e.op === receiverOp && e.proof?.integration?.receiver);
-   if (settled) return {kind: "settled", event: copy(settled), missing: []};
-  }
-  if (!visible(v, receiverOp)) return {kind: "undiscovered", missing: ["Receiver inquiry unavailable"]};
+ function receiverReference(v, targets, charge, comparison = false) {
+  if (!retainedAsset(v,"imprintRefine")) return {kind:"unavailable", missing:["No retained refinement architecture"]};
   const options = trialOptions(v, receiverOp);
   const parts = targets ?? options.filter(w => w.suggested > 0).map(w => ({
    id: w.id, firstMember: w.firstMember, cohortCount: w.cohortCount, count: w.suggested,
@@ -1141,24 +1135,47 @@ export function createConversionOpening({technicalCap=256}={}){
   }
   try {
    const request = {type: "invokeTrial", op: receiverOp, targets: parts, intensity: charge};
-   const q = trialPlan(v, request);
+   const q = comparison ? thermalFeed(v, trialParts(v,trials[receiverOp],parts), charge, true) : trialPlan(v, request);
    const interruptions = receiverInterruptions(v, parts);
    const suspended = parts.filter(part => {
     const w = worker(v, part.id);
-    return isPaused(v, {actor: w.id, op: "refine", scope: "recurring"});
+    return isPaused(v, {actor: w.id, op: "refine", scope: "recurring", cost:production(w,v).cost});
    }).map(part => part.firstMember);
    return {
     kind: targets ? "selected" : "reference", quote: receiverReadout(q, charge),
-    ready: !!targets && q.ready, request, options, parts: copy(parts), missing: q.missing,
-    interruptions, suspended, installed,
+    ready: !!targets && q.ready, request, options, parts: copy(parts), missing: q.missing ?? [],
+    interruptions, suspended, installed, lichInterruption:jobInterruption(lichJob(v)),
    };
   } catch (e) {
    return {kind: "invalid", options, parts: copy(parts), installed, missing: [e.message]};
   }
  }
+ function receiverInstrument(v, targets = null, charge = 6) {
+  if (!nat(charge) || charge < 1) return {kind: "invalid", missing: ["Choose a positive whole working charge"]};
+  const active = lichJob(v);
+  if (active?.op === receiverOp && active.integration?.receiver) {
+   const q = copy(active.integration);
+   // A qualified receiver cannot reach its required load with a clamped charge.
+   return {kind: "committed", quote: receiverReadout(q,q.reaction.internalCrystal),
+    participants: copy(active.participantState), start: active.start, due: active.due, now: v.now, missing: []};
+  }
+  if (v.activeTraits.imprintChannel === "Thermal") {
+   const settled = v.events.findLast(e => e.type === "conductionFeed" && e.op === receiverOp);
+   if (settled?.receiver) return {kind: "settled", quote: receiverReadout(copy(settled),settled.reaction.internalCrystal), missing: []};
+  }
+  if (!visible(v, receiverOp)) return {kind: "undiscovered", missing: ["Receiver inquiry unavailable"]};
+  const reference = receiverReference(v,targets,charge);
+  const last = v.events.findLast(e => e.op === receiverOp && ["canceled","completed","failed"].includes(e.type));
+  if (last?.type === "canceled" || last?.type === "failed") {
+   reference.lastAttempt = {type:last.type,reason:last.reason ?? "Payment or settlement did not complete"};
+  }
+  return reference;
+ }
  function receiverInvestment(v, op, targets = null, charge = 6) {
   need(projectionOps.includes(op), "Unknown receiver investment");
-  const reference = receiverInstrument(v, targets, charge);
+  if (!nat(charge) || charge < 1) return {op, missing:["Choose a positive whole working charge"]};
+  const separate = lichJob(v)?.op === receiverOp || !!v.activeTraits.imprintChannel;
+  const reference = receiverReference(v, separate ? null : targets, charge, separate);
   if (!["reference", "selected", "empty", "locked"].includes(reference.kind)) {
    return {op, missing: reference.missing.length ? reference.missing : ["Receiver comparison unavailable in this view"]};
   }
@@ -1174,6 +1191,8 @@ export function createConversionOpening({technicalCap=256}={}){
    const p = describe(query, op);
    const cost = copy(p.cost), duration = p.due - p.start;
    const missing = [...blocked, ...admissionReasons(query, p)];
+   const lichInterruption = jobInterruption(lichJob(v));
+   const interruption = p.target == null ? null : jobInterruption(job(v,p.target));
    if (lichJob(v)?.op === op) missing.push("Investment already in progress");
    let projected;
    if (op === "forge") {
@@ -1207,7 +1226,7 @@ export function createConversionOpening({technicalCap=256}={}){
     return {member: w.firstMember, count: x.count, input: q.cost, output: q.out, duration: q.duration ?? durations.refine};
    });
    return {op, cost, duration, mode: op === "empower" ? v.compression.empowerMode : op === "forge" ? "manual" : "native",
-    pressure: copy(p.pressure ?? null), affected, missing, ready: !missing.length,
+    pressure: copy(p.pressure ?? null), affected, missing, ready: !missing.length, lichInterruption, interruption,
     before: reference.quote ?? null, after: receiverReadout(thermalFeed(projected, roster, charge, true), charge),
     recurringBefore: recurring(v, original), recurringAfter: recurring(projected, roster),
     request: {type: "invoke", op},
