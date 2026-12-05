@@ -1,7 +1,8 @@
 export function mountConversionOpening(api){
  const $=id=>document.getElementById(id),esc=x=>String(x??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])),num=x=>Number(x).toLocaleString("en-US"),money=c=>Object.entries(c??{}).filter(([,n])=>n).map(([k,n])=>num(n)+" "+k).join(" + ")||"No resource cost",seconds=n=>Math.max(0,Math.ceil(n/1000))+"s",roles=Object.keys(api.kinds),glyph={Work:"◆",Build:"▦",Discover:"✧",Evolve:"⟲",Strategy:"≋",Thermal:"♨",Binding:"◇",Runic:"✧"};
- const saveVersion=68,saveSchema="awakening-conversion-"+saveVersion,key="mortifacture-conversion-"+saveVersion;
+ const saveVersion=69,saveSchema="awakening-conversion-"+saveVersion,key="mortifacture-conversion-"+saveVersion;
  const legacyArtifacts={
+  68:"https://github.com/Vazhi/Mortifacture/blob/f9f896f7ca124fabda1e98e44039b3972eabe56c/prototype/web/mortifacture-D-R.13-industrial.html",
   67:"https://github.com/Vazhi/Mortifacture/blob/7a4a8dae80e36ae67885a23e634bd9488ba00e72/prototype/web/mortifacture-D-R.13-industrial.html",
   66:"https://github.com/Vazhi/Mortifacture/blob/d1306403196f599257d7e887799449a9c8617633/prototype/web/mortifacture-D-R.13-industrial.html",
   65:"https://github.com/Vazhi/Mortifacture/blob/3dfebd34c14e3bff5a8cfae0aaa47528f3262b84/prototype/web/mortifacture-D-R.13-industrial.html",
