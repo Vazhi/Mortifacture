@@ -19,7 +19,7 @@ const clock=({saved,ui})=>{
 };
 const tick=(p,ms)=>p.evaluate(ms=>window.w1Advance(ms),ms),state=p=>p.evaluate(()=>window.w1State);
 const tool=(p,k)=>p.locator('[data-tool="'+k+'"]'),nav=(p,k)=>p.locator('[data-nav="'+k+'"]');
-const action=(p,op)=>p.locator('#mw-content [data-admit][data-op="'+op+'"]');
+const action=(p,op)=>p.locator('#mw-content [data-admit][data-op="'+op+'"]:visible'+(op==="draw"?", #mw-quick-draw:visible":""));
 const displayed=(p,id)=>p.locator("#"+id).evaluate(el=>getComputedStyle(el).display!=="none");
 const commands=(v,op)=>v.journal.filter(e=>e.request.op===op&&["select","invoke","project"].includes(e.request.type));
 const mode=async(p,f)=>{await p.locator("#mw-mode").click();await p.locator('#mw-mode-menu [data-mode="'+f+'"]').click();assert.equal(await p.locator("#mw-mode-name").innerText(),f.toUpperCase())};
@@ -79,15 +79,20 @@ async function run(browser){
   const flow=p.locator("#mw-content .worker-flow").first();await visible(flow,"Full operation readout");assert.match(await flow.innerText(),/produces [\d,]+\.\d{3} remains\/s/);
   const widths=await flow.evaluate(el=>{const original=el.innerHTML;const measure=text=>{el.innerHTML="<b>Ongoing at full operation:</b> consumes none; produces "+text+" remains/s.";const r=document.createRange();r.selectNodeContents(el);return {height:el.offsetHeight,lines:Array.from(r.getClientRects()).map(x=>x.width)}};try{return {whole:measure("12.000"),fraction:measure("12.333")}}finally{el.innerHTML=original}});assert.equal(widths.whole.height,widths.fraction.height,"Integer/fraction transitions retain height");assert.equal(widths.whole.lines.length,widths.fraction.lines.length,"Integer/fraction transitions retain wrapping");
   await p.locator("[data-portrait-back]").tap();
+  const toggle=p.locator("#suspend-all");await toggle.evaluate(el=>el.focus());const originalToggle=await state(p);
+  const box=await toggle.boundingBox();assert(box);await p.mouse.move(box.x+box.width/2,box.y+box.height/2);await p.mouse.down();
+  await toggle.press("Enter");const changed=await state(p);assert.equal(changed.suspendAll,!originalToggle.suspendAll);
+  await p.mouse.up();assert.equal((await state(p)).suspendAll,changed.suspendAll,"Held toggle cannot invert newly changed intent");
+  await toggle.click();assert.equal((await state(p)).suspendAll,originalToggle.suspendAll);
   const saved=api.save(await state(p));
   for(const f of ["Thermal","Binding","Runic"]){
    await mode(p,f);await tool(p,"architecture").tap();await visible(p.locator('#mw-content [data-go="developExcavation"]'),f+" shared excavation");
-   await tool(p,"workers").tap();await visible(action(p,"animate"),f+" neutral construction");assert.match(await p.locator("#mw-content").innerText(),/collectors · 1/i);
-   await nav(p,"inquiry").tap();assert.match(await p.locator("#mw-content [data-card]").getAttribute("data-card"),/^trialTransmutation/);
+   await tool(p,"workers").tap();await visible(action(p,"animate"),f+" neutral construction");assert.match(await p.locator("#mw-content").innerText(),/collectors · 1/i);assert.match(await p.locator("#mw-content").innerText(),/Configured per member:/);assert.equal(await p.getByText("View collector work",{exact:true}).count(),0);
+   await nav(p,"inquiry").tap();await visible(p.locator("#mw-content > [data-go=trialTransmutation"+f+"]"),"Mixed inquiry frontier");assert.equal(await p.locator("#mw-content [data-card]").count(),0);
    assert.equal(api.save(await state(p)),saved,"View changes do not issue commands");
    await oneSurface(p);
    const research=p.locator('#mw-content [data-go="research-'+f+'"]');
-   await visible(research,"Research shortcut visible on inquiry detail");await research.tap();
+   await visible(research,"Research shortcut visible on inquiry frontier");await research.tap();
    await visible(p.locator('#mw-content [data-card="research-'+f+'"]'),"Actual research card");
    assert.equal(api.save(await state(p)),saved,"Research inspection does not purchase or change state");
    await p.locator("[data-portrait-back]").tap();await oneSurface(p);assert.equal(await p.locator("#mw-content [data-card]").count(),0);
@@ -214,13 +219,14 @@ async function run(browser){
   await p.locator("[data-portrait-back]").click();await oneSurface(p);await noOverflow(p);await screenshot(p,"single-context");
  });
  await test("stable live reading geometry across fractional mana refresh",async()=>{
-  for(const viewport of [{width:320,height:568},phone,desktop]){
+  for(const viewport of [{width:320,height:568},{width:390,height:740},{width:430,height:900},phone,desktop]){
    const p=await setup({viewport,touch:viewport!==desktop});
    const readBoxes=()=>p.evaluate(()=>Object.fromEntries(["resources","mw-scene","mw-scroll","activity","current","resource-mana","resource-remains","resource-material"].map(id=>{
     const el=document.getElementById(id),r=el.getBoundingClientRect();
     return [id,[r.x,r.y,r.width,r.height]];
    })));
-   const draw=viewport.height<=720?p.locator("#mw-quick-draw"):action(p,"draw");
+   const draw=action(p,"draw");
+   assert.equal(await draw.count(),1);assert(await draw.evaluate(el=>{const r=el.getBoundingClientRect();return r.top>=0&&r.bottom<=innerHeight}),"Opening Draw visible before scrolling");
    await ready(draw,"Draw ready");await draw.click();
    const before=await readBoxes();
    for(const ms of [1,9,87,137,279,387,999,101,2037,6127,15003]){
@@ -236,10 +242,13 @@ async function run(browser){
  await test("repeat completion reports idle, not a stale requirement",async()=>{
   const p=await setup({viewport:desktop,touch:false});
   await action(p,"draw").click();await tick(p,2000);await p.locator("#stop").click();
+  const stockBox=await p.locator("#resources").boundingBox();
   await action(p,"recover").click();
+  assert.deepEqual(await p.locator("#resources").boundingBox(),stockBox,"Reservation preserves strip geometry");
   assert.equal(await p.locator("#mw-available-mana").isVisible(),true,"Lich reservation shown while committed");
   assert.match(await p.locator("#resource-mana").getAttribute("aria-label"),/reserved by lich/);
   await tick(p,4500);
+  assert.deepEqual(await p.locator("#resources").boundingBox(),stockBox,"Settlement preserves strip geometry");
   assert.equal(await p.locator("#mw-available-mana").isVisible(),false,"Reservation disappears after completion");
   const v=await state(p);assert.equal(v.selected,null);assert.equal(v.stock.mana,0);assert.equal(v.stock.remains,2);
   assert.equal(await p.locator("#current").innerText(),"Lich idle");

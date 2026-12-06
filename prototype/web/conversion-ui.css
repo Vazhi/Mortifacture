@@ -239,3 +239,15 @@ dialog{--panel:#171e24;--border:#65563f;--accent:#d7b780;--muted:#a0aeb9;backgro
 
 @media(max-width:400px){#mw .wordmark{font-size:15px;letter-spacing:1px}#mw .header{padding-left:6px;padding-right:6px}#mw .mode{width:80px}#mw #tasks-open{width:34px}}
 @media(max-width:320px){#mw .wordmark{font-size:13px;letter-spacing:.5px}#mw .mode{width:73px}#mw #tasks-open{width:30px}}
+
+/* W1: fixed readout slots and one opening action in every portrait viewport. */
+#mw #resources .stock.resource>div{grid-template-rows:13px 22px 13px 13px}
+#mw #resources .stock.resource small[hidden]{display:block!important;visibility:hidden}
+#mw #activity{grid-template-columns:minmax(0,1fr) 52px}
+#mw #activity.has-workers{grid-template-columns:minmax(0,1fr) 84px 52px}
+#mw #activity.opening{grid-template-columns:minmax(0,1fr) 90px 52px}
+#mw #activity.opening.has-workers{grid-template-columns:minmax(0,1fr) 70px 70px 48px}
+#mw #mw-quick-draw:not([hidden]){display:block;background:linear-gradient(#51432e,#2c261f);border-color:#a98b5d;color:#f1d7a9;font-weight:600}
+#mw #activity button[hidden]{display:none!important}
+#mw #activity #current{font-size:11px}
+@media(max-width:320px){#mw #activity.has-workers{grid-template-columns:minmax(0,1fr) 73px 45px}#mw #activity.opening{grid-template-columns:minmax(0,1fr) 78px 45px}}
