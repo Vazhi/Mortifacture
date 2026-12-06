@@ -37,13 +37,28 @@ export function createEngagementStorage(env=globalThis){
    for(const s of rows){const q=cs.index("segmentId").getAll(s.id);q.onsuccess=()=>{s.events=q.result.flatMap(c=>c.events).sort((a,b)=>a.seq-b.seq);next()};const link=claims.get(s.id);link.onsuccess=()=>{if(link.result)links.push(link.result);next()}}
   };
  }
+ // The unified export is bounded across runs, not just per query. The deletion
+ // transaction retains its original unbounded exact validation of the selected run.
+ function boundedReadRun(tx,runId,budget,done){
+  const ss=tx.objectStore("segments"),cs=tx.objectStore("chunks"),claims=tx.objectStore("claims"),rows=[],links=[];
+  const guard=fn=>()=>{try{budget.check();fn()}catch{tx.abort()}};
+  const r=ss.index("runId").openCursor(runId);
+  r.onsuccess=guard(()=>{const c=r.result;if(!c){done({rows,claims:links});return}
+   const s=c.value;budget.take(s,0,1);s.events=[];rows.push(s);
+   const link=claims.get(s.id);link.onsuccess=guard(()=>{if(link.result){budget.take(link.result);links.push(link.result)}
+    const q=cs.index("segmentId").openCursor(s.id);q.onsuccess=guard(()=>{const chunk=q.result;if(!chunk){s.events.sort((a,b)=>a.seq-b.seq);c.continue();return}
+     const value=chunk.value;budget.take(value,value.events.length,0,1);for(const e of value.events)s.events.push(e);chunk.continue()
+    })
+   })
+  });
+ }
  return {
   ready:open.then(()=>true),
   write(meta,events){return transaction(["segments","chunks","runs"],"readwrite",tx=>{if(events.length)tx.objectStore("chunks").put({segmentId:meta.id,firstSeq:events[0].seq,events});tx.objectStore("segments").put(meta);tx.objectStore("runs").put({id:meta.runId,build:meta.build,updatedAt:meta.updatedAt})})},
   segments:runId=>read("segments","runId",runId),chunks:id=>read("chunks","segmentId",id),
   claim(previous,successor){return transaction(["segments","claims"],"readwrite",(tx,done)=>{const r=tx.objectStore("segments").get(previous.segmentId);r.onsuccess=()=>{const m=r.result;if(!m||m.runId!==previous.runId||JSON.stringify(m.build)!==JSON.stringify(previous.build)){done(false);return}const c=tx.objectStore("claims").get(m.id);c.onsuccess=()=>{if(c.result){done(false);return}tx.objectStore("claims").add({id:m.id,successor});done(true)}}})},
   recentRuns(limit=20){return transaction(["runs"],"readonly",(tx,done)=>{const rows=[],r=tx.objectStore("runs").index("updatedAt").openCursor(null,"prev");r.onsuccess=()=>{const c=r.result;if(!c||rows.length>=limit){done(rows);return}rows.push(c.value);c.continue()}})},
-  readRun(runId){return transaction(["segments","chunks","claims"],"readonly",(tx,done)=>readRun(tx,runId,done))},
+  readRun(runId,budget=null){return transaction(["segments","chunks","claims"],"readonly",(tx,done)=>budget?boundedReadRun(tx,runId,budget,done):readRun(tx,runId,done))},
   clearClosedRun(runId,expected){return transaction(["segments","chunks","claims","runs"],"readwrite",(tx,done)=>readRun(tx,runId,({rows,claims})=>{
    if(!matchesClosedRunManifest(runId,rows,claims,expected)){done(false);return}
    const ss=tx.objectStore("segments"),cs=tx.objectStore("chunks"),links=tx.objectStore("claims");
@@ -128,11 +143,11 @@ export function createEngagementRecorder(context,build,env=globalThis,options={}
  function lifecycle(kind){append(kind,{visibility:doc.visibilityState,focused:doc.hasFocus?.()??null},null)}
  doc.addEventListener("visibilitychange",()=>{lifecycle("visibility");if(doc.hidden)flush()});win.addEventListener("focus",()=>lifecycle("window-focus"));win.addEventListener("blur",()=>lifecycle("window-blur"));win.addEventListener("pagehide",e=>{finish(e.persisted?"bfcache":"pagehide");markTab(current);flush()});win.addEventListener("pageshow",e=>{if(e.persisted){const old=current;start("bfcache-continuation",{runId:old.runId,segmentId:old.id,verified:true},old.runId)}});win.setInterval(()=>flush(),3000);
  function counts(events){const c={rawDelivered:0,rawClicks:0,rawAuxClicks:0,observedPrimaryPointerStarts:0,unknownPrimaryPointerStarts:0,pointerEnds:0,pointerCancels:0,orphanPointerEnds:0,associatedActivations:0,labelForwardedCandidates:0,nonpointerOrAmbiguousActivations:0,activationKeys:0,changes:0,inputs:0,submits:0,trustedCommands:0,acceptedEffective:0,acceptedNoStateChange:0,acceptedUnknown:0,rejectedCommands:0,automaticOrUnattributedCommands:0};for(const e of events){if(e.kind==="raw-input"){c.rawDelivered++;if(e.event==="click")c.rawClicks++;if(e.event==="auxclick")c.rawAuxClicks++;if(e.event==="pointerdown"&&e.primary===true)c.observedPrimaryPointerStarts++;if(e.event==="pointerdown"&&e.primary==null)c.unknownPrimaryPointerStarts++;if(e.event==="pointerup")c.pointerEnds++;if(e.event==="pointercancel")c.pointerCancels++;if(e.orphan)c.orphanPointerEnds++;if(e.activation==="pointer-sequence-associated")c.associatedActivations++;else if(e.activation==="label-forwarded-candidate")c.labelForwardedCandidates++;else if(e.activation)c.nonpointerOrAmbiguousActivations++;if(e.event==="keydown"&&["Enter"," ","Escape"].includes(e.key))c.activationKeys++;if(e.event==="change")c.changes++;if(e.event==="input")c.inputs++;if(e.event==="submit")c.submits++}else if(e.kind==="command"){if(e.originKind!=="trusted-sync-handler"){c.automaticOrUnattributedCommands++;continue}c.trustedCommands++;if(!e.accepted)c.rejectedCommands++;else if(e.effect==="state-changed")c.acceptedEffective++;else if(e.effect==="no-state-change")c.acceptedNoStateChange++;else c.acceptedUnknown++}}return c}
- async function snapshot(runId=null){
+ async function snapshot(runId=null,cut=null,read=null){
   // Capture a cut before awaiting I/O, including the memory suffix. Never attach later-run events to an earlier canonical save.
-  const target=current,locals=[...segments.values()].map(s=>({segment:s,cut:s.seq,pending:s.pending.slice(),metadata:meta(s)}));
+  const {target,locals}=cut??{target:current,locals:[...segments.values()].map(s=>({segment:s,cut:s.seq,pending:s.pending.slice(),metadata:meta(s)}))};
   await bootReady;const selected=runId??target.runId;if(!safeToken(selected))throw Error("Unknown diagnostic run");const map=new Map(),local=locals.filter(x=>x.segment.runId===selected);
-  let readable=true,durableRows=[],claims=[];try{const durable=await store.readRun(selected);durableRows=durable.rows;claims=durable.claims;for(const m of durableRows)map.set(m.id,{...m,events:m.events.slice()})}catch{readable=false;warning("Stored diagnostic prefix could not be read; export may contain gaps.")}
+  let readable=true,durableRows=[],claims=[],readFailure=null;try{const durable=await (read?read(selected):store.readRun(selected));durableRows=durable.rows;claims=durable.claims;for(const m of durableRows)map.set(m.id,{...m,events:m.events.slice()})}catch(e){readable=false;readFailure=String(e?.message??e);warning("Stored diagnostic prefix could not be read; export may contain gaps.")}
   for(const x of local){const s=x.segment,m={...x.metadata,runId:s.runId,boundary:s.boundary,parent:s.parent,lastDurableSeq:Math.min(x.cut,s.lastDurableSeq)};const old=map.get(s.id),bySeq=new Map([...(old?.events??[]),...x.pending].filter(e=>e.seq<=x.cut).map(e=>[e.seq,e]));map.set(s.id,{...m,events:[...bySeq.values()]})}
   const rows=[...map.values()].sort((a,b)=>a.epoch-b.epoch||a.id.localeCompare(b.id));for(const s of rows){s.events.sort((a,b)=>a.seq-b.seq);const gap=s.events.some((e,i)=>e.seq!==i+1)||s.events.length<s.lastObservedSeq;s.completeness=gap?"missing-observed-events":s.recordingErrors||s.events.some(e=>e.kind==="recording-loss")?"capture-loss":completeDurableSegment(s)?"delivered-events-complete-through-durable-end":s.id===target.id&&s.endSeq===null?"live-cut-not-complete":"unknown-open-or-unclean-tail";s.counts=counts(s.events)}
   const gaps=runCoverage(selected,durableRows,claims),durableManifest=readable&&!failed?closedRunManifest(selected,durableRows,claims):null,cutManifest=closedRunManifest(selected,rows,claims);
@@ -140,7 +155,26 @@ export function createEngagementRecorder(context,build,env=globalThis,options={}
   const manifest=selected!==target.runId&&durableManifest&&cutManifest&&JSON.stringify(durableManifest)===JSON.stringify(cutManifest)&&rows.every(s=>JSON.stringify(s.events)===JSON.stringify(durableRows.find(d=>d.id===s.id)?.events))?cutManifest:null;
   if(gaps.length)warning("Known diagnostic run coverage gap: a recorded continuation is missing or inconsistent. History cannot be cleared.");
   if(!rows.length)warning("No segments were available for the requested run; coverage is unknown.");const total=counts(rows.flatMap(s=>s.events));const record={schema:engagementSchema,runId:selected,currentRunId:target.runId,currentSegment:target.id,build,scope:"one diagnostic run; counts describe exported delivered events only",exportCut:{segmentId:target.id,seq:locals.find(x=>x.segment===target)?.cut??null},segments:rows,claims,runCoverage:{status:!readable?"read-failed":gaps.length?"known-gap":failed?"memory-or-partial":durableManifest&&cutManifest&&JSON.stringify(durableManifest)===JSON.stringify(cutManifest)?"closed-durable-observed-cut":"partial-or-unknown",gaps},deletionManifest:manifest,counts:total,storageStatus:failed?"memory-or-partial":readable?"indexeddb-plus-memory-cut":"read-failed",recordingErrors:rows.reduce((n,s)=>n+(s.recordingErrors??0),0),pageRecordingErrors:recordingErrors,warnings:[...warnings],limitations:["Only delivered trusted document events are captured; no browser, OS, or native-dialog clicks.","Pointer sequences, raw activations and commands are distinct, non-additive observations; association candidates are not physical click counts.","An open or unclean segment may have a missing tail or whole unknown segments. Contiguous observations do not establish completeness.","File-origin IndexedDB and tab continuity vary by browser; no history uses canonical localStorage.","No timing measure establishes thinking, attention or enjoyment."]};
+  if(readFailure)record.readFailure=readFailure;
   if(manifest)exportReceipts.set(record,JSON.stringify(manifest));return record;
+ }
+ // Current-run export only: retain the canonical cut across asynchronous reads.
+ const exportLimits=Object.freeze({segments:4096,chunks:8192,events:200000,characters:64000000,readMs:10000});
+ async function snapshotForExport(limits=exportLimits){
+  const target=current,deadline=wall()+limits.readMs,used={segments:0,chunks:0,events:0,characters:0},locals=[];let reason=null;
+  const budget={check(){if(reason)throw Error(reason);if(wall()>=deadline){reason="Diagnostic export read deadline exceeded";throw Error(reason)}},take(value,events=0,segments=0,chunks=0){this.check();const chars=JSON.stringify(value).length;for(const [k,n] of Object.entries({events,segments,chunks,characters:chars})){if(used[k]+n>limits[k]){reason="Diagnostic export "+k+" limit exceeded";throw Error(reason)}}used.events+=events;used.segments+=segments;used.chunks+=chunks;used.characters+=chars}};
+  function wait(p){let timer;const remaining=deadline-wall();if(remaining<=0){reason="Diagnostic export read deadline exceeded";return Promise.reject(Error(reason))}return Promise.race([p,new Promise((_,reject)=>{timer=win.setTimeout(()=>{reason="Diagnostic export read deadline exceeded";reject(Error(reason))},remaining)})]).finally(()=>win.clearTimeout?.(timer))}
+  const unavailable=e=>({schema:engagementSchema,runId:target.runId,currentRunId:target.runId,currentSegment:target.id,build,scope:"current run only; prior runs intentionally excluded",exportCut:{segmentId:target.id,seq:target.seq},storageStatus:"unavailable",runCoverage:{status:"export-omitted",gaps:[]},deletionManifest:null,segments:[],claims:[],readFailure:reason??String(e?.message??e),warnings:["Current diagnostic history unavailable at export; canonical record is unaffected."],exportLimits:limits,exportBudgetUsed:used});
+  const cutSeq=target.seq;
+  try{
+   // The startup segment can be resolved to a predecessor run while awaiting its witness.
+   // Include that target and same-run locals at the synchronous cut; never scan other histories.
+   for(const s of segments.values())if(s.runId===target.runId){const metadata=meta(s);budget.take(metadata,0,1);for(const e of s.pending)budget.take(e,1);locals.push({segment:s,cut:s.seq,pending:s.pending.slice(),metadata})}
+   await wait(bootReady);
+   const record=await snapshot(target.runId,{target,locals},async id=>{budget.check();try{return await wait(store.readRun(id,budget))}catch(e){throw Error(reason??String(e?.message??e))}});
+   record.scope="current run only; prior runs intentionally excluded; counts describe exported delivered events only";
+   record.exportLimits=limits;record.exportBudgetUsed=used;return record;
+  }catch(e){const record=unavailable(e);record.exportCut.seq=cutSeq;return record}
  }
  async function recentRuns(){await bootReady;try{for(const x of await store.recentRuns(20))knownRuns.set(x.id,x)}catch{}return [...knownRuns.values()].filter(x=>x.id!==current.runId).sort((a,b)=>b.updatedAt-a.updatedAt)}
  function exportedRun(record){
@@ -151,5 +185,5 @@ export function createEngagementRecorder(context,build,env=globalThis,options={}
   exported.set(id,JSON.parse(receipt));return true;
  }
  async function clearPrior(id){await bootReady;if(id===current.runId||!exported.has(id)||[...segments.values()].some(s=>s.runId===id&&(s.endSeq===null||s.pending.length)))return false;try{const ok=await store.clearClosedRun(id,exported.get(id));if(!ok)exported.delete(id);if(ok){knownRuns.delete(id);exported.delete(id);for(const [k,s] of segments)if(s.runId===id)segments.delete(k);note("prior-diagnostic-history-cleared",{runId:id})}return ok}catch{warning("Prior diagnostic history could not be cleared.");return false}}
- return {handle,note,command,confirm,token,canonicalSave,startupReady,beginBoundary,endBoundary,snapshot,recentRuns,exportedRun,clearPrior,flush};
+ return {handle,note,command,confirm,token,canonicalSave,startupReady,beginBoundary,endBoundary,snapshot,snapshotForExport,recentRuns,exportedRun,clearPrior,flush};
 }

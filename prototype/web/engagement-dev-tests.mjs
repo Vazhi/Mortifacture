@@ -5,7 +5,7 @@ import {conversionOpening as api} from "../conversion-opening.mjs";
 function adapterHarness(){
  const metas=new Map(),chunks=new Map(),claims=new Map();let denied=false,readDenied=false,serial=0;
  const clone=v=>JSON.parse(JSON.stringify(v));
- const store={ready:Promise.resolve(),async write(m,rows){if(denied)throw Error("quota");metas.set(m.id,clone(m));if(rows.length)chunks.set(m.id+":"+rows[0].seq,clone(rows))},async segments(id){return [...metas.values()].filter(x=>x.runId===id).map(clone)},async chunks(id){return [...chunks].filter(([k])=>k.startsWith(id+":")).map(([k,events])=>({events:clone(events)}))},async claim(p,s){if(!metas.has(p.segmentId)||claims.has(p.segmentId))return false;claims.set(p.segmentId,s);return true},async recentRuns(){return [...new Map([...metas.values()].map(s=>[s.runId,{id:s.runId,updatedAt:s.epoch,build:s.build}])).values()]},async readRun(id){if(readDenied)throw Error("read denied");const rows=await this.segments(id),links=[];for(const s of rows){s.events=(await this.chunks(s.id)).flatMap(c=>c.events).sort((a,b)=>a.seq-b.seq);if(claims.has(s.id))links.push({id:s.id,successor:claims.get(s.id)})}return {rows,claims:links}},async clearClosedRun(id,expected){const {rows,claims:links}=await this.readRun(id);if(!matchesClosedRunManifest(id,rows,links,expected))return false;for(const s of rows){metas.delete(s.id);claims.delete(s.id);for(const k of chunks.keys())if(k.startsWith(s.id+":"))chunks.delete(k)}return true}};
+ const store={ready:Promise.resolve(),async write(m,rows){if(denied)throw Error("quota");metas.set(m.id,clone(m));if(rows.length)chunks.set(m.id+":"+rows[0].seq,clone(rows))},async segments(id){return [...metas.values()].filter(x=>x.runId===id).map(clone)},async chunks(id){return [...chunks].filter(([k])=>k.startsWith(id+":")).map(([k,events])=>({events:clone(events)}))},async claim(p,s){if(!metas.has(p.segmentId)||claims.has(p.segmentId))return false;claims.set(p.segmentId,s);return true},async recentRuns(){return [...new Map([...metas.values()].map(s=>[s.runId,{id:s.runId,updatedAt:s.epoch,build:s.build}])).values()]},async readRun(id,budget){if(readDenied)throw Error("read denied");const rows=await this.segments(id),links=[];for(const s of rows){budget?.take(s,0,1);const cs=await this.chunks(s.id);for(const c of cs)budget?.take(c,c.events.length,0,1);s.events=cs.flatMap(c=>c.events).sort((a,b)=>a.seq-b.seq);if(claims.has(s.id)){const link={id:s.id,successor:claims.get(s.id)};budget?.take(link);links.push(link)}}return {rows,claims:links}},async clearClosedRun(id,expected){const {rows,claims:links}=await this.readRun(id);if(!matchesClosedRunManifest(id,rows,links,expected))return false;for(const s of rows){metas.delete(s.id);claims.delete(s.id);for(const k of chunks.keys())if(k.startsWith(s.id+":"))chunks.delete(k)}return true}};
  function page(tab=new Map(),navigation="navigate"){
   let now=0,ctx={view:"opening",inspection:"",settings:"",feedback:""};const listeners=new Map(),windows=new Map(),add=(map,k,fn)=>map.set(k,[...(map.get(k)??[]),fn]),node={nodeType:1,tagName:"BUTTON",id:"draw",dataset:{op:"draw"},closest(){return this},getAttribute(){return null}},document={addEventListener:(k,f)=>add(listeners,k,f),visibilityState:"visible",hasFocus:()=>true},window={addEventListener:(k,f)=>add(windows,k,f),setInterval(){},setTimeout(){}};
   const env={document,window,Date:{now:()=>++serial},performance:{now:()=>now,getEntriesByType:()=>[{type:navigation}]},crypto:{randomUUID:()=>("test-"+(++serial))},sessionStorage:{getItem:k=>tab.get(k)??null,setItem:(k,v)=>tab.set(k,v)},get localStorage(){throw Error("Recorder accessed canonical storage")}};
@@ -99,7 +99,24 @@ export async function runPortTests(){
  assert.equal(v.suspendAll,false);assert.equal(v.selected,"draw");
  return {port:"adapted delivered-event attribution, actual engine commands",trustedCommands:3,staleReleaseCommands:0,canceledReleaseCommands:0,pointerCancels:1};
 }
-async function native(portOnly=false){
+export async function runUnifiedTests(){
+ const {page,store,metas,chunks,claims,denyRead}=adapterHarness(),a=page();await a.rec.startupReady("fresh-start");a.emit("click",{detail:0});await a.drain();
+ const first=await a.rec.snapshotForExport();assert.equal(first.counts.rawClicks,1);assert.equal(first.deletionManifest,null);
+ const boundary=a.rec.beginBoundary("new");a.rec.endBoundary(boundary,true);await a.drain();
+ const old=await a.rec.snapshot(first.runId);assert.ok(old.deletionManifest);assert.equal(await a.rec.clearPrior(first.runId),false);
+ a.emit("click",{detail:0});await a.drain();const current=await a.rec.snapshotForExport();assert.notEqual(current.runId,first.runId);assert.ok(current.segments.every(s=>s.runId===current.runId));assert.equal(current.counts.rawClicks,1);assert.equal(current.deletionManifest,null);
+ assert.equal(a.rec.exportedRun(first),false);assert.equal(await a.rec.clearPrior(first.runId),false);
+ const saved=store.readRun;let reads=[];store.readRun=async function(id,budget){reads.push(id);return saved.call(this,id,budget)};
+ const cut=await a.rec.snapshotForExport();assert.deepEqual(reads,[current.runId]);assert.equal(cut.runId,current.runId);
+ denyRead(true);const failed=await a.rec.snapshotForExport();assert.equal(failed.storageStatus,"read-failed");assert.ok(failed.readFailure);assert.equal(failed.deletionManifest,null);denyRead(false);
+ const limited=await a.rec.snapshotForExport({segments:4096,chunks:8192,events:0,characters:64000000,readMs:10000});assert.ok(limited.readFailure);assert.equal(limited.deletionManifest,null);
+ // Block durable I/O, change session, then deliver the old cut: no later run can enter the file.
+ let release;const blocked=new Promise(r=>release=r);store.readRun=async function(id,budget){await blocked;return saved.call(this,id,budget)};
+ const pending=a.rec.snapshotForExport();await Promise.resolve();const later=a.rec.beginBoundary("new");a.rec.endBoundary(later,true);await a.drain();release();const atCut=await pending;assert.equal(atCut.runId,current.runId);assert.equal(atCut.deletionManifest,null);assert.ok(atCut.segments.every(s=>s.runId===current.runId));assert.ok(atCut.segments.find(s=>s.id===atCut.exportCut.segmentId).events.every(e=>e.seq<=atCut.exportCut.seq));store.readRun=saved;
+ assert.deepEqual((await a.rec.snapshot(first.runId)).segments,old.segments);
+ return {unified:"current cut only; prior retained, no receipt, read failure, bound, session race",passed:true};
+}
+async function native(portOnly=false,unifiedOnly=false){
  const {chromium}=await import("playwright"),{readFile}=await import("node:fs/promises"),{createServer}=await import("node:http");
  const read=p=>readFile(new URL(p,import.meta.url),"utf8"),ordinary=await read("./mortifacture-D-R.13-industrial.html"),dev=await read("./test-output/mortifacture-D-R.13-engagement-dev.html");
  const mount="mountConversionOpening(conversionOpening);";
@@ -115,6 +132,7 @@ async function native(portOnly=false){
  function clock({save}){let now=0,id=0;const callbacks=new Map();Object.defineProperty(performance,"now",{value:()=>now});window.setInterval=(f,ms,...args)=>(callbacks.set(++id,()=>f(...args)),id);window.clearInterval=k=>callbacks.delete(k);window.__tick=ms=>{now+=ms;for(const f of callbacks.values())f()};if(save)localStorage.setItem("mortifacture-conversion-69",JSON.stringify({save,ui:{}}))}
  async function paired(save=null,realTime=false){const pages=[];for(const path of ["/ordinary","/dev"]){const c=await browser.newContext({viewport:{width:390,height:740},hasTouch:true});if(!realTime)await c.addInitScript(clock,{save});else if(save)await c.addInitScript(save=>localStorage.setItem("mortifacture-conversion-69",JSON.stringify({save,ui:{}})),save);const page=await c.newPage();await page.goto(url+path);pages.push(page)}return pages}
 
+ if(!unifiedOnly){
  // Exact paid W1 opening, followed by real paired native mixed input and cancellation.
  let seed=api.submit(api.start(),{type:"protectLichCommitment"});
  for(const [op,dt,type,stop] of [["draw",2000,"select",true],["recover",1500,"select",true],["draw",4000,"select",true],["embody",5000,"invoke",false],["draw",4000,"select",true],["recover",3000,"select",true],["animate",3000,"select",false]]){seed=api.advanceTo(api.submit(seed,{type,op}),seed.now+dt);if(stop)seed=api.submit(seed,{type:"stop"})}
@@ -169,38 +187,35 @@ async function native(portOnly=false){
  console.log("Port file-origin gate: actual matching-witness reload/claim, durable prefix and injected diagnostic write denial; canonical save remains usable.");
  await fileContext.close();
 
+ }
  const pair=await paired();for(const page of pair){await page.locator("#mw-quick-draw").tap();await page.evaluate(()=>window.__tick(2000));await page.locator("#stop").click()}
  assert.deepEqual(await pair[0].evaluate(()=>window.__last),await pair[1].evaluate(()=>window.__last));
  const diagnostic=pair[1],before=await diagnostic.evaluate(()=>window.__rec.snapshot());assert.ok(before.counts.acceptedEffective>=2);
  await diagnostic.locator("#menu-open").click();
- async function exportedDiagnostic(){const pending=diagnostic.waitForEvent("download");await diagnostic.locator("#engagement-export-run").click();const d=await pending;const path=await d.path();assert.ok(path);return JSON.parse(await readFile(path,"utf8"))}
- const early=await exportedDiagnostic();assert.equal(early.runId,before.runId);assert.equal(early.deletionManifest,null);
+ assert.equal(await diagnostic.locator("#engagement-export-run").count(),0);assert.equal(await diagnostic.locator("#engagement-clear-prior").count(),0);
+ async function exportedPlaytest(){const canonical=await diagnostic.evaluate(()=>({state:window.__last,save:localStorage.getItem("mortifacture-conversion-69")}));const downloads=[];const collect=d=>downloads.push(d);diagnostic.on("download",collect);try{const pending=diagnostic.waitForEvent("download");await diagnostic.locator("#export").click();const d=await pending;const path=await d.path();assert.ok(path);const record=JSON.parse(await readFile(path,"utf8"));assert.equal(downloads.length,1);assert.deepEqual(record.state,canonical.state);assert.equal(record.final,api.save(canonical.state));assert.deepEqual(await diagnostic.evaluate(()=>({state:window.__last,save:localStorage.getItem("mortifacture-conversion-69")})),canonical);assert.ok(record.engagement);assert.ok(record.technical&&record.inventory&&record.architecture);return record}finally{diagnostic.off("download",collect)}}
+ const early=await exportedPlaytest();assert.equal(early.engagement.runId,before.runId);assert.equal(early.engagement.deletionManifest,null);
  diagnostic.once("dialog",d=>d.dismiss());await diagnostic.locator("#new").click();assert.equal((await diagnostic.evaluate(()=>window.__rec.snapshot())).runId,before.runId);
- diagnostic.once("dialog",d=>d.accept());await diagnostic.locator("#new").click();const restarted=await diagnostic.evaluate(()=>window.__rec.snapshot());assert.notEqual(restarted.runId,before.runId);assert.ok((await diagnostic.evaluate(id=>window.__rec.snapshot(id),before.runId)).segments.flatMap(s=>s.events).some(e=>e.kind==="native-confirm"&&e.accepted===false));
- // Focused evidence-integrity test using real IndexedDB, the actual dev export buttons
- // and actual native confirm. Inject a durable claim/write crash-window witness,
- // not a claim that the browser itself crashed.
+ diagnostic.once("dialog",d=>d.accept());await diagnostic.locator("#new").click();const restarted=await diagnostic.evaluate(()=>window.__rec.snapshot());assert.notEqual(restarted.runId,before.runId);
  await diagnostic.evaluate(async()=>{for(let i=0;i<12;i++)await window.__rec.flush()});
- await diagnostic.locator("#menu-open").click();await diagnostic.locator("#engagement-run").locator('option[value="'+before.runId+'"]').waitFor({state:"attached"});await diagnostic.locator("#engagement-run").selectOption(before.runId);
- const canonicalBefore=await diagnostic.evaluate(()=>({state:window.__last,save:localStorage.getItem("mortifacture-conversion-69")}));
- async function clearSelected(accept,expected){let dialogs=0;diagnostic.once("dialog",d=>{dialogs++;return accept?d.accept():d.dismiss()});await diagnostic.locator("#engagement-clear-prior").click();assert.equal(dialogs,1);if(expected)await diagnostic.waitForFunction(pattern=>new RegExp(pattern).test(document.getElementById("engagement-export-status").textContent),expected.source)}
- await clearSelected(true,/Not cleared/);
- const closed=await exportedDiagnostic();assert.ok(closed.deletionManifest);assert.ok(closed.segments[0].endSeq>early.segments[0].events.length);
- const prior=closed.segments[0],successor="native-evidence-"+prior.id;
- await diagnostic.evaluate(async({prior,successor})=>{const store=createEngagementStorage();if(!await store.claim({segmentId:prior.id,runId:prior.runId,build:prior.build},successor))throw Error("Claim not created")},{prior,successor});
- // No re-export yet: the deletion transaction must reject the previously eligible manifest.
- await clearSelected(true,/Not cleared/);
- const gap=await exportedDiagnostic();assert.equal(gap.runCoverage.status,"known-gap");assert.equal(gap.deletionManifest,null);assert.ok(gap.runCoverage.gaps.some(x=>x.successor===successor));
- await diagnostic.evaluate(async({prior,successor})=>{const store=createEngagementStorage(),meta={...prior,id:successor,parent:{runId:prior.runId,segmentId:prior.id,verified:true},boundary:"reload-continuation",lastObservedSeq:2,lastDurableSeq:2,endSeq:2,endReason:"pagehide"};delete meta.events;delete meta.counts;delete meta.completeness;await store.write(meta,[{seq:1,kind:"segment-start"},{seq:2,kind:"segment-end",reason:"pagehide"}]);},{prior,successor});
- assert.equal(await diagnostic.evaluate(async({id,manifest})=>createEngagementStorage().clearClosedRun(id,manifest),{id:before.runId,manifest:closed.deletionManifest}),false,"Atomic durable gate rejects changed segment set");
- const fresh=await exportedDiagnostic();assert.ok(fresh.deletionManifest);assert.equal(fresh.segments.length,2);assert.equal(fresh.runCoverage.gaps.length,0);
- await clearSelected(false,null);assert.equal((await diagnostic.evaluate(id=>window.__rec.snapshot(id),before.runId)).segments.length,2);
- await clearSelected(true,/Selected closed diagnostic run cleared/);
- assert.equal((await diagnostic.evaluate(id=>window.__rec.snapshot(id),before.runId)).segments.length,0);
- assert.equal((await diagnostic.evaluate(()=>window.__rec.snapshot())).runId,restarted.runId);
- assert.deepEqual(await diagnostic.evaluate(()=>({state:window.__last,save:localStorage.getItem("mortifacture-conversion-69")})),canonicalBefore);
+ const prior=await diagnostic.evaluate(id=>window.__rec.snapshot(id),before.runId);assert.ok(prior.deletionManifest);assert.ok(prior.segments.flatMap(s=>s.events).some(e=>e.kind==="native-confirm"&&e.accepted===false));
+ await diagnostic.locator("#menu-open").click();
+ const fresh=await exportedPlaytest();assert.equal(fresh.engagement.runId,restarted.runId);assert.ok(fresh.engagement.segments.every(s=>s.runId===restarted.runId));assert.equal(fresh.engagement.deletionManifest,null);assert.equal(fresh.engagementHistory,undefined);
+ assert.equal(await diagnostic.evaluate(id=>window.__rec.clearPrior(id),before.runId),false);
+ // Real cursor read failure injection only, not a physical database failure.
+ await diagnostic.evaluate(()=>{const original=IDBIndex.prototype.openCursor;window.__restoreCursor=()=>IDBIndex.prototype.openCursor=original;IDBIndex.prototype.openCursor=function(...args){if(this.objectStore.transaction.db.name==="mortifacture-engagement-dev-v2")throw Error("Injected export read denial");return original.apply(this,args)}});
+ const failed=await exportedPlaytest();assert.ok(failed.engagement.readFailure);assert.equal(failed.engagement.deletionManifest,null);
+ await diagnostic.evaluate(()=>window.__restoreCursor());
+ const limited=await diagnostic.evaluate(()=>window.__rec.snapshotForExport({segments:4096,chunks:8192,events:0,characters:64000000,readMs:10000}));assert.ok(limited.readFailure);assert.equal(limited.deletionManifest,null);
+ assert.deepEqual((await diagnostic.evaluate(id=>window.__rec.snapshot(id),before.runId)).segments,prior.segments);
+ // Existing exact gate still rejects stale closed manifests and known missing successors.
+ const priorSeg=prior.segments[0],successor="native-evidence-"+priorSeg.id;
+ await diagnostic.evaluate(async({prior,successor})=>{const store=createEngagementStorage();if(!await store.claim({segmentId:prior.id,runId:prior.runId,build:prior.build},successor))throw Error("Claim not created")},{prior:priorSeg,successor});
+ assert.equal(await diagnostic.evaluate(async({id,manifest})=>createEngagementStorage().clearClosedRun(id,manifest),{id:before.runId,manifest:prior.deletionManifest}),false);
+ const gap=await diagnostic.evaluate(id=>window.__rec.snapshot(id),before.runId);assert.equal(gap.runCoverage.status,"known-gap");assert.equal(gap.deletionManifest,null);
  await diagnostic.locator('[data-close="session"]').click();
- console.log("Native evidence gate: live/stale/missing successor rejected; fresh exported file plus confirmed clear; canonical state/save unchanged.");
+ console.log("Unified native gate: one actual download per export, canonical/current cut, no prior export/clear control, explicit read denial and bound, prior history retained, stale manifest rejected.");
+ if(unifiedOnly)return;
  let v=api.submit(api.start(),{type:"protectLichCommitment"});function paid(op){const q=api.status(v,op);assert.ok(q.ready,op);v=api.advanceTo(api.submit(v,{type:"invoke",op}),v.now+q.duration)}
  for(const op of ["draw","recover","draw","embody"])paid(op);
  for(let i=0;i<800&&api.workerStatus(v,"collector").total<52;i++){if(api.status(v,"animate").ready)paid("animate");else{const a=api.available(v);paid(a.mana<4?"draw":a.remains<3?"recover":"draw")}}
@@ -216,4 +231,4 @@ async function native(portOnly=false){
  }finally{await browser?.close();await new Promise(r=>server.close(r))}
 }
 if(!process.argv.includes("--evidence-only"))console.log(await runAdapterTests());
-console.log(await runEvidenceTests());if(!process.argv.includes("--evidence-only"))console.log(await runPortTests());if(process.argv.includes("--browser")||process.argv.includes("--port-browser"))await native(process.argv.includes("--port-browser"));
+console.log(await runEvidenceTests());if(!process.argv.includes("--evidence-only"))console.log(await runPortTests());console.log(await runUnifiedTests());if(process.argv.includes("--browser")||process.argv.includes("--port-browser")||process.argv.includes("--unified-browser"))await native(process.argv.includes("--port-browser"),process.argv.includes("--unified-browser"));
