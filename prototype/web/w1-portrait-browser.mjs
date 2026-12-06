@@ -142,6 +142,22 @@ async function run(browser){
   assert(await p.evaluate(()=>sceneIdentity===document.getElementById("mw-scene-svg")&&resourceIdentity===document.getElementById("resource-mana")),"Persistent mounted assets");
   await screenshot(p,"collector-phone");
  });
+ await test("Conduction automatically includes a newly paid refiner and preserves manual exclusion",async()=>{
+  let v=api.load(inquirySave());v=api.advanceTo(api.submit(v,{type:"project",op:"trialTransmutationThermal"}),v.now+12000);
+  const op="trialConductionThermal",pay=op=>{const q=api.status(v,op);assert(q.ready,op+": "+q.missing.join(" · "));v=api.advanceTo(api.submit(v,{type:"invoke",op}),v.now+q.duration)};
+  for(let i=0;i<40&&!api.status(v,"forge").ready;i++){const q=api.status(v,"forge"),a=api.available(v);pay(q.cost.mana>a.mana?"draw":q.cost.remains>a.remains?"recover":"refine")}
+  assert(api.status(v,"forge").ready);v=api.submit(v,{type:"invoke",op:"forge"});const birth=api.lichJob(v),initial=api.trialOptions(v,op);assert.equal(initial.length,1);
+  const p=await setup({saved:api.save(v),ui:{portraitPage:"inquiry",portraitFamily:"Thermal",choice:op,portraitDetail:true}});
+  const group=p.locator('details[data-disclosure="conduction-participants"]');await group.locator(":scope > summary").tap();
+  const oldRow=group.locator('[data-mw-key="conduction-participant-'+initial[0].firstMember+'"]');
+  const remove=oldRow.locator('[data-conduction-participant-step="-1"]'),add=oldRow.locator('[data-conduction-participant-step="1"]');
+  assert.equal(await oldRow.locator("input").inputValue(),"1");const before=api.save(await state(p));const box=await remove.boundingBox();assert(box.width>=44&&box.height>=44,"Touch-sized adjustment");
+  await remove.tap();assert.equal(await oldRow.locator("input").inputValue(),"0");assert.equal(api.save(await state(p)),before,"Allocation is a draft only");
+  await tick(p,birth.due-v.now);const after=await state(p),expected=api.advanceTo(v,birth.due);assert.equal(api.save(after),api.save(expected));
+  const added=api.trialOptions(after,op).find(w=>w.id!==initial[0].id);assert(added);const newRow=group.locator('[data-mw-key="conduction-participant-'+added.firstMember+'"]');
+  assert.equal(await newRow.locator("input").inputValue(),String(added.maximum),"New eligible refiner automatically selected");assert.equal(await oldRow.locator("input").inputValue(),"0","Manual exclusion preserved");
+  await add.tap();assert.equal(await oldRow.locator("input").inputValue(),"1");assert.equal(api.save(await state(p)),api.save(expected),"Adjusting quantities never issues a game command");
+ });
  await test("Lich idle action is directly accessible and uses existing command",async()=>{
   const seed=api.load(inquirySave()),p=await setup({saved:api.save(seed),ui:{portraitPage:"work",portraitTool:"lich",portraitDetail:false}});
   const fallback=p.locator("#mw-content #default-select");await visible(fallback,"Idle selector in main Lich workspace");assert.equal(await fallback.count(),1);assert(await fallback.evaluate(e=>!e.closest("details,[data-card]")));assert.equal(await fallback.inputValue(),seed.defaultAction??"");
@@ -392,7 +408,7 @@ async function run(browser){
   assert.equal(await restored.locator(".repeat-stopped").count(),0);
   assert.equal(api.save(await state(restored)),api.save(v));
  });
- console.log("W1 Chromium summary: "+JSON.stringify({passed,failed:failures.length,failures,errors}));assert.equal(passed+failures.length,16);assert.equal(failures.length,0);
+ console.log("W1 Chromium summary: "+JSON.stringify({passed,failed:failures.length,failures,errors}));assert.equal(passed+failures.length,17);assert.equal(failures.length,0);
 }
 assert.equal(process.argv.length,2);
 const browser=await chromium.launch({headless:true,timeout:15000});try{console.log("Chromium "+browser.version());await run(browser)}finally{await browser.close()}
