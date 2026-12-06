@@ -162,7 +162,8 @@ async function run(browser){
     await tick(p,ms);assert.deepEqual(await readBoxes(),before,"Live stock and status must not shift shell at "+viewport.width+"px");
    }
    const v=await state(p),owned=api.inventoryStatus(v).mana.owned;
-   assert.equal(await p.locator("#resource-mana").getAttribute("aria-label"),"mana · "+owned.toLocaleString("en-US")+(v.manaFraction?"."+String(v.manaFraction).padStart(6,"0").replace(/0+$/,""):"")+" owned · "+api.inventoryStatus(v).mana.available.toLocaleString("en-US")+" available");
+   assert.equal(await p.locator("#resource-mana").getAttribute("aria-label"),"mana · "+owned.toLocaleString("en-US")+(v.manaFraction?"."+String(v.manaFraction).padStart(6,"0").replace(/0+$/,""):"")+" owned");
+   assert.equal(await p.locator("#mw-available-mana").isVisible(),false,"No duplicate available stock");
    await p.locator("#stop").click();assert.deepEqual(await readBoxes(),before,"Idle status must not resize shell");
    await noOverflow(p);await p.context().close();
   }
@@ -170,7 +171,11 @@ async function run(browser){
  await test("repeat completion reports idle, not a stale requirement",async()=>{
   const p=await setup({viewport:desktop,touch:false});
   await action(p,"draw").click();await tick(p,2000);await p.locator("#stop").click();
-  await action(p,"recover").click();await tick(p,4500);
+  await action(p,"recover").click();
+  assert.equal(await p.locator("#mw-available-mana").isVisible(),true,"Lich reservation shown while committed");
+  assert.match(await p.locator("#resource-mana").getAttribute("aria-label"),/reserved by lich/);
+  await tick(p,4500);
+  assert.equal(await p.locator("#mw-available-mana").isVisible(),false,"Reservation disappears after completion");
   const v=await state(p);assert.equal(v.selected,null);assert.equal(v.stock.mana,0);assert.equal(v.stock.remains,2);
   assert.equal(await p.locator("#current").innerText(),"Lich idle");
   assert.match(await action(p,"recover").locator("..").innerText(),/Need 1 more mana/);
