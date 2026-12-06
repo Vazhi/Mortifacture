@@ -158,9 +158,10 @@ export function mountConversionOpening(api){
    setHTML("info-content",'<div class="resource-detail">'+flowTooltip(k,f,x)+view(k,"Resource overview")+'</div>');
   }else{
    const related=dense&&v.discoveries.lattice?view(dense,num(v.stock[dense])+" "+dense+" owned"):raw?view(raw,"View "+raw):find("lattice")?goLink("lattice","Concentrated resources"):"";
+   const concentration={mana:"condenseMana",remains:"compactRemains",material:"densifyMaterial"}[raw??k],convert=dense&&concentration&&find(concentration)?goLink(concentration,name(concentration)):"";
    setHTML("info-content",'<div class="resource-summary"><div class="resource-summary-stats">'+stockSummary(k,x)+
     (k==="mana"?'<p>Active channeling: +'+rate(f.channeling)+'/s</p>':"")+(f.elapsed?'<p>Recent net: '+rate(a.output-a.input-a.loss)+'/s</p>':"")+
-    '</div><div class="resource-summary-actions"><div class="controls">'+(find(op)?goLink(op,name(op)):"")+related+'</div>'+
+    '</div><div class="resource-summary-actions"><div class="controls">'+(find(op)?goLink(op,name(op)):"")+related+'</div>'+convert+
     view(k,"Detailed resource flows",true)+'<p class="ui-note">Snapshot when opened. Tap outside above or close to dismiss.</p></div></div>');
   }
   if(!$("info").open)$("info").showModal();
@@ -446,7 +447,7 @@ export function mountConversionOpening(api){
  const setPressed=(el,active)=>{el.classList.toggle("active",active);const s=String(active);if(el.getAttribute("aria-pressed")!==s)el.setAttribute("aria-pressed",s)};
  // One navigation model. Each available action belongs to a contextual destination,
  // not to a second Work/Build/Discover/Evolve/Strategy tab strip.
- const portraitPersonal=new Set(["draw","recover","embody","deepenDraw","deepenRecovery","refine","idleDefault","thermalReclaim"]);
+ const portraitPersonal=new Set(["draw","recover","embody","deepenDraw","deepenRecovery","refine","condenseMana","compactRemains","densifyMaterial","idleDefault","thermalReclaim"]);
  const portraitWorker=new Set(["animate","forge","createChanneler","createAssembler","empower","advance","assembly","release","reclaimForm","depowerForm","repurposeForm","recovery","titans","runes","embedRune","eraseRune","masterRune","joinTitan","separateTitan","harvestStructure","fragmentStructure"]);
  const portraitJournal=new Set(["ledger","history"]);
  function portraitLocation(c){
@@ -527,8 +528,8 @@ export function mountConversionOpening(api){
    let html=portraitHead("Personal work","The Phylactery",v.discoveries.embody?"Your essence endures within a restored body. Direct personal work and development.":"Your essence endures. Draw mana and recover remains to restore your body.");
    html+='<div class="metrics" data-mw-key="draw-metrics"><div class="metric"><small>'+ (j?.op==="draw"?"Committed mana per cycle":"Mana per draw cycle")+'</small><strong>'+esc(current==null?draw.benefit:portraitAmount(current))+'</strong></div><div class="metric"><small>Draw cycle duration</small><strong>'+rate(draw.duration/1000)+'s</strong></div></div>';
    html+=portraitAction(draw,"Draw mana")+portraitAction(status("recover"),"Recover remains",false)+portraitAction(status("embody"),"Restore body");
-   const primary=["deepenDraw","deepenRecovery","refine"];
-   html+=primary.map(id=>portraitChoice(get(id),id==="deepenDraw"?"crystal":id==="deepenRecovery"?"skull":"hammer")).join("");
+   const primary=["deepenDraw","deepenRecovery","refine","condenseMana","compactRemains","densifyMaterial"];
+   html+=primary.map(id=>portraitChoice(get(id),["deepenDraw","condenseMana","compactRemains","densifyMaterial"].includes(id)?"crystal":id==="deepenRecovery"?"skull":"hammer")).join("");
    const remaining=cardsFor("work","lich").filter(c=>!["draw","recover","embody",...primary].includes(c.id));
    return html+portraitDetailGroup("personal-other","Additional personal work",list(remaining,"crystal"));
   }
@@ -551,7 +552,7 @@ export function mountConversionOpening(api){
   let html=portraitHead("Shared architecture",portraitTool==="excavation"?"Excavation":"Architecture",v.discoveries.embody?"Shared infrastructure remains available in every strategy view. Inspect actual productive benefits and paid terms.":"Restore your body before developing productive infrastructure.");
   const core=["developExcavation","developExcavationTools","lattice","conduit","workshop","foundry","expandConduit","expandWorkshop"];
   html+=core.map(id=>portraitChoice(get(id),id.includes("Excavation")?"hammer":"structure")).join("");
-  const equipment=["condenseMana","compactRemains","densifyMaterial","installCompression","expandCompression","installPressureChamber","expandPressureChamber","installCirculation","expandCirculation","circulate","installRelay","expandRelay","salvageArchitecture","direction","scale","thermal-allocation"];
+  const equipment=["installCompression","expandCompression","installPressureChamber","expandPressureChamber","installCirculation","expandCirculation","circulate","installRelay","expandRelay","salvageArchitecture","direction","scale","thermal-allocation"];
   const remaining=cardsFor("work","architecture").filter(c=>!core.includes(c.id));
   const shared=remaining.filter(c=>equipment.includes(c.id)||!families.includes(c.category));
   if(v.discoveries.embody)html+=portraitDetailGroup("shared-equipment","Equipment and logistics",list(shared)+openPolicy("equipment","Equipment controls")+openPolicy("logistics","Circulation and relays"));
