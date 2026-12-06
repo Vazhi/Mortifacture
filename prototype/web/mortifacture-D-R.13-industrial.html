@@ -174,6 +174,7 @@ dialog{max-width:min(94vw,480px);max-height:88dvh;overflow:auto;background:#241e
 #mw .dot.amber{background:#e2ac63;box-shadow:0 0 6px #dca157}
 #mw .workspace{background:linear-gradient(145deg,#24292d,#131b23);border-top:1px solid #a88b63;padding:11px 12px 14px;min-height:248px}
 #mw .tools{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:13px}
+#mw .tools[hidden]{display:none!important}
 #mw .tools button{border:1px solid #4c4b43;background:linear-gradient(#242c32,#151d24);border-radius:5px;display:flex;align-items:center;justify-content:center;gap:5px;padding:9px 3px;font:11px system-ui;color:#b8c3ca}
 #mw .tools button.active{background:#3b3025;border-color:#c3a16a;color:#f6d9a8}
 #mw .tools svg{width:16px;height:16px;flex-shrink:0}
@@ -495,7 +496,7 @@ dialog{--panel:#171e24;--border:#65563f;--accent:#d7b780;--muted:#a0aeb9;backgro
 <button class="hotspot" data-select="excavation" style="bottom:1%;left:7%"><span class="dot"></span>Excavation</button>
 <button class="hotspot" data-select="inquiry" id="mw-thermal-spot" hidden style="top:53%;right:5%"><span class="dot amber"></span><span id="mw-spot-label">Thermal inquiry</span></button>
 <button class="hotspot" data-select="architecture" id="mw-architecture-spot" hidden style="bottom:1%;right:5%">Architecture</button></div>
-<div class="workspace"><div class="tools">
+<div class="workspace"><div class="tools" id="mw-tools">
 <button data-tool="lich" class="active"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M12 2L20 9 16 22H8L4 9Z M12 2V16M4 9L12 16 20 9"/></svg>Lich</button>
 <button data-tool="workers"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M5 10Q4 2 12 2T19 10L17 16 15 17V21H9V17L7 16Z"/><circle cx="9" cy="11" r="2"/><circle cx="15" cy="11" r="2"/><path d="M11 17V21M13 17V21"/></svg>Workers</button>
 <button data-tool="architecture"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M3 22V9L12 3 21 9V22M1 22H23M7 22V12H17V22M7 17H17M12 12V22"/></svg>Architecture</button>
@@ -2501,7 +2502,7 @@ function mountConversionOpening(api){
   $("mw-collectors-spot").hidden=!collectors.total;$("mw-architecture-spot").hidden=!body;$("mw-thermal-spot").hidden=!body;
   portraitReading("mw-collectors-label","Collectors · "+portraitAmount(collectors.total),num(collectors.total)+" collectors");textTo("mw-spot-label",portraitFamily+" inquiry");
   $("mw-scene-svg").setAttribute("aria-label","Gothic workshop with phylactery"+(body?", restored lich body":"")+(collectors.total?", "+num(collectors.total)+" collectors (representative figures)":"")+(apparatus?", Thermal experimental vessel":""));
-  $("mw-scene").hidden=portraitPage!=="work";$("mw-mode-icon").setAttribute("d",portraitFamilyPath[portraitFamily]);textTo("mw-mode-name",portraitFamily.toUpperCase());$("mw-mode").style.color={Thermal:"#f3cd92",Binding:"#bad9b0",Runic:"#c9b8f4"}[portraitFamily];
+  $("mw-scene").hidden=portraitPage!=="work";$("mw-tools").hidden=portraitPage!=="work";$("mw-mode-icon").setAttribute("d",portraitFamilyPath[portraitFamily]);textTo("mw-mode-name",portraitFamily.toUpperCase());$("mw-mode").style.color={Thermal:"#f3cd92",Binding:"#bad9b0",Runic:"#c9b8f4"}[portraitFamily];
   for(const b of document.querySelectorAll("#mw-mode-menu [data-mode]")){b.classList.toggle("chosen",b.dataset.mode===portraitFamily);b.setAttribute("aria-pressed",String(b.dataset.mode===portraitFamily))}
   for(const b of document.querySelectorAll("#mw [data-select],#mw [data-tool]"))setPressed(b,portraitPage==="work"&&(b.dataset.select===portraitTool||b.dataset.tool===portraitTool||portraitTool==="excavation"&&b.dataset.tool==="architecture"));
   for(const b of document.querySelectorAll("#mw .nav [data-nav]")){const active=b.dataset.nav===portraitPage;b.classList.toggle("active",active);b.setAttribute("aria-current",String(active))}
