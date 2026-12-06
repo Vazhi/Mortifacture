@@ -65,7 +65,16 @@ async function run(browser){
   const entry="mountConversionOpening(conversionOpening);";assert(source.includes(entry));
   // Observe real state, no substituted fixture or command implementation.
   const html=source.replace(entry,()=>"{const original=conversionOpening,remember=v=>(window.w1State=v,v);mountConversionOpening({...original,start:()=>remember(original.start()),load:s=>remember(original.load(s)),submit:(v,r)=>remember(original.submit(v,r)),advanceTo:(v,t)=>remember(original.advanceTo(v,t))});}");
-  const url=new URL("w1-browser-"+(++index)+".html",out);writeFileSync(url,html);await p.goto(url.href,{waitUntil:"load"});await visible(p.locator("#mw-scene-svg"),"Persistent workshop");return p;
+  const url=new URL("w1-browser-"+(++index)+".html",out);writeFileSync(url,html);await p.goto(url.href,{waitUntil:"load"});
+  const scene=p.locator("#mw-scene-svg");
+  if(ui.portraitPage==="inquiry"&&ui.portraitDetail===true){
+   // Inquiry detail intentionally replaces the visible Workshop scene, not its mounted assets.
+   await visible(p.locator("#mw"),"Mounted workshop shell");await scene.waitFor({state:"attached"});
+   await visible(p.locator('#mw-content [data-card="'+ui.choice+'"]'),"Restored inquiry detail");
+   assert.equal(await nav(p,"inquiry").getAttribute("aria-current"),"true","Restored Inquiry route");
+   assert.equal(await scene.isVisible(),false,"Workshop scene remains hidden on Inquiry");
+  }else await visible(scene,"Persistent workshop");
+  return p;
  };
  const test=async(label,fn)=>{
   const before=errors.length;let failure=null;
@@ -85,7 +94,19 @@ async function run(browser){
   await ready(action(p,"embody"),"Paid restoration");await action(p,"embody").tap();await tick(p,5000);
   assert((await state(p)).discoveries.embody);assert.equal(await displayed(p,"mw-body"),true);assert.equal(await displayed(p,"mw-collector-0"),false);
   await recurring("draw",4000);await recurring("recover",3000);
-  await tool(p,"workers").tap();await recurring("animate",3000);assert.equal(api.workerStatus(await state(p),"collector").total,1);
+  await tool(p,"workers").tap();
+  // This paid first birth exhausts remains; the engine ends the repeat automatically.
+  const animate=action(p,"animate");await ready(animate,"Paid first collector");before=await state(p);
+  const quote=api.status(before,"animate");assert(quote.ready);await animate.tap();
+  const admitted=await state(p),birth=api.lichJob(admitted);assert(birth);assert.equal(birth.op,"animate");assert.deepEqual(birth.cost,quote.cost);
+  assert.equal(admitted.journal.length,before.journal.length+1);assert.equal(admitted.journal.at(-1).request.type,"select");assert.equal(admitted.journal.at(-1).request.op,"animate");
+  await tick(p,3000);after=await state(p);
+  const receipt=after.events.find(e=>e.type==="completed"&&e.jobId===birth.id);assert(receipt,"Actual paid collector settlement");assert.deepEqual(receipt.cost,quote.cost);
+  assert.equal(api.save(after),api.save(api.advanceTo(api.submit(before,{type:"select",op:"animate"}),before.now+3000)),"Browser settlement matches canonical paid replay");
+  assert.equal(api.workerStatus(after,"collector").total,1);
+  assert.equal(after.selected,null,"Unaffordable repeat legitimately ends");assert.equal(api.lichJob(after)??null,null);
+  const next=api.status(after,"animate");assert.equal(next.ready,false);assert(next.missing.some(s=>/remains/i.test(s)),"Next birth is blocked by remains");
+  assert.equal(await p.locator("#current").innerText(),"Lich idle");assert.equal(await p.locator("#stop").isEnabled(),false,"Idle Stop is disabled");
   assert.equal(await displayed(p,"mw-collector-0"),true);assert.equal(await displayed(p,"mw-collector-1"),false);
   await tool(p,"architecture").tap();await p.locator('#mw-content [data-go="developExcavation"]').tap();
   const flow=p.locator("#mw-content .worker-flow").first();await visible(flow,"Full operation readout");assert.match(await flow.innerText(),/produces [\d,]+\.\d{3} remains\/s/);
