@@ -85,7 +85,15 @@ async function run(browser){
    await tool(p,"workers").tap();await visible(action(p,"animate"),f+" neutral construction");assert.match(await p.locator("#mw-content").innerText(),/collectors · 1/i);
    await nav(p,"inquiry").tap();assert.match(await p.locator("#mw-content [data-card]").getAttribute("data-card"),/^trialTransmutation/);
    assert.equal(api.save(await state(p)),saved,"View changes do not issue commands");
-   await oneSurface(p);await p.locator("[data-portrait-back]").tap();await oneSurface(p);assert.equal(await p.locator("#mw-content [data-card]").count(),0);await tool(p,"lich").tap();
+   await oneSurface(p);
+   const research=p.locator('#mw-content [data-go="research-'+f+'"]');
+   await visible(research,"Research shortcut visible on inquiry detail");await research.tap();
+   await visible(p.locator('#mw-content [data-card="research-'+f+'"]'),"Actual research card");
+   assert.equal(api.save(await state(p)),saved,"Research inspection does not purchase or change state");
+   await p.locator("[data-portrait-back]").tap();await oneSurface(p);assert.equal(await p.locator("#mw-content [data-card]").count(),0);
+   await visible(p.locator('#mw-content > [data-go="research-'+f+'"]'),"Research visible on inquiry overview");
+   await tool(p,"architecture").tap();await visible(p.locator('#mw-content > [data-go="research-'+f+'"]'),"Research directly accessible in Architecture");
+   await tool(p,"lich").tap();
   }
   await nav(p,"work").tap();await noOverflow(p);await geometry(p);
   assert(await p.evaluate(()=>sceneIdentity===document.getElementById("mw-scene-svg")&&resourceIdentity===document.getElementById("resource-mana")),"Persistent mounted assets");
