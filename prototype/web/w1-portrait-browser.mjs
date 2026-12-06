@@ -45,11 +45,11 @@ function inquirySave(){
 }
 async function run(browser){
  const failures=[],errors=[];let passed=0,index=0;
- const setup=async({viewport=phone,saved=null,ui={},touch=true}={})=>{
-  const ctx=await browser.newContext({viewport,hasTouch:touch,reducedMotion:"reduce"});
+ const setup=async({viewport=phone,saved=null,ui={},touch=true,realTime=false}={})=>{
+  const ctx=await browser.newContext({viewport,hasTouch:touch,reducedMotion:realTime?"no-preference":"reduce"});
   await ctx.route(/^https?:/,route=>route.abort());
   const p=await ctx.newPage();p.setDefaultTimeout(4500);p.on("pageerror",e=>errors.push(e.message));
-  await p.addInitScript(clock,{saved,ui});
+  if(!realTime)await p.addInitScript(clock,{saved,ui});else if(saved)await p.addInitScript(({saved,ui})=>localStorage.setItem("mortifacture-conversion-69",JSON.stringify({save:saved,ui})),{saved,ui});
   const entry="mountConversionOpening(conversionOpening);";assert(source.includes(entry));
   // Observe real state, no substituted fixture or command implementation.
   const html=source.replace(entry,()=>"{const original=conversionOpening,remember=v=>(window.w1State=v,v);mountConversionOpening({...original,start:()=>remember(original.start()),load:s=>remember(original.load(s)),submit:(v,r)=>remember(original.submit(v,r)),advanceTo:(v,t)=>remember(original.advanceTo(v,t))});}");
@@ -190,6 +190,27 @@ async function run(browser){
   await mode(q,"Binding");await nav(q,"inquiry").click();
   await visible(q.locator('#mw-content [data-go="research-Binding"]'),"Other unpurchased research remains accessible");
  });
+ await test("focused draft, held allocation and canceled trial",async()=>{
+  const p=await setup({viewport:desktop,touch:false,saved:inquirySave(),ui:{portraitPage:"inquiry",portraitFamily:"Binding",choice:"trialTransmutationBinding",portraitDetail:true}});
+  const card=p.locator('#mw-content [data-card="trialTransmutationBinding"]');await visible(card,"Binding inquiry");
+  const disclosure=card.locator('details[data-disclosure="allocation"] summary');await disclosure.click();
+  const fields=card.locator('input[data-trial-op="trialTransmutationBinding"]');assert((await fields.count())>=2);
+  const first=fields.first();await first.fill("1");await first.focus();const before=await state(p);
+  await tick(p,137);assert.equal(await first.inputValue(),"1","Focused edit survives live refresh");
+  const review=card.locator('[data-custom-trial="trialTransmutationBinding"]');await review.scrollIntoViewIfNeeded();const box=await review.boundingBox();assert(box);
+  await p.mouse.move(box.x+box.width/2,box.y+box.height/2);await p.mouse.down();
+  p.on("dialog",d=>d.dismiss());await fields.nth(1).fill("0");await p.mouse.up();
+  assert.equal((await state(p)).journal.length,before.journal.length,"Changed allocation while held cannot issue a trial");
+  const saved=api.save(await state(p));await review.click();assert.equal(api.save(await state(p)),saved,"Dismissed or blocked review cannot debit");
+ });
+ await test("real-time first Draw and keyboard stop",async()=>{
+  const p=await setup({viewport:{width:390,height:740},touch:true,realTime:true});
+  const draw=action(p,"draw");assert.equal(await draw.count(),1);await ready(draw,"Opening action");
+  await draw.tap();await p.waitForFunction(()=>window.w1State.manaFraction>0||window.w1State.stock.mana>0);
+  assert.equal(commands(await state(p),"draw").length,1);
+  await p.locator("#stop").press("Enter");assert.equal((await state(p)).selected,null);
+  await noOverflow(p);
+ });
  await test("active schema69 work restoration, narrow geometry and journal",async()=>{
   const original=api.advanceTo(api.submit(api.submit(api.start(),{type:"protectLichCommitment"}),{type:"select",op:"draw"}),137);
   const p=await setup({viewport:{width:320,height:568},saved:api.save(original),ui:{screen:"Work",choice:"draw",sceneContinued:false}});
@@ -259,7 +280,7 @@ async function run(browser){
   assert.equal(await restored.locator(".repeat-stopped").count(),0);
   assert.equal(api.save(await state(restored)),api.save(v));
  });
- console.log("W1 Chromium summary: "+JSON.stringify({passed,failed:failures.length,failures,errors}));assert.equal(passed+failures.length,8);assert.equal(failures.length,0);
+ console.log("W1 Chromium summary: "+JSON.stringify({passed,failed:failures.length,failures,errors}));assert.equal(passed+failures.length,10);assert.equal(failures.length,0);
 }
 assert.equal(process.argv.length,2);
 const browser=await chromium.launch({headless:true,timeout:15000});try{console.log("Chromium "+browser.version());await run(browser)}finally{await browser.close()}
