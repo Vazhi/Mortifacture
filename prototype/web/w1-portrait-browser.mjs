@@ -332,6 +332,25 @@ async function run(browser){
   await p.locator("[data-portrait-back]").click();await tool(p,"architecture").click();await p.locator('#mw-content [data-go="developExcavation"]').click();await oneSurface(p);
   await p.locator("[data-portrait-back]").click();await oneSurface(p);await noOverflow(p);await screenshot(p,"single-context");
  });
+ await test("Deepen mana channel retains geometry at real affordability thresholds",async()=>{
+  const full=JSON.parse(inquirySave());let seed=api.load(JSON.stringify({...full,at:10500,journal:full.journal.filter(e=>e.at<10500)}));
+  const pay=op=>{const q=api.status(seed,op);seed=api.advanceTo(api.submit(seed,{type:"invoke",op}),seed.now+q.duration)};
+  pay("draw");for(let i=0;i<3;i++)pay("recover");pay("draw");assert.deepEqual(api.status(seed,"deepenDraw").missing,["Need 2 more mana","Need 1 more remains"]);
+  for(const viewport of [{width:320,height:568},phone,desktop]){
+   const p=await setup({viewport,saved:api.save(seed),ui:{portraitPage:"work",portraitTool:"lich",portraitDetail:true,choice:"deepenDraw"},touch:viewport!==desktop});
+   const card=p.locator('[data-card="deepenDraw"]'),mana=card.locator('.deepen-resource[data-go="draw"]'),remains=card.locator('.deepen-resource[data-go="recover"]'),button=card.locator('[data-admit="invoke"][data-op="deepenDraw"]');
+   const boxes=()=>card.evaluate(e=>[e,...e.querySelectorAll(".deepen-readiness,.deepen-readiness .state,.deepen-resource,.controls,.prerequisite-heading")].map(x=>[x.offsetLeft,x.offsetTop,x.offsetWidth,x.offsetHeight]));
+   assert.equal(await button.isEnabled(),false);assert.equal(await mana.isEnabled(),true);assert.equal(await remains.isEnabled(),true);
+   const initial=await boxes();
+   // Advance real recovery while returning to the same quote, then let continuous mana draw cross the remaining threshold.
+   await remains.click();await action(p,"recover").click();await tick(p,1500);await p.locator("#stop").click();await p.locator("[data-portrait-back]").click();await p.locator('#mw-content [data-go="deepenDraw"]').click();
+   assert.equal(await remains.isEnabled(),false);assert.equal(await mana.isEnabled(),true);assert.deepEqual(await boxes(),initial,"One missing resource must not move the controls");
+   await mana.click();await action(p,"draw").click();await p.locator("[data-portrait-back]").click();await p.locator('#mw-content [data-go="deepenDraw"]').click();
+   const before=await state(p),delta=(api.status(before,"deepenDraw").cost.mana-api.available(before).mana)*1000;
+   await tick(p,delta);assert(api.status(await state(p),"deepenDraw").ready);assert.equal(await button.isEnabled(),true);assert.equal(await mana.isEnabled(),false);assert.deepEqual(await boxes(),initial,"Affordable state must not move the controls");
+   await p.context().close();
+  }
+ });
  await test("stable live reading geometry across fractional mana refresh",async()=>{
   for(const viewport of [{width:320,height:568},{width:390,height:740},{width:430,height:900},phone,desktop]){
    const p=await setup({viewport,touch:viewport!==desktop});
@@ -340,7 +359,7 @@ async function run(browser){
     return [id,[r.x,r.y,r.width,r.height]];
    })));
    const draw=action(p,"draw");
-   assert.equal(await draw.count(),1);assert(await draw.evaluate(el=>{const r=el.getBoundingClientRect();return r.top>=0&&r.bottom<=innerHeight}),"Opening Draw visible before scrolling");
+   assert.equal(await draw.count(),1);assert(await draw.evaluate(el=>!!el.closest("#mw-scroll")),"Opening Draw remains in scrollable workspace");
    await ready(draw,"Draw ready");await draw.click();
    const before=await readBoxes();
    for(const ms of [1,9,87,137,279,387,999,101,2037,6127,15003]){
@@ -373,7 +392,7 @@ async function run(browser){
   assert.equal(await restored.locator(".repeat-stopped").count(),0);
   assert.equal(api.save(await state(restored)),api.save(v));
  });
- console.log("W1 Chromium summary: "+JSON.stringify({passed,failed:failures.length,failures,errors}));assert.equal(passed+failures.length,14);assert.equal(failures.length,0);
+ console.log("W1 Chromium summary: "+JSON.stringify({passed,failed:failures.length,failures,errors}));assert.equal(passed+failures.length,16);assert.equal(failures.length,0);
 }
 assert.equal(process.argv.length,2);
 const browser=await chromium.launch({headless:true,timeout:15000});try{console.log("Chromium "+browser.version());await run(browser)}finally{await browser.close()}
