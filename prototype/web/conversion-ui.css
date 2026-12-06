@@ -178,9 +178,6 @@ dialog{--panel:#171e24;--border:#65563f;--accent:#d7b780;--muted:#a0aeb9;backgro
 @media(max-width:370px){#mw .header{padding:8px 6px;gap:4px}#mw .wordmark{font-size:15px;letter-spacing:1px}#mw .mode{font-size:9px;padding:5px}#mw .mode svg{width:15px}#mw .header-actions{gap:3px}#mw .stock.resource svg{width:18px}#mw .stock.resource strong{font-size:15px}#mw .hotspot{font-size:9px}}
 @media(max-width:320px){#mw .wordmark{font-size:13px;letter-spacing:.5px}#mw #tasks-open{font-size:9px;min-width:29px}#mw .header-actions{gap:2px}#mw .hotspot{padding:3px 5px}}
 
-/* Short screens keep direct personal work reachable without scrolling the reference art out of view. */
-#mw #mw-quick-draw{display:none}
-@media(max-height:720px){#mw #mw-quick-draw{display:block;background:linear-gradient(#51432e,#2c261f);border-color:#a98b5d;color:#f1d7a9;min-width:50px}#mw #activity{grid-template-columns:minmax(0,1fr) auto auto auto}#mw #activity #current{font-size:10px}}
 @media(max-width:320px){#mw #mw-collectors-spot{top:70%}}
 
 /* One contextual Workshop surface: selected action replaces its choice list.
@@ -232,30 +229,25 @@ dialog{--panel:#171e24;--border:#65563f;--accent:#d7b780;--muted:#a0aeb9;backgro
 #mw #activity button{width:100%;height:44px;min-width:0;white-space:normal;line-height:1.15;padding:3px}
 #mw #progress{grid-row:2}
 #mw #activity #current:focus-visible{outline:2px solid #8debf4;outline-offset:-2px}
-@media(max-height:720px){#mw #activity{grid-template-columns:minmax(0,1fr) 55px 76px 48px}}
 @media(max-width:370px){#mw .mode{width:80px}#mw #tasks-open{width:34px}#mw .stock.resource{gap:3px}#mw .stock.resource strong{font-size:14px}}
 @media(max-width:320px){#mw .mode{width:73px}#mw #tasks-open{width:30px}#mw .stock.resource svg{width:15px}#mw .stock.resource strong{font-size:13px}#mw #activity{grid-template-columns:minmax(0,1fr) 73px 45px}}
-@media(max-width:320px) and (max-height:720px){#mw #activity{grid-template-columns:minmax(0,1fr) 49px 67px 43px}}
 
 @media(max-width:400px){#mw .wordmark{font-size:15px;letter-spacing:1px}#mw .header{padding-left:6px;padding-right:6px}#mw .mode{width:80px}#mw #tasks-open{width:34px}}
 @media(max-width:320px){#mw .wordmark{font-size:13px;letter-spacing:.5px}#mw .mode{width:73px}#mw #tasks-open{width:30px}}
 
-/* W1: fixed readout slots and one opening action in every portrait viewport. */
+/* Fixed resource readout slots and globally reachable task controls. */
 #mw #resources .stock.resource>div{grid-template-rows:13px 22px 13px 13px}
 #mw #resources .stock.resource small[hidden]{display:block!important;visibility:hidden}
 #mw #activity{grid-template-columns:minmax(0,1fr) 52px}
 #mw #activity.has-workers{grid-template-columns:minmax(0,1fr) 84px 52px}
-#mw #activity.opening{grid-template-columns:minmax(0,1fr) 90px 52px}
-#mw #activity.opening.has-workers{grid-template-columns:minmax(0,1fr) 70px 70px 48px}
-#mw #mw-quick-draw:not([hidden]){display:block;background:linear-gradient(#51432e,#2c261f);border-color:#a98b5d;color:#f1d7a9;font-weight:600}
 #mw #activity button[hidden]{display:none!important}
 #mw #activity #current{font-size:11px}
-@media(max-width:320px){#mw #activity.has-workers{grid-template-columns:minmax(0,1fr) 73px 45px}#mw #activity.opening{grid-template-columns:minmax(0,1fr) 78px 45px}}
+@media(max-width:320px){#mw #activity.has-workers{grid-template-columns:minmax(0,1fr) 73px 45px}}
 
-/* W1 residual: independent feedback and fixed geometry, preserving actual task readout. */
-#mw #activity{grid-template-rows:44px 26px 3px}
-#mw #mw-feedback{grid-column:1/-1;height:26px;min-width:0;line-height:13px;font:11px/13px system-ui;color:#e6cc9b;overflow-y:auto;overflow-wrap:anywhere;scrollbar-width:thin}
-#mw #mw-feedback[hidden]{display:block!important;visibility:hidden}
-#mw #progress{grid-column:1/-1;grid-row:3}
+/* Feedback temporarily overlays the workspace instead of permanently reserving a blank row. */
+#mw #activity{position:relative;grid-template-rows:44px 3px}
+#mw #mw-feedback{position:absolute;z-index:5;bottom:100%;left:0;right:0;max-height:52px;padding:4px 8px;background:#171e24;border-top:1px solid #65563f;font:11px/13px system-ui;color:#e6cc9b;overflow-y:auto;overflow-wrap:anywhere;scrollbar-width:thin}
+#mw #mw-feedback[hidden]{display:none!important}
+#mw #progress{grid-column:1/-1;grid-row:2}
 #task-feedback,#info-feedback{color:#e6cc9b;font-size:12px}
 #mw [data-review-allocation]{display:block;margin-top:6px;min-height:44px}
