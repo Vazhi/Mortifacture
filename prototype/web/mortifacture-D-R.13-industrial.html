@@ -276,9 +276,6 @@ dialog{--panel:#171e24;--border:#65563f;--accent:#d7b780;--muted:#a0aeb9;backgro
 @media(max-width:370px){#mw .header{padding:8px 6px;gap:4px}#mw .wordmark{font-size:15px;letter-spacing:1px}#mw .mode{font-size:9px;padding:5px}#mw .mode svg{width:15px}#mw .header-actions{gap:3px}#mw .stock.resource svg{width:18px}#mw .stock.resource strong{font-size:15px}#mw .hotspot{font-size:9px}}
 @media(max-width:320px){#mw .wordmark{font-size:13px;letter-spacing:.5px}#mw #tasks-open{font-size:9px;min-width:29px}#mw .header-actions{gap:2px}#mw .hotspot{padding:3px 5px}}
 
-/* Short screens keep direct personal work reachable without scrolling the reference art out of view. */
-#mw #mw-quick-draw{display:none}
-@media(max-height:720px){#mw #mw-quick-draw{display:block;background:linear-gradient(#51432e,#2c261f);border-color:#a98b5d;color:#f1d7a9;min-width:50px}#mw #activity{grid-template-columns:minmax(0,1fr) auto auto auto}#mw #activity #current{font-size:10px}}
 @media(max-width:320px){#mw #mw-collectors-spot{top:70%}}
 
 /* One contextual Workshop surface: selected action replaces its choice list.
@@ -330,31 +327,26 @@ dialog{--panel:#171e24;--border:#65563f;--accent:#d7b780;--muted:#a0aeb9;backgro
 #mw #activity button{width:100%;height:44px;min-width:0;white-space:normal;line-height:1.15;padding:3px}
 #mw #progress{grid-row:2}
 #mw #activity #current:focus-visible{outline:2px solid #8debf4;outline-offset:-2px}
-@media(max-height:720px){#mw #activity{grid-template-columns:minmax(0,1fr) 55px 76px 48px}}
 @media(max-width:370px){#mw .mode{width:80px}#mw #tasks-open{width:34px}#mw .stock.resource{gap:3px}#mw .stock.resource strong{font-size:14px}}
 @media(max-width:320px){#mw .mode{width:73px}#mw #tasks-open{width:30px}#mw .stock.resource svg{width:15px}#mw .stock.resource strong{font-size:13px}#mw #activity{grid-template-columns:minmax(0,1fr) 73px 45px}}
-@media(max-width:320px) and (max-height:720px){#mw #activity{grid-template-columns:minmax(0,1fr) 49px 67px 43px}}
 
 @media(max-width:400px){#mw .wordmark{font-size:15px;letter-spacing:1px}#mw .header{padding-left:6px;padding-right:6px}#mw .mode{width:80px}#mw #tasks-open{width:34px}}
 @media(max-width:320px){#mw .wordmark{font-size:13px;letter-spacing:.5px}#mw .mode{width:73px}#mw #tasks-open{width:30px}}
 
-/* W1: fixed readout slots and one opening action in every portrait viewport. */
+/* Fixed resource readout slots and globally reachable task controls. */
 #mw #resources .stock.resource>div{grid-template-rows:13px 22px 13px 13px}
 #mw #resources .stock.resource small[hidden]{display:block!important;visibility:hidden}
 #mw #activity{grid-template-columns:minmax(0,1fr) 52px}
 #mw #activity.has-workers{grid-template-columns:minmax(0,1fr) 84px 52px}
-#mw #activity.opening{grid-template-columns:minmax(0,1fr) 90px 52px}
-#mw #activity.opening.has-workers{grid-template-columns:minmax(0,1fr) 70px 70px 48px}
-#mw #mw-quick-draw:not([hidden]){display:block;background:linear-gradient(#51432e,#2c261f);border-color:#a98b5d;color:#f1d7a9;font-weight:600}
 #mw #activity button[hidden]{display:none!important}
 #mw #activity #current{font-size:11px}
-@media(max-width:320px){#mw #activity.has-workers{grid-template-columns:minmax(0,1fr) 73px 45px}#mw #activity.opening{grid-template-columns:minmax(0,1fr) 78px 45px}}
+@media(max-width:320px){#mw #activity.has-workers{grid-template-columns:minmax(0,1fr) 73px 45px}}
 
-/* W1 residual: independent feedback and fixed geometry, preserving actual task readout. */
-#mw #activity{grid-template-rows:44px 26px 3px}
-#mw #mw-feedback{grid-column:1/-1;height:26px;min-width:0;line-height:13px;font:11px/13px system-ui;color:#e6cc9b;overflow-y:auto;overflow-wrap:anywhere;scrollbar-width:thin}
-#mw #mw-feedback[hidden]{display:block!important;visibility:hidden}
-#mw #progress{grid-column:1/-1;grid-row:3}
+/* Feedback temporarily overlays the workspace instead of permanently reserving a blank row. */
+#mw #activity{position:relative;grid-template-rows:44px 3px}
+#mw #mw-feedback{position:absolute;z-index:5;bottom:100%;left:0;right:0;max-height:52px;padding:4px 8px;background:#171e24;border-top:1px solid #65563f;font:11px/13px system-ui;color:#e6cc9b;overflow-y:auto;overflow-wrap:anywhere;scrollbar-width:thin}
+#mw #mw-feedback[hidden]{display:none!important}
+#mw #progress{grid-column:1/-1;grid-row:2}
 #task-feedback,#info-feedback{color:#e6cc9b;font-size:12px}
 #mw [data-review-allocation]{display:block;margin-top:6px;min-height:44px}
 </style></head><body><div id="mw"><main id="game" class="screen portrait-workshop">
@@ -510,7 +502,7 @@ dialog{--panel:#171e24;--border:#65563f;--accent:#d7b780;--muted:#a0aeb9;backgro
 </div>
 <section id="mw-content" aria-label="Workshop contextual actions"></section><section id="objective" aria-label="Optional tutorial" hidden></section>
 </div></div>
-<section id="activity" aria-label="Current lich action"><div id="current" tabindex="0" role="region" aria-label="Current lich action details"></div><button id="mw-quick-draw" data-op="draw" data-admit="select" aria-label="Draw mana">Draw mana</button><button id="suspend-all" aria-pressed="false" hidden>Suspend all</button><button id="stop" disabled>Stop task</button><div id="mw-feedback" role="status" hidden></div><div id="progress" aria-label="Current operation progress"><i></i></div></section>
+<section id="activity" aria-label="Current lich action"><div id="current" tabindex="0" role="region" aria-label="Current lich action details"></div><button id="suspend-all" aria-pressed="false" hidden>Suspend all</button><button id="stop" disabled>Stop task</button><div id="mw-feedback" role="status" hidden></div><div id="progress" aria-label="Current operation progress"><i></i></div></section>
 <div class="nav">
 <button class="active" data-nav="work"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M3 22V9L12 2 21 9V22M1 22H23M7 22V12H17V22M7 17H17M12 12V22"/></svg>Workshop</button>
 <button data-nav="inquiry"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M8 3H16M10 3V10L4 19Q3 22 7 22H17Q21 22 20 19L14 10V3M7 16H17M10 19H14"/></svg>Inquiry</button>
@@ -2452,7 +2444,7 @@ function mountConversionOpening(api){
    const draw=status("draw"),improve=status("deepenDraw"),j=api.lichJob(v),current=j?.op==="draw"?j.out.mana:improve.productiveInvestment?.current;
    let html=portraitHead("Personal work","The Phylactery",v.discoveries.embody?"Your essence endures within a restored body. Direct personal work and development.":"Your essence endures. Draw mana and recover remains to restore your body.");
    html+='<div class="metrics" data-mw-key="draw-metrics"><div class="metric"><small>'+ (j?.op==="draw"?"Committed mana per cycle":"Mana per draw cycle")+'</small><strong>'+esc(current==null?draw.benefit:portraitAmount(current))+'</strong></div><div class="metric"><small>Draw cycle duration</small><strong>'+rate((j?.op==="draw"?j.due-j.start:draw.duration)/1000)+'s</strong></div></div>';
-   html+=(v.discoveries.embody?portraitAction(draw,"Draw mana"):"")+portraitAction(status("recover"),"Recover remains")+portraitAction(status("embody"),"Restore body");
+   html+=portraitAction(draw,"Draw mana")+portraitAction(status("recover"),"Recover remains")+portraitAction(status("embody"),"Restore body");
    const primary=["deepenDraw","deepenRecovery","refine","condenseMana","compactRemains","densifyMaterial"];
    html+=primary.map(id=>portraitChoice(get(id),["deepenDraw","condenseMana","compactRemains","densifyMaterial"].includes(id)?"crystal":id==="deepenRecovery"?"skull":"hammer")).join("");
    const remaining=cardsFor("work","lich").filter(c=>!["draw","recover","embody",...primary].includes(c.id));
@@ -2524,7 +2516,7 @@ function mountConversionOpening(api){
   const flows=resourceFlows(),reservations=api.lichReservation(v);updatePortrait(ts,stock,flows,reservations);
  const dest=o.id==="expansion"?"direction":find(o.id)?o.id:o.steps?.find(x=>find(x.id))?.id;
  setHTML("objective",o.id==="expansion"?'<div class="objective-head"><small>Playtest endpoint</small>'+goLink("direction","Industrial direction")+'</div><div class="objective-title">'+esc(o.title)+'</div><p class="frontier-note">Further expansion is playable. No later major breakpoint is implemented.</p>':tutorial?'<div class="objective-head"><small>Optional tutorial</small><div class="objective-actions">'+(dest?goLink(dest,"View guidance"):"")+'<button data-tutorial="off" aria-label="Hide tutorial">Hide</button></div></div><div class="objective-title">'+esc(o.title)+'</div><p class="objective-benefit">'+esc(o.benefit)+' · Suggestions, not required tasks.</p>':"");
- const j=api.lichJob(v),quick=api.status(v,"draw"),quickButton=$("mw-quick-draw");quickButton.dataset.admit=actionMode(quick);quickButton.disabled=broken||!quick.ready||quick.current;quickButton.hidden=!!v.discoveries.embody;$("suspend-all").hidden=!api.population(v);$("activity").classList.toggle("opening",!v.discoveries.embody);$("activity").classList.toggle("has-workers",!!api.population(v));$("stop").disabled=broken||!v.selected&&!v.project&&!v.manual&&(!j||j.source==="default");$("suspend-all").textContent=v.suspendAll?"Resume workers":"Suspend workers";$("suspend-all").setAttribute("aria-pressed",String(v.suspendAll));const activityTextNow=(j?j.flow?name(j.op)+" · "+((j.cost.mana??0)>0?"−"+rate(j.cost.mana*1000/(j.due-j.start)):"+"+rate((j.out.mana??0)*1000/(j.due-j.start)))+" mana/s · channeling":name(j.op)+" · "+seconds(j.due-v.now)+" · "+money(j.cost):v.selected?"Waiting: "+name(v.selected):v.defaultAction?"Idle default: "+name(v.defaultAction):"Lich idle");portraitReading("current",activityTextNow,activityTextNow);if(message!==feedbackSeen){feedbackSeen=message;feedbackUntil=performance.now()+6000}const feedback=message&&performance.now()<feedbackUntil?message:"";for(const id of ["mw-feedback","task-feedback","info-feedback"]){textTo(id,feedback);$(id).title=feedback;$(id).hidden=!feedback}$("progress").firstElementChild.style.width=j?Math.max(0,Math.min(100,(v.now-j.start)/(j.due-j.start)*100))+"%":"0%";
+ const j=api.lichJob(v);$("suspend-all").hidden=!api.population(v);$("activity").classList.toggle("has-workers",!!api.population(v));$("stop").disabled=broken||!v.selected&&!v.project&&!v.manual&&(!j||j.source==="default");$("suspend-all").textContent=v.suspendAll?"Resume workers":"Suspend workers";$("suspend-all").setAttribute("aria-pressed",String(v.suspendAll));const activityTextNow=(j?j.flow?name(j.op)+" · "+((j.cost.mana??0)>0?"−"+rate(j.cost.mana*1000/(j.due-j.start)):"+"+rate((j.out.mana??0)*1000/(j.due-j.start)))+" mana/s · channeling":name(j.op)+" · "+seconds(j.due-v.now)+" · "+money(j.cost):v.selected?"Waiting: "+name(v.selected):v.defaultAction?"Idle default: "+name(v.defaultAction):"Lich idle");portraitReading("current",activityTextNow,activityTextNow);if(message!==feedbackSeen){feedbackSeen=message;feedbackUntil=performance.now()+6000}const feedback=message&&performance.now()<feedbackUntil?message:"";for(const id of ["mw-feedback","task-feedback","info-feedback"]){textTo(id,feedback);$(id).title=feedback;$(id).hidden=!feedback}$("progress").firstElementChild.style.width=j?Math.max(0,Math.min(100,(v.now-j.start)/(j.due-j.start)*100))+"%":"0%";
  if($("tasks").open)setHTML("task-content",'<p>Suspend all workers parks independent workers and relays, remembers earlier settings, and never stops the lich. Resume individual cohorts temporarily or resume all workers to restore saved preferences. Use Stop task to stop the lich.</p>'+request({type:"suspendWorkers",value:!v.suspendAll},v.suspendAll?"Resume all workers":"Suspend all workers")+["lich",...roles].map(k=>'<div class="task-line"><b>'+k+'</b><select data-priority="'+k+'" aria-label="'+k+' priority">'+opt([0,1,2],v.priorities[k]??1)+'</select>'+(k!=="lich"&&api.workerStatus(v,k).total?request({type:"suspend",kind:k,value:!v.suspended[k]},v.suspended[k]?"Enable role":"Suspend role",v.suspendAll):"")+'</div>').join("")+'<h3>Individual cohorts</h3>'+api.cohortStatus(v).filter(w=>!w.titanId).map(w=>'<div class="task-line"><div><b>'+esc(w.kind)+' × '+num(w.count)+'</b><small>Members '+num(w.firstMember)+'–'+num(w.firstMember+w.count-1)+' · power '+w.power+' · lineage '+w.generation+' · '+(v.suspendAll?(w.resumeDuringAll?"temporarily enabled":"globally suspended")+(w.savedSuspended||w.roleSuspended?" · previously suspended":""):w.savedSuspended?"individually suspended":w.roleSuspended?"role suspended":w.active?"working":"enabled")+'</small></div>'+request({type:"suspendCohort",id:w.id,firstMember:w.firstMember,count:w.count,value:v.suspendAll?!w.suspended:!w.savedSuspended},v.suspendAll?(w.suspended?"Resume temporarily":"Suspend again"):(w.savedSuspended?"Enable cohort":"Suspend cohort"))+'</div>').join("")+openPolicy("production","Production policies"))
  if($("policies").open)setHTML("policy-content",'<div class="controls">'+["proofs","production","equipment","logistics","salvage","recovery"].map(x=>openPolicy(x,x==="proofs"?"construction":x)).join("")+'</div>'+policyHtml(policyPage));
  renderThermalNotice();pruneKeyboard();stampIntents();
