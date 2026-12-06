@@ -76,6 +76,7 @@
 #mw .dot.amber{background:#e2ac63;box-shadow:0 0 6px #dca157}
 #mw .workspace{background:linear-gradient(145deg,#24292d,#131b23);border-top:1px solid #a88b63;padding:11px 12px 14px;min-height:248px}
 #mw .tools{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:13px}
+#mw .tools[hidden]{display:none!important}
 #mw .tools button{border:1px solid #4c4b43;background:linear-gradient(#242c32,#151d24);border-radius:5px;display:flex;align-items:center;justify-content:center;gap:5px;padding:9px 3px;font:11px system-ui;color:#b8c3ca}
 #mw .tools button.active{background:#3b3025;border-color:#c3a16a;color:#f6d9a8}
 #mw .tools svg{width:16px;height:16px;flex-shrink:0}
