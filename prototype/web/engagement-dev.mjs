@@ -13,7 +13,7 @@ export function createEngagementRecorder(context,build,env=globalThis){
   const data={};for(const k of ["op","admit","go","tool","nav","select","mode","resource","resourceView","policyOpen","policyForm","portraitBack","experimentDetail","participantGo","trialOp","trialId","trialIntensity","customTrial","thermalExperiment","conductionStep","empowerPolicy","modify","priority","batch","demand","close","disclosure","portraitTasks","tutorial","request"]){const v=el.dataset?.[k];if(typeof v!=="string")continue;if(k==="request"){try{const q=JSON.parse(v);data.request={type:q.type,op:q.op,kind:q.kind,mode:q.mode}}catch{data.request="invalid"}}else data[k]=v.slice(0,120)}
   return {tag:el.tagName?.toLowerCase(),id:el.id||null,role:el.getAttribute?.("role")??null,type:el.getAttribute?.("type")??null,disabled:!!el.disabled||el.getAttribute?.("aria-disabled")==="true",data};
  }
- function gesture(kind,d){const seq=add(kind,d,null);origin=seq;const clear=()=>{if(origin===seq)origin=null};if(env.queueMicrotask)env.queueMicrotask(clear);else Promise.resolve().then(clear)}
+ function gesture(kind,d){const seq=add(kind,d,null);origin=seq;const clear=()=>{if(origin===seq)origin=null};win.setTimeout(clear,0)}
  function input(e){if(!e.isTrusted)return;try{
   const d={target:target(e),button:e.button??null,buttons:e.buttons??null,pointerType:e.pointerType||null,pointerId:e.pointerId??null,detail:e.detail??null,x:e.clientX??null,y:e.clientY??null};
   if(e.type==="click"||e.type==="auxclick"){gesture(e.type,{...d,activation:e.detail===0&&!e.pointerType?"non-pointer":"pointer"});return}

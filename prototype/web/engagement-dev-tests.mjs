@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import {createEngagementRecorder} from "./engagement-dev.mjs";
 function fixture(store=new Map()){
  let now=0;const listeners={},pending=[],winListeners={};
- const env={Date,performance:{now:()=>now},document:{visibilityState:"visible",hidden:false,hasFocus:()=>true,addEventListener:(k,f)=>(listeners[k]??=[]).push(f)},window:{addEventListener:(k,f)=>(winListeners[k]??=[]).push(f),setInterval:()=>{}},queueMicrotask:f=>pending.push(f),localStorage:{get length(){return store.size},key:i=>[...store.keys()][i],setItem:(k,v)=>store.set(k,v),getItem:k=>store.get(k)}};
+ const env={Date,performance:{now:()=>now},document:{visibilityState:"visible",hidden:false,hasFocus:()=>true,addEventListener:(k,f)=>(listeners[k]??=[]).push(f)},window:{addEventListener:(k,f)=>(winListeners[k]??=[]).push(f),setInterval:()=>{},setTimeout:f=>pending.push(f)},localStorage:{get length(){return store.size},key:i=>[...store.keys()][i],setItem:(k,v)=>store.set(k,v),getItem:k=>store.get(k)}};
  return {env,store,emit:(type,d={})=>{now+=10;for(const f of listeners[type]??[])f({type,isTrusted:true,...d})},end:()=>pending.splice(0).forEach(f=>f()),hide:()=>{for(const f of winListeners.pagehide??[])f()}};
 }
 const a=fixture(),x=createEngagementRecorder(()=>({simMs:10,page:"work"}),"test",a.env);
