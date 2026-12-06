@@ -119,6 +119,28 @@ async function run(browser){
   await ready(begin,"Existing authoritative burn");await begin.click();const committed=await state(p);assert.equal(committed.project.op,"trialTransmutationThermal");
   await tick(p,12000);const settled=await state(p);assert.equal(settled.activeTraits.imprintRefine,"Thermal","Actual paid breakthrough");
   await nav(p,"work").click();await noOverflow(p);await geometry(p);await screenshot(p,"retained-thermal");
+  // Reach the concentration lattice through paid canonical operations.
+  let unlocked=settled;
+  const paid=op=>{const q=api.status(unlocked,op);assert(q.ready,op+": "+q.missing.join(" · "));unlocked=api.advanceTo(api.submit(unlocked,{type:"invoke",op}),unlocked.now+q.duration)};
+  for(let i=0;i<30&&!api.status(unlocked,"lattice").ready;i++){
+   const stock=api.available(unlocked);
+   paid(stock.mana<8?"draw":stock.remains<8?"recover":stock.material<4?"refine":"draw");
+  }
+  paid("lattice");
+  const q=await setup({viewport:desktop,touch:false,saved:api.save(unlocked),ui:{portraitPage:"work",portraitTool:"lich"}});
+  const snapshot=api.save(await state(q));
+  for(const family of ["Thermal","Binding","Runic"]){
+   await mode(q,family);await tool(q,"lich").click();
+   for(const [resource,op] of [["mana","condenseMana"],["remains","compactRemains"],["material","densifyMaterial"]]){
+    const direct=q.locator('#mw-content > [data-go="'+op+'"]');await visible(direct,"Concentration visible without disclosure");
+    await q.locator("#resource-"+resource).click();
+    const shortcut=q.locator('#info [data-go="'+op+'"]');await visible(shortcut,"Resource-specific conversion shortcut");await shortcut.click();
+    await visible(q.locator('#mw-content [data-card="'+op+'"]'),"Canonical paid conversion details");
+    await oneSurface(q);assert.equal(api.save(await state(q)),snapshot,"Navigation must not consume resources");
+    await q.locator("[data-portrait-back]").click();await visible(direct,"Return to personal work");
+   }
+  }
+
  });
  await test("active schema69 work restoration, narrow geometry and journal",async()=>{
   const original=api.advanceTo(api.submit(api.submit(api.start(),{type:"protectLichCommitment"}),{type:"select",op:"draw"}),137);
