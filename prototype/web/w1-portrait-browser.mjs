@@ -240,6 +240,28 @@ async function run(browser){
   assert.match(await p.locator("#current").innerText(),/Draw|channel/i);assert.match(await p.locator("#mw-feedback").innerText(),/Workers resumed|Workers suspended/);
   await tick(p,6500);assert.match(await p.locator("#current").innerText(),/Draw|channel/i);assert.equal(await p.locator("#mw-feedback").getAttribute("hidden"),"");
  });
+ await test("held native Space uses original Stop binding across natural repeat settlement",async()=>{
+  const w=residual??=residualFixture(api),p=await setup({viewport:desktop,touch:false,saved:api.save(w.before)}),stop=p.locator("#stop");
+  let dialogs=0;p.on("dialog",d=>{dialogs++;return d.dismiss()});
+  await ready(stop,"Active repeat Stop");await stop.focus();await p.keyboard.down("Space");
+  const held=await state(p),oldJob=api.lichJob(held);assert(oldJob);assert.equal(held.selected,"empower");
+  await tick(p,w.dt);const settled=await state(p),newJob=api.lichJob(settled);assert(newJob);assert.notEqual(newJob.id,oldJob.id);assert.notEqual(newJob.target,oldJob.target);assert.equal(settled.journal.length,held.journal.length);
+  const cut=api.save(settled);await p.keyboard.up("Space");
+  assert.equal(api.save(await state(p)),cut,"Stale Space release neither stops the new job nor issues a command");assert.equal(dialogs,0);assert.match(await p.locator("#mw-feedback").innerText(),/No command sent/);
+  await stop.focus();await p.keyboard.press("Space");let fresh=await state(p);assert.equal(fresh.journal.length,settled.journal.length+1);assert.equal(fresh.journal.at(-1).request.type,"stop");assert.equal(fresh.selected,null);assert.equal(dialogs,0);
+  // A canceled hold cannot acquire a different focused control; deliberate nonpointer click remains valid.
+  const suspend=p.locator("#suspend-all");await ready(suspend,"Worker toggle");await suspend.focus();await p.keyboard.down("Space");await p.locator("#menu-open").focus();const beforeCancel=api.save(await state(p));await p.keyboard.up("Space");assert.equal(api.save(await state(p)),beforeCancel);assert.equal(await p.locator("#session").evaluate(x=>x.open),false);
+  await suspend.focus();await p.keyboard.down("Space");await p.keyboard.press("Escape");const beforeEscape=api.save(await state(p));await p.keyboard.up("Space");assert.equal(api.save(await state(p)),beforeEscape);
+  const count=(await state(p)).journal.length;await suspend.evaluate(el=>el.click());assert.equal((await state(p)).journal.length,count+1,"Deliberate nonpointer activation without a hold");await suspend.focus();await p.keyboard.press("Enter");assert.equal((await state(p)).journal.length,count+2,"Immediate Enter remains a single activation");
+ });
+ await test("native touch cancel cannot leave a held binding",async()=>{
+  const w=residual??=residualFixture(api),p=await setup({viewport:{width:390,height:740},touch:true,saved:api.save(w.before)}),stop=p.locator("#stop");await ready(stop,"Active Stop");
+  const box=await stop.boundingBox();assert(box);const c=await p.context().newCDPSession(p),points=[{x:box.x+box.width/2,y:box.y+box.height/2,id:1}];
+  await stop.evaluate(el=>{window.w1TouchEvents=[];for(const type of ["pointerdown","pointercancel","click"])el.addEventListener(type,e=>{if(e.isTrusted)window.w1TouchEvents.push(e.type)})});
+  await c.send("Input.dispatchTouchEvent",{type:"touchStart",touchPoints:points});await tick(p,w.dt);const after=await state(p);assert.notEqual(api.lichJob(after).id,api.lichJob(w.before).id);
+  await c.send("Input.dispatchTouchEvent",{type:"touchCancel",touchPoints:[]});assert.equal(api.save(await state(p)),api.save(after),"Canceled touch sends no command");assert.deepEqual(await p.evaluate(()=>window.w1TouchEvents),["pointerdown","pointercancel"],"Browser delivered the actual canceled pointer sequence");
+  await stop.tap();const next=await state(p);assert.equal(next.journal.length,after.journal.length+1);assert.equal(next.journal.at(-1).request.type,"stop");assert.equal(next.selected,null);await c.detach();
+ });
  await test("real-time first Draw and keyboard stop",async()=>{
   const p=await setup({viewport:{width:390,height:740},touch:true,realTime:true});
   const draw=action(p,"draw");assert.equal(await draw.count(),1);await ready(draw,"Opening action");
@@ -317,7 +339,7 @@ async function run(browser){
   assert.equal(await restored.locator(".repeat-stopped").count(),0);
   assert.equal(api.save(await state(restored)),api.save(v));
  });
- console.log("W1 Chromium summary: "+JSON.stringify({passed,failed:failures.length,failures,errors}));assert.equal(passed+failures.length,12);assert.equal(failures.length,0);
+ console.log("W1 Chromium summary: "+JSON.stringify({passed,failed:failures.length,failures,errors}));assert.equal(passed+failures.length,14);assert.equal(failures.length,0);
 }
 assert.equal(process.argv.length,2);
 const browser=await chromium.launch({headless:true,timeout:15000});try{console.log("Chromium "+browser.version());await run(browser)}finally{await browser.close()}

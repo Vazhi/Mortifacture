@@ -17,7 +17,7 @@ export function mountConversionOpening(api){
  const controlKey=n=>{if(n.nodeType!==1)return "";const d=n.dataset??{};let r=d.request??"";try{const q=JSON.parse(r);if(["suspend","suspendWorkers","suspendCohort","suspendMask","relayEnable","patientReplication"].includes(q.type))r=JSON.stringify({type:q.type,kind:q.kind,id:q.id,firstMember:q.firstMember,count:q.count})}catch{}return [n.tagName,n.id,r,...Object.keys(d).sort().filter(k=>!["request","admit","enabled"].includes(k)).map(k=>k+"="+d[k]),n.getAttribute("name")??"",n.getAttribute("type")??""].join("|")};
  // Closed command boundary: all UI submissions require a rendered binding.
  const displayedIntent=new WeakMap(),displayedFields=new WeakMap(),fieldBaselines=new Map(),editScopes=new Map(),allocationDrafts=new Map();
- let heldIntent=null,quoteCache=null,activeIntent=null,submitIntent=null,drafts=new WeakMap(),feedbackSeen="",feedbackUntil=0;
+ let heldIntent=null,keyboardIntent=null,cancelledSpace=null,quoteCache=null,activeIntent=null,submitIntent=null,drafts=new WeakMap(),feedbackSeen="",feedbackUntil=0;
  const canonical=x=>JSON.stringify(x,(_k,y)=>y&&typeof y==="object"&&!Array.isArray(y)?Object.fromEntries(Object.keys(y).sort().map(k=>[k,y[k]])):y);
  const memberIdentity=id=>{const w=v.workers.find(w=>w.id===id);return w?{id:w.id,firstMember:w.firstMember,count:w.count,kind:w.kind}:null};
  const jobIdentity=j=>j?{id:j.id,op:j.op,actor:j.actor,actors:j.actors,target:j.target,cost:j.cost,out:j.out,duration:j.due-j.start,scope:j.scope,demandId:j.demandId,stationOrder:j.stationOrder,titanHarvest:j.titanHarvest?.id}:null;
@@ -140,7 +140,7 @@ export function mountConversionOpening(api){
  function captureEdit(x){if(draftField(x)){const key=scopeKey(x);if(!editScopes.has(key))editScopes.set(key,{quotes:scopeSnapshot(x),stale:new Set()})}if(x?.matches?.("select")&&directRequest(x)){const key=fieldKey(x);if(!fieldBaselines.has(key))fieldBaselines.set(key,displayedFields.get(x)??directBindings(x))}}
  function updateEdit(x){if(!draftField(x))return;const key=scopeKey(x),old=editScopes.get(key),stale=old?.stale??new Set();if(old)for(const [k,b] of old.quotes)if(!isCurrent(b))stale.add(k);editScopes.set(key,{quotes:scopeSnapshot(x),stale})}
  function validDrafts(b){const s=b.matches("form")?b:b.form??scopeNode(b);return ![...(s?.querySelectorAll("input,select")??[])].some(x=>draftField(x)&&(s.matches("form")||drafts.has(x))&&(!x.checkValidity()||x.type==="number"&&x.value===""&&!["materialTarget","charge"].includes(x.name)||x.selectedOptions?.[0]?.dataset.staleChoice))}
- function checkIntent(b,e,shownOverride=null){const pointer=e.type==="click"&&e.detail>0,held=pointer?heldIntent:null,now=commandBinding(b),shown=shownOverride??held?.binding??displayedIntent.get(b);if(pointer)heldIntent=null;
+ function checkIntent(b,e,shownOverride=null){const click=e.type==="click",pointer=click&&e.detail>0,held=pointer?heldIntent:click&&keyboardIntent?.released?keyboardIntent:null,now=commandBinding(b),shown=shownOverride??(held?held.binding:displayedIntent.get(b));if(pointer)heldIntent=null;if(click){if(held===keyboardIntent)keyboardIntent=null;else cancelKeyboard()}
   if(held&&held.element!==b)return requote();if(now.kind==="navigation"){activeIntent=null;return true}
   if(now.kind==="unclassified")return requote("Control is not bound to a game action. No command sent.");
   if(now.kind==="invalid")return requote(now.error+". No command sent.");
@@ -155,7 +155,7 @@ export function mountConversionOpening(api){
  document.addEventListener("focusin",e=>captureEdit(e.target),true);
  function bound(){if(!activeIntent?.binding?.request)throw Error("Missing command binding");return structuredClone(activeIntent.binding.request)}
  function confirmIntent(text){const guard=activeIntent;if(guard&&!isCurrent(guard.binding))return requote();const accepted=window.confirm(text);if(accepted&&guard){if(!isCurrent(guard.binding))return requote();guard.confirmed=true}return accepted}
- function resetInteraction(){heldIntent=null;submitIntent=null;activeIntent=null;editScopes.clear();fieldBaselines.clear();drafts=new WeakMap();allocationDrafts.clear();feedbackSeen="";feedbackUntil=0}
+ function resetInteraction(){heldIntent=null;cancelKeyboard();submitIntent=null;activeIntent=null;editScopes.clear();fieldBaselines.clear();drafts=new WeakMap();allocationDrafts.clear();feedbackSeen="";feedbackUntil=0}
  function patchPortrait(parent,fresh){
   const incoming=[...fresh.childNodes];
   for(let i=0;i<incoming.length;i++){
@@ -180,10 +180,39 @@ export function mountConversionOpening(api){
   const el=$(id);if(!el||rendered[id]===s)return;
   const fresh=document.createElement("template");fresh.innerHTML=s;patchPortrait(el,fresh.content);rendered[id]=s;
  }
- document.addEventListener("pointerdown",e=>{if(e.isPrimary!==false){pressedControl=e.target.closest?.("button,[role=button],summary,input,select,textarea")??null;heldIntent=pressedControl?{element:pressedControl,key:controlKey(pressedControl),binding:displayedIntent.get(pressedControl),disabled:!!pressedControl.disabled}:null;captureEdit(pressedControl)}},true);
+ // Native Space activates on release; retain the same displayed binding as a pointer hold.
+ // Cancellation drops the element reference but suppresses the outstanding Space release.
+ function cancelKeyboard(reason="cancelled"){if(keyboardIntent?.activationKey===" "&&!keyboardIntent.released)cancelledSpace=reason;keyboardIntent=null}
+ function keyboardAvailable(h){const b=h.element;return b.isConnected&&!b.disabled&&!b.hidden&&!b.closest("dialog:not([open]),[hidden]")&&document.activeElement===b&&controlKey(b)===h.key}
+ function pruneKeyboard(){if(keyboardIntent&&!keyboardAvailable(keyboardIntent))cancelKeyboard("invalidated")}
+ function expireKeyboard(h){setTimeout(()=>{if(keyboardIntent===h)keyboardIntent=null},0)}
+ function keyboardDown(e){
+  if(e.key==="Escape"){cancelKeyboard();return}
+  if(e.key!==" "&&e.key!=="Enter")return;
+  const b=e.target.closest?.("button");if(e.key===" "&&e.repeat)return;
+  cancelKeyboard();if(e.key===" ")cancelledSpace=null;
+  if(!b||b!==document.activeElement||b.disabled||e.defaultPrevented||e.isComposing||e.altKey||e.ctrlKey||e.metaKey)return;
+  heldIntent=null;pressedControl=null;
+  const h={element:b,key:controlKey(b),activationKey:e.key,binding:displayedIntent.get(b),released:e.key==="Enter"};keyboardIntent=h;
+  if(e.key==="Enter")expireKeyboard(h);
+ }
+ function keyboardUp(e){
+  if(e.key!==" ")return;
+  const h=keyboardIntent;
+  if(cancelledSpace){const reason=cancelledSpace;cancelledSpace=null;e.preventDefault();if(reason==="invalidated")requote();return}
+  if(h?.activationKey!==" ")return;
+  if(e.defaultPrevented||!keyboardAvailable(h)||e.target!==h.element){keyboardIntent=null;e.preventDefault();return requote()}
+  h.released=true;
+  // The keyup default action is the native click. Never synthesize another activation.
+  expireKeyboard(h);
+ }
+ document.addEventListener("keydown",keyboardDown,true);
+ document.addEventListener("keyup",keyboardUp,true);
+ document.addEventListener("focusout",e=>{if(keyboardIntent?.element===e.target)cancelKeyboard()},true);
+ document.addEventListener("pointerdown",e=>{if(e.isPrimary!==false){cancelKeyboard();pressedControl=e.target.closest?.("button,[role=button],summary,input,select,textarea")??null;heldIntent=pressedControl?{element:pressedControl,key:controlKey(pressedControl),binding:displayedIntent.get(pressedControl),disabled:!!pressedControl.disabled}:null;captureEdit(pressedControl)}},true);
  document.addEventListener("pointerup",()=>{pressedControl=null;if(heldIntent?.binding?.request&&(!heldIntent.element.isConnected||!heldIntent.disabled&&heldIntent.element.disabled||!sameBinding(heldIntent.binding,commandBinding(heldIntent.element))))requote()},true);
  document.addEventListener("pointercancel",()=>{pressedControl=null;heldIntent=null},true);
- window.addEventListener("blur",()=>{pressedControl=null;heldIntent=null});
+ window.addEventListener("blur",()=>{pressedControl=null;heldIntent=null;cancelKeyboard()});
  function saveUI(){return {ack:[...seen],muted:[...muted],screen,choice,sceneContinued,batches,completion,tutorial,portraitPage,portraitTool,portraitFamily,portraitDetail}}
  function reportAutosave(problem){if(problem===autosaveProblem)return;autosaveProblem=problem;const button=$("menu-open"),status=$("autosave-status");button.textContent=problem?"Save!":"⋯";button.setAttribute("aria-label",problem?"Session options — automatic save unavailable":"Session options");button.title=problem;status.textContent=problem;status.hidden=!problem}
  function persist(){if(autosaveBlocked)return false;try{localStorage.setItem(key,JSON.stringify({save:api.save(v),ui:saveUI()}));reportAutosave("");return true}catch{reportAutosave("Automatic save failed. Export a save before closing this session.");return false}}
@@ -749,7 +778,7 @@ export function mountConversionOpening(api){
  const j=api.lichJob(v),quick=api.status(v,"draw"),quickButton=$("mw-quick-draw");quickButton.dataset.admit=actionMode(quick);quickButton.disabled=broken||!quick.ready||quick.current;quickButton.hidden=!!v.discoveries.embody;$("suspend-all").hidden=!api.population(v);$("activity").classList.toggle("opening",!v.discoveries.embody);$("activity").classList.toggle("has-workers",!!api.population(v));$("stop").disabled=broken||!v.selected&&!v.project&&!v.manual&&(!j||j.source==="default");$("suspend-all").textContent=v.suspendAll?"Resume workers":"Suspend workers";$("suspend-all").setAttribute("aria-pressed",String(v.suspendAll));const activityTextNow=(j?j.flow?name(j.op)+" · "+((j.cost.mana??0)>0?"−"+rate(j.cost.mana*1000/(j.due-j.start)):"+"+rate((j.out.mana??0)*1000/(j.due-j.start)))+" mana/s · channeling":name(j.op)+" · "+seconds(j.due-v.now)+" · "+money(j.cost):v.selected?"Waiting: "+name(v.selected):v.defaultAction?"Idle default: "+name(v.defaultAction):"Lich idle");portraitReading("current",activityTextNow,activityTextNow);if(message!==feedbackSeen){feedbackSeen=message;feedbackUntil=performance.now()+6000}const feedback=message&&performance.now()<feedbackUntil?message:"";for(const id of ["mw-feedback","task-feedback","info-feedback"]){textTo(id,feedback);$(id).title=feedback;$(id).hidden=!feedback}$("progress").firstElementChild.style.width=j?Math.max(0,Math.min(100,(v.now-j.start)/(j.due-j.start)*100))+"%":"0%";
  if($("tasks").open)setHTML("task-content",'<p>Suspend all workers parks independent workers and relays, remembers earlier settings, and never stops the lich. Resume individual cohorts temporarily or resume all workers to restore saved preferences. Use Stop task to stop the lich.</p>'+request({type:"suspendWorkers",value:!v.suspendAll},v.suspendAll?"Resume all workers":"Suspend all workers")+["lich",...roles].map(k=>'<div class="task-line"><b>'+k+'</b><select data-priority="'+k+'" aria-label="'+k+' priority">'+opt([0,1,2],v.priorities[k]??1)+'</select>'+(k!=="lich"&&api.workerStatus(v,k).total?request({type:"suspend",kind:k,value:!v.suspended[k]},v.suspended[k]?"Enable role":"Suspend role",v.suspendAll):"")+'</div>').join("")+'<h3>Individual cohorts</h3>'+api.cohortStatus(v).filter(w=>!w.titanId).map(w=>'<div class="task-line"><div><b>'+esc(w.kind)+' × '+num(w.count)+'</b><small>Members '+num(w.firstMember)+'–'+num(w.firstMember+w.count-1)+' · power '+w.power+' · lineage '+w.generation+' · '+(v.suspendAll?(w.resumeDuringAll?"temporarily enabled":"globally suspended")+(w.savedSuspended||w.roleSuspended?" · previously suspended":""):w.savedSuspended?"individually suspended":w.roleSuspended?"role suspended":w.active?"working":"enabled")+'</small></div>'+request({type:"suspendCohort",id:w.id,firstMember:w.firstMember,count:w.count,value:v.suspendAll?!w.suspended:!w.savedSuspended},v.suspendAll?(w.suspended?"Resume temporarily":"Suspend again"):(w.savedSuspended?"Enable cohort":"Suspend cohort"))+'</div>').join("")+openPolicy("production","Production policies"))
  if($("policies").open)setHTML("policy-content",'<div class="controls">'+["proofs","production","equipment","logistics","salvage","recovery"].map(x=>openPolicy(x,x==="proofs"?"construction":x)).join("")+'</div>'+policyHtml(policyPage));
- stampIntents();
+ pruneKeyboard();stampIntents();
  }
  // The journal and captured state are essential. Optional diagnostics must not prevent their export.
  function playtestRecord(){const record={schema:"D-R.13-industrial-candidate",final:api.save(v),state:v},errors={};
@@ -766,7 +795,7 @@ export function mountConversionOpening(api){
  $("allocation-confirm").addEventListener("cancel",e=>{e.preventDefault();closeAllocationConfirmation();render()});
  $("info").addEventListener("close",()=>{if(resourceInfoKey)$("resource-"+resourceInfoKey)?.focus({preventScroll:true});resourceInfoKey=null});
  $("info").addEventListener("click",e=>{if(e.target!==$("info"))return;const b=$("info").getBoundingClientRect();if(e.clientX<b.left||e.clientX>b.right||e.clientY<b.top||e.clientY>b.bottom)$("info").close()});
- document.addEventListener("click",e=>{const r=e.target.closest("[data-resource]");if(r){openResourceInfo(r.dataset.resource);return}const b=e.target.closest("button");if(!b)return;const d=b.dataset;pressedControl=null;if(!checkIntent(b,e)){e.preventDefault();return}try{
+ document.addEventListener("click",e=>{const r=e.target.closest("[data-resource]");if(r){cancelKeyboard();openResourceInfo(r.dataset.resource);return}const b=e.target.closest("button");if(!b)return;const d=b.dataset;pressedControl=null;if(!checkIntent(b,e)){e.preventDefault();return}try{
   if(b.type==="submit"&&b.form?.dataset.policyForm){const pending={form:b.form,binding:activeIntent?.binding};submitIntent=pending;setTimeout(()=>{if(submitIntent===pending)submitIntent=null},0);return}
   if(d.reviewAllocation){const a=allocationDrafts.get(d.reviewAllocation);if(a){a.invalid.clear();editScopes.delete(scopeKey(b));message="Updated allocation reviewed.";render()}return}
   if(d.portraitBack){portraitBack();return}
@@ -790,5 +819,5 @@ export function mountConversionOpening(api){
  document.addEventListener("input",e=>{const x=e.target;if(directRequest(x))return;if(recordDraft(x)){updateEdit(x);render()}});
  document.addEventListener("change",e=>{const x=e.target;if(directRequest(x)){if(!checkDirect(x))return;try{const r=bound();if(x.dataset.firing&&choice==="thermal-allocation"||x.id==="thermal-forge-fuel")x.blur();if(!send(r)){x.blur();restoreDirectSelection(x)}if(x.id==="thermal-forge-fuel")$("thermal-forge-fuel")?.focus({preventScroll:true})}finally{activeIntent=null}return}if(recordDraft(x)){updateEdit(x);if(x.dataset.batch)persist();render()}});
  $("load").addEventListener("change",async e=>{try{const file=e.target.files[0];if(!file)return;const raw=await file.text(),d=JSON.parse(raw);const prior=Object.keys(legacyArtifacts).find(version=>d?.schema==="awakening-conversion-"+version);if(prior)throw Error("Schema "+prior+" save. Open the schema "+prior+" standalone below to continue this run.");if(d?.schema&&d.schema!==saveSchema)throw Error("This save requires its original build. This build uses schema "+saveVersion+".");const state=api.load(raw),stored=replaceSession(state,d.ui??{sceneContinued:!!state.discoveries.embody});$("save-status").textContent=stored?"Save restored.":"Save restored in this session; automatic save failed.";render()}catch(x){$("save-status").textContent=x.message}finally{$("load").value=""}});
- showSaveCompatibility();restore();render();setInterval(()=>{const now=performance.now(),dt=Math.floor(now-last);last+=dt;if(document.hidden||broken||dt<=0)return;try{const wasRepeating=!!v.selected;v=api.advanceTo(v,v.now+dt);if(wasRepeating&&!v.selected)persist();events();render();if(now-lastSave>3000){persist();lastSave=now}}catch(e){broken=true;message="Simulation stopped: "+e.message;render()}},100);document.addEventListener("visibilitychange",()=>{last=performance.now();$("mw").dataset.hiddenPage=String(document.hidden||portraitPage!=="work");persist()});window.addEventListener("pagehide",persist);window.addEventListener("resize",render);
+ showSaveCompatibility();restore();render();setInterval(()=>{const now=performance.now(),dt=Math.floor(now-last);last+=dt;if(document.hidden||broken||dt<=0)return;try{const wasRepeating=!!v.selected;v=api.advanceTo(v,v.now+dt);if(wasRepeating&&!v.selected)persist();events();render();if(now-lastSave>3000){persist();lastSave=now}}catch(e){broken=true;message="Simulation stopped: "+e.message;render()}},100);document.addEventListener("visibilitychange",()=>{if(document.hidden)cancelKeyboard();last=performance.now();$("mw").dataset.hiddenPage=String(document.hidden||portraitPage!=="work");persist()});window.addEventListener("pagehide",persist);window.addEventListener("resize",render);
 }
