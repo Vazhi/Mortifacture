@@ -2406,7 +2406,9 @@ function mountConversionOpening(api){
  function portraitAction(c,label,primary=true){
   if(!c?.visible||c.complete)return "";
   const disabled=!c.ready||c.current||broken;
-  return '<div data-mw-key="action-'+esc(c.id)+'"><button class="'+(primary?"action":"secondary")+'" data-admit="'+actionMode(c)+'" data-op="'+esc(c.id)+'" '+(disabled?"disabled":"")+'>'+esc(c.current?"In progress · "+label:label)+'</button><p class="action-state">'+esc(c.current?"Committed · "+money(c.cost)+" · "+rate(c.duration/1000)+"s":c.ready?money(c.cost)+" · "+rate(c.duration/1000)+"s":c.missing.join(" · ")||"Unavailable")+'</p></div>';
+  const redirect=reason=>{const m=/^Need [0-9]+ more (remains|mana)$/.exec(reason),op=m&&({remains:"recover",mana:"draw"}[m[1]]);return op&&find(op)?'<button class="secondary" data-go="'+op+'">'+esc(reason)+'</button>':esc(reason)};
+  const state=c.current?esc("Committed · "+money(c.cost)+" · "+rate(c.duration/1000)+"s"):c.ready?esc(money(c.cost)+" · "+rate(c.duration/1000)+"s"):(c.id==="animate"?c.missing.map(redirect).join(" · "):esc(c.missing.join(" · ")))||"Unavailable";
+  return '<div data-mw-key="action-'+esc(c.id)+'"><button class="'+(primary?"action":"secondary")+'" data-admit="'+actionMode(c)+'" data-op="'+esc(c.id)+'" '+(disabled?"disabled":"")+'>'+esc(c.current?"In progress · "+label:label)+'</button><p class="action-state">'+state+'</p></div>';
  }
  function portraitDetailGroup(key,label,markup){
   return markup?'<details data-disclosure="'+esc(key)+'" data-mw-key="'+esc(key)+'"><summary>'+esc(label)+'</summary>'+markup+'</details>':"";
