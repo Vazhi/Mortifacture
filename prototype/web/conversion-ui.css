@@ -251,3 +251,11 @@ dialog{--panel:#171e24;--border:#65563f;--accent:#d7b780;--muted:#a0aeb9;backgro
 #mw #activity button[hidden]{display:none!important}
 #mw #activity #current{font-size:11px}
 @media(max-width:320px){#mw #activity.has-workers{grid-template-columns:minmax(0,1fr) 73px 45px}#mw #activity.opening{grid-template-columns:minmax(0,1fr) 78px 45px}}
+
+/* W1 residual: independent feedback and fixed geometry, preserving actual task readout. */
+#mw #activity{grid-template-rows:44px 26px 3px}
+#mw #mw-feedback{grid-column:1/-1;height:26px;min-width:0;line-height:13px;font:11px/13px system-ui;color:#e6cc9b;overflow-y:auto;overflow-wrap:anywhere;scrollbar-width:thin}
+#mw #mw-feedback[hidden]{display:block!important;visibility:hidden}
+#mw #progress{grid-column:1/-1;grid-row:3}
+#task-feedback,#info-feedback{color:#e6cc9b;font-size:12px}
+#mw [data-review-allocation]{display:block;margin-top:6px;min-height:44px}

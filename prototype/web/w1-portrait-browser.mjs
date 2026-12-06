@@ -3,6 +3,7 @@ import {mkdirSync,readFileSync,writeFileSync} from "node:fs";
 import {fileURLToPath} from "node:url";
 import {chromium} from "playwright";
 import {conversionOpening as api} from "../conversion-opening.mjs";
+import {containmentTrainedRoute} from "../containment-trained-fixtures.mjs";
 
 const source=readFileSync(new URL("./mortifacture-D-R.13-industrial.html",import.meta.url),"utf8");
 const out=new URL("./test-output/",import.meta.url);mkdirSync(out,{recursive:true});
@@ -43,8 +44,19 @@ function inquirySave(){
  push(141500,{type:"thermalParticipant",id:1});
  return JSON.stringify({schema:"awakening-conversion-69",technicalCap:256,at:141500,journal});
 }
+function residualFixture(api){
+ let v=containmentTrainedRoute(api,{sequence:["Binding","Binding","Runic"]});
+ const submit=r=>v=api.submit(v,r);
+ submit({type:"protectLichCommitment"});submit({type:"suspendWorkers",value:true});submit({type:"modifyTarget",op:"empower",kind:"collector"});submit({type:"empowerPolicy",mode:"lowest"});submit({type:"select",op:"draw"});v=api.advanceTo(v,v.now+120000);submit({type:"stop"});submit({type:"select",op:"empower"});
+ for(let i=0;i<15;i++){const j=api.lichJob(v);if(!j)break;const before=api.titanStatus(v).targets,next=api.advanceTo(v,j.due),after=api.titanStatus(next).targets,w=before.find(x=>x.cohortCount>1&&!after.some(y=>y.id===x.id&&y.firstMember===x.firstMember&&y.cohortCount===x.cohortCount));if(w)return {before:v,after:next,dt:j.due-v.now,member:w};v=next}throw Error("No natural interval drift witness");
+}
+function residualStation(api,seed){
+ let v=api.submit(seed,{type:"stop"});const pay=op=>{const q=api.status(v,op);if(!q.ready)throw Error(op+": "+q.missing.join(" · "));v=api.advanceTo(api.submit(v,{type:"invoke",op}),v.now+q.duration)};
+ for(let i=0;i<30&&!api.status(v,"lattice").ready;i++){const q=api.status(v,"lattice"),a=api.available(v);pay((q.cost.mana??0)>a.mana?"draw":(q.cost.remains??0)>a.remains?"recover":"refine")}pay("lattice");
+ const q=api.status(v,"expandWorkshop");if(!q.ready)throw Error("Workshop expansion not ready: "+q.missing.join(" · "));v=api.submit(v,{type:"invoke",op:"expandWorkshop"});const j=api.lichJob(v);return {before:v,after:api.advanceTo(v,j.due),dt:j.due-v.now}
+}
 async function run(browser){
- const failures=[],errors=[];let passed=0,index=0;
+ const failures=[],errors=[];let passed=0,index=0,residual=null;
  const setup=async({viewport=phone,saved=null,ui={},touch=true,realTime=false}={})=>{
   const ctx=await browser.newContext({viewport,hasTouch:touch,reducedMotion:realTime?"no-preference":"reduce"});
   await ctx.route(/^https?:/,route=>route.abort());
@@ -88,7 +100,7 @@ async function run(browser){
   for(const f of ["Thermal","Binding","Runic"]){
    await mode(p,f);await tool(p,"architecture").tap();await visible(p.locator('#mw-content [data-go="developExcavation"]'),f+" shared excavation");
    await tool(p,"workers").tap();await visible(action(p,"animate"),f+" neutral construction");assert.match(await p.locator("#mw-content").innerText(),/collectors · 1/i);assert.match(await p.locator("#mw-content").innerText(),/Configured per member:/);assert.equal(await p.getByText("View collector work",{exact:true}).count(),0);
-   await nav(p,"inquiry").tap();await visible(p.locator("#mw-content > [data-go=trialTransmutation"+f+"]"),"Mixed inquiry frontier");assert.equal(await p.locator("#mw-content [data-card]").count(),0);
+   await nav(p,"inquiry").tap();await visible(p.locator("#mw-content > [data-go=trialTransmutation"+f+"]"),"Mixed inquiry frontier");const frontier=await p.locator("#mw-content [data-go]").evaluateAll(xs=>xs.map(x=>x.dataset.go));await nav(p,"work").tap();await p.locator("#mw-thermal-spot").tap();assert.deepEqual(await p.locator("#mw-content [data-go]").evaluateAll(xs=>xs.map(x=>x.dataset.go)),frontier,"Generic hotspot and nav share frontier");assert.equal(await p.locator("#mw-content [data-card]").count(),0);
    assert.equal(api.save(await state(p)),saved,"View changes do not issue commands");
    await oneSurface(p);
    const research=p.locator('#mw-content [data-go="research-'+f+'"]');
@@ -126,7 +138,7 @@ async function run(browser){
   await p.getByText("Save restored.",{exact:true}).waitFor();
   assert.equal(api.save(await state(p)),api.save(expected));await p.locator('[data-close="session"]').click();
   assert.equal(await displayed(p,"mw-collector-3"),true);assert.equal(await displayed(p,"mw-apparatus"),true);
-  await mode(p,"Thermal");await p.locator("#mw-thermal-spot").click();
+  await mode(p,"Thermal");await p.locator("#mw-thermal-spot").click();await visible(p.locator('#mw-content > [data-go="trialTransmutationThermal"]'),"Mixed hotspot frontier");await p.locator('#mw-content > [data-go="trialTransmutationThermal"]').click();
   const card=p.locator('#mw-content [data-card="trialTransmutationThermal"]');
   await visible(card,"Existing Thermal inquiry");await oneSurface(p);const begin=card.locator('[data-admit="project"][data-op="trialTransmutationThermal"]');
   await ready(begin,"Existing authoritative burn");await begin.click();const committed=await state(p);assert.equal(committed.project.op,"trialTransmutationThermal");
@@ -167,7 +179,7 @@ async function run(browser){
  });
  await test("purchased research disappears from action navigation",async()=>{
   const p=await setup({viewport:desktop,saved:inquirySave(),touch:false});
-  await mode(p,"Thermal");await p.locator("#mw-thermal-spot").click();
+  await mode(p,"Thermal");await p.locator("#mw-thermal-spot").click();await visible(p.locator('#mw-content > [data-go="trialTransmutationThermal"]'),"Mixed hotspot frontier");await p.locator('#mw-content > [data-go="trialTransmutationThermal"]').click();
   await ready(p.locator('#mw-content [data-admit="project"][data-op="trialTransmutationThermal"]'),"Thermal inquiry");
   await p.locator('#mw-content [data-admit="project"][data-op="trialTransmutationThermal"]').click();await tick(p,12000);
   let v=await state(p);assert.equal(v.activeTraits.imprintRefine,"Thermal");
@@ -190,18 +202,43 @@ async function run(browser){
   await mode(q,"Binding");await nav(q,"inquiry").click();
   await visible(q.locator('#mw-content [data-go="research-Binding"]'),"Other unpurchased research remains accessible");
  });
- await test("focused draft, held allocation and canceled trial",async()=>{
+ await test("focused draft, held allocation and separate true confirmation outcomes",async()=>{
   const p=await setup({viewport:desktop,touch:false,saved:inquirySave(),ui:{portraitPage:"inquiry",portraitFamily:"Binding",choice:"trialTransmutationBinding",portraitDetail:true}});
   const card=p.locator('#mw-content [data-card="trialTransmutationBinding"]');await visible(card,"Binding inquiry");
-  const disclosure=card.locator('details[data-disclosure="allocation"] summary');await disclosure.click();
+  await card.locator('details[data-disclosure="allocation"] summary').click();
   const fields=card.locator('input[data-trial-op="trialTransmutationBinding"]');assert((await fields.count())>=2);
-  const first=fields.first();await first.fill("1");await first.focus();const before=await state(p);
-  await tick(p,137);assert.equal(await first.inputValue(),"1","Focused edit survives live refresh");
-  const review=card.locator('[data-custom-trial="trialTransmutationBinding"]');await review.scrollIntoViewIfNeeded();const box=await review.boundingBox();assert(box);
-  await p.mouse.move(box.x+box.width/2,box.y+box.height/2);await p.mouse.down();
-  p.on("dialog",d=>d.dismiss());await fields.nth(1).fill("0");await p.mouse.up();
-  assert.equal((await state(p)).journal.length,before.journal.length,"Changed allocation while held cannot issue a trial");
-  const saved=api.save(await state(p));await review.click();assert.equal(api.save(await state(p)),saved,"Dismissed or blocked review cannot debit");
+  const first=fields.first();await first.fill("1");await first.focus();await tick(p,137);assert.equal(await first.inputValue(),"1","Focused edit survives live refresh");
+  const second=fields.nth(1),old=await second.inputValue(),changed=old==="0"?"1":"0",review=card.locator('[data-custom-trial="trialTransmutationBinding"]');
+  await review.scrollIntoViewIfNeeded();const box=await review.boundingBox();assert(box);let dialogs=0,accept=false;p.on("dialog",d=>{dialogs++;return accept?d.accept():d.dismiss()});
+  await p.mouse.move(box.x+box.width/2,box.y+box.height/2);await p.mouse.down();await second.fill(changed);assert.equal(await second.inputValue(),changed);const stale=api.save(await state(p));await p.mouse.up();
+  assert.equal(dialogs,0,"Stale held allocation must not open confirmation");assert.equal(api.save(await state(p)),stale,"No command or debit");assert.match(await p.locator("#mw-feedback").innerText(),/No command sent/i);
+  const canceled=api.save(await state(p));await review.click();assert.equal(dialogs,1,"Fresh review actually reaches native confirmation");assert.equal(api.save(await state(p)),canceled,"True cancel makes no command or debit");
+  accept=true;const before=await state(p);await review.click();const committed=await state(p);assert.equal(dialogs,2);assert.equal(committed.journal.length,before.journal.length+1);assert.equal(committed.journal.at(-1).request.type,"invokeTrial");assert.equal(committed.journal.at(-1).request.op,"trialTransmutationBinding");assert.deepEqual(committed.stock,before.stock,"Pay only at settlement");
+ });
+ await test("natural interval drift, held Titan allocation, deliberate reselection and span binding",async()=>{
+  const witness=residual??=residualFixture(api),p=await setup({viewport:desktop,touch:false,saved:api.save(witness.before),ui:{portraitPage:"work",portraitTool:"workers",choice:"titans",portraitDetail:true}});
+  const row=p.locator('[data-titan-first="'+witness.member.firstMember+'"]');await row.fill("2");await row.focus();
+  const review=p.locator("[data-titan-join]");await review.scrollIntoViewIfNeeded();const box=await review.boundingBox();assert(box);let dialogs=0,accept=false;p.on("dialog",d=>{dialogs++;return accept?d.accept():d.dismiss()});
+  await p.mouse.move(box.x+box.width/2,box.y+box.height/2);await p.mouse.down();await tick(p,witness.dt);
+  const after=await state(p);assert.equal(after.journal.length,witness.before.journal.length,"Natural tick, not another command");assert(!api.titanStatus(after).targets.some(w=>w.id===witness.member.id&&w.firstMember===witness.member.firstMember&&w.cohortCount===witness.member.cohortCount));
+  const saved=api.save(after);await p.mouse.up();assert.equal(dialogs,0);assert.equal(api.save(await state(p)),saved);await visible(p.locator('[data-review-allocation="titans"]'),"Persistent member invalidation");
+  await review.press("Enter");assert.equal(dialogs,0);assert.equal(api.save(await state(p)),saved,"Enter cannot bypass invalidation");
+  await p.locator("#stop").click();const fresh=api.titanStatus(await state(p)).targets.find(w=>w.firstMember===witness.member.firstMember&&w.cohortCount>=2);assert(fresh);
+  const changedRow=p.locator('[data-titan-first="'+fresh.firstMember+'"]');assert.equal(await changedRow.inputValue(),"0");await changedRow.fill("2");await p.locator('[data-review-allocation="titans"]').click();
+  const cancel=api.save(await state(p));await review.click();assert.equal(dialogs,1,"Actual Titan confirmation");assert.equal(api.save(await state(p)),cancel);
+  accept=true;const before=await state(p);await review.click();let v=await state(p);assert.equal(dialogs,2);assert.equal(v.journal.length,before.journal.length+1);assert.deepEqual(v.journal.at(-1).request.targets,[{id:fresh.id,firstMember:fresh.firstMember,cohortCount:fresh.cohortCount,count:2}]);const job=api.lichJob(v);await tick(p,job.due-v.now);
+  v=await state(p);const g=api.titanStatus(v).groups.at(-1);assert(g);const span=p.locator("#titan-span-"+g.id),apply=p.locator('[data-titan-policy="'+g.id+'"]');await span.fill("2");await apply.click();v=await state(p);assert.equal(v.journal.at(-1).request.type,"titanPolicy");assert.equal(v.journal.at(-1).request.span,2);
+ });
+ await test("natural station price drift, implicit form submission and live feedback",async()=>{
+  const w=residualStation(api,(residual??=residualFixture(api)).before),p=await setup({viewport:desktop,touch:false,saved:api.save(w.before),ui:{portraitPage:"work",portraitTool:"architecture",choice:"direction",portraitDetail:true}});
+  await p.locator('#mw-content [data-policy-open="proofs"]').click();
+  const f=p.locator('form[data-policy-form="stationOrder"]'),count=f.locator('[name="count"]');await count.fill("1");await count.focus();
+  await tick(p,w.dt);const after=await state(p);assert.equal(after.workshopExtra,w.before.workshopExtra+1);assert.notDeepEqual(api.status(after,"expandWorkshop").cost,api.status(w.before,"expandWorkshop").cost);
+  assert.match(await f.locator("[data-station-terms]").innerText(),/12 mana/);const saved=api.save(after);await count.press("Enter");assert.equal(api.save(await state(p)),saved,"Stale implicit submit does not place order");assert.match(await p.locator("#policy-error").innerText(),/No command sent/i);
+  await f.evaluate(el=>el.dispatchEvent(new SubmitEvent("submit",{bubbles:true,cancelable:true})));const v=await state(p);assert.equal(v.journal.length,after.journal.length+1);assert.equal(v.journal.at(-1).request.type,"stationOrder");
+  await p.locator('[data-close="policies"]').click();await p.locator("#tasks-open").click();const priority=p.locator('#task-content [data-priority="lich"]'),oldPriority=await priority.inputValue(),newPriority=oldPriority==="2"?"0":"2";await priority.selectOption(newPriority);let set=await state(p);assert.equal(set.journal.at(-1).request.type,"priority");assert.equal(set.journal.at(-1).request.value,Number(newPriority));await p.locator('[data-close="tasks"]').click();await tool(p,"lich").click();await action(p,"draw").click();await p.locator("#suspend-all").click();
+  assert.match(await p.locator("#current").innerText(),/Draw|channel/i);assert.match(await p.locator("#mw-feedback").innerText(),/Workers resumed|Workers suspended/);
+  await tick(p,6500);assert.match(await p.locator("#current").innerText(),/Draw|channel/i);assert.equal(await p.locator("#mw-feedback").getAttribute("hidden"),"");
  });
  await test("real-time first Draw and keyboard stop",async()=>{
   const p=await setup({viewport:{width:390,height:740},touch:true,realTime:true});
@@ -261,7 +298,7 @@ async function run(browser){
   }
  });
  await test("repeat completion reports idle, not a stale requirement",async()=>{
-  const p=await setup({viewport:desktop,touch:false});
+  const p=await setup({viewport:{width:320,height:568},touch:true});
   await action(p,"draw").click();await tick(p,2000);await p.locator("#stop").click();
   const stockBox=await p.locator("#resources").boundingBox();
   await action(p,"recover").click();
@@ -280,7 +317,7 @@ async function run(browser){
   assert.equal(await restored.locator(".repeat-stopped").count(),0);
   assert.equal(api.save(await state(restored)),api.save(v));
  });
- console.log("W1 Chromium summary: "+JSON.stringify({passed,failed:failures.length,failures,errors}));assert.equal(passed+failures.length,10);assert.equal(failures.length,0);
+ console.log("W1 Chromium summary: "+JSON.stringify({passed,failed:failures.length,failures,errors}));assert.equal(passed+failures.length,12);assert.equal(failures.length,0);
 }
 assert.equal(process.argv.length,2);
 const browser=await chromium.launch({headless:true,timeout:15000});try{console.log("Chromium "+browser.version());await run(browser)}finally{await browser.close()}
