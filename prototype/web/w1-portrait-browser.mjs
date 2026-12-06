@@ -133,7 +133,7 @@ async function run(browser){
    await visible(research,"Research shortcut visible on inquiry frontier");await research.tap();
    await visible(p.locator('#mw-content [data-card="research-'+f+'"]'),"Actual research card");
    assert.equal(api.save(await state(p)),saved,"Research inspection does not purchase or change state");
-   await p.locator("[data-portrait-back]").tap();await oneSurface(p);assert.equal(await p.locator("#mw-content [data-card]").count(),0);
+   assert.equal(await p.locator("#mw-content [data-portrait-back]").count(),0,"No duplicate Inquiry navigation");await nav(p,"inquiry").tap();await oneSurface(p);assert.equal(await p.locator("#mw-content [data-card]").count(),0);assert.equal(await p.locator("#mw-content > [data-mw-key=heading],#mw-content > [data-mw-key=description],#mw-content > [data-mw-key=title]").count(),0,"No redundant Inquiry introduction");
    await visible(p.locator('#mw-content > [data-go="research-'+f+'"]'),"Research visible on inquiry overview");
    await nav(p,"work").tap();await visible(p.locator("#mw-tools"),"Workshop restores its own controls");await tool(p,"architecture").tap();await visible(p.locator('#mw-content > [data-go="research-'+f+'"]'),"Research directly accessible in Architecture");
    await tool(p,"lich").tap();
