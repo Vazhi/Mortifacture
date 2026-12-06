@@ -87,7 +87,7 @@ export function mountConversionOpening(api){
    case "fragmentStructure":return api.structureQuote(v,r.id);
    case "abandonArchitecture":return api.abandonPreview(v,r.stage);
    case "demand":{const q=api.demandStatus(v,r.kind);return {cost:q.cost,quote:q.quote,canRequest:q.canRequest,inheritance:api.inheritanceStatus(v,r.kind),role:r.kind}}
-   case "stop":{const j=api.lichJob(v);if(context.pilot&&v.selected!=="thermalPilot"&&j?.op!=="thermalPilot")throw Error("Reaction no longer active");return {selected:v.selected,manual:v.manual,project:v.project,job:jobIdentity(j),pilot:v.thermal.pilot}}
+   case "stop":{const j=api.lichJob(v);if(context.pilot&&v.selected!=="thermalPilot"&&j?.op!=="thermalPilot")throw Error("Reaction no longer active");if(context.transmutation&&(v.project?.op!=="trialTransmutationThermal"||j?.op!=="trialTransmutationThermal"))throw Error("Transmutation no longer active");return {selected:v.selected,manual:v.manual,project:v.project,job:jobIdentity(j),pilot:v.thermal.pilot}}
    case "cancelDemand":return {queue:v.queue.filter(q=>q.kind===r.kind),jobs:affectedJobs(j=>j.birth===r.kind&&j.demandId!=null)};
    case "cancelStationOrder":return {order:api.stationOrderStatus(v).active,jobs:affectedJobs(j=>!!j.stationOrder)};
    case "stationOrder":{const q=api.stationOrderStatus(v),s=api.status(v,r.op);return {available:q.available,level:r.op==="expandWorkshop"?v.workshopExtra:v.conduitExtra,cost:s.cost,duration:s.duration,quote:s.quote,architecture:v.architecture.assembler,assemblers:v.workers.filter(w=>w.kind==="assembler").map(w=>materialWorker(w.id)),payment:r.payment}}
@@ -121,7 +121,7 @@ export function mountConversionOpening(api){
   if(d.admit)return makeBinding({type:d.admit,op:d.op});
   if(d.thermalExperiment||d.customTrial||d.pilot){const op=d.pilot?"thermalPilot":d.thermalExperiment??d.customTrial;allocationTargets(op,true);return makeBinding(d.pilot?pilotRequest(d.pilot==="repeat"):d.thermalExperiment?thermalTrialRequest(op):explicitTrial(op))}
   if(d.demand)return makeBinding({type:"demand",kind:d.demand,count:Number($("demand-count").value)});
-  if(d.request){const r=JSON.parse(d.request);return makeBinding(r,r.type==="stop"?{pilot:true}:{})}
+  if(d.request){const r=JSON.parse(d.request);return makeBinding(r,r.type==="stop"?(b.id==="mt-action"?{transmutation:true}:{pilot:true}):{})}
   if(d.runeOrder)return makeBinding(runeRequest(d.runeOrder));
   if(d.correction)return makeBinding(correctionRequest(d));
   if(d.titanJoin||d.titanSeparate)return makeBinding(titanRequest(d));
