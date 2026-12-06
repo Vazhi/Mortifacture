@@ -1,1 +1,47 @@
 .thermal-readings{display:flex;justify-content:space-between;gap:4px;font-size:.76rem}.thermal-readings b{color:var(--gold)}.substrate-lot{border-top:1px solid var(--border);padding:4px 0}.substrate-lot small{display:block}.substrate-lot .controls{margin-top:4px}#thermal-participant{max-width:62%;font-size:.74rem}@media(max-height:460px){.thermal-readings{font-size:.7rem}}
+
+/* W2 — scoped approved Thermal Transmutation apparatus/instrument styles. */
+#mt .scene{position:relative;background:#151b24}
+#mt svg{display:block}
+#mt .scene svg{width:100%;height:auto}
+#mt .scene-heading{position:absolute;top:12px;left:0;right:0;text-align:center;pointer-events:none}
+#mt .scene-heading span{font:9px system-ui;letter-spacing:3px;color:#c9b38e}
+#mt .scene-heading h1{font-weight:normal;font-size:23px;margin:5px 0;color:#f3d39c;text-shadow:0 2px 6px #000,0 0 16px #000}
+#mt .instrument-panel{position:relative;background:linear-gradient(135deg,#20262d,#11171e 55%,#262a30);border-top:2px solid #9a8059;padding:0 12px 11px}
+#mt .screw{position:absolute;width:7px;height:7px;border-radius:50%;border:1px solid #c6ab81;background:linear-gradient(135deg,#7c715f 44%,#242730 45%,#242730 56%,#7c715f 57%);top:10px}
+#mt .dial{max-width:355px;margin:auto}
+#mt .dial svg{width:100%;height:auto}
+#mt .pulse-box{display:flex;align-items:center;justify-content:space-between;gap:10px;border-top:1px solid #62543e;padding:12px 5px 1px}
+#mt .pulse-heading{font:10px system-ui;letter-spacing:1.4px;color:#c4b28d;text-transform:uppercase}
+#mt .pulse-reading{font:13px system-ui;color:#dcd6c9;margin-top:5px}
+#mt .runes{display:flex;gap:8px;align-items:center}
+#mt .rune{width:29px;height:29px;transform:rotate(45deg);border:1px solid #665d4e;background:#191e25;display:flex;align-items:center;justify-content:center;border-radius:4px}
+#mt .rune b{transform:rotate(-45deg);color:#5d605f;font-size:17px;font-weight:normal}
+#mt .rune.lit{background:radial-gradient(#e7b365,#735027);border-color:#ffdb94;box-shadow:0 0 14px #dd8d3844,inset 0 0 7px #ffc57955}
+#mt .rune.lit b{color:#fff4cf}
+#mt .action-area{padding:13px;background:linear-gradient(#171d24,#0e151c)}
+#mt .participant{width:100%;display:flex;gap:12px;align-items:center;text-align:left;border:1px solid #615640;border-radius:6px;background:linear-gradient(120deg,#242c32,#182129);padding:10px}
+#mt .portrait{width:41px;height:43px;flex-shrink:0;background:radial-gradient(#3d4c51,#151b22);border:1px solid #847455;border-radius:5px}
+#mt .participant-name{font-size:14px;color:#e5d7b9}
+#mt .participant-sub{font:10px system-ui;color:#a6b5bb;margin-top:4px}
+#mt .details{font:11px/1.6 system-ui;color:#aab9c4;background:#121a22;border:1px solid #34414a;padding:9px 12px;margin-top:5px;border-radius:5px}
+#mt .facts{display:flex;justify-content:space-between;align-items:center;gap:10px;font:11px system-ui;color:#a5b2bd;margin:12px 1px 10px}
+#mt .facts strong{font-weight:500;color:#e4d5b6}
+#mt .primary{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;padding:13px;border:1px solid #b38b53;background:linear-gradient(#51422e,#2a241d);border-radius:6px;color:#f4d4a0;letter-spacing:1.2px;font:600 12px system-ui;box-shadow:inset 0 0 15px #cf965717}
+#mt .primary:active{background:#6a5233}
+#mt .statusline{text-align:center;font:10px/1.5 system-ui;color:#a6b0b8;padding:9px 3px 0}
+#mt .flow{stroke-dasharray:4 10;animation:mtflow 1.7s linear infinite}
+#mt .float{animation:mtfloat 3s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:center}
+#mt .flame{animation:mtflicker 1.6s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:bottom center}
+#mt .ember{animation:mtfloat 1.8s ease-in-out infinite alternate;transform-box:fill-box}
+#mt .needle{transition:none}
+#mt .inactive .flow,#mt .inactive .flame,#mt .inactive .ember{animation-play-state:paused}
+@keyframes mtflow{to{stroke-dashoffset:-42}}
+@keyframes mtfloat{to{transform:translateY(-6px)}}
+@keyframes mtflicker{to{transform:scale(.94,1.11);opacity:.85}}
+#mt{--ink:#e7dfcf;color:var(--ink);font-family:Georgia,serif;min-width:0;border:1px solid #6a5941;border-radius:10px;overflow:hidden;background:#0c1118}
+#mt *{box-sizing:border-box}#mt .scene{position:relative;background:#151b24}#mt .scene svg{width:100%;height:auto}#mt .participant{min-height:44px}#mt select{width:100%;max-width:100%;min-height:44px}#mt .primary{min-height:44px}#mt .primary:disabled{opacity:.5}#mt .mt-quote{font:12px/1.5 system-ui;color:#dcd6c9}#mt .details summary{min-height:44px;display:flex;align-items:center;cursor:pointer}#mt .details{overflow-wrap:anywhere}#mt .facts{display:flex;flex-wrap:wrap;grid-template-columns:none}#mt .runes{flex-shrink:0;padding:4px}#mt .pulse-reading{overflow-wrap:anywhere}#mt .scene-heading h1{font-size:clamp(18px,5vw,23px)}@media(prefers-reduced-motion:reduce){#mt .flow,#mt .float,#mt .flame,#mt .ember{animation:none!important}}
+
+/* Shared W1 hidden-workshop rule must not pause the visible W2 apparatus. */
+#mw[data-hidden-page=true] #mt-scene:not(.inactive) .flow,#mw[data-hidden-page=true] #mt-scene:not(.inactive) .flame,#mw[data-hidden-page=true] #mt-scene:not(.inactive) .ember,#mw[data-hidden-page=true] #mt-scene:not(.inactive) .float{animation-play-state:running!important}
+#mt .scene-heading h1,#mw #mt .scene-heading h1{margin:5px 0;color:#f3d39c;font-weight:normal}#mt .participant-name,#mt .participant-sub{overflow-wrap:anywhere}#mt .action-area label{display:block;margin-top:8px}
