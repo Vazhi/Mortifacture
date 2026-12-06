@@ -158,15 +158,6 @@ html,body{background:#10151c;overflow:hidden;height:100%;width:100%}
 #mw .workspace details>summary::before{content:"▸";margin-right:3px}
 #mw .workspace details[open]>summary::before{content:"▾"}
 #mw .workspace details{min-width:0}
-#mw-catalog{margin-top:10px;border-top:1px solid #65563f}
-#mw #tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;background:transparent;border:0;min-height:0;padding:3px 0;font-family:system-ui}
-#mw #tabs button{grid-column:auto;grid-row:auto;min-height:44px;white-space:normal;overflow-wrap:anywhere;background:#202a32;border:1px solid #53544c;color:#c0cbd0}
-#mw #tabs button[aria-current=true]{border-color:#c3a16a;background:#3b3025;color:#f6d9a8}
-#mw #tabs .tab-label{white-space:normal}
-#mw #screen{display:block;overflow:visible;min-height:0;margin-top:8px;font-family:system-ui}
-#mw #subnav{max-height:150px;grid-template-columns:repeat(3,minmax(0,1fr));margin-bottom:6px}
-#mw #subnav button{min-height:44px}
-#mw #detail{display:block;overflow:visible;min-height:0}
 #mw .decision{min-height:0;max-height:none;background:#171e24;border-color:#65563f;overflow:visible}
 #mw .decision button,#mw .decision select,#mw .decision input{min-height:44px}
 #mw .decision .worker{animation:none;background:#202a32}
@@ -191,3 +182,26 @@ dialog{--panel:#171e24;--border:#65563f;--accent:#d7b780;--muted:#a0aeb9;backgro
 #mw #mw-quick-draw{display:none}
 @media(max-height:720px){#mw #mw-quick-draw{display:block;background:linear-gradient(#51432e,#2c261f);border-color:#a98b5d;color:#f1d7a9;min-width:50px}#mw #activity{grid-template-columns:minmax(0,1fr) auto auto auto}#mw #activity #current{font-size:10px}}
 @media(max-width:320px){#mw #mw-collectors-spot{top:70%}}
+
+/* One contextual Workshop surface: selected action replaces its choice list.
+   Old category tabs and secondary decision screen no longer exist in the DOM. */
+#mw .mw-detail-view{min-width:0;display:grid;gap:7px}
+#mw .mw-back{min-height:44px;text-align:left;padding:6px 2px;font:12px system-ui;border:0;background:transparent;color:#d7b780;width:100%}
+#mw .mw-action-detail{display:flex;flex-direction:column;gap:8px;min-height:0;max-height:none;overflow:visible;border:1px solid #61543d;background:#171e24;border-radius:5px;padding:10px;font:12px/1.5 system-ui;color:#c5c7c4}
+#mw .mw-action-detail h2{font:normal 19px Georgia,serif;color:#ead2a5;overflow-wrap:anywhere}
+#mw .mw-action-detail h3{font:normal 16px Georgia,serif;color:#ead2a5}
+#mw .mw-action-detail p,#mw .mw-action-detail label{overflow-wrap:anywhere}
+#mw .mw-action-detail .benefit,#mw .mw-action-detail .state{display:block;overflow:visible;line-height:1.45}
+#mw .mw-action-detail button,#mw .mw-action-detail select,#mw .mw-action-detail input{min-height:44px;max-width:100%;min-width:0;white-space:normal}
+#mw .mw-action-detail button{background:#202a32;border:1px solid #53544c;border-radius:5px;color:#c0cbd0;font:11px system-ui;padding:8px}
+#mw .mw-action-detail button.primary{background:linear-gradient(#51432e,#2c261f);border-color:#a98b5d;color:#f1d7a9;font-weight:600}
+#mw .mw-action-detail button:disabled{opacity:.65}
+#mw .mw-action-detail .controls{flex-wrap:wrap;gap:6px}
+#mw .mw-action-detail .controls button{flex:1 1 100px;min-width:0}
+#mw .mw-action-detail .facts{grid-template-columns:repeat(2,minmax(0,1fr))}
+#mw .mw-action-detail .worker{background:#202a32;border-color:#455057;animation:none}
+#mw .mw-action-detail .fact{background:#202a32}
+#mw .mw-action-detail .fact button{width:100%;margin-top:4px}
+#mw .mw-action-detail select,#mw .mw-action-detail input[type=number]{background:#111b23;border-color:#65563f;border-radius:5px}
+#mw .mw-action-detail .detail{margin:0}
+#mw #objective{background:#171e24;border-color:#65563f;border-radius:5px}

@@ -7,6 +7,7 @@ import {conversionOpening as api} from "../conversion-opening.mjs";
 const source=readFileSync(new URL("./mortifacture-D-R.13-industrial.html",import.meta.url),"utf8");
 const out=new URL("./test-output/",import.meta.url);mkdirSync(out,{recursive:true});
 const key="mortifacture-conversion-69";
+const oneSurface=async p=>{assert.equal(await p.locator("#tabs,#subnav,#screen,#mw-catalog").count(),0,"No old UI mounted");assert((await p.locator("#mw-content [data-card]").count())<=1,"At most one action detail");if(await p.locator("#mw-content [data-card]").count()){assert.equal(await p.locator("#mw-content > .choice,#mw-content > .metrics,#mw-content > details").count(),0,"Detail replaces the contextual list")}};
 const phone={width:360,height:560},desktop={width:1280,height:800};
 const clock=({saved,ui})=>{
  let time=0,id=1;const intervals=new Map();
@@ -64,7 +65,7 @@ async function run(browser){
   const p=await setup();
   assert.equal(await displayed(p,"mw-body"),false);assert.equal(await displayed(p,"mw-collector-0"),false);assert.equal(await displayed(p,"mw-apparatus"),false);
   await p.evaluate(()=>{window.sceneIdentity=document.getElementById("mw-scene-svg");window.resourceIdentity=document.getElementById("resource-mana")});
-  await noOverflow(p);await geometry(p);await screenshot(p,"awakening-phone");
+  await noOverflow(p);await geometry(p);await oneSurface(p);await screenshot(p,"awakening-phone");
   const quick=p.locator("#mw-quick-draw");await ready(quick,"Immediately reachable Draw on short viewport");
   const recurring=async(op,ms,locator=action(p,op))=>{await ready(locator,op);await locator.tap();await tick(p,ms);await p.locator("#stop").tap()};
   let before=await state(p);await recurring("draw",2000,quick);let after=await state(p);assert.equal(commands(after,"draw").length-commands(before,"draw").length,1);assert.equal(after.stock.mana,2);
@@ -78,9 +79,9 @@ async function run(browser){
   for(const f of ["Thermal","Binding","Runic"]){
    await mode(p,f);await tool(p,"architecture").tap();await visible(p.locator('#mw-content [data-go="developExcavation"]'),f+" shared excavation");
    await tool(p,"workers").tap();await visible(action(p,"animate"),f+" neutral construction");assert.match(await p.locator("#mw-content").innerText(),/collectors · 1/i);
-   await nav(p,"inquiry").tap();assert.match(await p.locator("#detail [data-card]").getAttribute("data-card"),/^trialTransmutation/);
+   await nav(p,"inquiry").tap();assert.match(await p.locator("#mw-content [data-card]").getAttribute("data-card"),/^trialTransmutation/);
    assert.equal(api.save(await state(p)),saved,"View changes do not issue commands");
-   await tool(p,"lich").tap();
+   await oneSurface(p);await p.locator("[data-portrait-back]").tap();await oneSurface(p);assert.equal(await p.locator("#mw-content [data-card]").count(),0);await tool(p,"lich").tap();
   }
   await nav(p,"work").tap();await noOverflow(p);await geometry(p);
   assert(await p.evaluate(()=>sceneIdentity===document.getElementById("mw-scene-svg")&&resourceIdentity===document.getElementById("resource-mana")),"Persistent mounted assets");
@@ -109,8 +110,8 @@ async function run(browser){
   assert.equal(api.save(await state(p)),api.save(expected));await p.locator('[data-close="session"]').click();
   assert.equal(await displayed(p,"mw-collector-3"),true);assert.equal(await displayed(p,"mw-apparatus"),true);
   await mode(p,"Thermal");await p.locator("#mw-thermal-spot").click();
-  const card=p.locator('#detail [data-card="trialTransmutationThermal"]');
-  await visible(card,"Existing Thermal inquiry");const begin=card.locator('[data-admit="project"][data-op="trialTransmutationThermal"]');
+  const card=p.locator('#mw-content [data-card="trialTransmutationThermal"]');
+  await visible(card,"Existing Thermal inquiry");await oneSurface(p);const begin=card.locator('[data-admit="project"][data-op="trialTransmutationThermal"]');
   await ready(begin,"Existing authoritative burn");await begin.click();const committed=await state(p);assert.equal(committed.project.op,"trialTransmutationThermal");
   await tick(p,12000);const settled=await state(p);assert.equal(settled.activeTraits.imprintRefine,"Thermal","Actual paid breakthrough");
   await nav(p,"work").click();await noOverflow(p);await geometry(p);await screenshot(p,"retained-thermal");
@@ -123,7 +124,27 @@ async function run(browser){
   await nav(p,"work").tap();await noOverflow(p);await geometry(p);
   assert.equal(await p.evaluate(()=>matchMedia("(prefers-reduced-motion: reduce)").matches),true);
  });
- console.log("W1 Chromium summary: "+JSON.stringify({passed,failed:failures.length,failures,errors}));assert.equal(passed+failures.length,4);assert.equal(failures.length,0);
+ await test("one contextual surface, paid development and prior W1 UI migration",async()=>{
+  const save=inquirySave(),expected=api.load(save),p=await setup({viewport:desktop,saved:save,ui:{portraitPage:"legacy",screen:"Evolve",choice:"deepenDraw"},touch:false});
+  const detail=p.locator('#mw-content [data-card="deepenDraw"]');
+  await visible(detail,"Old W1 route migrates to the contextual Lich detail");await oneSurface(p);
+  assert.equal(api.save(await state(p)),api.save(expected),"Opening a quote changes no commands");
+  const cost=api.status(expected,"deepenDraw").cost,button=detail.locator('[data-admit="invoke"][data-op="deepenDraw"]');
+  await ready(button,"Actual development admission");
+  await button.click();const committed=await state(p),job=api.lichJob(committed);assert.equal(job.op,"deepenDraw");assert.deepEqual(job.cost,cost);
+  assert.equal(committed.stock.mana,expected.stock.mana,"Admission does not prepay");
+  await tick(p,job.due-committed.now);const settled=await state(p);
+  assert(settled.events.some(e=>e.type==="completed"&&e.jobId===job.id),"Actual paid completion");
+  const receipt=settled.events.find(e=>e.type==="completed"&&e.jobId===job.id);assert.deepEqual(receipt.cost,cost);
+  const reference=api.advanceTo(api.submit(expected,{type:"invoke",op:"deepenDraw"}),job.due);
+  assert.deepEqual(settled,reference,"Actual payment plus independent concurrent collector work");
+  await p.locator("[data-portrait-back]").click();await oneSurface(p);assert.equal(await p.locator("#mw-content [data-card]").count(),0);
+  await tool(p,"workers").click();const before=api.save(await state(p));
+  await p.locator('#mw-content [data-go="empower"]').click();await oneSurface(p);assert.equal(api.save(await state(p)),before,"Inspecting a form quote does not change policy");
+  await p.locator("[data-portrait-back]").click();await tool(p,"architecture").click();await p.locator('#mw-content [data-go="developExcavation"]').click();await oneSurface(p);
+  await p.locator("[data-portrait-back]").click();await oneSurface(p);await noOverflow(p);await screenshot(p,"single-context");
+ });
+ console.log("W1 Chromium summary: "+JSON.stringify({passed,failed:failures.length,failures,errors}));assert.equal(passed+failures.length,5);assert.equal(failures.length,0);
 }
 assert.equal(process.argv.length,2);
 const browser=await chromium.launch({headless:true,timeout:15000});try{console.log("Chromium "+browser.version());await run(browser)}finally{await browser.close()}
