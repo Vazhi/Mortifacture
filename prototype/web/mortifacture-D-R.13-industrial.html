@@ -1834,7 +1834,8 @@ function mountConversionOpening(api){
   const b=e.target.closest?.("button");if(e.key===" "&&e.repeat)return;
   cancelKeyboard();if(e.key===" ")cancelledSpace=null;
   if(!b||b!==document.activeElement||b.disabled||e.defaultPrevented||e.isComposing||e.altKey||e.ctrlKey||e.metaKey)return;
-  heldIntent=null;pressedControl=null;
+  // A keyboard activation must not discard an outstanding pointer's original binding.
+  // Pointer release still compares its own snapshot even after a keyboard command.
   const h={element:b,key:controlKey(b),activationKey:e.key,binding:displayedIntent.get(b),released:e.key==="Enter"};keyboardIntent=h;
   if(e.key==="Enter")expireKeyboard(h);
  }

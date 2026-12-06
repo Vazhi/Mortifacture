@@ -115,8 +115,11 @@ async function run(browser){
   const toggle=p.locator("#suspend-all");await toggle.evaluate(el=>el.focus());const originalToggle=await state(p);
   const box=await toggle.boundingBox();assert(box);await p.mouse.move(box.x+box.width/2,box.y+box.height/2);await p.mouse.down();
   await toggle.press("Enter");const changed=await state(p);assert.equal(changed.suspendAll,!originalToggle.suspendAll);
-  await p.mouse.up();assert.equal((await state(p)).suspendAll,changed.suspendAll,"Held toggle cannot invert newly changed intent");
-  await toggle.click();assert.equal((await state(p)).suspendAll,originalToggle.suspendAll);
+  assert.equal(changed.journal.length,originalToggle.journal.length+1,"Enter admits one toggle");
+  assert.deepEqual(changed.journal.at(-1).request,{type:"suspendWorkers",value:changed.suspendAll});
+  await p.mouse.up();const released=await state(p);assert.equal(released.suspendAll,changed.suspendAll,"Held toggle cannot invert newly changed intent");
+  assert.equal(api.save(released),api.save(changed),"Stale release sends no command");assert.match(await p.locator("#mw-feedback").innerText(),/No command sent/);
+  await toggle.click();const fresh=await state(p);assert.equal(fresh.suspendAll,originalToggle.suspendAll);assert.equal(fresh.journal.length,changed.journal.length+1,"Fresh pointer admits once");assert.deepEqual(fresh.journal.at(-1).request,{type:"suspendWorkers",value:originalToggle.suspendAll});
   const saved=api.save(await state(p));
   for(const f of ["Thermal","Binding","Runic"]){
    await mode(p,f);await tool(p,"architecture").tap();await visible(p.locator('#mw-content [data-go="developExcavation"]'),f+" shared excavation");
