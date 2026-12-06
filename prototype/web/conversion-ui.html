@@ -1,13 +1,163 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Mortifacture — D-R.13 Industrial</title><!--STYLE--></head><body><main id="game">
-<header><div class="brand"><svg id="phylactery" viewBox="0 0 280 165" role="img" aria-label="Violet faceted phylactery containing your essence"><ellipse cx="140" cy="144" rx="65" ry="8" fill="#77738e" opacity=".15"/><ellipse cx="140" cy="79" rx="59" ry="59" fill="#8873bc" opacity=".06"/><ellipse cx="140" cy="79" rx="43" ry="43" fill="#8873bc" opacity=".09"/><path d="M140 20 L168 52 L159 109 L140 133 L121 109 L112 52 Z" fill="#302641" stroke="#a596c6" stroke-width="2"/><path d="M140 20 L140 133 M112 52 L168 52 M121 109 L159 109" stroke="#ab9ad7" stroke-width="1" fill="none"/><path d="M140 42 L155 68 L140 108 L125 68 Z" fill="#b9a4ea" opacity=".75"/><g fill="#b9a4ea" opacity=".6"><circle cx="80" cy="57" r="1.7"/><circle cx="193" cy="77" r="1.7"/><circle cx="96" cy="116" r="1.7"/><circle cx="178" cy="30" r="1.7"/><circle cx="205" cy="117" r="1.7"/><circle cx="73" cy="92" r="1.7"/></g></svg><div><h1>Mortifacture</h1><span id="phase">Awakening</span></div></div><div class="header-actions"><button id="tasks-open">Tasks</button><button id="menu-open" aria-label="Session options">⋯</button></div></header>
-<section id="resources" aria-label="Resources"></section>
-<section id="objective" aria-label="Optional tutorial"></section>
-<section id="awakening" class="awakening"><p id="narrative" class="narrative"></p><svg id="phylactery-scene" viewBox="0 0 280 165" role="img" aria-label="Violet faceted phylactery containing your essence"><ellipse cx="140" cy="144" rx="65" ry="8" fill="#77738e" opacity=".15"/><ellipse cx="140" cy="79" rx="59" ry="59" fill="#8873bc" opacity=".06"/><ellipse cx="140" cy="79" rx="43" ry="43" fill="#8873bc" opacity=".09"/><path d="M140 20 L168 52 L159 109 L140 133 L121 109 L112 52 Z" fill="#302641" stroke="#a596c6" stroke-width="2"/><path d="M140 20 L140 133 M112 52 L168 52 M121 109 L159 109" stroke="#ab9ad7" stroke-width="1" fill="none"/><path d="M140 42 L155 68 L140 108 L125 68 Z" fill="#b9a4ea" opacity=".75"/><g fill="#b9a4ea" opacity=".6"><circle cx="80" cy="57" r="1.7"/><circle cx="193" cy="77" r="1.7"/><circle cx="96" cy="116" r="1.7"/><circle cx="178" cy="30" r="1.7"/><circle cx="205" cy="117" r="1.7"/><circle cx="73" cy="92" r="1.7"/></g></svg>
-<svg id="vessel" viewBox="0 0 280 165" role="img" aria-label="An assembled lich vessel" hidden><ellipse cx="140" cy="146" rx="58" ry="8" fill="#77738e" opacity=".18"/><path d="M101 145 L112 95 128 74 152 74 168 95 179 145Z" fill="#302641" stroke="#a596c6" stroke-width="1.8"/><path d="M125 45 Q140 30 155 45 L161 62 153 76 127 76 119 62Z" fill="#b5adbf" stroke="#a596c6"/><path d="M128 58 L136 61 M144 61 L152 58" stroke="#493659" stroke-width="4" stroke-linecap="round"/><path d="M140 92 L148 110 140 123 132 110Z" fill="#b9a4ea"/><path d="M110 102 L92 135 M170 102 L188 135" stroke="#a596c6" stroke-width="5" stroke-linecap="round"/></svg>
-<div class="form-label"><span>Current form</span><h2 id="form-name"></h2><p id="form-caption"></p></div><div id="scene-actions"></div></section><section id="screen" aria-label="Decision screen"><div id="subnav" aria-label="Options on this screen"></div><div id="detail"></div></section>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Mortifacture — D-R.13 Industrial</title><!--STYLE--></head><body><div id="mw"><main id="game" class="screen portrait-workshop">
+<div class="header">
+<div><div class="wordmark">MORTIFACTURE</div><div class="era"><span id="phase">AWAKENING</span></div></div>
+<div class="header-actions"><button id="tasks-open" aria-label="Recurring task controls" title="Tasks">Tasks</button><button id="menu-open" aria-label="Session options">⋯</button><button class="mode" id="mw-mode" aria-expanded="false"><svg viewBox="0 0 20 24"><path id="mw-mode-icon" d="M10 1Q19 11 17 17Q15 24 8 22Q-1 20 4 11L6 16Q10 10 10 1Z" fill="currentColor"/></svg><span id="mw-mode-name">THERMAL</span><span style="font-size:12px">⌄</span></button></div>
+</div>
+<div class="mode-menu" id="mw-mode-menu" hidden>
+<button data-mode="Thermal" class="chosen"><span style="font-size:21px;color:#efb56b">♨</span><div>Thermal<small>Heat and energy</small></div></button>
+<button data-mode="Binding"><span style="font-size:21px;color:#bcd6b1">⬡</span><div>Binding<small>Structure and connection</small></div></button>
+<button data-mode="Runic"><span style="font-size:21px;color:#b9b1ec">ᛟ</span><div>Runic<small>Inscriptions and sustain</small></div></button>
+<div style="padding:8px;font:10px/1.5 system-ui;color:#a9b5bf;border-top:1px solid #4a4f52">Changes the displayed strategy, not your retained capabilities.</div>
+</div>
+<section id="resources" class="stockbar" aria-label="Resources">
+<div class="stock resource" id="resource-mana" data-resource="mana" role="button" tabindex="0" aria-haspopup="dialog"><svg viewBox="0 0 30 34"><path d="M15 1L26 17 20 31 10 32 4 17Z" fill="#377eac" stroke="#a9e8fa"/><path d="M15 1V18L4 17ZM15 18L26 17 20 31 15 32Z" fill="#79deeb"/><path d="M15 9L20 17 15 26 10 17Z" fill="#e3ffff"/></svg><div><span>Mana</span><strong id="mw-stock-mana">0</strong><small id="mw-available-mana">0 available</small><small id="mw-dense-mana" hidden></small></div></div>
+<div class="stock resource" id="resource-remains" data-resource="remains" role="button" tabindex="0" aria-haspopup="dialog"><svg viewBox="0 0 30 34"><path d="M5 22Q-1 21 3 15Q6 12 10 16L18 6Q15 0 21 1Q25 0 26 5Q32 9 27 13Q24 15 21 12L14 24Q17 29 12 32Q8 33 6 28Q0 29 1 25Z" fill="#c7b58e" stroke="#e3d5b6"/><path d="M11 21L20 9" stroke="#f3e1bb" stroke-width="2"/></svg><div><span>Remains</span><strong id="mw-stock-remains">0</strong><small id="mw-available-remains">0 available</small><small id="mw-dense-remains" hidden></small></div></div>
+<div class="stock resource" id="resource-material" data-resource="material" role="button" tabindex="0" aria-haspopup="dialog"><svg viewBox="0 0 30 32"><path d="M2 17L8 7H22L28 17 23 26H7Z" fill="#50606a" stroke="#a7b6be"/><path d="M2 17H28L23 26H7Z" fill="#293641"/><path d="M8 7L5 13H25L22 7Z" fill="#85949b"/></svg><div><span>Material</span><strong id="mw-stock-material">0</strong><small id="mw-available-material">0 available</small><small id="mw-dense-material" hidden></small></div></div>
+</section>
+<div id="mw-scroll">
+<div class="scene" id="mw-scene"><div class="scene-head"><small id="mw-scene-era">AWAKENING</small><h2>The Workshop</h2></div>
+<svg viewBox="0 0 390 352" id="mw-scene-svg" role="img" aria-label="A Gothic workshop with a floating phylactery">
+<defs>
+<linearGradient id="mwsky" x2="0" y2="1"><stop stop-color="#1d2033"/><stop offset=".6" stop-color="#434255"/><stop offset="1" stop-color="#222b32"/></linearGradient>
+<linearGradient id="mwfloor" x1="0" y1="0" x2=".6" y2="1"><stop stop-color="#555159"/><stop offset="1" stop-color="#202832"/></linearGradient>
+<linearGradient id="mwmetal"><stop stop-color="#18232b"/><stop offset=".3" stop-color="#63717b"/><stop offset=".7" stop-color="#353f46"/><stop offset="1" stop-color="#182128"/></linearGradient>
+<linearGradient id="mwbrass"><stop stop-color="#362e29"/><stop offset=".25" stop-color="#a18b67"/><stop offset=".6" stop-color="#594b3d"/><stop offset=".85" stop-color="#977b57"/><stop offset="1" stop-color="#332c2c"/></linearGradient>
+<linearGradient id="mwcrystal" x2="1" y2="1"><stop stop-color="#d9ffff"/><stop offset=".35" stop-color="#6cbfdc"/><stop offset=".7" stop-color="#5266b3"/><stop offset="1" stop-color="#7043a3"/></linearGradient>
+<radialGradient id="mwmana"><stop stop-color="#72e3fa" stop-opacity=".5"/><stop offset="1" stop-color="#398bc5" stop-opacity="0"/></radialGradient>
+<radialGradient id="mwfire"><stop stop-color="#ffbf66" stop-opacity=".55"/><stop offset="1" stop-color="#d06a28" stop-opacity="0"/></radialGradient>
+<radialGradient id="mwshade"><stop offset=".6" stop-color="#111620" stop-opacity="0"/><stop offset="1" stop-color="#0e121b" stop-opacity=".4"/></radialGradient>
+<pattern id="mwstone" width="44" height="22" patternUnits="userSpaceOnUse"><rect width="44" height="22" fill="#353c46"/><path d="M0 0H44M0 11H44M0 22H44M23 0V11M9 11V22" stroke="#1b232d" stroke-width="1.5"/><path d="M2 2H42M2 13H42" stroke="#60636b" stroke-width=".7"/></pattern>
+<g id="mwbone" stroke-linecap="round"><path d="M-6 4L7 -4" stroke="#d2c3a7" stroke-width="3"/><circle cx="-6" cy="4" r="2.2" fill="#d3c5ad"/><circle cx="7" cy="-4" r="2.2" fill="#d3c5ad"/></g>
+<g id="mwskel" stroke-linecap="round" stroke-linejoin="round">
+<ellipse cx="0" cy="49" rx="17" ry="4" fill="#0a1118" opacity=".7"/>
+<path d="M-3 25L-9 37 -11 47M5 25L8 37 13 47" stroke="#cfc1a5" stroke-width="3.5" fill="none"/>
+<path d="M-11 47L-15 48M13 47L17 48" stroke="#e2d2b4" stroke-width="2.5"/>
+<path d="M-7 5L-8 19 -3 27 6 26 9 18 6 5Z" fill="#38474a" stroke="#8f9585"/>
+<path d="M0 6V25M-5 11L7 12M-6 15L7 17M-4 20L5 22" stroke="#d0bfa2" stroke-width="1.7"/>
+<path d="M-7 7L-13 16 -5 23M7 8L15 16 26 13" stroke="#cbbfa8" stroke-width="3" fill="none"/>
+<path d="M-2 0L2 6" stroke="#cfc2ac" stroke-width="3"/>
+<path d="M-7 -7Q-9 -17 1 -18Q12 -18 11 -8L6 -2 6 2 -3 2 -5 -3Z" fill="#dbcfb6" stroke="#8f8776"/>
+<ellipse cx="4" cy="-10" rx="2.7" ry="3.2" fill="#1a2933"/><circle cx="4" cy="-10" r="1.4" fill="#8eefff"/>
+<path d="M-1 -1H6M1 -2V2M4 -2V2" stroke="#81796a" stroke-width=".8"/>
+<path d="M-6 4Q-12 10 -9 18" stroke="#70cfdc" stroke-width="1.6" fill="none"/>
+</g>
+<g id="mwcart">
+<ellipse cx="19" cy="28" rx="23" ry="4" fill="#10151c"/>
+<path d="M-3 5H40L36 22H1Z" fill="#624d3b" stroke="#a48a69"/>
+<path d="M0 11H38M2 17H37M11 6V22M25 6V22" stroke="#2b2829" stroke-width="2"/>
+<use href="#mwbone" x="6" y="0"/><use href="#mwbone" x="21" y="2" transform="rotate(-30 21 2)"/><use href="#mwbone" x="31" y="-1"/>
+<circle cx="6" cy="24" r="6" fill="#222831" stroke="#9e886b" stroke-width="2"/><circle cx="31" cy="24" r="6" fill="#222831" stroke="#9e886b" stroke-width="2"/>
+<path d="M2 24H10M6 20V28M27 24H35M31 20V28" stroke="#74654f"/>
+</g>
+</defs>
+<rect width="390" height="352" fill="url(#mwsky)"/>
+<!-- Distant ruins -->
+<circle cx="302" cy="45" r="21" fill="#b2a8bd" opacity=".58"/><circle cx="295" cy="39" r="20" fill="#242637"/>
+<path d="M0 140L35 101 76 131 119 92 154 129 195 85 238 128 285 100 333 130 390 93V189H0Z" fill="#343a48"/>
+<path d="M242 160V57L259 37 276 57V92H291V70L306 52 321 70V160Z" fill="#242b37" stroke="#4e505d"/>
+<path d="M255 67V83M255 104V126M304 83V98M304 113V139" stroke="#5d576b" stroke-width="4"/>
+<!-- Workshop architecture -->
+<path d="M0 41L20 32V186L0 191ZM369 29L390 38V190L369 182Z" fill="url(#mwstone)" stroke="#777985"/>
+<path d="M23 178V92Q23 47 83 17Q143 47 143 92V178" stroke="#6c707b" stroke-width="15" fill="none"/>
+<path d="M23 178V92Q23 47 83 17Q143 47 143 92V178" stroke="#353e48" stroke-width="9" fill="none"/>
+<path d="M33 178V94Q33 56 83 32Q133 56 133 94V178" stroke="#98949b" stroke-width="1.1" fill="none"/>
+<path d="M151 178V107L162 95V61L174 55V101L185 107V178" fill="url(#mwstone)" stroke="#6e6d73"/>
+<path d="M332 172V96L344 85V65L357 57V172" fill="url(#mwstone)" stroke="#73717b"/>
+<path d="M19 111L37 107V146L28 141 19 148Z" fill="#5d4059" stroke="#a18a86"/>
+<path d="M27 116V136M22 124H33" stroke="#d0ad7b"/>
+<!-- Isometric courtyard -->
+<path d="M0 180L183 151 390 191V352H0Z" fill="url(#mwfloor)"/>
+<g stroke="#8c8790" stroke-width=".8" opacity=".38">
+<path d="M0 190L183 160 390 199M0 210L183 180 390 219M0 239L183 209 390 248M0 275L183 245 390 285M0 319L183 289 390 329"/>
+<path d="M0 289L170 155M27 352L173 155M110 352L180 155M205 352L188 155M293 352L195 155M383 352L202 155"/>
+</g>
+<!-- Excavation ground -->
+<path d="M17 263L73 228 139 240 173 276 114 316 49 305Z" fill="#3d302e" stroke="#8b7c65" stroke-width="2"/>
+<path d="M26 264L77 239 134 249 160 277 109 305 53 296Z" fill="#24252a" stroke="#665b50"/>
+<path d="M28 264L51 271 65 262 82 276 98 262 125 273 147 262" stroke="#716354" stroke-width="2" fill="none"/>
+<use href="#mwbone" x="59" y="275"/><use href="#mwbone" x="80" y="290" transform="rotate(47 80 290)"/><use href="#mwbone" x="117" y="277"/><use href="#mwbone" x="106" y="259"/>
+<path d="M94 280Q92 271 100 268Q111 268 111 277L106 282 104 286H98Z" fill="#b9ab91" stroke="#756b5d"/><circle cx="98" cy="275" r="2" fill="#353638"/><circle cx="106" cy="275" r="2" fill="#353638"/>
+<!-- Phylactery -->
+<ellipse cx="82" cy="137" rx="78" ry="91" fill="url(#mwmana)"/>
+<ellipse cx="83" cy="200" rx="56" ry="10" fill="#0b141d" opacity=".8"/>
+<path d="M30 171L83 154 136 171 132 187 83 207 34 187Z" fill="url(#mwmetal)" stroke="#87919a"/>
+<path d="M30 171L83 154 136 171 83 190Z" fill="#65727d" stroke="#a0a9b2"/>
+<ellipse cx="83" cy="172" rx="31" ry="9" fill="#17323e" stroke="#7fe5f6" stroke-width="1.6"/>
+<ellipse cx="83" cy="171" rx="23" ry="6" stroke="#a2f0ff" fill="none" stroke-dasharray="4 5"/>
+<g class="float">
+<path d="M83 68L108 111 99 144 83 160 64 143 57 111Z" fill="url(#mwcrystal)" stroke="#bcecff" stroke-width="1.5"/>
+<path d="M83 68V111L57 111ZM83 111L108 111 99 144 83 160Z" fill="#407db1"/>
+<path d="M83 111V160L64 143 57 111Z" fill="#8d7bc6"/>
+<path d="M83 68L94 111H83Z" fill="#dbffff"/>
+<path d="M83 92L94 112 83 139 74 112Z" fill="#d4ffff"/>
+<g fill="#b1f7ff"><circle cx="51" cy="101" r="1.5"/><circle cx="117" cy="119" r="1.7"/><circle cx="99" cy="83" r="1.4"/></g>
+</g>
+<g id="mw-network" style="display:none">
+<!-- Rail and magical network -->
+<g fill="none" stroke="#776452" stroke-width="2.5"><path d="M0 310L155 270 253 224 390 215M0 323L162 282 260 237 390 228"/></g>
+<g stroke="#373332" stroke-width="4"><path d="M16 306L22 319M49 298L55 311M86 289L92 302M124 279L130 293M157 269L166 283M195 250L203 263M230 234L237 247M268 225V239M313 220V235M355 217V231"/></g>
+<path d="M84 172Q137 159 177 199T283 161M84 172Q98 219 140 245" fill="none" stroke="#6ad1e9" stroke-width="6" opacity=".17"/>
+<path class="stream" d="M84 172Q137 159 177 199T283 161M84 172Q98 219 140 245" fill="none" stroke="#a1f1ff" stroke-width="1.6"/>
+</g>
+<g id="mw-bench" style="display:none">
+<!-- Shared architectural workbench -->
+<g transform="translate(200 280)">
+<ellipse cx="34" cy="56" rx="70" ry="8" fill="#10161c" opacity=".8"/>
+<path d="M-16 8L-3 40V54L3 55V35L-8 8M77 8L69 34V53L77 53L85 8M25 17V60L32 60V17" fill="#625545" stroke="#9a886f"/>
+<path d="M-22 6L31 -16 88 -1 36 24Z" fill="#766553" stroke="#b19a7c" stroke-width="1.5"/>
+<path d="M-22 6L36 24V30L-22 12ZM36 24L88 -1V5L36 30Z" fill="#433c36" stroke="#a08869"/>
+<path d="M-7 4L30 -10 65 0 28 15Z" fill="#425f68" stroke="#9cc0bc"/>
+<path d="M5 3L28 -6 47 0 25 10ZM28 -6V5M12 0L31 6" fill="none" stroke="#adcbd0" stroke-width=".9"/>
+<path d="M55 4L63 -1 78 3 69 9Z" fill="#8e8f8b" stroke="#c6bdab"/>
+<path d="M72 -13L78 -10 58 6 54 4Z" fill="#b9aa92" stroke="#594d42"/>
+<path d="M67 -17L84 -11 81 -6 63 -12Z" fill="url(#mwmetal)" stroke="#b6b0a0"/>
+</g>
+</g>
+<!-- Thermal apparatus -->
+<g id="mw-apparatus" style="display:none">
+<ellipse cx="292" cy="222" rx="77" ry="10" fill="#0d151b" opacity=".8"/>
+<path d="M238 212H340L353 223H223Z" fill="#777870" stroke="#ad9a7e"/>
+<path d="M223 223H353V230H223Z" fill="#353a3e" stroke="#746451"/>
+<path d="M291 130V83Q291 72 304 72H331V109" stroke="#171b23" stroke-width="16" fill="none"/>
+<path d="M291 130V83Q291 72 304 72H331V109" stroke="url(#mwbrass)" stroke-width="11" fill="none"/>
+<path d="M284 90H298M313 65V79M325 100H337" stroke="#ab9475" stroke-width="4"/>
+<path d="M243 207V129Q290 101 337 129V207Z" fill="url(#mwmetal)" stroke="#ab967a" stroke-width="2"/>
+<ellipse cx="290" cy="129" rx="47" ry="11" fill="url(#mwbrass)" stroke="#c0a887" stroke-width="1.6"/>
+<path d="M249 143H331M248 199H332M255 145V196M325 145V196" stroke="#998467" stroke-width="4"/>
+<path d="M270 150Q290 132 310 150V194H270Z" fill="#211b21" stroke="#ab9271" stroke-width="2"/>
+<ellipse id="mw-fire-glow" cx="290" cy="176" rx="65" ry="57" fill="url(#mwfire)" opacity=".8"/>
+<g id="mw-flame" class="flame"><path d="M274 192Q269 180 282 165Q278 179 287 182Q299 166 292 151Q311 168 304 180Q315 174 309 192Z" fill="#d77b35"/><path d="M282 192Q280 181 290 174Q288 185 295 186Q302 178 300 169Q309 184 301 192Z" fill="#ffe0a0"/></g>
+<path d="M270 170H310M283 146V195M297 146V195" stroke="#8e7558" stroke-width="1.5"/>
+<path d="M243 173H228V199" fill="none" stroke="#172027" stroke-width="10"/><path d="M243 173H228V199" fill="none" stroke="url(#mwbrass)" stroke-width="7"/>
+</g>
+<g id="mw-body" style="display:none" transform="translate(90 70) scale(.56)"><ellipse cx="140" cy="146" rx="58" ry="8" fill="#10151c" opacity=".18"/><path d="M101 145 L112 95 128 74 152 74 168 95 179 145Z" fill="#293641" stroke="#a9b8b8" stroke-width="1.8"/><path d="M125 45 Q140 30 155 45 L161 62 153 76 127 76 119 62Z" fill="#d2c7b0" stroke="#a9b8b8"/><path d="M128 58 L136 61 M144 61 L152 58" stroke="#35424b" stroke-width="4" stroke-linecap="round"/><path d="M140 92 L148 110 140 123 132 110Z" fill="#9ae5ee"/><path d="M110 102 L92 135 M170 102 L188 135" stroke="#a9b8b8" stroke-width="5" stroke-linecap="round"/></g>
+<!-- Active collectors -->
+<g id="mw-collector-0" style="display:none" transform="translate(156 210) scale(.83)"><g class="worker"><use href="#mwskel"/><use href="#mwcart" x="29" y="20"/></g></g>
+<g id="mw-collector-1" style="display:none" transform="translate(61 295) scale(.85)"><g class="worker" style="animation-delay:-.8s"><use href="#mwskel"/><use href="#mwcart" x="28" y="20"/></g></g>
+<g id="mw-collector-2" style="display:none" transform="translate(190 155) scale(.64)"><g class="worker" style="animation-delay:-1.3s"><use href="#mwskel"/><use href="#mwcart" x="28" y="20"/></g></g>
+<g id="mw-collector-3" style="display:none" transform="translate(339 258) scale(.73)"><g class="worker" style="animation-delay:-.4s"><use href="#mwskel"/><use href="#mwcart" x="-46" y="20"/></g></g>
+<g id="mw-crate" style="display:none" transform="translate(347 314)"><path d="M-20 -7L7 -18 31 -7 4 7Z" fill="#77634a" stroke="#ab9474"/><path d="M-20 -7L4 7V28L-20 15ZM4 7L31 -7V15L4 28Z" fill="#514438" stroke="#8d775d"/><path d="M-15 -4V17M-7 1V21M12 2V23M23 -3V18" stroke="#2c2928" stroke-width="2"/><use href="#mwbone" x="0" y="-15"/><use href="#mwbone" x="14" y="-11"/></g>
+<rect width="390" height="352" fill="url(#mwshade)" pointer-events="none"/>
+</svg>
+<button class="hotspot active" data-select="lich" style="top:53%;left:8%"><span class="dot"></span>Phylactery</button>
+<button class="hotspot" data-select="workers" id="mw-collectors-spot" hidden style="top:68%;left:39%"><span class="dot"></span><span id="mw-collectors-label">Collectors</span></button>
+<button class="hotspot" data-select="excavation" style="bottom:1%;left:7%"><span class="dot"></span>Excavation</button>
+<button class="hotspot" data-select="inquiry" id="mw-thermal-spot" hidden style="top:53%;right:5%"><span class="dot amber"></span><span id="mw-spot-label">Thermal inquiry</span></button>
+<button class="hotspot" data-select="architecture" id="mw-architecture-spot" hidden style="bottom:1%;right:5%">Architecture</button></div>
+<div class="workspace"><div class="tools">
+<button data-tool="lich" class="active"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M12 2L20 9 16 22H8L4 9Z M12 2V16M4 9L12 16 20 9"/></svg>Lich</button>
+<button data-tool="workers"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M5 10Q4 2 12 2T19 10L17 16 15 17V21H9V17L7 16Z"/><circle cx="9" cy="11" r="2"/><circle cx="15" cy="11" r="2"/><path d="M11 17V21M13 17V21"/></svg>Workers</button>
+<button data-tool="architecture"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M3 22V9L12 3 21 9V22M1 22H23M7 22V12H17V22M7 17H17M12 12V22"/></svg>Architecture</button>
+</div>
+<section id="mw-content" aria-label="Workshop contextual actions"></section><section id="objective" aria-label="Optional tutorial" hidden></section>
+<details id="mw-catalog" data-disclosure="established-actions"><summary>All established actions</summary><nav id="tabs" aria-label="Established action categories"></nav></details><section id="screen" aria-label="Existing decision screen" hidden><div id="subnav" aria-label="Options on this screen"></div><div id="detail"></div></section></div></div>
 <section id="activity" aria-label="Current lich action"><div id="current"></div><button id="suspend-all" aria-pressed="false">Suspend all</button><button id="stop" disabled>Stop task</button><div id="progress" aria-label="Current operation progress"><i></i></div></section>
-<nav id="tabs" aria-label="Primary navigation"></nav>
-</main>
+<div class="nav">
+<button class="active" data-nav="work"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M3 22V9L12 2 21 9V22M1 22H23M7 22V12H17V22M7 17H17M12 12V22"/></svg>Workshop</button>
+<button data-nav="inquiry"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M8 3H16M10 3V10L4 19Q3 22 7 22H17Q21 22 20 19L14 10V3M7 16H17M10 19H14"/></svg>Inquiry</button>
+<button data-nav="journal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M12 5Q7 2 2 4V20Q7 18 12 21Q17 18 22 20V4Q17 2 12 5ZM12 5V21M5 8L9 9M5 12L9 13M15 9L19 8M15 13L19 12"/></svg>Journal</button>
+</div>
+</main></div>
 <dialog id="session"><div class="dialog-title"><h2>Session · D-R.13 Industrial</h2><button data-close="session" aria-label="Close session options">×</button></div><div class="dialog-actions"><button id="tutorial-toggle" aria-pressed="true">Tutorial: On</button><p class="muted">Optional preparation suggestions. Disabling the tutorial does not affect gameplay or action prerequisites.</p><button id="save">Save game</button><button id="export">Export playtest record</button><label class="file-label">Load save<input id="load" type="file" accept=".json,text/plain,application/json"></label><button id="new">Begin again</button></div><p id="autosave-status" role="status" class="risk" hidden></p><p id="save-status" role="status"></p><p class="muted">Visible play advances time. No offline progress. This review build has an independent save version.</p></dialog>
 <dialog id="info" aria-labelledby="info-title"><div class="dialog-title"><h2 id="info-title"></h2><button data-close="info" aria-label="Close details">×</button></div><div id="info-content"></div></dialog>
 <dialog id="milestone"><div class="dialog-title"><h2>Development milestone</h2><button data-close="milestone" aria-label="Continue">×</button></div><div id="milestone-content"></div><button data-close="milestone" class="primary">Continue</button></dialog>
