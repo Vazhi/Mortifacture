@@ -427,7 +427,22 @@ export function mountConversionOpening(api){
   structure:'<svg viewBox="0 0 28 30" fill="none" stroke="currentColor"><path d="M3 28V10L14 3 25 10V28M1 28H27M9 28V14H19V28M9 20H19"/></svg>'
  };
  const portraitFamilyPath={Thermal:"M10 1Q19 11 17 17Q15 24 8 22Q-1 20 4 11L6 16Q10 10 10 1Z",Binding:"M10 1L19 6V18L10 23 1 18V6ZM10 5L5 9V15L10 19 15 15V9Z",Runic:"M10 1L18 10 12 17V23H8V17L2 10ZM10 6L6 10 10 14 14 10Z"};
+ // Fixed-width display reading, not a change to inventory precision.
+ function portraitAmount(whole,fraction=0){
+  if(whole>=1000){
+   const suffixes=["","k","M","B","T","q"],order=Math.min(suffixes.length-1,Math.floor(Math.log10(whole)/3)),unit=1000**order;
+   const scaled=whole/unit,places=scaled>=100?0:scaled>=10?1:2,scale=10**places;
+   const value=Math.floor(whole/(unit/scale))/scale;
+   return String(value)+suffixes[order];
+  }
+  if(!fraction)return String(whole);
+  const digits=whole>=100?1:2,part=Math.floor(fraction/10**(6-digits));
+  if(whole===0&&part===0)return "<0.01";
+  return whole+"."+String(part).padStart(digits,"0");
+ }
  const textTo=(id,value)=>{const el=$(id),s=String(value);if(el.textContent!==s)el.textContent=s};
+ function portraitReading(id,short,exact){textTo(id,short);const el=$(id);if(el.title!==exact)el.title=exact}
+
  const showSVG=(id,visible)=>{const el=$(id),display=visible?"":"none";if(el.style.display!==display)el.style.display=display};
  const setPressed=(el,active)=>{el.classList.toggle("active",active);const s=String(active);if(el.getAttribute("aria-pressed")!==s)el.setAttribute("aria-pressed",s)};
  // One navigation model. Each available action belongs to a contextual destination,
@@ -511,7 +526,7 @@ export function mountConversionOpening(api){
   if(portraitTool==="lich"){
    const draw=status("draw"),improve=status("deepenDraw"),j=api.lichJob(v),current=j?.op==="draw"?j.out.mana:improve.productiveInvestment?.current;
    let html=portraitHead("Personal work","The Phylactery",v.discoveries.embody?"Your essence endures within a restored body. Direct personal work and development.":"Your essence endures. Draw mana and recover remains to restore your body.");
-   html+='<div class="metrics" data-mw-key="draw-metrics"><div class="metric"><small>'+ (j?.op==="draw"?"Committed mana per cycle":"Mana per draw cycle")+'</small><strong>'+esc(current==null?draw.benefit:num(current))+'</strong></div><div class="metric"><small>Draw cycle duration</small><strong>'+rate(draw.duration/1000)+'s</strong></div></div>';
+   html+='<div class="metrics" data-mw-key="draw-metrics"><div class="metric"><small>'+ (j?.op==="draw"?"Committed mana per cycle":"Mana per draw cycle")+'</small><strong>'+esc(current==null?draw.benefit:portraitAmount(current))+'</strong></div><div class="metric"><small>Draw cycle duration</small><strong>'+rate(draw.duration/1000)+'s</strong></div></div>';
    html+=portraitAction(draw,"Draw mana")+portraitAction(status("recover"),"Recover remains",false)+portraitAction(status("embody"),"Restore body");
    const primary=["deepenDraw","deepenRecovery","refine"];
    html+=primary.map(id=>portraitChoice(get(id),id==="deepenDraw"?"crystal":id==="deepenRecovery"?"skull":"hammer")).join("");
@@ -562,13 +577,13 @@ export function mountConversionOpening(api){
   $("mw-network").classList.toggle("mw-working",collectors.active>0);$("mw-apparatus").classList.toggle("mw-working",reaction);
   for(let i=0;i<4;i++){const id="mw-collector-"+i;showSVG(id,i<collectors.total);$(id).classList.toggle("mw-working",i<collectors.active)}
   $("mw-collectors-spot").hidden=!collectors.total;$("mw-architecture-spot").hidden=!body;$("mw-thermal-spot").hidden=!body;
-  textTo("mw-collectors-label","Collectors · "+num(collectors.total));textTo("mw-spot-label",portraitFamily+" inquiry");
+  portraitReading("mw-collectors-label","Collectors · "+portraitAmount(collectors.total),num(collectors.total)+" collectors");textTo("mw-spot-label",portraitFamily+" inquiry");
   $("mw-scene-svg").setAttribute("aria-label","Gothic workshop with phylactery"+(body?", restored lich body":"")+(collectors.total?", "+num(collectors.total)+" collectors (representative figures)":"")+(apparatus?", Thermal experimental vessel":""));
   $("mw-scene").hidden=portraitPage!=="work";$("mw-mode-icon").setAttribute("d",portraitFamilyPath[portraitFamily]);textTo("mw-mode-name",portraitFamily.toUpperCase());$("mw-mode").style.color={Thermal:"#f3cd92",Binding:"#bad9b0",Runic:"#c9b8f4"}[portraitFamily];
   for(const b of document.querySelectorAll("#mw-mode-menu [data-mode]")){b.classList.toggle("chosen",b.dataset.mode===portraitFamily);b.setAttribute("aria-pressed",String(b.dataset.mode===portraitFamily))}
   for(const b of document.querySelectorAll("#mw [data-select],#mw [data-tool]"))setPressed(b,portraitPage==="work"&&(b.dataset.select===portraitTool||b.dataset.tool===portraitTool||portraitTool==="excavation"&&b.dataset.tool==="architecture"));
   for(const b of document.querySelectorAll("#mw .nav [data-nav]")){const active=b.dataset.nav===portraitPage;b.classList.toggle("active",active);b.setAttribute("aria-current",String(active))}
-  for(const k of api.raw){const x=stock[k],owned=quantity(k,x.owned),available=num(x.available),dense=api.dense[k];textTo("mw-stock-"+k,owned);textTo("mw-available-"+k,available+" available");$("mw-dense-"+k).hidden=!v.discoveries.lattice;if(v.discoveries.lattice)textTo("mw-dense-"+k,num(stock[dense].owned)+" "+dense);$("resource-"+k).setAttribute("aria-label",k+" · "+owned+" owned · "+available+" available")}
+  for(const k of api.raw){const x=stock[k],owned=quantity(k,x.owned),available=num(x.available),dense=api.dense[k];portraitReading("mw-stock-"+k,portraitAmount(x.owned,k==="mana"?v.manaFraction:0),owned+" owned");portraitReading("mw-available-"+k,portraitAmount(x.available)+" avail.",available+" available");$("mw-dense-"+k).hidden=!v.discoveries.lattice;if(v.discoveries.lattice)portraitReading("mw-dense-"+k,portraitAmount(stock[dense].owned)+" "+dense,num(stock[dense].owned)+" "+dense);const label=k+" · "+owned+" owned · "+available+" available"+(v.discoveries.lattice?" · "+num(stock[dense].owned)+" "+dense:"");const el=$("resource-"+k);if(el.getAttribute("aria-label")!==label)el.setAttribute("aria-label",label);if(el.title!==label)el.title=label}
   // No speculative rates in the strip. Original measured/committed readings remain in the inspector.
   setHTML("mw-content",portraitContent(ts));
   $("mw").dataset.hiddenPage=String(document.hidden||portraitPage!=="work");
@@ -580,7 +595,7 @@ export function mountConversionOpening(api){
   const flows=resourceFlows(),reservations=api.lichReservation(v);updatePortrait(ts,stock,flows,reservations);
  const dest=o.id==="expansion"?"direction":find(o.id)?o.id:o.steps?.find(x=>find(x.id))?.id;
  setHTML("objective",o.id==="expansion"?'<div class="objective-head"><small>Playtest endpoint</small>'+goLink("direction","Industrial direction")+'</div><div class="objective-title">'+esc(o.title)+'</div><p class="frontier-note">Further expansion is playable. No later major breakpoint is implemented.</p>':tutorial?'<div class="objective-head"><small>Optional tutorial</small><div class="objective-actions">'+(dest?goLink(dest,"View guidance"):"")+'<button data-tutorial="off" aria-label="Hide tutorial">Hide</button></div></div><div class="objective-title">'+esc(o.title)+'</div><p class="objective-benefit">'+esc(o.benefit)+' · Suggestions, not required tasks.</p>':"");
- const j=api.lichJob(v),quick=api.status(v,"draw"),quickButton=$("mw-quick-draw");if(pressedControl!==quickButton){quickButton.dataset.admit=actionMode(quick);quickButton.disabled=broken||!quick.ready||quick.current;}$("stop").disabled=broken||!v.selected&&!v.project&&!v.manual&&(!j||j.source==="default");$("suspend-all").textContent=v.suspendAll?"Resume workers":"Suspend workers";$("suspend-all").setAttribute("aria-pressed",String(v.suspendAll));setHTML("current",esc(message||(j?j.flow?name(j.op)+" · "+((j.cost.mana??0)>0?"−"+rate(j.cost.mana*1000/(j.due-j.start)):"+"+rate((j.out.mana??0)*1000/(j.due-j.start)))+" mana/s · channeling":name(j.op)+" · "+seconds(j.due-v.now)+" · "+money(j.cost):v.selected?"Waiting: "+name(v.selected):v.defaultAction?"Idle default: "+name(v.defaultAction):repeatStop?"Lich idle · "+name(repeatStop.op)+" ended: "+repeatStop.reason:"Lich idle")));$("progress").firstElementChild.style.width=j?Math.max(0,Math.min(100,(v.now-j.start)/(j.due-j.start)*100))+"%":"0%";
+ const j=api.lichJob(v),quick=api.status(v,"draw"),quickButton=$("mw-quick-draw");if(pressedControl!==quickButton){quickButton.dataset.admit=actionMode(quick);quickButton.disabled=broken||!quick.ready||quick.current;}$("stop").disabled=broken||!v.selected&&!v.project&&!v.manual&&(!j||j.source==="default");$("suspend-all").textContent=v.suspendAll?"Resume workers":"Suspend workers";$("suspend-all").setAttribute("aria-pressed",String(v.suspendAll));const activityTextNow=message||(j?j.flow?name(j.op)+" · "+((j.cost.mana??0)>0?"−"+rate(j.cost.mana*1000/(j.due-j.start)):"+"+rate((j.out.mana??0)*1000/(j.due-j.start)))+" mana/s · channeling":name(j.op)+" · "+seconds(j.due-v.now)+" · "+money(j.cost):v.selected?"Waiting: "+name(v.selected):v.defaultAction?"Idle default: "+name(v.defaultAction):repeatStop?"Lich idle · "+name(repeatStop.op)+" ended: "+repeatStop.reason:"Lich idle");portraitReading("current",activityTextNow,activityTextNow);$("progress").firstElementChild.style.width=j?Math.max(0,Math.min(100,(v.now-j.start)/(j.due-j.start)*100))+"%":"0%";
  if($("tasks").open)setHTML("task-content",'<p>Suspend all workers parks independent workers and relays, remembers earlier settings, and never stops the lich. Resume individual cohorts temporarily or resume all workers to restore saved preferences. Use Stop task to stop the lich.</p>'+request({type:"suspendWorkers",value:!v.suspendAll},v.suspendAll?"Resume all workers":"Suspend all workers")+["lich",...roles].map(k=>'<div class="task-line"><b>'+k+'</b><select data-priority="'+k+'" aria-label="'+k+' priority">'+opt([0,1,2],v.priorities[k]??1)+'</select>'+(k!=="lich"&&api.workerStatus(v,k).total?request({type:"suspend",kind:k,value:!v.suspended[k]},v.suspended[k]?"Enable role":"Suspend role",v.suspendAll):"")+'</div>').join("")+'<h3>Individual cohorts</h3>'+api.cohortStatus(v).filter(w=>!w.titanId).map(w=>'<div class="task-line"><div><b>'+esc(w.kind)+' × '+num(w.count)+'</b><small>Members '+num(w.firstMember)+'–'+num(w.firstMember+w.count-1)+' · power '+w.power+' · lineage '+w.generation+' · '+(v.suspendAll?(w.resumeDuringAll?"temporarily enabled":"globally suspended")+(w.savedSuspended||w.roleSuspended?" · previously suspended":""):w.savedSuspended?"individually suspended":w.roleSuspended?"role suspended":w.active?"working":"enabled")+'</small></div>'+request({type:"suspendCohort",id:w.id,firstMember:w.firstMember,count:w.count,value:v.suspendAll?!w.suspended:!w.savedSuspended},v.suspendAll?(w.suspended?"Resume temporarily":"Suspend again"):(w.savedSuspended?"Enable cohort":"Suspend cohort"))+'</div>').join("")+openPolicy("production","Production policies"))
  }
  // The journal and captured state are essential. Optional diagnostics must not prevent their export.

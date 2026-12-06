@@ -144,7 +144,26 @@ async function run(browser){
   await p.locator("[data-portrait-back]").click();await tool(p,"architecture").click();await p.locator('#mw-content [data-go="developExcavation"]').click();await oneSurface(p);
   await p.locator("[data-portrait-back]").click();await oneSurface(p);await noOverflow(p);await screenshot(p,"single-context");
  });
- console.log("W1 Chromium summary: "+JSON.stringify({passed,failed:failures.length,failures,errors}));assert.equal(passed+failures.length,5);assert.equal(failures.length,0);
+ await test("stable live reading geometry across fractional mana refresh",async()=>{
+  for(const viewport of [{width:320,height:568},phone,desktop]){
+   const p=await setup({viewport,touch:viewport!==desktop});
+   const readBoxes=()=>p.evaluate(()=>Object.fromEntries(["resources","mw-scene","mw-scroll","activity","current","resource-mana","resource-remains","resource-material"].map(id=>{
+    const el=document.getElementById(id),r=el.getBoundingClientRect();
+    return [id,[r.x,r.y,r.width,r.height]];
+   })));
+   const draw=viewport.height<=720?p.locator("#mw-quick-draw"):action(p,"draw");
+   await ready(draw,"Draw ready");await draw.click();
+   const before=await readBoxes();
+   for(const ms of [1,9,87,137,279,387,999,101,2037,6127,15003]){
+    await tick(p,ms);assert.deepEqual(await readBoxes(),before,"Live stock and status must not shift shell at "+viewport.width+"px");
+   }
+   const v=await state(p),owned=api.inventoryStatus(v).mana.owned;
+   assert.equal(await p.locator("#resource-mana").getAttribute("aria-label"),"mana · "+owned.toLocaleString("en-US")+(v.manaFraction?"."+String(v.manaFraction).padStart(6,"0").replace(/0+$/,""):"")+" owned · "+api.inventoryStatus(v).mana.available.toLocaleString("en-US")+" available");
+   await p.locator("#stop").click();assert.deepEqual(await readBoxes(),before,"Idle status must not resize shell");
+   await noOverflow(p);await p.context().close();
+  }
+ });
+ console.log("W1 Chromium summary: "+JSON.stringify({passed,failed:failures.length,failures,errors}));assert.equal(passed+failures.length,6);assert.equal(failures.length,0);
 }
 assert.equal(process.argv.length,2);
 const browser=await chromium.launch({headless:true,timeout:15000});try{console.log("Chromium "+browser.version());await run(browser)}finally{await browser.close()}

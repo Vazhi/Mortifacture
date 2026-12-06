@@ -205,3 +205,37 @@ dialog{--panel:#171e24;--border:#65563f;--accent:#d7b780;--muted:#a0aeb9;backgro
 #mw .mw-action-detail select,#mw .mw-action-detail input[type=number]{background:#111b23;border-color:#65563f;border-radius:5px}
 #mw .mw-action-detail .detail{margin:0}
 #mw #objective{background:#171e24;border-color:#65563f;border-radius:5px}
+
+/* W1 live-reading stability: values change, shell geometry does not.
+   Exact stocks remain available through resource inspection and labels. */
+#mw-scroll{scrollbar-gutter:stable;overflow-anchor:auto}
+#mw .header{flex-shrink:0}
+#mw .header-actions{flex:none}
+#mw .wordmark,#mw .era,#mw .mode{white-space:nowrap}
+#mw .mode{width:95px;justify-content:center}
+#mw #tasks-open{width:39px}
+#mw #menu-open{width:34px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#mw #resources{grid-template-columns:repeat(3,minmax(0,1fr));align-items:stretch}
+#mw .stock.resource{justify-content:flex-start;align-items:center}
+#mw .stock.resource>div{flex:1;min-width:0;display:grid;grid-template-columns:minmax(0,1fr);grid-auto-rows:auto}
+#mw .stock.resource span,#mw .stock.resource strong,#mw .stock.resource small{font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;overflow-wrap:normal}
+#mw .stock.resource span{line-height:13px}
+#mw .stock.resource strong{height:22px;line-height:22px}
+#mw .stock.resource small{height:13px;line-height:13px}
+#mw .stock.resource small[hidden]{display:none!important}
+#mw .workspace .metric{min-width:0}
+#mw .workspace .metric small{min-height:28px;line-height:14px}
+#mw .workspace .metric strong{font-variant-numeric:tabular-nums;line-height:24px;min-height:24px}
+#mw .workspace .choice .end{flex:0 0 62px;max-width:35%;white-space:nowrap;font-size:10px}
+#mw #activity{grid-template-columns:minmax(0,1fr) 84px 52px;grid-template-rows:44px 3px;align-items:center}
+#mw #activity #current{height:44px;line-height:13px;min-width:0;overflow-y:auto;overflow-x:hidden;white-space:normal;overflow-wrap:anywhere;font-variant-numeric:tabular-nums;scrollbar-width:thin;scrollbar-gutter:stable}
+#mw #activity button{width:100%;height:44px;min-width:0;white-space:normal;line-height:1.15;padding:3px}
+#mw #progress{grid-row:2}
+#mw #activity #current:focus-visible{outline:2px solid #8debf4;outline-offset:-2px}
+@media(max-height:720px){#mw #activity{grid-template-columns:minmax(0,1fr) 55px 76px 48px}}
+@media(max-width:370px){#mw .mode{width:80px}#mw #tasks-open{width:34px}#mw .stock.resource{gap:3px}#mw .stock.resource strong{font-size:14px}}
+@media(max-width:320px){#mw .mode{width:73px}#mw #tasks-open{width:30px}#mw .stock.resource svg{width:15px}#mw .stock.resource strong{font-size:13px}#mw #activity{grid-template-columns:minmax(0,1fr) 73px 45px}}
+@media(max-width:320px) and (max-height:720px){#mw #activity{grid-template-columns:minmax(0,1fr) 49px 67px 43px}}
+
+@media(max-width:400px){#mw .wordmark{font-size:15px;letter-spacing:1px}#mw .header{padding-left:6px;padding-right:6px}#mw .mode{width:80px}#mw #tasks-open{width:34px}}
+@media(max-width:320px){#mw .wordmark{font-size:13px;letter-spacing:.5px}#mw .mode{width:73px}#mw #tasks-open{width:30px}}
