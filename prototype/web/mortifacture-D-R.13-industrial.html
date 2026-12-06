@@ -2436,7 +2436,7 @@ function mountConversionOpening(api){
    const draw=status("draw"),improve=status("deepenDraw"),j=api.lichJob(v),current=j?.op==="draw"?j.out.mana:improve.productiveInvestment?.current;
    let html=portraitHead("Personal work","The Phylactery",v.discoveries.embody?"Your essence endures within a restored body. Direct personal work and development.":"Your essence endures. Draw mana and recover remains to restore your body.");
    html+='<div class="metrics" data-mw-key="draw-metrics"><div class="metric"><small>'+ (j?.op==="draw"?"Committed mana per cycle":"Mana per draw cycle")+'</small><strong>'+esc(current==null?draw.benefit:portraitAmount(current))+'</strong></div><div class="metric"><small>Draw cycle duration</small><strong>'+rate((j?.op==="draw"?j.due-j.start:draw.duration)/1000)+'s</strong></div></div>';
-   html+=(v.discoveries.embody?portraitAction(draw,"Draw mana"):"")+portraitAction(status("recover"),"Recover remains",false)+portraitAction(status("embody"),"Restore body");
+   html+=(v.discoveries.embody?portraitAction(draw,"Draw mana"):"")+portraitAction(status("recover"),"Recover remains")+portraitAction(status("embody"),"Restore body");
    const primary=["deepenDraw","deepenRecovery","refine","condenseMana","compactRemains","densifyMaterial"];
    html+=primary.map(id=>portraitChoice(get(id),["deepenDraw","condenseMana","compactRemains","densifyMaterial"].includes(id)?"crystal":id==="deepenRecovery"?"skull":"hammer")).join("");
    const remaining=cardsFor("work","lich").filter(c=>!["draw","recover","embody",...primary].includes(c.id));
