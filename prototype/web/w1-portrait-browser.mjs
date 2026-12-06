@@ -142,6 +142,13 @@ async function run(browser){
   assert(await p.evaluate(()=>sceneIdentity===document.getElementById("mw-scene-svg")&&resourceIdentity===document.getElementById("resource-mana")),"Persistent mounted assets");
   await screenshot(p,"collector-phone");
  });
+ await test("Lich idle action is directly accessible and uses existing command",async()=>{
+  const seed=api.load(inquirySave()),p=await setup({saved:api.save(seed),ui:{portraitPage:"work",portraitTool:"lich",portraitDetail:false}});
+  const fallback=p.locator("#mw-content #default-select");await visible(fallback,"Idle selector in main Lich workspace");assert.equal(await fallback.count(),1);assert(await fallback.evaluate(e=>!e.closest("details,[data-card]")));assert.equal(await fallback.inputValue(),seed.defaultAction??"");
+  assert.deepEqual(await fallback.locator("option").evaluateAll(xs=>xs.map(x=>x.value)),["",...api.defaultOptions(seed)]);
+  const before=await state(p);await fallback.selectOption("draw");const after=await state(p);assert.equal(api.save(after),api.save(api.submit(before,{type:"default",op:"draw"})),"Existing default command only");
+  await tool(p,"workers").tap();assert.equal(await fallback.count(),0);await tool(p,"lich").tap();assert.equal(await fallback.inputValue(),"draw");const current=await state(p);await fallback.selectOption("");assert.equal(api.save(await state(p)),api.save(api.submit(current,{type:"default",op:null})));
+ });
  await test("pointer identity across refresh and repeated taps",async()=>{
   const p=await setup({viewport:desktop,touch:false});const draw=action(p,"draw");await ready(draw,"Contextual direct Draw");
   await draw.scrollIntoViewIfNeeded();const box=await draw.boundingBox();assert(box);
