@@ -259,3 +259,7 @@ dialog{--panel:#171e24;--border:#65563f;--accent:#d7b780;--muted:#a0aeb9;backgro
 #mw #milestone[open]{display:block}
 #mw #milestone::backdrop{background:#0005}
 #mw #milestone .completion-result{background:linear-gradient(#171d24,#0e151c)}
+
+/* Expose idle fallback alongside ordinary personal work, not in a secondary disclosure. */
+#mw .idle-action{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:7px 0 10px;font:12px/1.4 system-ui;color:#c5b390}
+#mw .idle-action select{flex:0 1 58%;width:58%;min-width:0;min-height:44px;background:#111b23;border:1px solid #65563f;border-radius:5px;color:#e5dfd3;padding:6px}
