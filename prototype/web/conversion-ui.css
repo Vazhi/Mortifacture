@@ -268,3 +268,10 @@ dialog{--panel:#171e24;--border:#65563f;--accent:#d7b780;--muted:#a0aeb9;backgro
 #mw [data-card="deepenDraw"] .deepen-readiness{display:grid;gap:4px;min-width:0}
 #mw [data-card="deepenDraw"] .deepen-readiness .state{min-height:18px;line-height:18px;margin:0;font-variant-numeric:tabular-nums}
 #mw [data-card="deepenDraw"] .deepen-resource{height:44px;min-height:44px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-align:left;font-variant-numeric:tabular-nums}
+
+/* Conduction participant quantities: full-size touch targets, editable numeric quantity, no spinner arrows. */
+#mw .conduction-participant-row{display:grid;gap:4px;margin:6px 0;min-width:0}
+#mw .conduction-participant-controls{display:grid;grid-template-columns:44px minmax(0,1fr) 44px;gap:6px;align-items:center}
+#mw .conduction-participant-controls button{min-width:44px;min-height:44px;font:18px system-ui;padding:0}
+#mw .conduction-participant-controls input{width:100%;min-width:0;min-height:44px;text-align:center;appearance:textfield;-moz-appearance:textfield;font-variant-numeric:tabular-nums}
+#mw .conduction-participant-controls input::-webkit-inner-spin-button,#mw .conduction-participant-controls input::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
