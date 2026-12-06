@@ -766,34 +766,34 @@ export function mountConversionOpening(api){
   }
   if(portraitTool==="lich"){
    const draw=status("draw"),improve=status("deepenDraw"),j=api.lichJob(v),current=j?.op==="draw"?j.out.mana:improve.productiveInvestment?.current;
-   let html=portraitHead("Personal work","The Phylactery",v.discoveries.embody?"Your essence endures within a restored body. Direct personal work and development.":"Your essence endures. Draw mana and recover remains to restore your body.");
-   html+='<div class="metrics" data-mw-key="draw-metrics"><div class="metric"><small>'+ (j?.op==="draw"?"Committed mana per cycle":"Mana per draw cycle")+'</small><strong>'+esc(current==null?draw.benefit:portraitAmount(current))+'</strong></div><div class="metric"><small>Draw cycle duration</small><strong>'+rate((j?.op==="draw"?j.due-j.start:draw.duration)/1000)+'s</strong></div></div>';
+   let html="";
+   const drawMetrics='<div class="metrics" data-mw-key="draw-metrics"><div class="metric"><small>'+ (j?.op==="draw"?"Committed mana per cycle":"Mana per draw cycle")+'</small><strong>'+esc(current==null?draw.benefit:portraitAmount(current))+'</strong></div><div class="metric"><small>Draw cycle duration</small><strong>'+rate((j?.op==="draw"?j.due-j.start:draw.duration)/1000)+'s</strong></div></div>';
    html+=portraitAction(draw,"Draw mana")+portraitAction(status("recover"),"Recover remains")+portraitAction(status("embody"),"Restore body");
    if(get("idleDefault"))html+=idleActionControl();
    const primary=["deepenDraw","deepenRecovery","refine","condenseMana","compactRemains","densifyMaterial"];
    html+=primary.map(id=>portraitChoice(get(id),["deepenDraw","condenseMana","compactRemains","densifyMaterial"].includes(id)?"crystal":id==="deepenRecovery"?"skull":"hammer")).join("");
    const remaining=cardsFor("work","lich").filter(c=>!["draw","recover","embody","idleDefault",...primary].includes(c.id));
-   return html+portraitDetailGroup("personal-other","Additional personal work",list(remaining,"crystal"));
+   return html+portraitDetailGroup("personal-other","Additional personal work",list(remaining,"crystal"))+portraitDetailGroup("draw-metrics-info","Mana draw details",drawMetrics);
   }
   if(portraitTool==="workers"){
-   let html=portraitHead("Shared workforce","Workers",v.discoveries.embody?"Workers remain accessible in every strategy view. Their installed counts and current activity are measured from actual state.":"Restore your body to construct permanent workers.");
+   let html=v.discoveries.embody?"":'<p class="desc">Restore your body to construct permanent workers.</p>',workerInfo="";
    const sampleCap=6;
    for(const k of roles){
     const state=api.workerStatus(v,k);if(!state.total)continue;
     const work={collector:"recover",refiner:"refine",channeler:"draw",assembler:"assembly"}[k],members=v.workers.filter(w=>w.kind===k),groups=new Map();
     for(const w of members){const q=api.production(w,v),n=api.stationAllowance(v,w),duration=q.duration??api.durations[api.kinds[k]],terms=money(q.cost)+" → "+(k==="assembler"?"construction service":money(q.out).replace("No resource cost","no output"))+" · "+rate(duration/1000)+"s";groups.set(terms,(groups.get(terms)??0)+n)}
     const ids=new Set(members.map(w=>w.id)),jobs=new Map();for(const j of v.jobs.filter(j=>ids.has(j.actor))){const terms=money(j.cost)+" → "+(j.birth?num(j.birthCount??1)+" "+j.birth:money(j.out).replace("No resource cost","no output"))+" · "+rate((j.due-j.start)/1000)+"s";jobs.set(terms,(jobs.get(terms)??0)+1)}
-    html+='<div class="detail" data-mw-key="role-'+esc(k)+'"><strong>'+esc(k)+"s · "+num(state.total)+'</strong><p>'+num(state.active)+' working · '+num(state.waiting)+' not working</p>'+state.activity.map(x=>'<p>'+num(x.count)+' · '+esc(x.reason)+'</p>').join("")+'<p><b>Configured per member:</b></p>'+[...groups].map(([terms,n])=>'<p>'+num(n)+' stationed · '+esc(terms)+'</p>').join("")+(jobs.size?'<p><b>Committed jobs (full cycle, not realized flow):</b></p>'+[...jobs].map(([terms,n])=>'<p>'+num(n)+' jobs · '+esc(terms)+'</p>').join(""):'<p>No committed jobs.</p>')+(get(work)?goLink(work,k==="assembler"?"Construction orders":"Personal "+name(work).toLowerCase()):"")+'</div>';
+    workerInfo+='<div class="detail" data-mw-key="role-'+esc(k)+'"><strong>'+esc(k)+"s · "+num(state.total)+'</strong><p>'+num(state.active)+' working · '+num(state.waiting)+' not working</p>'+state.activity.map(x=>'<p>'+num(x.count)+' · '+esc(x.reason)+'</p>').join("")+'<p><b>Configured per member:</b></p>'+[...groups].map(([terms,n])=>'<p>'+num(n)+' stationed · '+esc(terms)+'</p>').join("")+(jobs.size?'<p><b>Committed jobs (full cycle, not realized flow):</b></p>'+[...jobs].map(([terms,n])=>'<p>'+num(n)+' jobs · '+esc(terms)+'</p>').join(""):'<p>No committed jobs.</p>')+(get(work)?goLink(work,k==="assembler"?"Construction orders":"Personal "+name(work).toLowerCase()):"")+'</div>';
    }
    const samples=v.workers.slice(0,sampleCap);
-   if(samples.length)html+=portraitDetailGroup("worker-cohorts","Representative cohort terms",samples.map(w=>{const q=api.production(w,v);return '<div class="detail" data-mw-key="cohort-'+w.id+'"><strong>'+esc(w.kind)+' · members '+num(w.firstMember)+'–'+num(w.firstMember+w.count-1)+'</strong><p>Power '+num(w.power)+' · completed work '+num(w.mastery)+' · lineage '+num(w.generation)+'</p><p>'+esc(money(q.cost)+" → "+money(q.out)+" · "+rate((q.duration??api.durations[api.kinds[w.kind]])/1000)+"s per member cycle")+'</p></div>'}).join("")+(v.workers.length>sampleCap?'<p class="cohort-note">Showing '+sampleCap+' of '+num(v.workers.length)+' cohorts. All cohorts are available in Tasks.</p>':""));
+   if(samples.length)workerInfo+=portraitDetailGroup("worker-cohorts","Representative cohort terms",samples.map(w=>{const q=api.production(w,v);return '<div class="detail" data-mw-key="cohort-'+w.id+'"><strong>'+esc(w.kind)+' · members '+num(w.firstMember)+'–'+num(w.firstMember+w.count-1)+'</strong><p>Power '+num(w.power)+' · completed work '+num(w.mastery)+' · lineage '+num(w.generation)+'</p><p>'+esc(money(q.cost)+" → "+money(q.out)+" · "+rate((q.duration??api.durations[api.kinds[w.kind]])/1000)+"s per member cycle")+'</p></div>'}).join("")+(v.workers.length>sampleCap?'<p class="cohort-note">Showing '+sampleCap+' of '+num(v.workers.length)+' cohorts. All cohorts are available in Tasks.</p>':""));
    html+=api.workerStatus(v,"assembler").total?portraitChoice(get("animate"),"skull"):portraitAction(status("animate"),"Animate collector");
    const primary=["forge","createChanneler","createAssembler","empower","advance"];
    for(const id of primary)html+=portraitChoice(get(id),id==="empower"?"crystal":"skull");
    const remaining=cardsFor("work","workers").filter(c=>!["animate",...primary].includes(c.id));
-   return html+portraitDetailGroup("worker-other","Workforce management",list(remaining,"skull")+(v.discoveries.embody?openPolicy("production","Production policies")+'<button class="secondary" data-portrait-tasks="true">All cohort controls</button>':""));
+   return html+portraitDetailGroup("worker-other","Workforce management",list(remaining,"skull")+(v.discoveries.embody?openPolicy("production","Production policies")+'<button class="secondary" data-portrait-tasks="true">All cohort controls</button>':""))+portraitDetailGroup("worker-info","Worker details · "+num(api.population(v)),workerInfo);
   }
-  let html=portraitHead("Shared architecture",portraitTool==="excavation"?"Excavation":"Architecture",v.discoveries.embody?"Shared infrastructure remains available in every strategy view. Inspect actual productive benefits and paid terms.":"Restore your body before developing productive infrastructure.");
+  let html=v.discoveries.embody?"":'<p class="desc">Restore your body before developing productive infrastructure.</p>';
   html+=researchShortcut+(v.activeTraits.imprintRefine==="Thermal"?goLink("thermal-allocation","Thermal production and investments"):"");
   const core=["developExcavation","developExcavationTools","lattice","conduit","workshop","foundry","expandConduit","expandWorkshop"];
   html+=core.map(id=>portraitChoice(get(id),id.includes("Excavation")?"hammer":"structure")).join("");
