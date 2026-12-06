@@ -620,7 +620,7 @@ export function mountConversionOpening(api){
  if(c.titans)return h+titanCard()+end;if(c.runes)return h+runeCard()+end;
  if(c.researchUpgrade){const q=c.researchUpgrade;return h+'<h3>'+esc(q.title)+'</h3><p>'+esc(q.benefit)+'</p><p class="cost">Tier '+q.tier+' · '+q.count+' / '+q.tier+' retained '+esc(q.family)+' breakpoints</p><p class="ui-note">Purchased knowledge remains owned. Its effect applies to new work only while the required family breakpoints are retained. Dormant research reactivates without repurchase.</p>'+(q.bought?'<p class="state '+(q.active?"ready":"")+'">'+(q.active?"Purchased · active":"Purchased · dormant")+'</p>':'<p class="cost">'+esc(money(q.cost))+'</p><p class="state">'+esc(q.ready?"Available · instant purchase":q.missing.join(" · ")||"Unavailable")+'</p>'+request({type:"buyFamilyResearch",family:q.family},"Purchase",!q.ready||broken))+end}
  if(c.correction)return h+correction(c)+end;
- if(c.id==="idleDefault")return h+benefit+'<label>Idle fallback <select id="default-select"><option value="">None</option>'+api.defaultOptions(v).map(op=>'<option value="'+esc(op)+'" '+(v.defaultAction===op?"selected":"")+'>'+esc(name(op))+'</option>').join("")+'</select></label><p>Stop selected work does not erase the idle fallback. Recurring pause parks the selection.</p>'+end;
+ if(c.id==="idleDefault")return h+benefit+idleActionControl()+'<p>Stop selected work does not erase the idle fallback. Recurring pause parks the selection.</p>'+end;
  if(c.id==="ledger")return h+Object.entries(v.discoveries).map(([op,d])=>'<p><b>'+esc(name(op))+'</b> · '+seconds(d.at)+' · '+esc(d.method??"shared")+'</p>').join("")+end;
  if(c.id==="history")return h+'<p>Research '+api.familyResearchStatus(v).filter(q=>q.active).length+' active / '+api.familyResearchStatus(v).filter(q=>q.bought).length+' purchased · '+num(v.civilization.effort)+' paid productive effort · '+v.stats.sacrificed+' sacrificed/dismantled forms.</p><p>Thermal orientation '+(v.civilization.affinity/100).toFixed(1)+'% (history, not an advancement gate).</p>'+goLink("architectures","Retained architecture")+end;
  if(c.id==="assembly")return h+benefit+thermalForgeControl()+constructionOverview()+end;
@@ -731,6 +731,7 @@ export function mountConversionOpening(api){
   const state=c.current?esc("Committed · "+money(c.cost)+" · "+rate(c.duration/1000)+"s"):c.ready?esc(money(c.cost)+" · "+rate(c.duration/1000)+"s"):(c.id==="animate"?c.missing.map(redirect).join(" · "):esc(c.missing.join(" · ")))||"Unavailable";
   return '<div data-mw-key="action-'+esc(c.id)+'"><button class="'+(primary?"action":"secondary")+'" data-admit="'+actionMode(c)+'" data-op="'+esc(c.id)+'" '+(disabled?"disabled":"")+'>'+esc(c.current?"In progress · "+label:label)+'</button><p class="action-state">'+state+'</p></div>';
  }
+ function idleActionControl(){return '<label class="idle-action" data-mw-key="idle-action"><span>Lich idle action</span><select id="default-select" aria-label="Lich idle action" title="Optional work when selected work cannot continue"><option value="">None</option>'+api.defaultOptions(v).map(op=>'<option value="'+esc(op)+'" '+(v.defaultAction===op?"selected":"")+'>'+esc(name(op))+'</option>').join("")+'</select></label>'}
  function portraitDetailGroup(key,label,markup){
   return markup?'<details data-disclosure="'+esc(key)+'" data-mw-key="'+esc(key)+'"><summary>'+esc(label)+'</summary>'+markup+'</details>':"";
  }
@@ -768,9 +769,10 @@ export function mountConversionOpening(api){
    let html=portraitHead("Personal work","The Phylactery",v.discoveries.embody?"Your essence endures within a restored body. Direct personal work and development.":"Your essence endures. Draw mana and recover remains to restore your body.");
    html+='<div class="metrics" data-mw-key="draw-metrics"><div class="metric"><small>'+ (j?.op==="draw"?"Committed mana per cycle":"Mana per draw cycle")+'</small><strong>'+esc(current==null?draw.benefit:portraitAmount(current))+'</strong></div><div class="metric"><small>Draw cycle duration</small><strong>'+rate((j?.op==="draw"?j.due-j.start:draw.duration)/1000)+'s</strong></div></div>';
    html+=portraitAction(draw,"Draw mana")+portraitAction(status("recover"),"Recover remains")+portraitAction(status("embody"),"Restore body");
+   if(get("idleDefault"))html+=idleActionControl();
    const primary=["deepenDraw","deepenRecovery","refine","condenseMana","compactRemains","densifyMaterial"];
    html+=primary.map(id=>portraitChoice(get(id),["deepenDraw","condenseMana","compactRemains","densifyMaterial"].includes(id)?"crystal":id==="deepenRecovery"?"skull":"hammer")).join("");
-   const remaining=cardsFor("work","lich").filter(c=>!["draw","recover","embody",...primary].includes(c.id));
+   const remaining=cardsFor("work","lich").filter(c=>!["draw","recover","embody","idleDefault",...primary].includes(c.id));
    return html+portraitDetailGroup("personal-other","Additional personal work",list(remaining,"crystal"));
   }
   if(portraitTool==="workers"){
