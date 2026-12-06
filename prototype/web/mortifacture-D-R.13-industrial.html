@@ -1716,7 +1716,7 @@ function mountConversionOpening(api){
   if(v.activeTraits.imprintRefine==="Thermal")cards.unshift({id:"thermal-allocation",title:"Thermal allocation",category:"Work",fresh:!seen.has("thermal-allocation"),actionable:false});
   if(v.discoveries.embody){
    for(const [id,title] of [["direction","Industrial direction"],["recovery","Collector recovery"],["architectures","Family overview"]])cards.push({id,title,category:"Strategy",fresh:!seen.has(id),actionable:false});
-   for(const family of families){const id="architecture-"+family,q=api.familyResearchStatus(v).find(x=>x.family===family),rid="research-"+family;cards.unshift({id,title:"Architecture",category:family,family,fresh:!seen.has(id),actionable:false},{id:rid,title:"Research",category:family,researchUpgrade:q,fresh:!seen.has(rid),actionable:q.ready})}
+   for(const family of families){const id="architecture-"+family,q=api.familyResearchStatus(v).find(x=>x.family===family),rid="research-"+family;cards.unshift({id,title:"Architecture",category:family,family,fresh:!seen.has(id),actionable:false});if(!q.bought)cards.unshift({id:rid,title:"Research",category:family,researchUpgrade:q,fresh:!seen.has(rid),actionable:q.ready})}
    const titans=api.titanStatus(v);if(titans.eligible||titans.groups.length||titans.stock)cards.push({id:"titans",title:"Titans and intact remains",category:"Binding",titans:true,fresh:!seen.has("titans"),actionable:false});const runes=api.runeStatus(v);if(runes.eligible||runes.installed)cards.push({id:"runes",title:"Worker inscriptions",category:"Runic",runes:true,fresh:!seen.has("runes"),actionable:false});
    if(api.population(v)>0){for(const [id,title,mode] of [["release","Dismantle form","discard"],["reclaimForm","Reclaim form","reclaim"],["depowerForm","Reduce power","depower"],["repurposeForm","Repurpose form","repurpose"]])if(mode!=="depower"||api.cohortStatus(v).some(w=>w.power>0))if(mode!=="repurpose"||roles.filter(x=>api.availableKind(v,x)).length>1)cards.push(correctionCard(id,title,"Evolve",mode));
     for(const q of api.workforceTechniques(v).filter(x=>x.id!=="basic"))cards.push(correctionCard("correction-"+q.id,q.name,families.find(f=>f.toLowerCase()===q.id),q.mode,q.id))}
@@ -2150,9 +2150,10 @@ function mountConversionOpening(api){
    return html+portraitDetailGroup("other-inquiries","Other family inquiries",list(other,"structure"));
   }
   if(portraitPage==="journal"){
-   const discoveries=Object.entries(v.discoveries);
+   const discoveries=Object.entries(v.discoveries),purchased=api.familyResearchStatus(v).filter(q=>q.bought);
    return portraitHead("Recorded knowledge","Journal","Actual discoveries and recent settled events.")+
     (discoveries.length?discoveries.map(([op,d])=>'<div class="detail" data-mw-key="discovery-'+esc(op)+'"><strong>'+esc(name(op))+'</strong><br>'+esc(d.method??"Shared")+' · '+rate(d.at/1000)+'s</div>').join(""):'<div class="desc">No discoveries recorded yet.</div>')+
+    portraitDetailGroup("purchased-research","Purchased research",purchased.map(q=>'<div class="detail"><strong>'+esc(q.title)+'</strong><p>'+esc(q.family)+' · '+(q.active?"Active":"Dormant")+'</p><p>'+esc(q.benefit)+'</p></div>').join(""))+
     portraitDetailGroup("recent-events","Recent events",v.events.slice(-8).reverse().map(e=>'<p class="cohort-note">'+esc(rate(e.at/1000)+"s · "+(e.op?name(e.op)+" · ":"")+e.type)+'</p>').join(""))+
     portraitDetailGroup("journal-history","Civilization records",list(cardsFor("journal")));
   }
