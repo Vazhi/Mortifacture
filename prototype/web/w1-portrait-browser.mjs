@@ -163,7 +163,20 @@ async function run(browser){
    await noOverflow(p);await p.context().close();
   }
  });
- console.log("W1 Chromium summary: "+JSON.stringify({passed,failed:failures.length,failures,errors}));assert.equal(passed+failures.length,6);assert.equal(failures.length,0);
+ await test("repeat completion reports idle, not a stale requirement",async()=>{
+  const p=await setup({viewport:desktop,touch:false});
+  await action(p,"draw").click();await tick(p,2000);await p.locator("#stop").click();
+  await action(p,"recover").click();await tick(p,4500);
+  const v=await state(p);assert.equal(v.selected,null);assert.equal(v.stock.mana,0);assert.equal(v.stock.remains,2);
+  assert.equal(await p.locator("#current").innerText(),"Lich idle");
+  assert.match(await action(p,"recover").locator("..").innerText(),/Need 1 more mana/);
+  assert.equal(await p.locator(".repeat-stopped").count(),0);
+  const restored=await setup({viewport:desktop,touch:false,saved:api.save(v),ui:{screen:"Work",choice:"recover",portraitPage:"work",portraitDetail:true,repeatStop:{op:"recover",reason:"Need 1 more mana"}}});
+  assert.equal(await restored.locator("#current").innerText(),"Lich idle");
+  assert.equal(await restored.locator(".repeat-stopped").count(),0);
+  assert.equal(api.save(await state(restored)),api.save(v));
+ });
+ console.log("W1 Chromium summary: "+JSON.stringify({passed,failed:failures.length,failures,errors}));assert.equal(passed+failures.length,7);assert.equal(failures.length,0);
 }
 assert.equal(process.argv.length,2);
 const browser=await chromium.launch({headless:true,timeout:15000});try{console.log("Chromium "+browser.version());await run(browser)}finally{await browser.close()}
