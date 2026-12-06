@@ -1,0 +1,219 @@
+import assert from "node:assert/strict";
+import {createEngagementRecorder,closedRunManifest,matchesClosedRunManifest} from "./engagement-dev.mjs";
+import {conversionOpening as api} from "../conversion-opening.mjs";
+
+function adapterHarness(){
+ const metas=new Map(),chunks=new Map(),claims=new Map();let denied=false,readDenied=false,serial=0;
+ const clone=v=>JSON.parse(JSON.stringify(v));
+ const store={ready:Promise.resolve(),async write(m,rows){if(denied)throw Error("quota");metas.set(m.id,clone(m));if(rows.length)chunks.set(m.id+":"+rows[0].seq,clone(rows))},async segments(id){return [...metas.values()].filter(x=>x.runId===id).map(clone)},async chunks(id){return [...chunks].filter(([k])=>k.startsWith(id+":")).map(([k,events])=>({events:clone(events)}))},async claim(p,s){if(!metas.has(p.segmentId)||claims.has(p.segmentId))return false;claims.set(p.segmentId,s);return true},async recentRuns(){return [...new Map([...metas.values()].map(s=>[s.runId,{id:s.runId,updatedAt:s.epoch,build:s.build}])).values()]},async readRun(id){if(readDenied)throw Error("read denied");const rows=await this.segments(id),links=[];for(const s of rows){s.events=(await this.chunks(s.id)).flatMap(c=>c.events).sort((a,b)=>a.seq-b.seq);if(claims.has(s.id))links.push({id:s.id,successor:claims.get(s.id)})}return {rows,claims:links}},async clearClosedRun(id,expected){const {rows,claims:links}=await this.readRun(id);if(!matchesClosedRunManifest(id,rows,links,expected))return false;for(const s of rows){metas.delete(s.id);claims.delete(s.id);for(const k of chunks.keys())if(k.startsWith(s.id+":"))chunks.delete(k)}return true}};
+ function page(tab=new Map(),navigation="navigate"){
+  let now=0,ctx={view:"opening",inspection:"",settings:"",feedback:""};const listeners=new Map(),windows=new Map(),add=(map,k,fn)=>map.set(k,[...(map.get(k)??[]),fn]),node={nodeType:1,tagName:"BUTTON",id:"draw",dataset:{op:"draw"},closest(){return this},getAttribute(){return null}},document={addEventListener:(k,f)=>add(listeners,k,f),visibilityState:"visible",hasFocus:()=>true},window={addEventListener:(k,f)=>add(windows,k,f),setInterval(){},setTimeout(){}};
+  const env={document,window,Date:{now:()=>++serial},performance:{now:()=>now,getEntriesByType:()=>[{type:navigation}]},crypto:{randomUUID:()=>("test-"+(++serial))},sessionStorage:{getItem:k=>tab.get(k)??null,setItem:(k,v)=>tab.set(k,v)},get localStorage(){throw Error("Recorder accessed canonical storage")}};
+  const rec=createEngagementRecorder(()=>ctx,{digest:"adapter",w1:"test"},env,{store,observe:()=>ctx,fingerprint:async save=>"mock-"+save});
+  function emit(type,props={},fn){now+=10;const e={type,isTrusted:true,target:node,...props};for(const f of listeners.get(type)??[])f(e);if(fn)return rec.handle(e,"test:"+type,fn);return e}
+  async function drain(){for(let i=0;i<12;i++)await rec.flush()}
+  return {rec,emit,drain,tab,node,setContext:x=>ctx={...ctx,...x},hide:()=>{for(const f of windows.get("pagehide")??[])f({persisted:false})}};
+ }
+ return {page,store,metas,chunks,claims,deny:x=>denied=x,denyRead:x=>readDenied=x};
+}
+export async function runAdapterTests(){
+ const {page,deny}=adapterHarness();
+ const a=page();let v=api.start(),next=api.submit(v,{type:"protectLichCommitment"});a.rec.command({type:"protectLichCommitment"},true,v,next,"initialization");v=next;await a.rec.startupReady("fresh-start");
+ a.emit("pointerdown",{pointerId:1,pointerType:"mouse",isPrimary:true,button:0});a.emit("pointerup",{pointerId:1,pointerType:"mouse",isPrimary:true,button:0});
+ a.emit("click",{pointerId:1,pointerType:"mouse",detail:1},()=>{const r={type:"select",op:"draw"};const n=api.submit(v,r);a.rec.command(r,true,v,n,"player");v=n});
+ a.emit("keydown",{key:"Enter"});a.emit("click",{detail:0},()=>{const r={type:"suspendWorkers",value:false},n=api.submit(v,r);a.rec.command(r,true,v,n,"player");v=n});
+ a.emit("click",{detail:0},()=>{const r={type:"invoke",op:"not-an-operation"};let rejected=false;try{api.submit(v,r)}catch{rejected=true;a.rec.command(r,false,v,v,"player")}assert.ok(rejected)});
+ a.emit("click",{isTrusted:false},()=>a.rec.command({type:"synthetic"},true,v,v,"player"));
+ a.emit("click",{detail:0},()=>a.rec.confirm(()=>false));
+ a.emit("click",{detail:0},()=>a.setContext({view:"workers"}));
+ a.emit("click",{detail:0},()=>a.setContext({inspection:"info"}));
+ a.emit("pointerdown",{pointerId:2,pointerType:"touch",isPrimary:true});a.emit("pointercancel",{pointerId:2,pointerType:"touch"});
+ a.emit("auxclick",{detail:1,button:1});a.emit("keydown",{key:"sensitive-letter"});
+ const label={nodeType:1,tagName:"LABEL",id:"probe-label",dataset:{},control:a.node,closest(s){return s==="label"?this:this},getAttribute(){return null}};
+ a.emit("pointerdown",{target:label,pointerId:3,isPrimary:true,pointerType:"mouse"});a.emit("pointerup",{target:label,pointerId:3,pointerType:"mouse"});a.emit("click",{target:label,pointerId:3,detail:1});a.emit("click",{target:a.node,pointerId:3,detail:1});
+ for(let i=0;i<350;i++)a.emit("pointermove",{pointerId:1,clientX:i});
+ await a.drain();const first=await a.rec.snapshot(),run=first.runId,events=first.segments.flatMap(s=>s.events);
+ assert.equal(first.counts.trustedCommands,3);assert.equal(first.counts.acceptedEffective,1);assert.equal(first.counts.acceptedNoStateChange,1);assert.equal(first.counts.rejectedCommands,1);assert.equal(first.counts.automaticOrUnattributedCommands,2);
+ assert.equal(first.counts.observedPrimaryPointerStarts,3);assert.equal(first.counts.pointerCancels,1);assert.equal(first.counts.rawAuxClicks,1);assert.equal(first.counts.labelForwardedCandidates,1);
+ assert.equal(events.filter(x=>x.kind==="raw-input"&&x.event==="pointermove").length,350);
+ assert.ok(!JSON.stringify(first).includes("sensitive-letter"));assert.ok(events.some(e=>e.kind==="native-confirm"&&!e.accepted));assert.ok(events.some(e=>e.outcomes?.includes("navigation")));assert.ok(events.some(e=>e.outcomes?.includes("inspection")));
+ assert.ok(events.some(e=>e.kind==="command"&&e.request.type==="select"&&e.journalDelta.length===1&&e.before.journalCursor+1===e.after.journalCursor));assert.equal(first.segments[0].completeness,"live-cut-not-complete");
+ a.rec.canonicalSave("exact-save");await a.drain();a.hide();await a.drain();const b=page(a.tab,"reload");await b.rec.startupReady("autosave-continuation","exact-save");await b.drain();const continued=await b.rec.snapshot();assert.equal(continued.runId,run);assert.equal(continued.segments.length,2);assert.ok(continued.segments.some(s=>s.completeness==="delivered-events-complete-through-durable-end"));
+ const fork=page(new Map(a.tab),"reload");await fork.rec.startupReady("autosave-continuation","different-save");assert.ok((await fork.rec.snapshot()).runId!==run);
+ const other=page(new Map(a.tab),"navigate");await other.rec.startupReady("autosave-continuation");const separate=await other.rec.snapshot();assert.ok(separate.runId!==run);assert.equal(separate.segments.length,1);
+ const old=await b.rec.snapshot();const boundary=b.rec.beginBoundary("import");b.rec.endBoundary(boundary,true);await b.drain();const imported=await b.rec.snapshot();assert.ok(imported.runId!==old.runId);assert.equal(imported.segments.length,1);assert.ok(imported.segments[0].events.some(e=>e.kind==="boundary-after"));
+ assert.equal(await b.rec.clearPrior(run),false);assert.equal(b.rec.exportedRun(await b.rec.snapshot(run)),true);assert.equal(await b.rec.clearPrior(run),true);assert.equal((await b.rec.snapshot(run)).segments.length,0);
+ const open=page();await open.rec.startupReady("fresh-start");open.rec.canonicalSave("open-save");await open.drain();const crash=page(open.tab,"reload");await crash.rec.startupReady("autosave-continuation","open-save");const unclean=await crash.rec.snapshot();assert.ok(unclean.segments.some(s=>s.completeness==="unknown-open-or-unclean-tail"));
+ deny(true);const bad=page();await bad.rec.startupReady("fresh-start");bad.emit("click",{detail:0});await bad.drain();const fallback=await bad.rec.snapshot();assert.equal(fallback.storageStatus,"memory-or-partial");assert.equal(fallback.counts.rawClicks,1);assert.ok(fallback.warnings.length);
+ return {adapter:"mock DOM and storage + actual engine Draw",retainedMoves:350,trustedCommands:3,runBoundaries:5,quotaFallback:true,canonicalStorageAccess:false};
+}
+export async function runEvidenceTests(){
+ const {page,store,metas,chunks,claims,denyRead}=adapterHarness();
+ let v=api.submit(api.start(),{type:"protectLichCommitment"});const canonical=api.save(v);
+ const a=page();await a.rec.startupReady("fresh-start");a.emit("click",{detail:0});await a.drain();
+ const live=await a.rec.snapshot(),id=live.runId;assert.equal(live.deletionManifest,null);assert.equal(a.rec.exportedRun(live),false);
+ a.emit("click",{detail:0});a.emit("click",{detail:0});a.rec.beginBoundary("new");await a.drain();
+ const closed=await a.rec.snapshot(id);assert.ok(closed.segments[0].endSeq>live.segments[0].events.length);
+ assert.equal(a.rec.exportedRun(live),false,"Live export stays ineligible after closure");assert.equal(await a.rec.clearPrior(id),false);assert.deepEqual((await a.rec.snapshot(id)).segments[0].events,closed.segments[0].events);
+ const unrelated=page();await unrelated.rec.startupReady("fresh-start");await unrelated.drain();const other=await unrelated.rec.snapshot();
+ assert.equal(a.rec.exportedRun(closed),true);const old=closed.segments[0],lateId="late-successor";
+ const late={...old,id:lateId,parent:{runId:id,segmentId:old.id,verified:true},boundary:"reload-continuation",endSeq:2,lastDurableSeq:2,lastObservedSeq:2,endReason:"pagehide"};
+ assert.equal(await store.claim({segmentId:old.id,runId:id,build:old.build},lateId),true);
+ const missing=await a.rec.snapshot(id);assert.equal(missing.runCoverage.status,"known-gap");assert.deepEqual(missing.runCoverage.gaps,[{kind:"missing-claimed-successor",predecessor:old.id,successor:lateId}]);assert.equal(missing.deletionManifest,null);
+ assert.equal(await a.rec.clearPrior(id),false);assert.equal((await a.rec.snapshot(id)).segments.length,1);
+ const lateEvents=[{seq:1,kind:"segment-start"},{seq:2,kind:"segment-end",reason:"pagehide"}];await store.write(late,lateEvents);
+ assert.equal(await store.clearClosedRun(id,closed.deletionManifest),false);
+ const expanded=await a.rec.snapshot(id);assert.equal(expanded.segments.length,2);assert.equal(expanded.runCoverage.gaps.length,0);assert.ok(expanded.deletionManifest);
+ assert.equal(a.rec.exportedRun(expanded),true);
+ const chunkKey=lateId+":1",savedChunk=chunks.get(chunkKey);chunks.delete(chunkKey);
+ assert.equal(await a.rec.clearPrior(id),false);const partial=await a.rec.snapshot(id);assert.equal(partial.deletionManifest,null);assert.equal(a.rec.exportedRun(partial),false);
+ chunks.set(chunkKey,savedChunk);denyRead(true);const unread=await a.rec.snapshot(id);assert.equal(unread.storageStatus,"read-failed");assert.equal(unread.deletionManifest,null);assert.equal(a.rec.exportedRun(unread),false);denyRead(false);
+ const fresh=await a.rec.snapshot(id);assert.equal(a.rec.exportedRun(fresh),true);assert.equal(a.rec.confirm(()=>false),false);assert.equal((await a.rec.snapshot(id)).segments.length,2);
+ assert.equal(a.rec.confirm(()=>true),true);assert.equal(await a.rec.clearPrior(id),true);assert.equal((await a.rec.snapshot(id)).segments.length,0);
+ assert.equal(await a.rec.clearPrior((await a.rec.snapshot()).runId),false);assert.deepEqual((await unrelated.rec.snapshot()).segments.map(s=>s.events),other.segments.map(s=>s.events));
+ assert.equal(api.save(v),canonical);
+ return {evidence:"actual recorder with mock persistence and shared manifest gate",liveCut:live.segments[0].events.length,closedCut:closed.segments[0].endSeq,staleLiveRejected:true,missingSuccessorDisclosed:true,staleClosedRejected:true,missingChunkRejected:true,readFailureRejected:true,freshConfirmedClear:true,canonicalAndOtherRunUnchanged:true};
+}
+// Focused delivered-event attribution; adapter dispatches are not native browser events.
+export async function runPortTests(){
+ const {page}=adapterHarness(),a=page();let v=api.submit(api.start(),{type:"protectLichCommitment"});await a.rec.startupReady("fresh-start");
+ const command=r=>{const n=api.submit(v,r);a.rec.command(r,true,v,n,"player");v=n};
+ const click=(detail,fn,pointerId)=>a.emit("click",{detail,pointerId},fn);
+ a.emit("pointerdown",{pointerId:1,pointerType:"mouse",isPrimary:true,button:0});
+ a.emit("keydown",{key:"Enter"},()=>{});click(0,()=>command({type:"suspendWorkers",value:true}),1);
+ a.emit("pointerup",{pointerId:1,pointerType:"mouse"},()=>a.rec.note("blocked",{reason:"stale-terms"}));
+ click(1,()=>a.rec.note("blocked",{reason:"stale-terms"}),1);
+ a.emit("pointerdown",{pointerId:1,pointerType:"mouse",isPrimary:true,button:0});a.emit("pointerup",{pointerId:1,pointerType:"mouse"});click(1,()=>command({type:"suspendWorkers",value:false}),1);
+ a.emit("keydown",{key:" "});for(let i=0;i<150;i++)a.emit("pointermove",{pointerId:1});a.emit("keydown",{key:" ",repeat:true});a.emit("keyup",{key:" "},()=>{});
+ click(0,()=>command({type:"select",op:"draw"}),1);
+ a.emit("keydown",{key:" "});a.emit("focusout",{},()=>a.rec.note("keyboard-hold-canceled",{reason:"cancelled"}));a.emit("keyup",{key:" "},()=>a.rec.note("keyboard-release-suppressed",{reason:"cancelled"}));
+ click(0,()=>{});
+ a.emit("pointerdown",{pointerId:2,pointerType:"touch",isPrimary:true});a.emit("pointercancel",{pointerId:2,pointerType:"touch"},()=>{});
+ await a.drain();const result=await a.rec.snapshot(),rows=result.segments.flatMap(s=>s.events),raw=rows.filter(e=>e.kind==="raw-input"),commands=rows.filter(e=>e.kind==="command"),lookup=ref=>raw.find(e=>e.seq===ref?.seq);
+ assert.equal(result.counts.trustedCommands,3);assert.equal(result.counts.acceptedEffective,3);assert.equal(result.counts.pointerCancels,1);assert.equal(result.counts.rawClicks,5);
+ assert.equal(commands.length,3);assert.ok(commands.every(e=>e.originKind==="trusted-sync-handler"&&e.journalDelta.length===1));
+ assert.equal(lookup(commands[0].eventRef).activation,"nonpointer-key-candidate");assert.equal(lookup(lookup(commands[0].eventRef).parentActivation).key,"Enter");
+ assert.equal(lookup(commands[1].eventRef).activation,"pointer-sequence-associated");
+ const space=lookup(commands[2].eventRef);assert.equal(space.activation,"nonpointer-key-candidate");assert.equal(lookup(space.parentActivation).event,"keyup");assert.equal(lookup(space.parentActivation).key," ");
+ assert.equal(raw.filter(e=>e.event==="click").at(-1).activation,"nonpointer-ambiguous");assert.equal(rows.filter(e=>e.kind==="blocked").length,2);assert.equal(rows.filter(e=>e.kind==="keyboard-release-suppressed").length,1);
+ assert.equal(v.suspendAll,false);assert.equal(v.selected,"draw");
+ return {port:"adapted delivered-event attribution, actual engine commands",trustedCommands:3,staleReleaseCommands:0,canceledReleaseCommands:0,pointerCancels:1};
+}
+async function native(portOnly=false){
+ const {chromium}=await import("playwright"),{readFile}=await import("node:fs/promises"),{createServer}=await import("node:http");
+ const read=p=>readFile(new URL(p,import.meta.url),"utf8"),ordinary=await read("./mortifacture-D-R.13-industrial.html"),dev=await read("./test-output/mortifacture-D-R.13-engagement-dev.html");
+ const mount="mountConversionOpening(conversionOpening);";
+ function expose(html,diagnostic){if(diagnostic)html=html.replace(" function engagementSubmit(state,r,site)"," window.__rec=engagement;function engagementSubmit(state,r,site)");return html.replace(mount,'{const api=conversionOpening,remember=v=>(window.__last=v,v);mountConversionOpening({...api,start:()=>remember(api.start()),load:s=>remember(api.load(s)),submit:(s,r)=>remember(api.submit(s,r)),advanceTo:(s,t)=>remember(api.advanceTo(s,t))});}')}
+ const server=createServer((req,res)=>{res.setHeader("Content-Type","text/html");res.end(expose(req.url==="/dev"?dev:ordinary,req.url==="/dev"))});await new Promise(r=>server.listen(0,"127.0.0.1",r));const url="http://127.0.0.1:"+server.address().port;
+ let browser;try{browser=await chromium.launch({headless:true});const ctx=await browser.newContext({viewport:{width:390,height:740},hasTouch:true}),p=await ctx.newPage();await p.goto(url+"/dev");await p.waitForFunction(()=>!!window.__rec);await p.evaluate(()=>{const div=document.createElement("div");div.style="position:fixed;top:0;left:0;z-index:99999;background:white;color:black";div.innerHTML='<label for="engagement-probe">Probe</label><input id="engagement-probe" type="checkbox"><button id="engagement-disabled" disabled>Disabled</button><span id="engagement-blank">Blank</span>';document.body.append(div)});
+ await p.locator('label[for="engagement-probe"]').click();await p.locator("#engagement-probe").press("Space");await p.locator("#engagement-blank").tap();await p.locator("#engagement-blank").click({button:"middle"});const box=await p.locator("#engagement-disabled").boundingBox();await p.mouse.click(box.x+box.width/2,box.y+box.height/2);
+ const rec=await p.evaluate(()=>window.__rec.snapshot());assert.ok(rec.counts.rawClicks>=2);assert.ok(rec.counts.rawAuxClicks>=1);assert.ok(rec.counts.observedPrimaryPointerStarts>=1);assert.ok(rec.segments.flatMap(s=>s.events).some(e=>e.kind==="raw-input"&&e.event==="keydown"));
+ await p.evaluate(()=>window.__rec.flush());const other=await ctx.newPage();await other.goto(url+"/dev");const second=await other.evaluate(()=>window.__rec.snapshot());assert.notEqual(rec.runId,second.runId);
+ const release=await ctx.newPage();await release.goto(url+"/ordinary");assert.equal(await release.evaluate(()=>typeof window.__rec),"undefined");assert.equal(await release.locator("#engagement-indicator").count(),0);
+ console.log("Native smoke: pointer, label, keyboard, auxiliary, disabled/blank attempts, isolated tabs and release exclusion.",rec.counts);
+ // Paired clocks and identical real paid commands; no mock engine.
+ function clock({save}){let now=0,id=0;const callbacks=new Map();Object.defineProperty(performance,"now",{value:()=>now});window.setInterval=(f,ms,...args)=>(callbacks.set(++id,()=>f(...args)),id);window.clearInterval=k=>callbacks.delete(k);window.__tick=ms=>{now+=ms;for(const f of callbacks.values())f()};if(save)localStorage.setItem("mortifacture-conversion-69",JSON.stringify({save,ui:{}}))}
+ async function paired(save=null,realTime=false){const pages=[];for(const path of ["/ordinary","/dev"]){const c=await browser.newContext({viewport:{width:390,height:740},hasTouch:true});if(!realTime)await c.addInitScript(clock,{save});else if(save)await c.addInitScript(save=>localStorage.setItem("mortifacture-conversion-69",JSON.stringify({save,ui:{}})),save);const page=await c.newPage();await page.goto(url+path);pages.push(page)}return pages}
+
+ // Exact paid W1 opening, followed by real paired native mixed input and cancellation.
+ let seed=api.submit(api.start(),{type:"protectLichCommitment"});
+ for(const [op,dt,type,stop] of [["draw",2000,"select",true],["recover",1500,"select",true],["draw",4000,"select",true],["embody",5000,"invoke",false],["draw",4000,"select",true],["recover",3000,"select",true],["animate",3000,"select",false]]){seed=api.advanceTo(api.submit(seed,{type,op}),seed.now+dt);if(stop)seed=api.submit(seed,{type:"stop"})}
+ assert.equal(api.workerStatus(seed,"collector").total,1);assert.equal(seed.selected,null);
+ const lifecyclePair=await paired(api.save(seed)),readCanonical=page=>page.evaluate(()=>({state:window.__last,save:localStorage.getItem("mortifacture-conversion-69")}));
+ for(const page of lifecyclePair){
+  const toggle=page.locator("#suspend-all"),stop=page.locator("#stop"),draw=page.locator('#mw-content [data-admit][data-op="draw"]');
+  const initial=await readCanonical(page);await toggle.focus();const box=await toggle.boundingBox();assert.ok(box);
+  await page.mouse.move(box.x+box.width/2,box.y+box.height/2);await page.mouse.down();await toggle.press("Enter");const changed=await readCanonical(page);
+  assert.equal(changed.state.suspendAll,!initial.state.suspendAll);assert.equal(changed.state.journal.length,initial.state.journal.length+1);
+  await page.mouse.up();assert.deepEqual(await readCanonical(page),changed);assert.match(await page.locator("#mw-feedback").innerText(),/No command sent/);
+  await toggle.click();assert.equal((await readCanonical(page)).state.suspendAll,initial.state.suspendAll);
+  await draw.click();await stop.focus();await page.keyboard.down("Space");await page.locator("#menu-open").focus();const canceled=await readCanonical(page);await page.keyboard.up("Space");assert.deepEqual(await readCanonical(page),canceled);
+  await stop.focus();await page.keyboard.down("Space");const held=await readCanonical(page),oldJob=api.lichJob(held.state);assert.ok(oldJob);
+  await page.evaluate(()=>window.__tick(2000));const settled=await readCanonical(page);assert.notEqual(api.lichJob(settled.state).id,oldJob.id);assert.equal(settled.state.journal.length,held.state.journal.length);
+  await page.keyboard.up("Space");assert.deepEqual(await readCanonical(page),settled);assert.match(await page.locator("#mw-feedback").innerText(),/No command sent/);
+  await stop.focus();await page.keyboard.press("Space");assert.equal((await readCanonical(page)).state.selected,null);
+  await draw.click();const b=await stop.boundingBox();assert.ok(b);const c=await page.context().newCDPSession(page);
+  await c.send("Input.dispatchTouchEvent",{type:"touchStart",touchPoints:[{x:b.x+b.width/2,y:b.y+b.height/2,id:1}]});const touch=await readCanonical(page);
+  await c.send("Input.dispatchTouchEvent",{type:"touchCancel",touchPoints:[]});assert.deepEqual(await readCanonical(page),touch);await c.detach();
+  await stop.tap();const done=await readCanonical(page);assert.equal(done.state.selected,null);assert.equal(done.state.journal.length,initial.state.journal.length+6);
+ }
+ assert.deepEqual(await readCanonical(lifecyclePair[0]),await readCanonical(lifecyclePair[1]),"Paired canonical state and autosave");
+ const lifecycle=await lifecyclePair[1].evaluate(()=>window.__rec.snapshot()),rows=lifecycle.segments.flatMap(s=>s.events);
+ const byRef=ref=>lifecycle.segments.find(s=>s.id===ref?.segmentId)?.events.find(e=>e.seq===ref?.seq);
+ const commands=rows.filter(e=>e.kind==="command"&&e.site==="player");
+ assert.equal(commands.length,6);assert.equal(lifecycle.counts.trustedCommands,6);assert.equal(lifecycle.counts.acceptedEffective,6);
+ assert.deepEqual(commands.map(e=>e.request.type),["suspendWorkers","suspendWorkers","select","stop","select","stop"]);
+ assert.ok(commands.every(e=>e.originKind==="trusted-sync-handler"&&e.journalDelta.length===1&&byRef(e.eventRef)?.event==="click"));
+ assert.equal(byRef(commands[0].eventRef).activation,"nonpointer-key-candidate");assert.equal(byRef(byRef(commands[0].eventRef).parentActivation).key,"Enter");
+ assert.equal(byRef(commands[1].eventRef).activation,"pointer-sequence-associated");
+ const space=byRef(commands[3].eventRef);assert.equal(space.activation,"nonpointer-key-candidate");assert.equal(byRef(space.parentActivation).event,"keyup");assert.equal(byRef(space.parentActivation).key," ");
+ assert.ok(rows.some(e=>e.kind==="keyboard-release-suppressed"));assert.ok(rows.some(e=>e.kind==="raw-input"&&e.event==="pointercancel"));assert.equal(lifecycle.counts.pointerCancels,1);
+ const blocked=rows.filter(e=>e.kind==="blocked");assert.ok(blocked.some(e=>byRef(byRef(e.origin)?.eventRef)?.event==="click"&&byRef(byRef(e.origin)?.eventRef)?.detail===1));assert.ok(blocked.some(e=>byRef(byRef(e.origin)?.eventRef)?.event==="click"&&byRef(byRef(e.origin)?.eventRef)?.detail===0));
+ console.log("Port native gate: six exact trusted commands; stale mixed input and Space, suppressed release and real touch cancel; paired canonical state/save equality.");
+ for(const page of lifecyclePair)await page.context().close();
+
+ // Offline file-origin observation-only copy; actual reload/claim, injected write denial.
+ const {writeFile}=await import("node:fs/promises"),file=new URL("./test-output/engagement-native-file-probe.html",import.meta.url);await writeFile(file,expose(dev,true));
+ const fileContext=await browser.newContext({viewport:{width:390,height:740},hasTouch:true});await fileContext.addInitScript(clock,{save:null});const filePage=await fileContext.newPage();await filePage.goto(file.href);
+ await filePage.locator("#mw-quick-draw").tap();await filePage.evaluate(()=>window.__tick(2000));await filePage.locator("#stop").click();
+ await filePage.waitForFunction(()=>!!JSON.parse(sessionStorage.getItem("mortifacture-engagement-dev-v2:tab")||"null")?.saveWitness,null,{timeout:5000});
+ await filePage.evaluate(async()=>{for(let i=0;i<12;i++)await window.__rec.flush()});
+ const priorFile=await filePage.evaluate(()=>window.__rec.snapshot()),priorCanonical=await readCanonical(filePage);assert.ok(priorFile.segments[0].lastDurableSeq>0);assert.equal(priorFile.storageStatus,"indexeddb-plus-memory-cut");
+ await filePage.reload();const resumed=await filePage.evaluate(()=>window.__rec.snapshot());assert.equal(resumed.runId,priorFile.runId,"Same-build file-origin reload with matching save witness");
+ assert.ok(resumed.segments.some(s=>s.parent?.segmentId===priorFile.currentSegment&&s.parent?.verified===true));assert.ok(resumed.claims.some(x=>x.id===priorFile.currentSegment&&x.successor===resumed.currentSegment));
+ assert.deepEqual(await readCanonical(filePage),priorCanonical);await filePage.evaluate(async()=>{for(let i=0;i<12;i++)await window.__rec.flush()});
+ await filePage.evaluate(()=>{const put=IDBObjectStore.prototype.put;IDBObjectStore.prototype.put=function(...args){if(this.transaction.db.name==="mortifacture-engagement-dev-v2")throw new DOMException("Injected diagnostic write denial","QuotaExceededError");return put.apply(this,args)}});
+ await filePage.locator("#mw-quick-draw").tap();await filePage.evaluate(()=>window.__tick(2000));await filePage.locator("#stop").click();await filePage.evaluate(()=>window.__rec.flush());
+ const partialFile=await filePage.evaluate(()=>window.__rec.snapshot());assert.equal(partialFile.storageStatus,"memory-or-partial");assert.ok(partialFile.warnings.length);assert.equal(partialFile.deletionManifest,null);assert.ok(partialFile.segments.some(s=>s.lastDurableSeq>0));assert.ok(partialFile.segments.flatMap(s=>s.events).some(e=>e.kind==="command"&&e.site==="player"));
+ const finalFile=await readCanonical(filePage);assert.equal(JSON.parse(finalFile.save).save,api.save(finalFile.state));assert.equal(finalFile.state.stock.mana,priorCanonical.state.stock.mana+2);assert.equal(finalFile.state.selected,null);
+ console.log("Port file-origin gate: actual matching-witness reload/claim, durable prefix and injected diagnostic write denial; canonical save remains usable.");
+ await fileContext.close();
+
+ const pair=await paired();for(const page of pair){await page.locator("#mw-quick-draw").tap();await page.evaluate(()=>window.__tick(2000));await page.locator("#stop").click()}
+ assert.deepEqual(await pair[0].evaluate(()=>window.__last),await pair[1].evaluate(()=>window.__last));
+ const diagnostic=pair[1],before=await diagnostic.evaluate(()=>window.__rec.snapshot());assert.ok(before.counts.acceptedEffective>=2);
+ await diagnostic.locator("#menu-open").click();
+ async function exportedDiagnostic(){const pending=diagnostic.waitForEvent("download");await diagnostic.locator("#engagement-export-run").click();const d=await pending;const path=await d.path();assert.ok(path);return JSON.parse(await readFile(path,"utf8"))}
+ const early=await exportedDiagnostic();assert.equal(early.runId,before.runId);assert.equal(early.deletionManifest,null);
+ diagnostic.once("dialog",d=>d.dismiss());await diagnostic.locator("#new").click();assert.equal((await diagnostic.evaluate(()=>window.__rec.snapshot())).runId,before.runId);
+ diagnostic.once("dialog",d=>d.accept());await diagnostic.locator("#new").click();const restarted=await diagnostic.evaluate(()=>window.__rec.snapshot());assert.notEqual(restarted.runId,before.runId);assert.ok((await diagnostic.evaluate(id=>window.__rec.snapshot(id),before.runId)).segments.flatMap(s=>s.events).some(e=>e.kind==="native-confirm"&&e.accepted===false));
+ // Focused evidence-integrity test using real IndexedDB, the actual dev export buttons
+ // and actual native confirm. Inject a durable claim/write crash-window witness,
+ // not a claim that the browser itself crashed.
+ await diagnostic.evaluate(async()=>{for(let i=0;i<12;i++)await window.__rec.flush()});
+ await diagnostic.locator("#menu-open").click();await diagnostic.locator("#engagement-run").locator('option[value="'+before.runId+'"]').waitFor({state:"attached"});await diagnostic.locator("#engagement-run").selectOption(before.runId);
+ const canonicalBefore=await diagnostic.evaluate(()=>({state:window.__last,save:localStorage.getItem("mortifacture-conversion-69")}));
+ async function clearSelected(accept,expected){let dialogs=0;diagnostic.once("dialog",d=>{dialogs++;return accept?d.accept():d.dismiss()});await diagnostic.locator("#engagement-clear-prior").click();assert.equal(dialogs,1);if(expected)await diagnostic.waitForFunction(pattern=>new RegExp(pattern).test(document.getElementById("engagement-export-status").textContent),expected.source)}
+ await clearSelected(true,/Not cleared/);
+ const closed=await exportedDiagnostic();assert.ok(closed.deletionManifest);assert.ok(closed.segments[0].endSeq>early.segments[0].events.length);
+ const prior=closed.segments[0],successor="native-evidence-"+prior.id;
+ await diagnostic.evaluate(async({prior,successor})=>{const store=createEngagementStorage();if(!await store.claim({segmentId:prior.id,runId:prior.runId,build:prior.build},successor))throw Error("Claim not created")},{prior,successor});
+ // No re-export yet: the deletion transaction must reject the previously eligible manifest.
+ await clearSelected(true,/Not cleared/);
+ const gap=await exportedDiagnostic();assert.equal(gap.runCoverage.status,"known-gap");assert.equal(gap.deletionManifest,null);assert.ok(gap.runCoverage.gaps.some(x=>x.successor===successor));
+ await diagnostic.evaluate(async({prior,successor})=>{const store=createEngagementStorage(),meta={...prior,id:successor,parent:{runId:prior.runId,segmentId:prior.id,verified:true},boundary:"reload-continuation",lastObservedSeq:2,lastDurableSeq:2,endSeq:2,endReason:"pagehide"};delete meta.events;delete meta.counts;delete meta.completeness;await store.write(meta,[{seq:1,kind:"segment-start"},{seq:2,kind:"segment-end",reason:"pagehide"}]);},{prior,successor});
+ assert.equal(await diagnostic.evaluate(async({id,manifest})=>createEngagementStorage().clearClosedRun(id,manifest),{id:before.runId,manifest:closed.deletionManifest}),false,"Atomic durable gate rejects changed segment set");
+ const fresh=await exportedDiagnostic();assert.ok(fresh.deletionManifest);assert.equal(fresh.segments.length,2);assert.equal(fresh.runCoverage.gaps.length,0);
+ await clearSelected(false,null);assert.equal((await diagnostic.evaluate(id=>window.__rec.snapshot(id),before.runId)).segments.length,2);
+ await clearSelected(true,/Selected closed diagnostic run cleared/);
+ assert.equal((await diagnostic.evaluate(id=>window.__rec.snapshot(id),before.runId)).segments.length,0);
+ assert.equal((await diagnostic.evaluate(()=>window.__rec.snapshot())).runId,restarted.runId);
+ assert.deepEqual(await diagnostic.evaluate(()=>({state:window.__last,save:localStorage.getItem("mortifacture-conversion-69")})),canonicalBefore);
+ await diagnostic.locator('[data-close="session"]').click();
+ console.log("Native evidence gate: live/stale/missing successor rejected; fresh exported file plus confirmed clear; canonical state/save unchanged.");
+ let v=api.submit(api.start(),{type:"protectLichCommitment"});function paid(op){const q=api.status(v,op);assert.ok(q.ready,op);v=api.advanceTo(api.submit(v,{type:"invoke",op}),v.now+q.duration)}
+ for(const op of ["draw","recover","draw","embody"])paid(op);
+ for(let i=0;i<800&&api.workerStatus(v,"collector").total<52;i++){if(api.status(v,"animate").ready)paid("animate");else{const a=api.available(v);paid(a.mana<4?"draw":a.remains<3?"recover":"draw")}}
+ assert.equal(api.workerStatus(v,"collector").total,52);const save=api.save(v);
+ await diagnostic.locator("#menu-open").click();await diagnostic.locator("#load").setInputFiles({name:"private-fixture.json",mimeType:"application/json",buffer:Buffer.from(save)});await diagnostic.getByText("Save restored.",{exact:true}).waitFor();const imported=await diagnostic.evaluate(()=>window.__rec.snapshot());assert.notEqual(imported.runId,restarted.runId);assert.ok(!JSON.stringify(imported).includes("private-fixture.json"));
+ if(!portOnly){
+ const heavy=await paired(save,true),times=[];
+ for(const page of heavy){const start=Date.now();for(let i=0;i<60;i++){await page.locator('[data-tool="workers"]').tap();await page.locator('[data-tool="lich"]').tap()}times.push(Date.now()-start)}
+ assert.equal(api.workerStatus(await heavy[1].evaluate(()=>window.__last),"collector").total,52);
+ console.log("52 paid workers, 120 navigation taps per variant; elapsed milliseconds (ordinary/dev, observational only):",times);
+ }
+ console.log("Matched canonical state, confirmation and explicit import/new boundaries checked.");
+ }finally{await browser?.close();await new Promise(r=>server.close(r))}
+}
+if(!process.argv.includes("--evidence-only"))console.log(await runAdapterTests());
+console.log(await runEvidenceTests());if(!process.argv.includes("--evidence-only"))console.log(await runPortTests());if(process.argv.includes("--browser")||process.argv.includes("--port-browser"))await native(process.argv.includes("--port-browser"));
