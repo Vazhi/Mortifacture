@@ -75,6 +75,10 @@ async function run(browser){
   await recurring("draw",4000);await recurring("recover",3000);
   await tool(p,"workers").tap();await recurring("animate",3000);assert.equal(api.workerStatus(await state(p),"collector").total,1);
   assert.equal(await displayed(p,"mw-collector-0"),true);assert.equal(await displayed(p,"mw-collector-1"),false);
+  await tool(p,"architecture").tap();await p.locator('#mw-content [data-go="developExcavation"]').tap();
+  const flow=p.locator("#mw-content .worker-flow").first();await visible(flow,"Full operation readout");assert.match(await flow.innerText(),/produces [\d,]+\.\d{3} remains\/s/);
+  const widths=await flow.evaluate(el=>{const original=el.innerHTML;const measure=text=>{el.innerHTML="<b>Ongoing at full operation:</b> consumes none; produces "+text+" remains/s.";const r=document.createRange();r.selectNodeContents(el);return {height:el.offsetHeight,lines:Array.from(r.getClientRects()).map(x=>x.width)}};try{return {whole:measure("12.000"),fraction:measure("12.333")}}finally{el.innerHTML=original}});assert.equal(widths.whole.height,widths.fraction.height,"Integer/fraction transitions retain height");assert.equal(widths.whole.lines.length,widths.fraction.lines.length,"Integer/fraction transitions retain wrapping");
+  await p.locator("[data-portrait-back]").tap();
   const saved=api.save(await state(p));
   for(const f of ["Thermal","Binding","Runic"]){
    await mode(p,f);await tool(p,"architecture").tap();await visible(p.locator('#mw-content [data-go="developExcavation"]'),f+" shared excavation");
