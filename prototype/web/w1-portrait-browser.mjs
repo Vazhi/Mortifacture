@@ -192,6 +192,7 @@ async function run(browser){
   await visible(card,"Existing Thermal inquiry");await oneSurface(p);const begin=card.locator('[data-admit="project"][data-op="trialTransmutationThermal"]');
   await ready(begin,"Existing authoritative burn");await begin.click();const committed=await state(p);assert.equal(committed.project.op,"trialTransmutationThermal");
   await tick(p,12000);const settled=await state(p);assert.equal(settled.activeTraits.imprintRefine,"Thermal","Actual paid breakthrough");
+  const retainedOverlay=p.locator("#milestone");await visible(retainedOverlay,"Retained result overlay");assert.match(await retainedOverlay.locator("h3").innerText(),/Transmutation retained/);await p.mouse.click(2,2);assert.equal(await retainedOverlay.isVisible(),false,"Click outside dismisses result before navigation");assert.equal(api.save(await state(p)),api.save(settled),"Acknowledging retained result changes no canonical state");
   await nav(p,"work").click();await noOverflow(p);await geometry(p);await screenshot(p,"retained-thermal");
   // Reach the concentration lattice through paid canonical operations.
   let unlocked=settled;
