@@ -1,0 +1,13 @@
+import {readFile,writeFile,mkdir} from "node:fs/promises";
+import {createHash} from "node:crypto";
+import {instrumentEngagementUI} from "./engagement-build.mjs";
+const read=p=>readFile(new URL(p,import.meta.url),"utf8");
+const clean=s=>s.replace(/^import[^\n]*\n/gm,"").replace(/^export (function|const) /gm,"$1 ");
+const parts=await Promise.all(["../task-scheduler.mjs","../mana-flow.mjs","../conversion-opening.mjs","./conversion-ui.mjs","./engagement-dev.mjs","./conversion-ui.html","./breakthrough-ui.css","./scheduler-ui.css","./thermal-ui.css","./conversion-ui.css"].map(read));
+const [scheduler,flow,engine,ui,recorder,template,...styles]=parts;
+const build=createHash("sha256").update(JSON.stringify(parts)).update(await read("./engagement-build.mjs")).update(await read("./build-engagement-dev.mjs")).digest("hex");
+const src=[scheduler,flow,engine,recorder,instrumentEngagementUI(ui,build)].map(clean).join("\n")+"\nmountConversionOpening(conversionOpening);";
+const html=template.replace("<!--STYLE-->","<style>"+styles.join("\n")+"</style>").replace("<!--SCRIPT-->","<script>"+src.replace(/<\/script/gi,"<\\/script")+"</script>").replace("<title>Mortifacture — D-R.13 Industrial</title>","<title>Mortifacture — DEVELOPMENT engagement recorder</title>").replace('<div class="wordmark">MORTIFACTURE</div>','<div class="wordmark">MORTIFACTURE <small style="font:9px system-ui;color:#e4c18a">DEV REC</small></div>');
+if((await read("./mortifacture-D-R.13-industrial.html")).includes("mortifacture-engagement-dev-v1")||!html.includes("mortifacture-engagement-dev-v1")||!html.includes("DEV REC"))throw Error("Development separation/label check failed");
+const out=new URL("./test-output/",import.meta.url);await mkdir(out,{recursive:true});await writeFile(new URL("mortifacture-D-R.13-engagement-dev.html",out),html);
+console.log("Built development-only engagement recorder "+build+"; ordinary standalone unchanged.");
