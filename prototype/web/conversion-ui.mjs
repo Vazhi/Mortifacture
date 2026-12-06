@@ -461,7 +461,7 @@ export function mountConversionOpening(api){
  const portraitWorker=new Set(["animate","forge","createChanneler","createAssembler","empower","advance","assembly","release","reclaimForm","depowerForm","repurposeForm","recovery","titans","runes","embedRune","eraseRune","masterRune","joinTitan","separateTitan","harvestStructure","fragmentStructure"]);
  const portraitJournal=new Set(["ledger","history"]);
  function portraitLocation(c){
-  if(c.thermal||c.trial||Object.hasOwn(api.trials,c.id))return {page:"inquiry"};
+  if(c.researchUpgrade||c.thermal||c.trial||Object.hasOwn(api.trials,c.id))return {page:"inquiry"};
   if(portraitJournal.has(c.id))return {page:"journal"};
   if(portraitPersonal.has(c.id)||c.stage)return {page:"work",tool:"lich"};
   if(portraitWorker.has(c.id)||c.correction||c.titans||c.runes)return {page:"work",tool:"workers"};
@@ -469,7 +469,7 @@ export function mountConversionOpening(api){
  }
  function portraitInquiryChoice(ts){
   const items=ts.find(t=>t.name===portraitFamily)?.items??[];
-  return items.find(c=>portraitLocation(c).page==="inquiry")?.id??null;
+  return items.find(c=>!c.researchUpgrade&&portraitLocation(c).page==="inquiry")?.id??null;
  }
  function portraitOpenInquiry(){
   const id=portraitInquiryChoice(tabs());portraitDetail=!!id;
@@ -511,18 +511,19 @@ export function mountConversionOpening(api){
   const all=ts.flatMap(t=>t.items),get=id=>all.find(c=>c.id===id),status=id=>api.status(v,id);
   const cardsFor=(page,tool)=>all.filter(c=>{const r=portraitLocation(c);return r.page===page&&(!tool||r.tool===tool)});
   const list=(items,icon="structure")=>items.map(c=>portraitChoice(c,icon)).join("");
+  const research=get("research-"+portraitFamily),researchShortcut=research?goLink(research.id,portraitFamily+" research"):"";
   // Exactly one contextual surface: list OR the selected action's real controls.
   if(portraitDetail){
    const selected=get(choice);
    if(selected){
     const label=portraitPage==="inquiry"?"Inquiry":portraitPage==="journal"?"Journal":portraitTool==="workers"?"Workers":portraitTool==="lich"?"Lich":"Architecture";
-    return '<div class="mw-detail-view" data-mw-key="detail-'+esc(choice)+'"><button class="back mw-back" data-portrait-back="true">‹ '+label+'</button>'+card(selected)+'</div>';
+    return '<div class="mw-detail-view" data-mw-key="detail-'+esc(choice)+'"><button class="back mw-back" data-portrait-back="true">‹ '+label+'</button>'+(portraitPage==="inquiry"&&!selected.researchUpgrade?researchShortcut:"")+card(selected)+'</div>';
    }
   }
   if(portraitPage==="inquiry"){
-   const available=cardsFor("inquiry"),selected=available.filter(c=>c.category===portraitFamily),other=available.filter(c=>c.category!==portraitFamily);
+   const available=cardsFor("inquiry").filter(c=>!c.researchUpgrade),selected=available.filter(c=>c.category===portraitFamily),other=available.filter(c=>c.category!==portraitFamily);
    let html=portraitHead("Research frontier",portraitFamily+" inquiry",v.discoveries.embody?"Choose an available experiment to inspect its actual terms.":"Restore your body to expose research opportunities.",false);
-   html+=list(selected,"fire");
+   html+=portraitChoice(research,"crystal",research?.researchUpgrade?.title)+list(selected,"fire");
    if(v.discoveries.embody&&!selected.length)html+='<p class="desc">No unresolved inquiry for this family at the current stage.</p>';
    return html+portraitDetailGroup("other-inquiries","Other family inquiries",list(other,"structure"));
   }
@@ -560,6 +561,7 @@ export function mountConversionOpening(api){
    return html+portraitDetailGroup("worker-other","Workforce management",list(remaining,"skull")+(v.discoveries.embody?openPolicy("production","Production policies")+'<button class="secondary" data-portrait-tasks="true">All cohort controls</button>':""));
   }
   let html=portraitHead("Shared architecture",portraitTool==="excavation"?"Excavation":"Architecture",v.discoveries.embody?"Shared infrastructure remains available in every strategy view. Inspect actual productive benefits and paid terms.":"Restore your body before developing productive infrastructure.");
+  html+=researchShortcut;
   const core=["developExcavation","developExcavationTools","lattice","conduit","workshop","foundry","expandConduit","expandWorkshop"];
   html+=core.map(id=>portraitChoice(get(id),id.includes("Excavation")?"hammer":"structure")).join("");
   const equipment=["installCompression","expandCompression","installPressureChamber","expandPressureChamber","installCirculation","expandCirculation","circulate","installRelay","expandRelay","salvageArchitecture","direction","scale","thermal-allocation"];
