@@ -252,3 +252,10 @@ dialog{--panel:#171e24;--border:#65563f;--accent:#d7b780;--muted:#a0aeb9;backgro
 #mw #progress{grid-column:1/-1;grid-row:2}
 #task-feedback,#info-feedback{color:#e6cc9b;font-size:12px}
 #mw [data-review-allocation]{display:block;margin-top:6px;min-height:44px}
+
+/* The retained card is the entire overlay; native top-layer input isolation has no extra visual framing. */
+#mw #milestone{position:fixed;inset:0;margin:auto;width:min(358px,calc(100vw - 32px));max-width:none;height:max-content;max-height:calc(100dvh - 32px);padding:0;border:0;border-radius:8px;background:transparent;overflow:auto;box-shadow:none}
+#mw #milestone:not([open]){display:none!important}
+#mw #milestone[open]{display:block}
+#mw #milestone::backdrop{background:#0005}
+#mw #milestone .completion-result{background:linear-gradient(#171d24,#0e151c)}
