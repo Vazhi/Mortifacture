@@ -756,7 +756,7 @@ export function mountConversionOpening(api){
    return html+(other.length?'<h3>Other family inquiries</h3>'+list(other,"structure"):"");
   }
   if(portraitPage==="journal"){
-   const discoveries=Object.entries(v.discoveries),purchased=api.familyResearchStatus(v).filter(q=>q.bought);
+   const discoveries=Object.entries(v.discoveries).filter(([op,d])=>!(op==="imprintRefine"&&d.method==="Thermal"&&all.some(c=>c.thermalRecord))),purchased=api.familyResearchStatus(v).filter(q=>q.bought);
    return portraitHead("Recorded knowledge","Journal","Actual discoveries and recent settled events.")+
     (discoveries.length?discoveries.map(([op,d])=>'<div class="detail" data-mw-key="discovery-'+esc(op)+'"><strong>'+esc(name(op))+'</strong><br>'+esc(d.method??"Shared")+' · '+rate(d.at/1000)+'s</div>').join(""):'<div class="desc">No discoveries recorded yet.</div>')+
     list(cardsFor("journal").filter(c=>c.thermalRecord),"fire")+
