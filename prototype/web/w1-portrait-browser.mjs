@@ -20,7 +20,7 @@ const clock=({saved,ui})=>{
 };
 const tick=(p,ms)=>p.evaluate(ms=>window.w1Advance(ms),ms),state=p=>p.evaluate(()=>window.w1State);
 const tool=(p,k)=>p.locator('[data-tool="'+k+'"]'),nav=(p,k)=>p.locator('[data-nav="'+k+'"]');
-const action=(p,op)=>p.locator('#mw-content [data-admit][data-op="'+op+'"]:visible'+(op==="draw"?", #mw-quick-draw:visible":""));
+const action=(p,op)=>p.locator('#mw-content [data-admit][data-op="'+op+'"]:visible');
 const displayed=(p,id)=>p.locator("#"+id).evaluate(el=>getComputedStyle(el).display!=="none");
 const commands=(v,op)=>v.journal.filter(e=>e.request.op===op&&["select","invoke","project"].includes(e.request.type));
 const mode=async(p,f)=>{await p.locator("#mw-mode").click();await p.locator('#mw-mode-menu [data-mode="'+f+'"]').click();assert.equal(await p.locator("#mw-mode-name").innerText(),f.toUpperCase())};
@@ -87,12 +87,13 @@ async function run(browser){
   assert.equal(await displayed(p,"mw-body"),false);assert.equal(await displayed(p,"mw-collector-0"),false);assert.equal(await displayed(p,"mw-apparatus"),false);
   await p.evaluate(()=>{window.sceneIdentity=document.getElementById("mw-scene-svg");window.resourceIdentity=document.getElementById("resource-mana")});
   await noOverflow(p);await geometry(p);await oneSurface(p);await screenshot(p,"awakening-phone");
-  const quick=p.locator("#mw-quick-draw");await ready(quick,"Immediately reachable Draw on short viewport");
+  const draw=action(p,"draw");await ready(draw,"Opening Draw in scrollable personal work");assert.equal(await p.locator("#mw-quick-draw,#activity [data-op=draw]").count(),0);assert.equal(await draw.count(),1);assert(await draw.evaluate(el=>!!el.closest("#mw-scroll")&&el.parentElement.dataset.mwKey==="action-draw"));const stripHeight=await p.locator("#activity").evaluate(el=>el.offsetHeight);assert(stripHeight<=64,"Compact fixed activity strip");
   const recurring=async(op,ms,locator=action(p,op))=>{await ready(locator,op);await locator.tap();await tick(p,ms);await p.locator("#stop").tap()};
-  let before=await state(p);await recurring("draw",2000,quick);let after=await state(p);assert.equal(commands(after,"draw").length-commands(before,"draw").length,1);assert.equal(after.stock.mana,2);
+  let before=await state(p);await recurring("draw",2000,draw);let after=await state(p);assert.equal(commands(after,"draw").length-commands(before,"draw").length,1);assert.equal(after.stock.mana,2);
   await tool(p,"lich").tap();await recurring("recover",1500);await recurring("draw",4000);
   await ready(action(p,"embody"),"Paid restoration");await action(p,"embody").tap();await tick(p,5000);
   assert((await state(p)).discoveries.embody);assert.equal(await displayed(p,"mw-body"),true);assert.equal(await displayed(p,"mw-collector-0"),false);
+  assert.equal(await draw.count(),1);assert(await draw.evaluate(el=>!!el.closest("#mw-scroll")&&el.parentElement.dataset.mwKey==="action-draw"));assert.equal(await p.locator("#activity").evaluate(el=>el.offsetHeight),stripHeight,"Body restoration does not move Draw into or out of fixed strip");
   await recurring("draw",4000);await recurring("recover",3000);
   await tool(p,"workers").tap();
   // This paid first birth exhausts remains; the engine ends the repeat automatically.
@@ -262,7 +263,8 @@ async function run(browser){
   await f.evaluate(el=>el.dispatchEvent(new SubmitEvent("submit",{bubbles:true,cancelable:true})));const v=await state(p);assert.equal(v.journal.length,after.journal.length+1);assert.equal(v.journal.at(-1).request.type,"stationOrder");
   await p.locator('[data-close="policies"]').click();await p.locator("#tasks-open").click();const priority=p.locator('#task-content [data-priority="lich"]'),oldPriority=await priority.inputValue(),newPriority=oldPriority==="2"?"0":"2";await priority.selectOption(newPriority);let set=await state(p);assert.equal(set.journal.at(-1).request.type,"priority");assert.equal(set.journal.at(-1).request.value,Number(newPriority));await p.locator('[data-close="tasks"]').click();await tool(p,"lich").click();await action(p,"draw").click();await p.locator("#suspend-all").click();
   assert.match(await p.locator("#current").innerText(),/Draw|channel/i);assert.match(await p.locator("#mw-feedback").innerText(),/Workers resumed|Workers suspended/);
-  await tick(p,6500);assert.match(await p.locator("#current").innerText(),/Draw|channel/i);assert.equal(await p.locator("#mw-feedback").getAttribute("hidden"),"");
+  const strip=await p.locator("#activity").evaluate(el=>el.offsetHeight),scrollHeight=await p.locator("#mw-scroll").evaluate(el=>el.clientHeight);assert(strip<=64,"Feedback consumes no fixed row");
+  await tick(p,6500);assert.match(await p.locator("#current").innerText(),/Draw|channel/i);assert.equal(await p.locator("#mw-feedback").getAttribute("hidden"),"");assert.equal(await p.locator("#activity").evaluate(el=>el.offsetHeight),strip);assert.equal(await p.locator("#mw-scroll").evaluate(el=>el.clientHeight),scrollHeight,"Feedback expiry does not shift workspace");
  });
  await test("held native Space uses original Stop binding across natural repeat settlement",async()=>{
   const w=residual??=residualFixture(api),p=await setup({viewport:desktop,touch:false,saved:api.save(w.before)}),stop=p.locator("#stop");
