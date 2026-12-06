@@ -72,7 +72,7 @@ async function run(browser){
    await visible(p.locator("#mw"),"Mounted workshop shell");await scene.waitFor({state:"attached"});
    await visible(p.locator('#mw-content [data-card="'+ui.choice+'"]'),"Restored inquiry detail");
    assert.equal(await nav(p,"inquiry").getAttribute("aria-current"),"true","Restored Inquiry route");
-   assert.equal(await scene.isVisible(),false,"Workshop scene remains hidden on Inquiry");
+   assert.equal(await scene.isVisible(),false,"Workshop scene remains hidden on Inquiry");assert.equal(await p.locator("#mw-tools").isVisible(),false,"Workshop controls hidden on restored Inquiry");
   }else await visible(scene,"Persistent workshop");
   return p;
  };
@@ -126,7 +126,7 @@ async function run(browser){
   for(const f of ["Thermal","Binding","Runic"]){
    await mode(p,f);await tool(p,"architecture").tap();await visible(p.locator('#mw-content [data-go="developExcavation"]'),f+" shared excavation");
    await tool(p,"workers").tap();await visible(action(p,"animate"),f+" neutral construction");assert.match(await p.locator("#mw-content").innerText(),/collectors · 1/i);assert.match(await p.locator("#mw-content").innerText(),/Configured per member:/);assert.equal(await p.getByText("View collector work",{exact:true}).count(),0);
-   await nav(p,"inquiry").tap();await visible(p.locator("#mw-content > [data-go=trialTransmutation"+f+"]"),"Mixed inquiry frontier");const frontier=await p.locator("#mw-content [data-go]").evaluateAll(xs=>xs.map(x=>x.dataset.go));await nav(p,"work").tap();await p.locator("#mw-thermal-spot").tap();assert.deepEqual(await p.locator("#mw-content [data-go]").evaluateAll(xs=>xs.map(x=>x.dataset.go)),frontier,"Generic hotspot and nav share frontier");assert.equal(await p.locator("#mw-content [data-card]").count(),0);
+   await nav(p,"inquiry").tap();assert.equal(await p.locator("#mw-tools").isVisible(),false,"No Workshop controls in Inquiry");await visible(p.locator("#mw-content > [data-go=trialTransmutation"+f+"]"),"Mixed inquiry frontier");const frontier=await p.locator("#mw-content [data-go]").evaluateAll(xs=>xs.map(x=>x.dataset.go));await nav(p,"work").tap();await p.locator("#mw-thermal-spot").tap();assert.deepEqual(await p.locator("#mw-content [data-go]").evaluateAll(xs=>xs.map(x=>x.dataset.go)),frontier,"Generic hotspot and nav share frontier");assert.equal(await p.locator("#mw-content [data-card]").count(),0);
    assert.equal(api.save(await state(p)),saved,"View changes do not issue commands");
    await oneSurface(p);
    const research=p.locator('#mw-content [data-go="research-'+f+'"]');
@@ -135,7 +135,7 @@ async function run(browser){
    assert.equal(api.save(await state(p)),saved,"Research inspection does not purchase or change state");
    await p.locator("[data-portrait-back]").tap();await oneSurface(p);assert.equal(await p.locator("#mw-content [data-card]").count(),0);
    await visible(p.locator('#mw-content > [data-go="research-'+f+'"]'),"Research visible on inquiry overview");
-   await tool(p,"architecture").tap();await visible(p.locator('#mw-content > [data-go="research-'+f+'"]'),"Research directly accessible in Architecture");
+   await nav(p,"work").tap();await visible(p.locator("#mw-tools"),"Workshop restores its own controls");await tool(p,"architecture").tap();await visible(p.locator('#mw-content > [data-go="research-'+f+'"]'),"Research directly accessible in Architecture");
    await tool(p,"lich").tap();
   }
   await nav(p,"work").tap();await noOverflow(p);await geometry(p);
@@ -301,7 +301,7 @@ async function run(browser){
   const original=api.advanceTo(api.submit(api.submit(api.start(),{type:"protectLichCommitment"}),{type:"select",op:"draw"}),137);
   const p=await setup({viewport:{width:320,height:568},saved:api.save(original),ui:{screen:"Work",choice:"draw",sceneContinued:false}});
   assert.equal(api.save(await state(p)),api.save(original));assert.equal((await state(p)).selected,"draw");await tick(p,137);assert.equal((await state(p)).manaFraction,274000);
-  await nav(p,"journal").tap();assert.match(await p.locator("#mw-content").innerText(),/No discoveries recorded yet/);
+  await nav(p,"journal").tap();assert.equal(await p.locator("#mw-tools").isVisible(),false,"No Workshop controls in Journal");assert.match(await p.locator("#mw-content").innerText(),/No discoveries recorded yet/);
   await nav(p,"work").tap();await noOverflow(p);await geometry(p);
   assert.equal(await p.evaluate(()=>matchMedia("(prefers-reduced-motion: reduce)").matches),true);
  });
