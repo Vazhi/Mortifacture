@@ -160,6 +160,31 @@ async function run(browser){
   }
 
  });
+ await test("purchased research disappears from action navigation",async()=>{
+  const p=await setup({viewport:desktop,saved:inquirySave(),touch:false});
+  await mode(p,"Thermal");await p.locator("#mw-thermal-spot").click();
+  await ready(p.locator('#mw-content [data-admit="project"][data-op="trialTransmutationThermal"]'),"Thermal inquiry");
+  await p.locator('#mw-content [data-admit="project"][data-op="trialTransmutationThermal"]').click();await tick(p,12000);
+  let v=await state(p);assert.equal(v.activeTraits.imprintRefine,"Thermal");
+  const research=()=>api.familyResearchStatus(v).find(x=>x.family==="Thermal");
+  for(let i=0;i<30&&!research().ready;i++){
+   const op=api.available(v).mana<9?"draw":api.available(v).remains<5?"recover":"draw",q=api.status(v,op);
+   assert(q.ready);v=api.advanceTo(api.submit(v,{type:"invoke",op}),v.now+q.duration);
+  }
+  assert(research().ready);
+  const q=await setup({viewport:desktop,saved:api.save(v),ui:{portraitPage:"inquiry",portraitFamily:"Thermal"},touch:false});
+  await nav(q,"inquiry").click();await q.locator('#mw-content [data-go="research-Thermal"]').click();
+  const purchase=q.locator('#mw-content [data-card="research-Thermal"] button').filter({hasText:/^Purchase$/});
+  await ready(purchase,"Unpurchased research remains accessible");await purchase.click();
+  assert(api.familyResearchStatus(await state(q)).find(x=>x.family==="Thermal").bought);
+  assert.equal(await q.locator('#mw-content [data-go="research-Thermal"],#mw-content [data-card="research-Thermal"]').count(),0);
+  await nav(q,"work").click();await tool(q,"architecture").click();
+  assert.equal(await q.locator('#mw-content [data-go="research-Thermal"]').count(),0);
+  await nav(q,"journal").click();await q.locator('[data-disclosure="purchased-research"] summary').click();
+  await visible(q.getByText("Intensive formation",{exact:true}),"Purchased research retained in journal");
+  await mode(q,"Binding");await nav(q,"inquiry").click();
+  await visible(q.locator('#mw-content [data-go="research-Binding"]'),"Other unpurchased research remains accessible");
+ });
  await test("active schema69 work restoration, narrow geometry and journal",async()=>{
   const original=api.advanceTo(api.submit(api.submit(api.start(),{type:"protectLichCommitment"}),{type:"select",op:"draw"}),137);
   const p=await setup({viewport:{width:320,height:568},saved:api.save(original),ui:{screen:"Work",choice:"draw",sceneContinued:false}});
@@ -225,7 +250,7 @@ async function run(browser){
   assert.equal(await restored.locator(".repeat-stopped").count(),0);
   assert.equal(api.save(await state(restored)),api.save(v));
  });
- console.log("W1 Chromium summary: "+JSON.stringify({passed,failed:failures.length,failures,errors}));assert.equal(passed+failures.length,7);assert.equal(failures.length,0);
+ console.log("W1 Chromium summary: "+JSON.stringify({passed,failed:failures.length,failures,errors}));assert.equal(passed+failures.length,8);assert.equal(failures.length,0);
 }
 assert.equal(process.argv.length,2);
 const browser=await chromium.launch({headless:true,timeout:15000});try{console.log("Chromium "+browser.version());await run(browser)}finally{await browser.close()}
