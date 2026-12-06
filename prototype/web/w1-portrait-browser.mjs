@@ -1,0 +1,129 @@
+import assert from "node:assert/strict";
+import {mkdirSync,readFileSync,writeFileSync} from "node:fs";
+import {fileURLToPath} from "node:url";
+import {chromium} from "playwright";
+import {conversionOpening as api} from "../conversion-opening.mjs";
+
+const source=readFileSync(new URL("./mortifacture-D-R.13-industrial.html",import.meta.url),"utf8");
+const out=new URL("./test-output/",import.meta.url);mkdirSync(out,{recursive:true});
+const key="mortifacture-conversion-69";
+const phone={width:360,height:560},desktop={width:1280,height:800};
+const clock=({saved,ui})=>{
+ let time=0,id=1;const intervals=new Map();
+ Object.defineProperty(performance,"now",{value:()=>time});
+ window.setInterval=(fn,delay,...args)=>{const k=id++;intervals.set(k,()=>fn(...args));return k};
+ window.clearInterval=k=>intervals.delete(k);
+ window.w1Advance=ms=>{time+=ms;for(const fn of intervals.values())fn()};
+ if(saved)localStorage.setItem("mortifacture-conversion-69",JSON.stringify({save:saved,ui}));
+};
+const tick=(p,ms)=>p.evaluate(ms=>window.w1Advance(ms),ms),state=p=>p.evaluate(()=>window.w1State);
+const tool=(p,k)=>p.locator('[data-tool="'+k+'"]'),nav=(p,k)=>p.locator('[data-nav="'+k+'"]');
+const action=(p,op)=>p.locator('#mw-content [data-admit][data-op="'+op+'"]');
+const displayed=(p,id)=>p.locator("#"+id).evaluate(el=>getComputedStyle(el).display!=="none");
+const commands=(v,op)=>v.journal.filter(e=>e.request.op===op&&["select","invoke","project"].includes(e.request.type));
+const mode=async(p,f)=>{await p.locator("#mw-mode").click();await p.locator('#mw-mode-menu [data-mode="'+f+'"]').click();assert.equal(await p.locator("#mw-mode-name").innerText(),f.toUpperCase())};
+const visible=async(l,why)=>{await l.waitFor({state:"visible"});assert(await l.isVisible(),why)};
+const ready=async(l,why)=>{await visible(l,why);assert(await l.isEnabled(),why)};
+const noOverflow=async p=>assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1&&document.getElementById("game").scrollWidth<=document.getElementById("game").clientWidth+2&&document.getElementById("mw-scroll").scrollWidth<=document.getElementById("mw-scroll").clientWidth+2),"Horizontal clipping");
+const geometry=async p=>{
+ const boxes=await p.locator("#mw-scene .hotspot:visible").evaluateAll(xs=>xs.map(x=>{const r=x.getBoundingClientRect();return {x:r.x,y:r.y,w:r.width,h:r.height}}));
+ for(let i=0;i<boxes.length;i++){const a=boxes[i];assert(a.h>=44,"44px hotspot height");for(let j=i+1;j<boxes.length;j++){const b=boxes[j];assert(a.x+a.w<=b.x||b.x+b.w<=a.x||a.y+a.h<=b.y||b.y+b.h<=a.y,"Nonoverlapping hotspots")}}
+};
+const screenshot=(p,name)=>p.screenshot({path:fileURLToPath(new URL("w1-"+name+".png",out))});
+function inquirySave(){
+ // Existing paid UX-A legal checkpoint journal, preserved engine schema and prices.
+ const journal=[],push=(at,request)=>journal.push({at,request}),invoke=(at,op)=>push(at,{type:"invoke",op});
+ push(0,{type:"protectLichCommitment"});
+ for(const [at,op] of [[0,"draw"],[2000,"recover"],[3500,"draw"],[5500,"embody"],[10500,"draw"],[12500,"draw"],[14500,"recover"],[16000,"recover"],[17500,"animate"],[20500,"draw"],[22500,"recover"],[24000,"recover"],[25500,"animate"],[28500,"draw"],[30500,"draw"],[32500,"recover"],[34000,"animate"],[37000,"draw"],[39000,"recover"],[40500,"animate"]])invoke(at,op);
+ push(55500,{type:"modifyTarget",op:"empower",kind:"collector"});push(55500,{type:"empowerPolicy",mode:"highest"});
+ for(let at=55500;at<=81500;at+=2000)invoke(at,"draw");
+ invoke(83500,"empower");invoke(89500,"empower");
+ for(let at=95500;at<=139500;at+=2000)invoke(at,"draw");
+ push(141500,{type:"thermalParticipant",id:1});
+ return JSON.stringify({schema:"awakening-conversion-69",technicalCap:256,at:141500,journal});
+}
+async function run(browser){
+ const failures=[],errors=[];let passed=0,index=0;
+ const setup=async({viewport=phone,saved=null,ui={},touch=true}={})=>{
+  const ctx=await browser.newContext({viewport,hasTouch:touch,reducedMotion:"reduce"});
+  await ctx.route(/^https?:/,route=>route.abort());
+  const p=await ctx.newPage();p.setDefaultTimeout(4500);p.on("pageerror",e=>errors.push(e.message));
+  await p.addInitScript(clock,{saved,ui});
+  const entry="mountConversionOpening(conversionOpening);";assert(source.includes(entry));
+  // Observe real state, no substituted fixture or command implementation.
+  const html=source.replace(entry,()=>"{const original=conversionOpening,remember=v=>(window.w1State=v,v);mountConversionOpening({...original,start:()=>remember(original.start()),load:s=>remember(original.load(s)),submit:(v,r)=>remember(original.submit(v,r)),advanceTo:(v,t)=>remember(original.advanceTo(v,t))});}");
+  const url=new URL("w1-browser-"+(++index)+".html",out);writeFileSync(url,html);await p.goto(url.href,{waitUntil:"load"});await visible(p.locator("#mw-scene-svg"),"Persistent workshop");return p;
+ };
+ const test=async(label,fn)=>{
+  const before=errors.length;let failure=null;
+  try{await fn();assert.deepEqual(errors.slice(before),[],"No uncaught page errors")}catch(e){failure=e}
+  finally{for(const ctx of browser.contexts())try{await ctx.close()}catch(e){failure??=e}}
+  if(failure){failures.push({label,error:String(failure.stack??failure)});console.error("FAIL "+label+"\n"+failure.stack)}else{passed++;console.log("PASS "+label)}
+ };
+ await test("360x560 real touch opening, paid body, one collector, shared views",async()=>{
+  const p=await setup();
+  assert.equal(await displayed(p,"mw-body"),false);assert.equal(await displayed(p,"mw-collector-0"),false);assert.equal(await displayed(p,"mw-apparatus"),false);
+  await p.evaluate(()=>{window.sceneIdentity=document.getElementById("mw-scene-svg");window.resourceIdentity=document.getElementById("resource-mana")});
+  await noOverflow(p);await geometry(p);await screenshot(p,"awakening-phone");
+  const quick=p.locator("#mw-quick-draw");await ready(quick,"Immediately reachable Draw on short viewport");
+  const recurring=async(op,ms,locator=action(p,op))=>{await ready(locator,op);await locator.tap();await tick(p,ms);await p.locator("#stop").tap()};
+  let before=await state(p);await recurring("draw",2000,quick);let after=await state(p);assert.equal(commands(after,"draw").length-commands(before,"draw").length,1);assert.equal(after.stock.mana,2);
+  await tool(p,"lich").tap();await recurring("recover",1500);await recurring("draw",4000);
+  await ready(action(p,"embody"),"Paid restoration");await action(p,"embody").tap();await tick(p,5000);
+  assert((await state(p)).discoveries.embody);assert.equal(await displayed(p,"mw-body"),true);assert.equal(await displayed(p,"mw-collector-0"),false);
+  await recurring("draw",4000);await recurring("recover",3000);
+  await tool(p,"workers").tap();await recurring("animate",3000);assert.equal(api.workerStatus(await state(p),"collector").total,1);
+  assert.equal(await displayed(p,"mw-collector-0"),true);assert.equal(await displayed(p,"mw-collector-1"),false);
+  const saved=api.save(await state(p));
+  for(const f of ["Thermal","Binding","Runic"]){
+   await mode(p,f);await tool(p,"architecture").tap();await visible(p.locator('#mw-content [data-go="developExcavation"]'),f+" shared excavation");
+   await tool(p,"workers").tap();await visible(action(p,"animate"),f+" neutral construction");assert.match(await p.locator("#mw-content").innerText(),/collectors · 1/i);
+   await nav(p,"inquiry").tap();assert.match(await p.locator("#detail [data-card]").getAttribute("data-card"),/^trialTransmutation/);
+   assert.equal(api.save(await state(p)),saved,"View changes do not issue commands");
+   await tool(p,"lich").tap();
+  }
+  await nav(p,"work").tap();await noOverflow(p);await geometry(p);
+  assert(await p.evaluate(()=>sceneIdentity===document.getElementById("mw-scene-svg")&&resourceIdentity===document.getElementById("resource-mana")),"Persistent mounted assets");
+  await screenshot(p,"collector-phone");
+ });
+ await test("pointer identity across refresh and repeated taps",async()=>{
+  const p=await setup({viewport:desktop,touch:false});const draw=action(p,"draw");await ready(draw,"Contextual direct Draw");
+  await draw.scrollIntoViewIfNeeded();const box=await draw.boundingBox();assert(box);
+  await draw.evaluate(el=>window.drawIdentity=el);
+  const before=await state(p);await p.mouse.move(box.x+box.width/2,box.y+box.height/2);await p.mouse.down();await tick(p,137);
+  assert(await draw.evaluate(el=>el===window.drawIdentity),"Pressed Draw control retains DOM identity");
+  await p.mouse.up();await p.waitForFunction(()=>window.w1State.journal.some(e=>e.request.type==="select"&&e.request.op==="draw"));
+  await tick(p,137);const after=await state(p);assert.equal(commands(after,"draw").length-commands(before,"draw").length,1);assert.equal(after.manaFraction,137000);
+  await p.mouse.click(box.x+box.width/2,box.y+box.height/2);await tick(p,100);
+  assert.equal(commands(await state(p),"draw").length-commands(before,"draw").length,1,"No duplicate active Draw");
+  await p.locator("#stop").click();await draw.focus();await tick(p,100);
+  assert(await draw.evaluate(el=>el===document.activeElement),"Keyboard focus survives refresh");await draw.press("Enter");assert.equal(commands(await state(p),"draw").length-commands(before,"draw").length,2);
+  await p.locator("#stop").click();await p.locator("#resource-mana").press("Enter");await visible(p.locator("#info"),"Real resource inspector");await p.locator("#info").press("Escape");assert(await p.locator("#resource-mana").evaluate(el=>el===document.activeElement));
+  await noOverflow(p);await screenshot(p,"desktop");
+ });
+ await test("old schema69 legal checkpoint, actual existing Thermal inquiry",async()=>{
+  const p=await setup({viewport:desktop,touch:false});const save=inquirySave(),expected=api.load(save);
+  await p.locator("#menu-open").click();
+  await p.locator("#load").setInputFiles({name:"prior-schema69.json",mimeType:"application/json",buffer:Buffer.from(JSON.stringify({...JSON.parse(save),ui:{screen:"Work",choice:"draw",sceneContinued:true}}))});
+  await p.getByText("Save restored.",{exact:true}).waitFor();
+  assert.equal(api.save(await state(p)),api.save(expected));await p.locator('[data-close="session"]').click();
+  assert.equal(await displayed(p,"mw-collector-3"),true);assert.equal(await displayed(p,"mw-apparatus"),true);
+  await mode(p,"Thermal");await p.locator("#mw-thermal-spot").click();
+  const card=p.locator('#detail [data-card="trialTransmutationThermal"]');
+  await visible(card,"Existing Thermal inquiry");const begin=card.locator('[data-admit="project"][data-op="trialTransmutationThermal"]');
+  await ready(begin,"Existing authoritative burn");await begin.click();const committed=await state(p);assert.equal(committed.project.op,"trialTransmutationThermal");
+  await tick(p,12000);const settled=await state(p);assert.equal(settled.activeTraits.imprintRefine,"Thermal","Actual paid breakthrough");
+  await nav(p,"work").click();await noOverflow(p);await geometry(p);await screenshot(p,"retained-thermal");
+ });
+ await test("active schema69 work restoration, narrow geometry and journal",async()=>{
+  const original=api.advanceTo(api.submit(api.submit(api.start(),{type:"protectLichCommitment"}),{type:"select",op:"draw"}),137);
+  const p=await setup({viewport:{width:320,height:568},saved:api.save(original),ui:{screen:"Work",choice:"draw",sceneContinued:false}});
+  assert.equal(api.save(await state(p)),api.save(original));assert.equal((await state(p)).selected,"draw");await tick(p,137);assert.equal((await state(p)).manaFraction,274000);
+  await nav(p,"journal").tap();assert.match(await p.locator("#mw-content").innerText(),/No discoveries recorded yet/);
+  await nav(p,"work").tap();await noOverflow(p);await geometry(p);
+  assert.equal(await p.evaluate(()=>matchMedia("(prefers-reduced-motion: reduce)").matches),true);
+ });
+ console.log("W1 Chromium summary: "+JSON.stringify({passed,failed:failures.length,failures,errors}));assert.equal(passed+failures.length,4);assert.equal(failures.length,0);
+}
+assert.equal(process.argv.length,2);
+const browser=await chromium.launch({headless:true,timeout:15000});try{console.log("Chromium "+browser.version());await run(browser)}finally{await browser.close()}

@@ -186,3 +186,8 @@ html,body{background:#10151c;overflow:hidden;height:100%;width:100%}
 dialog{--panel:#171e24;--border:#65563f;--accent:#d7b780;--muted:#a0aeb9;background:#171e24;border-color:#a98b5d}
 @media(max-width:370px){#mw .header{padding:8px 6px;gap:4px}#mw .wordmark{font-size:15px;letter-spacing:1px}#mw .mode{font-size:9px;padding:5px}#mw .mode svg{width:15px}#mw .header-actions{gap:3px}#mw .stock.resource svg{width:18px}#mw .stock.resource strong{font-size:15px}#mw .hotspot{font-size:9px}}
 @media(max-width:320px){#mw .wordmark{font-size:13px;letter-spacing:.5px}#mw #tasks-open{font-size:9px;min-width:29px}#mw .header-actions{gap:2px}#mw .hotspot{padding:3px 5px}}
+
+/* Short screens keep direct personal work reachable without scrolling the reference art out of view. */
+#mw #mw-quick-draw{display:none}
+@media(max-height:720px){#mw #mw-quick-draw{display:block;background:linear-gradient(#51432e,#2c261f);border-color:#a98b5d;color:#f1d7a9;min-width:50px}#mw #activity{grid-template-columns:minmax(0,1fr) auto auto auto}#mw #activity #current{font-size:10px}}
+@media(max-width:320px){#mw #mw-collectors-spot{top:70%}}

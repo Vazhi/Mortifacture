@@ -238,15 +238,20 @@ html,body{background:#10151c;overflow:hidden;height:100%;width:100%}
 dialog{--panel:#171e24;--border:#65563f;--accent:#d7b780;--muted:#a0aeb9;background:#171e24;border-color:#a98b5d}
 @media(max-width:370px){#mw .header{padding:8px 6px;gap:4px}#mw .wordmark{font-size:15px;letter-spacing:1px}#mw .mode{font-size:9px;padding:5px}#mw .mode svg{width:15px}#mw .header-actions{gap:3px}#mw .stock.resource svg{width:18px}#mw .stock.resource strong{font-size:15px}#mw .hotspot{font-size:9px}}
 @media(max-width:320px){#mw .wordmark{font-size:13px;letter-spacing:.5px}#mw #tasks-open{font-size:9px;min-width:29px}#mw .header-actions{gap:2px}#mw .hotspot{padding:3px 5px}}
+
+/* Short screens keep direct personal work reachable without scrolling the reference art out of view. */
+#mw #mw-quick-draw{display:none}
+@media(max-height:720px){#mw #mw-quick-draw{display:block;background:linear-gradient(#51432e,#2c261f);border-color:#a98b5d;color:#f1d7a9;min-width:50px}#mw #activity{grid-template-columns:minmax(0,1fr) auto auto auto}#mw #activity #current{font-size:10px}}
+@media(max-width:320px){#mw #mw-collectors-spot{top:70%}}
 </style></head><body><div id="mw"><main id="game" class="screen portrait-workshop">
 <div class="header">
 <div><div class="wordmark">MORTIFACTURE</div><div class="era"><span id="phase">AWAKENING</span></div></div>
 <div class="header-actions"><button id="tasks-open" aria-label="Recurring task controls" title="Tasks">Tasks</button><button id="menu-open" aria-label="Session options">⋯</button><button class="mode" id="mw-mode" aria-expanded="false"><svg viewBox="0 0 20 24"><path id="mw-mode-icon" d="M10 1Q19 11 17 17Q15 24 8 22Q-1 20 4 11L6 16Q10 10 10 1Z" fill="currentColor"/></svg><span id="mw-mode-name">THERMAL</span><span style="font-size:12px">⌄</span></button></div>
 </div>
 <div class="mode-menu" id="mw-mode-menu" hidden>
-<button data-mode="Thermal" class="chosen"><span style="font-size:21px;color:#efb56b">♨</span><div>Thermal<small>Heat and energy</small></div></button>
-<button data-mode="Binding"><span style="font-size:21px;color:#bcd6b1">⬡</span><div>Binding<small>Structure and connection</small></div></button>
-<button data-mode="Runic"><span style="font-size:21px;color:#b9b1ec">ᛟ</span><div>Runic<small>Inscriptions and sustain</small></div></button>
+<button data-mode="Thermal" class="chosen"><svg viewBox="0 0 20 24" width="20" height="24" aria-hidden="true" style="color:#efb56b;flex:none"><path d="M10 1Q19 11 17 17Q15 24 8 22Q-1 20 4 11L6 16Q10 10 10 1Z" fill="currentColor"/></svg><div>Thermal<small>Heat and energy</small></div></button>
+<button data-mode="Binding"><svg viewBox="0 0 20 24" width="20" height="24" aria-hidden="true" style="color:#bcd6b1;flex:none"><path d="M10 1L19 6V18L10 23 1 18V6ZM10 5L5 9V15L10 19 15 15V9Z" fill="currentColor"/></svg><div>Binding<small>Structure and connection</small></div></button>
+<button data-mode="Runic"><svg viewBox="0 0 20 24" width="20" height="24" aria-hidden="true" style="color:#b9b1ec;flex:none"><path d="M10 1L18 10 12 17V23H8V17L2 10ZM10 6L6 10 10 14 14 10Z" fill="currentColor"/></svg><div>Runic<small>Inscriptions and sustain</small></div></button>
 <div style="padding:8px;font:10px/1.5 system-ui;color:#a9b5bf;border-top:1px solid #4a4f52">Changes the displayed strategy, not your retained capabilities.</div>
 </div>
 <section id="resources" class="stockbar" aria-label="Resources">
@@ -391,7 +396,7 @@ dialog{--panel:#171e24;--border:#65563f;--accent:#d7b780;--muted:#a0aeb9;backgro
 </div>
 <section id="mw-content" aria-label="Workshop contextual actions"></section><section id="objective" aria-label="Optional tutorial" hidden></section>
 <details id="mw-catalog" data-disclosure="established-actions"><summary>All established actions</summary><nav id="tabs" aria-label="Established action categories"></nav></details><section id="screen" aria-label="Existing decision screen" hidden><div id="subnav" aria-label="Options on this screen"></div><div id="detail"></div></section></div></div>
-<section id="activity" aria-label="Current lich action"><div id="current"></div><button id="suspend-all" aria-pressed="false">Suspend all</button><button id="stop" disabled>Stop task</button><div id="progress" aria-label="Current operation progress"><i></i></div></section>
+<section id="activity" aria-label="Current lich action"><div id="current"></div><button id="mw-quick-draw" data-op="draw" data-admit="select" aria-label="Draw mana">Draw mana</button><button id="suspend-all" aria-pressed="false">Suspend all</button><button id="stop" disabled>Stop task</button><div id="progress" aria-label="Current operation progress"><i></i></div></section>
 <div class="nav">
 <button class="active" data-nav="work"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M3 22V9L12 2 21 9V22M1 22H23M7 22V12H17V22M7 17H17M12 12V22"/></svg>Workshop</button>
 <button data-nav="inquiry"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M8 3H16M10 3V10L4 19Q3 22 7 22H17Q21 22 20 19L14 10V3M7 16H17M10 19H14"/></svg>Inquiry</button>
@@ -1673,7 +1678,7 @@ function mountConversionOpening(api){
  }
  function find(id){return tabs().flatMap(t=>t.items).find(x=>x.id===id)}
  function revealChoice(){const nav=$("subnav"),b=[...nav.querySelectorAll("[data-choice]")].find(x=>x.dataset.choice===choice);if(!b)return;const r=b.getBoundingClientRect(),n=nav.getBoundingClientRect();if(r.top<n.top)nav.scrollTop+=r.top-n.top;else if(r.bottom>n.bottom)nav.scrollTop+=r.bottom-n.bottom}
- function go(id){let c=find(id);if(!c){message="This opportunity is not currently available.";render();return}if(completion&&id!==completion.source)completion=null;const changed=id!==choice;if(changed){expandedExperiment=null;if(participantReturn&&id!==participantReturn.target)participantReturn=null;}screen=c.category;choice=id;portraitPage=portraitPage==="inquiry"&&families.includes(c.category)?"inquiry":portraitPage==="journal"&&["ledger","history"].includes(id)?"journal":"legacy";seen.add(id);render();if(changed)$("detail").scrollTop=0;revealChoice();$("screen").scrollIntoView({block:"nearest"});persist()}
+ function go(id){let c=find(id);if(!c){message="This opportunity is not currently available.";render();return}if(completion&&id!==completion.source)completion=null;const changed=id!==choice;if(changed){expandedExperiment=null;if(participantReturn&&id!==participantReturn.target)participantReturn=null;}screen=c.category;choice=id;if(id==="empower"&&!v.empowerPolicy)v=api.submit(v,{type:"empowerPolicy",mode:"highest"});portraitPage=portraitPage==="inquiry"&&families.includes(c.category)?"inquiry":portraitPage==="journal"&&["ledger","history"].includes(id)?"journal":"legacy";seen.add(id);render();if(changed)$("detail").scrollTop=0;revealChoice();$("screen").scrollIntoView({block:"nearest"});persist()}
  function send(r){if(broken)return false;try{v=api.submit(v,r);if(["select","invoke","project","stop","default"].includes(r.type))repeatStop=null;message="";persist();events();render();return true}catch(e){message=e.message;render();return false}}
  // A single canonical entry chooses ordinary recurring work or a deliberate finite action.
  const recurringActions=new Set(["draw","recover","refine","empower","advance","condenseMana","compactRemains","densifyMaterial","circulate","expandWorkshop","expandConduit",...Object.keys(api.builds)]);
@@ -1990,7 +1995,7 @@ function mountConversionOpening(api){
  const portraitFamilyPath={Thermal:"M10 1Q19 11 17 17Q15 24 8 22Q-1 20 4 11L6 16Q10 10 10 1Z",Binding:"M10 1L19 6V18L10 23 1 18V6ZM10 5L5 9V15L10 19 15 15V9Z",Runic:"M10 1L18 10 12 17V23H8V17L2 10ZM10 6L6 10 10 14 14 10Z"};
  const textTo=(id,value)=>{const el=$(id),s=String(value);if(el.textContent!==s)el.textContent=s};
  const showSVG=(id,visible)=>{const el=$(id),display=visible?"":"none";if(el.style.display!==display)el.style.display=display};
- const setPressed=(el,active)=>{el.classList.toggle("active",active);el.setAttribute("aria-pressed",String(active))};
+ const setPressed=(el,active)=>{el.classList.toggle("active",active);const s=String(active);if(el.getAttribute("aria-pressed")!==s)el.setAttribute("aria-pressed",s)};
  function portraitInquiryChoice(ts){
   const items=ts.find(t=>t.name===portraitFamily)?.items??[];
   return items.find(c=>c.thermal||c.trial)?.id??items.find(c=>c.id==="architecture-"+portraitFamily)?.id??null;
@@ -1999,7 +2004,7 @@ function mountConversionOpening(api){
   portraitPage=page;if(tool)portraitTool=tool;
   if(page==="inquiry"){const id=portraitInquiryChoice(tabs());if(id){choice=id;screen=portraitFamily;completion=null;expandedExperiment=null;seen.add(id)}}
   if(page==="journal"){const id=find("ledger")?"ledger":null;if(id){choice=id;screen="Discover";completion=null}}
-  render();$("mw-scroll").scrollTop=0;persist();
+  render();if(page==="work"&&tool){const sc=$("mw-scroll"),workspace=$("mw-content").parentElement;sc.scrollTop+=workspace.getBoundingClientRect().top-sc.getBoundingClientRect().top}else $("mw-scroll").scrollTop=0;persist();
  }
  function selectPortraitFamily(f){
   if(!families.includes(f))return;
@@ -2099,7 +2104,7 @@ function mountConversionOpening(api){
   $("mw").dataset.hiddenPage=String(document.hidden||portraitPage!=="work");
  }
  function render(){
-  const intro=!v.discoveries.embody;$("game").classList.remove("intro");$("game").classList.toggle("tutorial-off",!tutorial&&v.phase!=="expansion");$("objective").hidden=!tutorial&&v.phase!=="expansion";$("tutorial-toggle").textContent=tutorial?"Tutorial: On":"Tutorial: Off";$("tutorial-toggle").setAttribute("aria-pressed",String(tutorial));
+  $("game").classList.remove("intro");$("game").classList.toggle("tutorial-off",!tutorial&&v.phase!=="expansion");$("objective").hidden=!tutorial&&v.phase!=="expansion";$("tutorial-toggle").textContent=tutorial?"Tutorial: On":"Tutorial: Off";$("tutorial-toggle").setAttribute("aria-pressed",String(tutorial));
   if(v.discoveries.embody)sceneContinued=true;
   const ts=tabs(),t=ts.find(x=>x.name===screen&&x.items.some(c=>c.id===choice))??ts.find(x=>x.items.some(c=>c.id===choice))??ts.find(x=>x.name===screen)??ts[0];screen=t.name;if(!t.items.some(c=>c.id===choice))choice=t.items.find(c=>c.actionable)?.id??t.items[0].id;const c=t.items.find(x=>x.id===choice),stock=api.inventoryStatus(v),o=api.objectives(v);
   const flows=resourceFlows(),reservations=api.lichReservation(v);updatePortrait(ts,stock,flows,reservations);
@@ -2108,7 +2113,7 @@ function mountConversionOpening(api){
  setHTML("tabs",ts.map(x=>'<button data-tab="'+esc(x.name)+'" aria-current="'+(screen===x.name)+'" class="'+(x.count?"actionable ":"")+(x.fresh?"has-new ":"")+(families.includes(x.name)?"family-tab "+x.name.toLowerCase():"")+'" title="'+esc(x.fresh?"New options: "+x.items.filter(c=>c.fresh).map(c=>c.title).join(", "):x.name)+'"><span class="glyph">'+glyph[x.name]+'</span><span class="tab-label">'+esc(x.name)+(x.count?" ("+x.count+")":"")+'</span></button>').join(""));
  setHTML("subnav",t.items.map(x=>'<button data-choice="'+esc(x.id)+'" aria-current="'+(choice===x.id)+'" class="'+(x.fresh?"fresh ":"")+(x.actionable?"actionable":"")+'">'+esc(x.title)+'</button>').join(""));
  if(!$("screen").hidden)setHTML("detail",card(c));
- const j=api.lichJob(v);$("stop").disabled=broken||!v.selected&&!v.project&&!v.manual&&(!j||j.source==="default");$("suspend-all").textContent=v.suspendAll?"Resume workers":"Suspend workers";$("suspend-all").setAttribute("aria-pressed",String(v.suspendAll));setHTML("current",esc(message||(j?j.flow?name(j.op)+" · "+((j.cost.mana??0)>0?"−"+rate(j.cost.mana*1000/(j.due-j.start)):"+"+rate((j.out.mana??0)*1000/(j.due-j.start)))+" mana/s · channeling":name(j.op)+" · "+seconds(j.due-v.now)+" · "+money(j.cost):v.selected?"Waiting: "+name(v.selected):v.defaultAction?"Idle default: "+name(v.defaultAction):repeatStop?"Lich idle · "+name(repeatStop.op)+" ended: "+repeatStop.reason:"Lich idle")));$("progress").firstElementChild.style.width=j?Math.max(0,Math.min(100,(v.now-j.start)/(j.due-j.start)*100))+"%":"0%";
+ const j=api.lichJob(v),quick=api.status(v,"draw"),quickButton=$("mw-quick-draw");if(pressedControl!==quickButton){quickButton.dataset.admit=actionMode(quick);quickButton.disabled=broken||!quick.ready||quick.current;}$("stop").disabled=broken||!v.selected&&!v.project&&!v.manual&&(!j||j.source==="default");$("suspend-all").textContent=v.suspendAll?"Resume workers":"Suspend workers";$("suspend-all").setAttribute("aria-pressed",String(v.suspendAll));setHTML("current",esc(message||(j?j.flow?name(j.op)+" · "+((j.cost.mana??0)>0?"−"+rate(j.cost.mana*1000/(j.due-j.start)):"+"+rate((j.out.mana??0)*1000/(j.due-j.start)))+" mana/s · channeling":name(j.op)+" · "+seconds(j.due-v.now)+" · "+money(j.cost):v.selected?"Waiting: "+name(v.selected):v.defaultAction?"Idle default: "+name(v.defaultAction):repeatStop?"Lich idle · "+name(repeatStop.op)+" ended: "+repeatStop.reason:"Lich idle")));$("progress").firstElementChild.style.width=j?Math.max(0,Math.min(100,(v.now-j.start)/(j.due-j.start)*100))+"%":"0%";
  if($("tasks").open)setHTML("task-content",'<p>Suspend all workers parks independent workers and relays, remembers earlier settings, and never stops the lich. Resume individual cohorts temporarily or resume all workers to restore saved preferences. Use Stop task to stop the lich.</p>'+request({type:"suspendWorkers",value:!v.suspendAll},v.suspendAll?"Resume all workers":"Suspend all workers")+["lich",...roles].map(k=>'<div class="task-line"><b>'+k+'</b><select data-priority="'+k+'" aria-label="'+k+' priority">'+opt([0,1,2],v.priorities[k]??1)+'</select>'+(k!=="lich"&&api.workerStatus(v,k).total?request({type:"suspend",kind:k,value:!v.suspended[k]},v.suspended[k]?"Enable role":"Suspend role",v.suspendAll):"")+'</div>').join("")+'<h3>Individual cohorts</h3>'+api.cohortStatus(v).filter(w=>!w.titanId).map(w=>'<div class="task-line"><div><b>'+esc(w.kind)+' × '+num(w.count)+'</b><small>Members '+num(w.firstMember)+'–'+num(w.firstMember+w.count-1)+' · power '+w.power+' · lineage '+w.generation+' · '+(v.suspendAll?(w.resumeDuringAll?"temporarily enabled":"globally suspended")+(w.savedSuspended||w.roleSuspended?" · previously suspended":""):w.savedSuspended?"individually suspended":w.roleSuspended?"role suspended":w.active?"working":"enabled")+'</small></div>'+request({type:"suspendCohort",id:w.id,firstMember:w.firstMember,count:w.count,value:v.suspendAll?!w.suspended:!w.savedSuspended},v.suspendAll?(w.suspended?"Resume temporarily":"Suspend again"):(w.savedSuspended?"Enable cohort":"Suspend cohort"))+'</div>').join("")+openPolicy("production","Production policies"))
  }
  // The journal and captured state are essential. Optional diagnostics must not prevent their export.
