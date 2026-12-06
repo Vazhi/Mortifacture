@@ -1,11 +1,11 @@
 import assert from "node:assert/strict";
-import {createEngagementRecorder} from "./engagement-dev.mjs";
+import {createEngagementRecorder,closedRunManifest,matchesClosedRunManifest} from "./engagement-dev.mjs";
 import {conversionOpening as api} from "../conversion-opening.mjs";
 
-export async function runAdapterTests(){
- const metas=new Map(),chunks=new Map(),claims=new Map();let denied=false,serial=0;
+function adapterHarness(){
+ const metas=new Map(),chunks=new Map(),claims=new Map();let denied=false,readDenied=false,serial=0;
  const clone=v=>JSON.parse(JSON.stringify(v));
- const store={ready:Promise.resolve(),async write(m,rows){if(denied)throw Error("quota");metas.set(m.id,clone(m));if(rows.length)chunks.set(m.id+":"+rows[0].seq,clone(rows))},async segments(id){return [...metas.values()].filter(x=>x.runId===id).map(clone)},async chunks(id){return [...chunks].filter(([k])=>k.startsWith(id+":")).map(([k,events])=>({events:clone(events)}))},async claim(p,s){if(!metas.has(p.segmentId)||claims.has(p.segmentId))return false;claims.set(p.segmentId,s);return true},async recentRuns(){return [...new Map([...metas.values()].map(s=>[s.runId,{id:s.runId,updatedAt:s.epoch,build:s.build}])).values()]},async clearClosedRun(id){const rows=await this.segments(id),ids=new Set(rows.map(s=>s.id));if(!rows.length||rows.some(s=>s.endSeq===null||s.endSeq!==s.lastDurableSeq||claims.has(s.id)&&!ids.has(claims.get(s.id))))return false;for(const s of rows){metas.delete(s.id);claims.delete(s.id);for(const k of chunks.keys())if(k.startsWith(s.id+":"))chunks.delete(k)}return true}};
+ const store={ready:Promise.resolve(),async write(m,rows){if(denied)throw Error("quota");metas.set(m.id,clone(m));if(rows.length)chunks.set(m.id+":"+rows[0].seq,clone(rows))},async segments(id){return [...metas.values()].filter(x=>x.runId===id).map(clone)},async chunks(id){return [...chunks].filter(([k])=>k.startsWith(id+":")).map(([k,events])=>({events:clone(events)}))},async claim(p,s){if(!metas.has(p.segmentId)||claims.has(p.segmentId))return false;claims.set(p.segmentId,s);return true},async recentRuns(){return [...new Map([...metas.values()].map(s=>[s.runId,{id:s.runId,updatedAt:s.epoch,build:s.build}])).values()]},async readRun(id){if(readDenied)throw Error("read denied");const rows=await this.segments(id),links=[];for(const s of rows){s.events=(await this.chunks(s.id)).flatMap(c=>c.events).sort((a,b)=>a.seq-b.seq);if(claims.has(s.id))links.push({id:s.id,successor:claims.get(s.id)})}return {rows,claims:links}},async clearClosedRun(id,expected){const {rows,claims:links}=await this.readRun(id);if(!matchesClosedRunManifest(id,rows,links,expected))return false;for(const s of rows){metas.delete(s.id);claims.delete(s.id);for(const k of chunks.keys())if(k.startsWith(s.id+":"))chunks.delete(k)}return true}};
  function page(tab=new Map(),navigation="navigate"){
   let now=0,ctx={view:"opening",inspection:"",settings:"",feedback:""};const listeners=new Map(),windows=new Map(),add=(map,k,fn)=>map.set(k,[...(map.get(k)??[]),fn]),node={nodeType:1,tagName:"BUTTON",id:"draw",dataset:{op:"draw"},closest(){return this},getAttribute(){return null}},document={addEventListener:(k,f)=>add(listeners,k,f),visibilityState:"visible",hasFocus:()=>true},window={addEventListener:(k,f)=>add(windows,k,f),setInterval(){},setTimeout(){}};
   const env={document,window,Date:{now:()=>++serial},performance:{now:()=>now,getEntriesByType:()=>[{type:navigation}]},crypto:{randomUUID:()=>("test-"+(++serial))},sessionStorage:{getItem:k=>tab.get(k)??null,setItem:(k,v)=>tab.set(k,v)},get localStorage(){throw Error("Recorder accessed canonical storage")}};
@@ -14,6 +14,10 @@ export async function runAdapterTests(){
   async function drain(){for(let i=0;i<12;i++)await rec.flush()}
   return {rec,emit,drain,tab,node,setContext:x=>ctx={...ctx,...x},hide:()=>{for(const f of windows.get("pagehide")??[])f({persisted:false})}};
  }
+ return {page,store,metas,chunks,claims,deny:x=>denied=x,denyRead:x=>readDenied=x};
+}
+export async function runAdapterTests(){
+ const {page,deny}=adapterHarness();
  const a=page();let v=api.start(),next=api.submit(v,{type:"protectLichCommitment"});a.rec.command({type:"protectLichCommitment"},true,v,next,"initialization");v=next;await a.rec.startupReady("fresh-start");
  a.emit("pointerdown",{pointerId:1,pointerType:"mouse",isPrimary:true,button:0});a.emit("pointerup",{pointerId:1,pointerType:"mouse",isPrimary:true,button:0});
  a.emit("click",{pointerId:1,pointerType:"mouse",detail:1},()=>{const r={type:"select",op:"draw"};const n=api.submit(v,r);a.rec.command(r,true,v,n,"player");v=n});
@@ -38,10 +42,37 @@ export async function runAdapterTests(){
  const fork=page(new Map(a.tab),"reload");await fork.rec.startupReady("autosave-continuation","different-save");assert.ok((await fork.rec.snapshot()).runId!==run);
  const other=page(new Map(a.tab),"navigate");await other.rec.startupReady("autosave-continuation");const separate=await other.rec.snapshot();assert.ok(separate.runId!==run);assert.equal(separate.segments.length,1);
  const old=await b.rec.snapshot();const boundary=b.rec.beginBoundary("import");b.rec.endBoundary(boundary,true);await b.drain();const imported=await b.rec.snapshot();assert.ok(imported.runId!==old.runId);assert.equal(imported.segments.length,1);assert.ok(imported.segments[0].events.some(e=>e.kind==="boundary-after"));
- assert.equal(await b.rec.clearPrior(run),false);b.rec.exportedRun(run);assert.equal(await b.rec.clearPrior(run),true);assert.equal((await b.rec.snapshot(run)).segments.length,0);
+ assert.equal(await b.rec.clearPrior(run),false);assert.equal(b.rec.exportedRun(await b.rec.snapshot(run)),true);assert.equal(await b.rec.clearPrior(run),true);assert.equal((await b.rec.snapshot(run)).segments.length,0);
  const open=page();await open.rec.startupReady("fresh-start");open.rec.canonicalSave("open-save");await open.drain();const crash=page(open.tab,"reload");await crash.rec.startupReady("autosave-continuation","open-save");const unclean=await crash.rec.snapshot();assert.ok(unclean.segments.some(s=>s.completeness==="unknown-open-or-unclean-tail"));
- denied=true;const bad=page();await bad.rec.startupReady("fresh-start");bad.emit("click",{detail:0});await bad.drain();const fallback=await bad.rec.snapshot();assert.equal(fallback.storageStatus,"memory-or-partial");assert.equal(fallback.counts.rawClicks,1);assert.ok(fallback.warnings.length);
+ deny(true);const bad=page();await bad.rec.startupReady("fresh-start");bad.emit("click",{detail:0});await bad.drain();const fallback=await bad.rec.snapshot();assert.equal(fallback.storageStatus,"memory-or-partial");assert.equal(fallback.counts.rawClicks,1);assert.ok(fallback.warnings.length);
  return {adapter:"mock DOM and storage + actual engine Draw",retainedMoves:350,trustedCommands:3,runBoundaries:5,quotaFallback:true,canonicalStorageAccess:false};
+}
+export async function runEvidenceTests(){
+ const {page,store,metas,chunks,claims,denyRead}=adapterHarness();
+ let v=api.submit(api.start(),{type:"protectLichCommitment"});const canonical=api.save(v);
+ const a=page();await a.rec.startupReady("fresh-start");a.emit("click",{detail:0});await a.drain();
+ const live=await a.rec.snapshot(),id=live.runId;assert.equal(live.deletionManifest,null);assert.equal(a.rec.exportedRun(live),false);
+ a.emit("click",{detail:0});a.emit("click",{detail:0});a.rec.beginBoundary("new");await a.drain();
+ const closed=await a.rec.snapshot(id);assert.ok(closed.segments[0].endSeq>live.segments[0].events.length);
+ assert.equal(a.rec.exportedRun(live),false,"Live export stays ineligible after closure");assert.equal(await a.rec.clearPrior(id),false);assert.deepEqual((await a.rec.snapshot(id)).segments[0].events,closed.segments[0].events);
+ const unrelated=page();await unrelated.rec.startupReady("fresh-start");await unrelated.drain();const other=await unrelated.rec.snapshot();
+ assert.equal(a.rec.exportedRun(closed),true);const old=closed.segments[0],lateId="late-successor";
+ const late={...old,id:lateId,parent:{runId:id,segmentId:old.id,verified:true},boundary:"reload-continuation",endSeq:2,lastDurableSeq:2,lastObservedSeq:2,endReason:"pagehide"};
+ assert.equal(await store.claim({segmentId:old.id,runId:id,build:old.build},lateId),true);
+ const missing=await a.rec.snapshot(id);assert.equal(missing.runCoverage.status,"known-gap");assert.deepEqual(missing.runCoverage.gaps,[{kind:"missing-claimed-successor",predecessor:old.id,successor:lateId}]);assert.equal(missing.deletionManifest,null);
+ assert.equal(await a.rec.clearPrior(id),false);assert.equal((await a.rec.snapshot(id)).segments.length,1);
+ const lateEvents=[{seq:1,kind:"segment-start"},{seq:2,kind:"segment-end",reason:"pagehide"}];await store.write(late,lateEvents);
+ assert.equal(await store.clearClosedRun(id,closed.deletionManifest),false);
+ const expanded=await a.rec.snapshot(id);assert.equal(expanded.segments.length,2);assert.equal(expanded.runCoverage.gaps.length,0);assert.ok(expanded.deletionManifest);
+ assert.equal(a.rec.exportedRun(expanded),true);
+ const chunkKey=lateId+":1",savedChunk=chunks.get(chunkKey);chunks.delete(chunkKey);
+ assert.equal(await a.rec.clearPrior(id),false);const partial=await a.rec.snapshot(id);assert.equal(partial.deletionManifest,null);assert.equal(a.rec.exportedRun(partial),false);
+ chunks.set(chunkKey,savedChunk);denyRead(true);const unread=await a.rec.snapshot(id);assert.equal(unread.storageStatus,"read-failed");assert.equal(unread.deletionManifest,null);assert.equal(a.rec.exportedRun(unread),false);denyRead(false);
+ const fresh=await a.rec.snapshot(id);assert.equal(a.rec.exportedRun(fresh),true);assert.equal(a.rec.confirm(()=>false),false);assert.equal((await a.rec.snapshot(id)).segments.length,2);
+ assert.equal(a.rec.confirm(()=>true),true);assert.equal(await a.rec.clearPrior(id),true);assert.equal((await a.rec.snapshot(id)).segments.length,0);
+ assert.equal(await a.rec.clearPrior((await a.rec.snapshot()).runId),false);assert.deepEqual((await unrelated.rec.snapshot()).segments.map(s=>s.events),other.segments.map(s=>s.events));
+ assert.equal(api.save(v),canonical);
+ return {evidence:"actual recorder with mock persistence and shared manifest gate",liveCut:live.segments[0].events.length,closedCut:closed.segments[0].endSeq,staleLiveRejected:true,missingSuccessorDisclosed:true,staleClosedRejected:true,missingChunkRejected:true,readFailureRejected:true,freshConfirmedClear:true,canonicalAndOtherRunUnchanged:true};
 }
 async function native(){
  const {chromium}=await import("playwright"),{readFile}=await import("node:fs/promises"),{createServer}=await import("node:http");
@@ -61,8 +92,35 @@ async function native(){
  const pair=await paired();for(const page of pair){await page.locator("#mw-quick-draw").tap();await page.evaluate(()=>window.__tick(2000));await page.locator("#stop").click()}
  assert.deepEqual(await pair[0].evaluate(()=>window.__last),await pair[1].evaluate(()=>window.__last));
  const diagnostic=pair[1],before=await diagnostic.evaluate(()=>window.__rec.snapshot());assert.ok(before.counts.acceptedEffective>=2);
- await diagnostic.locator("#menu-open").click();diagnostic.once("dialog",d=>d.dismiss());await diagnostic.locator("#new").click();assert.equal((await diagnostic.evaluate(()=>window.__rec.snapshot())).runId,before.runId);
+ await diagnostic.locator("#menu-open").click();
+ async function exportedDiagnostic(){const pending=diagnostic.waitForEvent("download");await diagnostic.locator("#engagement-export-run").click();const d=await pending;const path=await d.path();assert.ok(path);return JSON.parse(await readFile(path,"utf8"))}
+ const early=await exportedDiagnostic();assert.equal(early.runId,before.runId);assert.equal(early.deletionManifest,null);
+ diagnostic.once("dialog",d=>d.dismiss());await diagnostic.locator("#new").click();assert.equal((await diagnostic.evaluate(()=>window.__rec.snapshot())).runId,before.runId);
  diagnostic.once("dialog",d=>d.accept());await diagnostic.locator("#new").click();const restarted=await diagnostic.evaluate(()=>window.__rec.snapshot());assert.notEqual(restarted.runId,before.runId);assert.ok((await diagnostic.evaluate(id=>window.__rec.snapshot(id),before.runId)).segments.flatMap(s=>s.events).some(e=>e.kind==="native-confirm"&&e.accepted===false));
+ // Focused evidence-integrity test using real IndexedDB, the actual dev export buttons
+ // and actual native confirm. Inject a durable claim/write crash-window witness,
+ // not a claim that the browser itself crashed.
+ await diagnostic.evaluate(async()=>{for(let i=0;i<12;i++)await window.__rec.flush()});
+ await diagnostic.locator("#menu-open").click();await diagnostic.locator("#engagement-run").locator('option[value="'+before.runId+'"]').waitFor({state:"attached"});await diagnostic.locator("#engagement-run").selectOption(before.runId);
+ const canonicalBefore=await diagnostic.evaluate(()=>({state:window.__last,save:localStorage.getItem("mortifacture-conversion-69")}));
+ async function clearSelected(accept,expected){let dialogs=0;diagnostic.once("dialog",d=>{dialogs++;return accept?d.accept():d.dismiss()});await diagnostic.locator("#engagement-clear-prior").click();assert.equal(dialogs,1);if(expected)await diagnostic.waitForFunction(pattern=>new RegExp(pattern).test(document.getElementById("engagement-export-status").textContent),expected.source)}
+ await clearSelected(true,/Not cleared/);
+ const closed=await exportedDiagnostic();assert.ok(closed.deletionManifest);assert.ok(closed.segments[0].endSeq>early.segments[0].events.length);
+ const prior=closed.segments[0],successor="native-evidence-"+prior.id;
+ await diagnostic.evaluate(async({prior,successor})=>{const store=createEngagementStorage();if(!await store.claim({segmentId:prior.id,runId:prior.runId,build:prior.build},successor))throw Error("Claim not created")},{prior,successor});
+ // No re-export yet: the deletion transaction must reject the previously eligible manifest.
+ await clearSelected(true,/Not cleared/);
+ const gap=await exportedDiagnostic();assert.equal(gap.runCoverage.status,"known-gap");assert.equal(gap.deletionManifest,null);assert.ok(gap.runCoverage.gaps.some(x=>x.successor===successor));
+ await diagnostic.evaluate(async({prior,successor})=>{const store=createEngagementStorage(),meta={...prior,id:successor,parent:{runId:prior.runId,segmentId:prior.id,verified:true},boundary:"reload-continuation",lastObservedSeq:2,lastDurableSeq:2,endSeq:2,endReason:"pagehide"};delete meta.events;delete meta.counts;delete meta.completeness;await store.write(meta,[{seq:1,kind:"segment-start"},{seq:2,kind:"segment-end",reason:"pagehide"}]);},{prior,successor});
+ assert.equal(await diagnostic.evaluate(async({id,manifest})=>createEngagementStorage().clearClosedRun(id,manifest),{id:before.runId,manifest:closed.deletionManifest}),false,"Atomic durable gate rejects changed segment set");
+ const fresh=await exportedDiagnostic();assert.ok(fresh.deletionManifest);assert.equal(fresh.segments.length,2);assert.equal(fresh.runCoverage.gaps.length,0);
+ await clearSelected(false,null);assert.equal((await diagnostic.evaluate(id=>window.__rec.snapshot(id),before.runId)).segments.length,2);
+ await clearSelected(true,/Selected closed diagnostic run cleared/);
+ assert.equal((await diagnostic.evaluate(id=>window.__rec.snapshot(id),before.runId)).segments.length,0);
+ assert.equal((await diagnostic.evaluate(()=>window.__rec.snapshot())).runId,restarted.runId);
+ assert.deepEqual(await diagnostic.evaluate(()=>({state:window.__last,save:localStorage.getItem("mortifacture-conversion-69")})),canonicalBefore);
+ await diagnostic.locator('[data-close="session"]').click();
+ console.log("Native evidence gate: live/stale/missing successor rejected; fresh exported file plus confirmed clear; canonical state/save unchanged.");
  let v=api.submit(api.start(),{type:"protectLichCommitment"});function paid(op){const q=api.status(v,op);assert.ok(q.ready,op);v=api.advanceTo(api.submit(v,{type:"invoke",op}),v.now+q.duration)}
  for(const op of ["draw","recover","draw","embody"])paid(op);
  for(let i=0;i<800&&api.workerStatus(v,"collector").total<52;i++){if(api.status(v,"animate").ready)paid("animate");else{const a=api.available(v);paid(a.mana<4?"draw":a.remains<3?"recover":"draw")}}
@@ -75,4 +133,5 @@ async function native(){
  console.log("Matched canonical state, confirmation and explicit import/new boundaries checked.");
  }finally{await browser?.close();await new Promise(r=>server.close(r))}
 }
-console.log(await runAdapterTests());if(process.argv.includes("--browser"))await native();
+if(!process.argv.includes("--evidence-only"))console.log(await runAdapterTests());
+console.log(await runEvidenceTests());if(process.argv.includes("--browser"))await native();
