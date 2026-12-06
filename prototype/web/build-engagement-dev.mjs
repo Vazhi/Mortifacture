@@ -1,6 +1,6 @@
 import {readFile,writeFile,mkdir} from "node:fs/promises";
 import {createHash} from "node:crypto";
-import {instrumentEngagementUI,instrumentEngagementMarkup,engagementW1Head,engagementMarkers} from "./engagement-build.mjs";
+import {instrumentEngagementUI,instrumentEngagementMarkup,engagementW1Head,engagementMarkers,engagementHistoryVersion} from "./engagement-build.mjs";
 const read=p=>readFile(new URL(p,import.meta.url),"utf8");
 const clean=s=>s.replace(/^import[^\n]*\n/gm,"").replace(/^export (function|const) /gm,"$1 ");
 const paths=["../task-scheduler.mjs","../mana-flow.mjs","../conversion-opening.mjs","./conversion-ui.mjs","./engagement-dev.mjs","./conversion-ui.html","./breakthrough-ui.css","./scheduler-ui.css","./thermal-ui.css","./conversion-ui.css"];
@@ -13,7 +13,7 @@ if(ordinary!==committed)throw Error("Ordinary W1 artifact changed or stale");
 const markers=[...engagementMarkers,"mortifacture-engagement-dev-v1"];
 for(const [name,value] of [["ordinary",ordinary],["ordinary builder",await read("./build-conversion-opening.mjs")],["package",await read("./package.json")],["local CI",await read("../../scripts/local-ci.sh")]])if(markers.some(m=>value.includes(m))||value.includes("build-engagement-dev.mjs")||value.includes("engagement-dev.mjs"))throw Error("Recorder leaked into "+name);
 const digest=createHash("sha256").update(JSON.stringify(parts)).update(await read("./engagement-build.mjs")).update(await read("./build-engagement-dev.mjs")).digest("hex");
-const build={digest,w1:engagementW1Head};
+const build={digest,w1:engagementW1Head,historyVersion:engagementHistoryVersion};
 const markup=instrumentEngagementMarkup(template);
 if(markup.split('id="engagement-indicator"').length!==2||markup.split('id="engagement-section"').length!==2||!markup.includes("DEVELOPMENT engagement recorder"))throw Error("Development labeling failed");
 const dev=bundle([scheduler,flow,engine,recorder,instrumentEngagementUI(ui,build)],markup);

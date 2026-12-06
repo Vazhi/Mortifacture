@@ -1,20 +1,20 @@
 import assert from "node:assert/strict";
-import {createEngagementRecorder,closedRunManifest,matchesClosedRunManifest} from "./engagement-dev.mjs";
+import {createEngagementRecorder,closedRunManifest,matchesClosedRunManifest,obsoleteBuild,discardableObsoleteRun} from "./engagement-dev.mjs";
 import {conversionOpening as api} from "../conversion-opening.mjs";
 
 function adapterHarness(){
- const metas=new Map(),chunks=new Map(),claims=new Map();let denied=false,readDenied=false,serial=0;
+ const metas=new Map(),chunks=new Map(),claims=new Map();let denied=false,readDenied=false,cleanupDenied=false,inventoryDenied=false,serial=0;
  const clone=v=>JSON.parse(JSON.stringify(v));
- const store={ready:Promise.resolve(),async write(m,rows){if(denied)throw Error("quota");metas.set(m.id,clone(m));if(rows.length)chunks.set(m.id+":"+rows[0].seq,clone(rows))},async segments(id){return [...metas.values()].filter(x=>x.runId===id).map(clone)},async chunks(id){return [...chunks].filter(([k])=>k.startsWith(id+":")).map(([k,events])=>({events:clone(events)}))},async claim(p,s){if(!metas.has(p.segmentId)||claims.has(p.segmentId))return false;claims.set(p.segmentId,s);return true},async recentRuns(){return [...new Map([...metas.values()].map(s=>[s.runId,{id:s.runId,updatedAt:s.epoch,build:s.build}])).values()]},async readRun(id,budget){if(readDenied)throw Error("read denied");const rows=await this.segments(id),links=[];for(const s of rows){budget?.take(s,0,1);const cs=await this.chunks(s.id);for(const c of cs)budget?.take(c,c.events.length,0,1);s.events=cs.flatMap(c=>c.events).sort((a,b)=>a.seq-b.seq);if(claims.has(s.id)){const link={id:s.id,successor:claims.get(s.id)};budget?.take(link);links.push(link)}}return {rows,claims:links}},async clearClosedRun(id,expected){const {rows,claims:links}=await this.readRun(id);if(!matchesClosedRunManifest(id,rows,links,expected))return false;for(const s of rows){metas.delete(s.id);claims.delete(s.id);for(const k of chunks.keys())if(k.startsWith(s.id+":"))chunks.delete(k)}return true}};
- function page(tab=new Map(),navigation="navigate"){
+ const store={ready:Promise.resolve(),async write(m,rows){if(denied)throw Error("quota");metas.set(m.id,clone(m));if(rows.length)chunks.set(m.id+":"+rows[0].seq,clone(rows))},async segments(id){return [...metas.values()].filter(x=>x.runId===id).map(clone)},async chunks(id){return [...chunks].filter(([k])=>k.startsWith(id+":")).map(([k,events])=>({events:clone(events)}))},async claim(p,s){if(!metas.has(p.segmentId)||claims.has(p.segmentId))return false;claims.set(p.segmentId,s);return true},async recentRuns(){return [...new Map([...metas.values()].map(s=>[s.runId,{id:s.runId,updatedAt:s.epoch,build:s.build}])).values()]},async readRun(id,budget){if(readDenied)throw Error("read denied");const rows=await this.segments(id),links=[];for(const s of rows){budget?.take(s,0,1);const cs=await this.chunks(s.id);for(const c of cs)budget?.take(c,c.events.length,0,1);s.events=cs.flatMap(c=>c.events).sort((a,b)=>a.seq-b.seq);if(claims.has(s.id)){const link={id:s.id,successor:claims.get(s.id)};budget?.take(link);links.push(link)}}return {rows,claims:links}},async versionInventory(limit=1024){if(inventoryDenied)throw Error("inventory denied");const rows=await this.recentRuns();return {rows:rows.slice(0,limit),truncated:rows.length>limit}},async discardObsoleteRun(id,build,predecessors){if(cleanupDenied)throw Error("cleanup denied");const {rows,claims:links}=await this.readRun(id);if(!discardableObsoleteRun(id,rows,links,build,predecessors))return false;for(const s of rows){metas.delete(s.id);claims.delete(s.id);for(const k of chunks.keys())if(k.startsWith(s.id+":"))chunks.delete(k)}return true},async clearClosedRun(id,expected){const {rows,claims:links}=await this.readRun(id);if(!matchesClosedRunManifest(id,rows,links,expected))return false;for(const s of rows){metas.delete(s.id);claims.delete(s.id);for(const k of chunks.keys())if(k.startsWith(s.id+":"))chunks.delete(k)}return true}};
+ function page(tab=new Map(),navigation="navigate",build={digest:"adapter",w1:"test"},predecessorDigests=[]){
   let now=0,ctx={view:"opening",inspection:"",settings:"",feedback:""};const listeners=new Map(),windows=new Map(),add=(map,k,fn)=>map.set(k,[...(map.get(k)??[]),fn]),node={nodeType:1,tagName:"BUTTON",id:"draw",dataset:{op:"draw"},closest(){return this},getAttribute(){return null}},document={addEventListener:(k,f)=>add(listeners,k,f),visibilityState:"visible",hasFocus:()=>true},window={addEventListener:(k,f)=>add(windows,k,f),setInterval(){},setTimeout(){}};
   const env={document,window,Date:{now:()=>++serial},performance:{now:()=>now,getEntriesByType:()=>[{type:navigation}]},crypto:{randomUUID:()=>("test-"+(++serial))},sessionStorage:{getItem:k=>tab.get(k)??null,setItem:(k,v)=>tab.set(k,v)},get localStorage(){throw Error("Recorder accessed canonical storage")}};
-  const rec=createEngagementRecorder(()=>ctx,{digest:"adapter",w1:"test"},env,{store,observe:()=>ctx,fingerprint:async save=>"mock-"+save});
+  const rec=createEngagementRecorder(()=>ctx,build,env,{store,predecessorDigests,observe:()=>ctx,fingerprint:async save=>"mock-"+save});
   function emit(type,props={},fn){now+=10;const e={type,isTrusted:true,target:node,...props};for(const f of listeners.get(type)??[])f(e);if(fn)return rec.handle(e,"test:"+type,fn);return e}
   async function drain(){for(let i=0;i<12;i++)await rec.flush()}
   return {rec,emit,drain,tab,node,setContext:x=>ctx={...ctx,...x},hide:()=>{for(const f of windows.get("pagehide")??[])f({persisted:false})}};
  }
- return {page,store,metas,chunks,claims,deny:x=>denied=x,denyRead:x=>readDenied=x};
+ return {page,store,metas,chunks,claims,deny:x=>denied=x,denyRead:x=>readDenied=x,denyCleanup:x=>cleanupDenied=x,denyInventory:x=>inventoryDenied=x};
 }
 export async function runAdapterTests(){
  const {page,deny}=adapterHarness();
@@ -116,6 +116,26 @@ export async function runUnifiedTests(){
  assert.deepEqual((await a.rec.snapshot(first.runId)).segments,old.segments);
  return {unified:"current cut only; prior retained, no receipt, read failure, bound, session race",passed:true};
 }
+export async function runVersionTests(){
+ const {page,store,metas,chunks,claims,denyCleanup,denyInventory}=adapterHarness();
+ const older={digest:"old",w1:"test",historyVersion:1},build={digest:"current",w1:"test",historyVersion:2},future={digest:"future",w1:"test",historyVersion:3};
+ const old=page(new Map(),"navigate",older),active=page(new Map(),"navigate",older),newer=page(new Map(),"navigate",future);
+ for(const p of [old,active,newer]){await p.rec.startupReady("fresh-start");await p.drain()}
+ const obsolete=await old.rec.snapshot(),live=await active.rec.snapshot(),later=await newer.rec.snapshot();old.hide();await old.drain();newer.hide();await newer.drain();
+ const blocked=page(new Map(),"navigate",older);await blocked.rec.startupReady("fresh-start");await blocked.drain();const b=await blocked.rec.snapshot();blocked.hide();await blocked.drain();claims.set(b.segments[0].id,"missing-successor");
+ const a=page(new Map(),"navigate",build);const paid=api.advanceTo(api.submit(api.submit(api.start(),{type:"protectLichCommitment"}),{type:"select",op:"draw"}),2000),inherited=api.save(paid);await a.rec.startupReady("autosave-continuation",inherited,inherited);await a.drain();
+ const initial=await a.rec.snapshot();assert.equal(initial.segments.flatMap(s=>s.events).find(e=>e.kind==="attempt-baseline").canonicalSave,inherited);
+ const clean=await a.rec.cleanupObsolete();assert.deepEqual(clean.discarded,[obsolete.runId]);assert.ok(clean.retained.some(x=>x.runId===live.runId));assert.ok(clean.retained.some(x=>x.runId===later.runId));assert.ok(clean.retained.some(x=>x.runId===b.runId));assert.equal((await store.readRun(obsolete.runId)).rows.length,0);assert.ok(obsolete.segments.every(s=>!metas.has(s.id)&&!claims.has(s.id)&&![...chunks.keys()].some(k=>k.startsWith(s.id+":"))));
+ assert.ok((await store.readRun(live.runId)).rows.length);assert.ok((await store.readRun(later.runId)).rows.length);assert.ok((await store.readRun(b.runId)).rows.length);
+ a.emit("click",{detail:0});const boundary=a.rec.beginBoundary("new",null,inherited);a.rec.endBoundary(boundary,true,{canonicalSaved:true},api.save(api.start()));await a.drain();a.emit("click",{detail:0});await a.drain();
+ const fresh=await a.rec.snapshotVersionForExport();assert.equal(fresh.counts.rawClicks,1);assert.equal(fresh.versionHistory.attempts.length,1);const prior=fresh.versionHistory.attempts[0];assert.equal(prior.runId,initial.runId);assert.equal(prior.counts.rawClicks,1);assert.equal(prior.deletionManifest,null);assert.equal(prior.segments.flatMap(s=>s.events).find(e=>e.kind==="attempt-final").canonicalSave,inherited);assert.ok(fresh.segments.flatMap(s=>s.events).some(e=>e.kind==="attempt-baseline"));assert.equal(fresh.versionHistory.cleanup.discarded[0],obsolete.runId);
+ const imp=a.rec.beginBoundary("import",null,api.save(api.start()));a.rec.endBoundary(imp,true,{canonicalSaved:true},inherited);await a.drain();const third=await a.rec.snapshotVersionForExport();assert.equal(third.versionHistory.attempts.length,2);assert.ok(third.versionHistory.attempts.every(r=>r.segments.every(s=>s.build.digest===build.digest)));
+ denyInventory(true);const omitted=await a.rec.snapshotVersionForExport();assert.equal(omitted.versionHistory.inventoryStatus,"read-failed");assert.equal(omitted.versionHistory.unknownOmissionsPossible,true);denyInventory(false);
+ const failPage=page(new Map(),"navigate",{digest:"next",w1:"test",historyVersion:4});await failPage.rec.startupReady("fresh-start");denyCleanup(true);const denied=await failPage.rec.cleanupObsolete();denyCleanup(false);assert.ok(denied.retained.some(x=>x.reason==="cleanup-failed"));assert.ok((await store.readRun(later.runId)).rows.length);
+ assert.equal(obsoleteBuild(build,older),false);assert.equal(obsoleteBuild({digest:"unknown"},build),false);assert.equal(obsoleteBuild({digest:"legacy"},build,["legacy"]),true);
+ const single=(await store.readRun(later.runId)).rows[0];assert.equal(discardableObsoleteRun(later.runId,[{...single,endReason:"bfcache"}],[],{historyVersion:4,digest:"next"}),false);
+ return {version:"separate attempt counts/baselines; obsolete closed only; active, unresolved, newer and failed cleanup retained",passed:true};
+}
 async function native(portOnly=false,unifiedOnly=false){
  const {chromium}=await import("playwright"),{readFile}=await import("node:fs/promises"),{createServer}=await import("node:http");
  const read=p=>readFile(new URL(p,import.meta.url),"utf8"),ordinary=await read("./mortifacture-D-R.13-industrial.html"),dev=await read("./test-output/mortifacture-D-R.13-engagement-dev.html");
@@ -200,7 +220,7 @@ async function native(portOnly=false,unifiedOnly=false){
  await diagnostic.evaluate(async()=>{for(let i=0;i<12;i++)await window.__rec.flush()});
  const prior=await diagnostic.evaluate(id=>window.__rec.snapshot(id),before.runId);assert.ok(prior.deletionManifest);assert.ok(prior.segments.flatMap(s=>s.events).some(e=>e.kind==="native-confirm"&&e.accepted===false));
  await diagnostic.locator("#menu-open").click();
- const fresh=await exportedPlaytest();assert.equal(fresh.engagement.runId,restarted.runId);assert.ok(fresh.engagement.segments.every(s=>s.runId===restarted.runId));assert.equal(fresh.engagement.deletionManifest,null);assert.equal(fresh.engagementHistory,undefined);
+ const fresh=await exportedPlaytest();assert.equal(fresh.engagement.runId,restarted.runId);assert.ok(fresh.engagement.segments.every(s=>s.runId===restarted.runId));assert.equal(fresh.engagement.deletionManifest,null);assert.equal(fresh.engagementHistory,undefined);const earlier=fresh.engagement.versionHistory.attempts.find(r=>r.runId===before.runId);assert.ok(earlier);assert.equal(earlier.deletionManifest,null);assert.ok(earlier.segments.flatMap(s=>s.events).some(e=>e.kind==="attempt-final"));assert.ok(fresh.engagement.segments.flatMap(s=>s.events).some(e=>e.kind==="attempt-baseline"));
  assert.equal(await diagnostic.evaluate(id=>window.__rec.clearPrior(id),before.runId),false);
  // Real cursor read failure injection only, not a physical database failure.
  await diagnostic.evaluate(()=>{const original=IDBIndex.prototype.openCursor;window.__restoreCursor=()=>IDBIndex.prototype.openCursor=original;IDBIndex.prototype.openCursor=function(...args){if(this.objectStore.transaction.db.name==="mortifacture-engagement-dev-v2")throw Error("Injected export read denial");return original.apply(this,args)}});
@@ -214,7 +234,23 @@ async function native(portOnly=false,unifiedOnly=false){
  assert.equal(await diagnostic.evaluate(async({id,manifest})=>createEngagementStorage().clearClosedRun(id,manifest),{id:before.runId,manifest:prior.deletionManifest}),false);
  const gap=await diagnostic.evaluate(id=>window.__rec.snapshot(id),before.runId);assert.equal(gap.runCoverage.status,"known-gap");assert.equal(gap.deletionManifest,null);
  await diagnostic.locator('[data-close="session"]').click();
- console.log("Unified native gate: one actual download per export, canonical/current cut, no prior export/clear control, explicit read denial and bound, prior history retained, stale manifest rejected.");
+ console.log("Version export native gate: one actual download, current canonical cut, separate same-build attempts and baselines, read denial and bound, stale manifest rejected.");
+ // Seed actual IndexedDB with distinct build identities and closure witnesses.
+ // These are injected histories, not claims of having run historical artifacts.
+ const cleanupContext=await browser.newContext({viewport:{width:390,height:740},hasTouch:true});
+ await cleanupContext.addInitScript(clock,{save:early.final});const seedPage=await cleanupContext.newPage();await seedPage.goto(url+"/dev");
+ const buildScope=await seedPage.evaluate(async()=>{await window.__rec.cleanupObsolete();return (await window.__rec.snapshot()).build});
+ const ids=await seedPage.evaluate(async build=>{const store=createEngagementStorage(),old={digest:"9d2a29a2872b197c381a02f7bd1aa4ac411676f798fd3406f2cfa34cb102ba2d",w1:build.w1},future={digest:"native-future",w1:build.w1,historyVersion:build.historyVersion+1},out={};
+  for(const [name,b,reason] of [["closed",old,"pagehide"],["active",old,null],["bfcache",old,"bfcache"],["unresolved",old,"pagehide"],["future",future,"pagehide"]]){const id="native-version-"+name,meta={id,runId:id,pageId:id,build:b,epoch:Date.now(),updatedAt:Date.now(),boundary:"fresh-start",parent:null,lastDurableSeq:reason?2:1,lastObservedSeq:reason?2:1,endSeq:reason?2:null,endReason:reason,recordingErrors:0,storageFailure:null};await store.write(meta,reason?[{seq:1,kind:"segment-start"},{seq:2,kind:"segment-end",reason}]:[{seq:1,kind:"segment-start"}]);if(name==="unresolved")await store.claim({segmentId:id,runId:id,build:b},"not-yet-written");out[name]=id}return out},buildScope);
+ await seedPage.close();const upgrade=await cleanupContext.newPage();await upgrade.goto(url+"/dev");await upgrade.waitForFunction(()=>!!window.__rec);
+ await upgrade.waitForFunction(async()=>{const r=await window.__rec.cleanupObsolete();return r.status==="finished"});
+ const versionCheck=await upgrade.evaluate(async ids=>{const store=createEngagementStorage(),record=await window.__rec.snapshotVersionForExport(),remaining={};for(const [name,id] of Object.entries(ids))remaining[name]=(await store.readRun(id)).rows.length;return {record,remaining,canonical:window.__last,save:localStorage.getItem("mortifacture-conversion-69")}},ids);
+ assert.deepEqual(versionCheck.remaining,{closed:0,active:1,bfcache:1,unresolved:1,future:1});
+ assert.equal(versionCheck.canonical.stock.mana,early.state.stock.mana);assert.equal(versionCheck.canonical.now,early.state.now);assert.equal(JSON.parse(versionCheck.save).save,early.final);
+ const baseline=versionCheck.record.segments.flatMap(s=>s.events).find(e=>e.kind==="attempt-baseline");assert.equal(baseline.boundary,"autosave-continuation");assert.equal(baseline.canonicalSave,api.save(versionCheck.canonical));assert.ok(versionCheck.record.versionHistory.attempts.every(a=>a.segments.every(s=>s.build.digest===buildScope.digest)));
+ assert.ok(versionCheck.record.versionHistory.cleanup.discarded.includes(ids.closed));assert.ok(versionCheck.record.versionHistory.cleanup.retained.some(r=>r.runId===ids.active));
+ console.log("Version cleanup native gate: inherited canonical save, closed known predecessor reclaimed, active/BFCache/unresolved/newer retained.");
+ await cleanupContext.close();
  if(unifiedOnly)return;
  let v=api.submit(api.start(),{type:"protectLichCommitment"});function paid(op){const q=api.status(v,op);assert.ok(q.ready,op);v=api.advanceTo(api.submit(v,{type:"invoke",op}),v.now+q.duration)}
  for(const op of ["draw","recover","draw","embody"])paid(op);
@@ -231,4 +267,4 @@ async function native(portOnly=false,unifiedOnly=false){
  }finally{await browser?.close();await new Promise(r=>server.close(r))}
 }
 if(!process.argv.includes("--evidence-only"))console.log(await runAdapterTests());
-console.log(await runEvidenceTests());if(!process.argv.includes("--evidence-only"))console.log(await runPortTests());console.log(await runUnifiedTests());if(process.argv.includes("--browser")||process.argv.includes("--port-browser")||process.argv.includes("--unified-browser"))await native(process.argv.includes("--port-browser"),process.argv.includes("--unified-browser"));
+console.log(await runEvidenceTests());if(!process.argv.includes("--evidence-only"))console.log(await runPortTests());console.log(await runUnifiedTests());console.log(await runVersionTests());if(process.argv.includes("--browser")||process.argv.includes("--port-browser")||process.argv.includes("--unified-browser"))await native(process.argv.includes("--port-browser"),process.argv.includes("--unified-browser"));
