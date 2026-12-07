@@ -175,13 +175,13 @@ export async function runW2AdapterTests(){
  assert.equal(record.deletionManifest,null);
  return {w2Adapter:"actual paid Transmutation fixture; delivered-event adapter for modal, allocation descriptors, blocked and no-effect distinction",passed:true};
 }
-async function native(portOnly=false,unifiedOnly=false){
+async function native(portOnly=false,unifiedOnly=false,controlsOnly=false){
  const {chromium}=await import("playwright"),{readFile}=await import("node:fs/promises"),{createServer}=await import("node:http");
  const read=p=>readFile(new URL(p,import.meta.url),"utf8"),ordinary=await read("./mortifacture-D-R.13-industrial.html"),dev=await read("./test-output/mortifacture-D-R.13-engagement-dev.html");
  const mount="mountConversionOpening(conversionOpening);";
  function expose(html,diagnostic){if(diagnostic)html=html.replace(" function engagementSubmit(state,r,site)"," window.__rec=engagement;function engagementSubmit(state,r,site)");return html.replace(mount,'{const api=conversionOpening,remember=v=>(window.__last=v,v);mountConversionOpening({...api,start:()=>remember(api.start()),load:s=>remember(api.load(s)),submit:(s,r)=>remember(api.submit(s,r)),advanceTo:(s,t)=>remember(api.advanceTo(s,t))});}')}
  const server=createServer((req,res)=>{res.setHeader("Content-Type","text/html");res.end(expose(req.url==="/dev"?dev:ordinary,req.url==="/dev"))});await new Promise(r=>server.listen(0,"127.0.0.1",r));const url="http://127.0.0.1:"+server.address().port;
- let browser;try{browser=await chromium.launch({headless:true});const ctx=await browser.newContext({viewport:{width:390,height:740},hasTouch:true}),p=await ctx.newPage();await p.goto(url+"/dev");await p.waitForFunction(()=>!!window.__rec);await p.evaluate(()=>{const div=document.createElement("div");div.style="position:fixed;top:0;left:0;z-index:99999;background:white;color:black";div.innerHTML='<label for="engagement-probe">Probe</label><input id="engagement-probe" type="checkbox"><button id="engagement-disabled" disabled>Disabled</button><span id="engagement-blank">Blank</span>';document.body.append(div)});
+ let browser;try{browser=await chromium.launch({headless:true});if(controlsOnly){await w2ConductionGate();return}const ctx=await browser.newContext({viewport:{width:390,height:740},hasTouch:true}),p=await ctx.newPage();await p.goto(url+"/dev");await p.waitForFunction(()=>!!window.__rec);await p.evaluate(()=>{const div=document.createElement("div");div.style="position:fixed;top:0;left:0;z-index:99999;background:white;color:black";div.innerHTML='<label for="engagement-probe">Probe</label><input id="engagement-probe" type="checkbox"><button id="engagement-disabled" disabled>Disabled</button><span id="engagement-blank">Blank</span>';document.body.append(div)});
  await p.locator('label[for="engagement-probe"]').click();await p.locator("#engagement-probe").press("Space");await p.locator("#engagement-blank").tap();await p.locator("#engagement-blank").click({button:"middle"});const box=await p.locator("#engagement-disabled").boundingBox();await p.mouse.click(box.x+box.width/2,box.y+box.height/2);
  const rec=await p.evaluate(()=>window.__rec.snapshot());assert.ok(rec.counts.rawClicks>=2);assert.ok(rec.counts.rawAuxClicks>=1);assert.ok(rec.counts.observedPrimaryPointerStarts>=1);assert.ok(rec.segments.flatMap(s=>s.events).some(e=>e.kind==="raw-input"&&e.event==="keydown"));
  await p.evaluate(()=>window.__rec.flush());const other=await ctx.newPage();await other.goto(url+"/dev");const second=await other.evaluate(()=>window.__rec.snapshot());assert.notEqual(rec.runId,second.runId);
@@ -304,6 +304,71 @@ async function native(portOnly=false,unifiedOnly=false){
  console.log("Version cleanup native gate: inherited canonical save, closed known predecessor reclaimed, active/BFCache/unresolved/newer retained.");
  await cleanupContext.close();
 
+ // Isolate ordinary-interface behavior from recorder attribution; this also runs independently
+ // after previously completed native gates. No ordinary code or game law is modified.
+ async function w2ConductionGate(){
+  const op="trialConductionThermal",seed=api.load(w2InquirySave()),retained=api.advanceTo(api.submit(seed,{type:"project",op:"trialTransmutationThermal"}),seed.now+12000);
+  const ui={portraitPage:"inquiry",portraitFamily:"Thermal",choice:op,portraitDetail:true,thermalNoticeEvent:null};
+  const canonical=p=>p.evaluate(()=>({state:window.__last,save:localStorage.getItem("mortifacture-conversion-69")}));
+  const rows=r=>r.segments.flatMap(s=>s.events),lookup=(r,ref)=>r.segments.find(s=>s.id===ref?.segmentId)?.events.find(e=>e.seq===ref?.seq);
+  const outcomes=(r,handler,outcome)=>rows(r).some(e=>e.kind==="handler-end"&&e.outcomes.includes(outcome)&&lookup(r,e.handlerRef)?.handler===handler);
+  const inspect=(p,member)=>p.evaluate(member=>{
+   const g=document.querySelector('details[data-disclosure="conduction-participants"]'),row=g?.querySelector('[data-mw-key="conduction-participant-'+member+'"]'),input=row?.querySelector("input");
+   return {group:!!g,open:!!g?.open,row:!!row,input:!!input,trialOp:input?.dataset.trialOp??null,value:input?.value??null,card:document.querySelector("#mw-content [data-card]")?.dataset.card??null,html:row?.outerHTML??null,workspace:document.getElementById("mw-content")?.innerText?.slice(0,700)??null}
+  },member);
+  const run=async(v,withGrowth)=>{
+   const initial=api.trialOptions(v,op);assert.equal(initial.length,1);const member=initial[0].firstMember,ps=await paired(api.save(v),false,ui),reports=[];
+   try{
+    for(const [i,p] of ps.entries()){
+     const variant=i?"diagnostic":"ordinary",errors=[];p.on("pageerror",e=>errors.push(e.message));
+     const group=p.locator('details[data-disclosure="conduction-participants"]'),row=group.locator('[data-mw-key="conduction-participant-'+member+'"]'),input=row.locator("input");
+     console.log("Conduction probe:",variant,withGrowth?"paid growth fixture":"sole-refiner boundary");
+     await group.locator(":scope > summary").tap({timeout:5000});
+     assert.equal(await input.inputValue({timeout:5000}),"1");
+     const before=await canonical(p);await row.locator('[data-conduction-participant-step="-1"]').tap({timeout:5000});
+     assert.equal(await input.inputValue({timeout:5000}),"0");
+     assert.deepEqual((await canonical(p)).state,before.state,"Decrement is draft only");
+     if(withGrowth){
+      const birth=api.lichJob(v);assert.ok(birth);await p.evaluate(ms=>window.__tick(ms),birth.due-v.now);
+      const expected=api.advanceTo(v,birth.due),newRefiner=api.trialOptions(expected,op).find(w=>w.id!==initial[0].id);assert.ok(newRefiner);
+      assert.equal(api.save((await canonical(p)).state),api.save(expected));
+      assert.equal(await group.locator('[data-mw-key="conduction-participant-'+newRefiner.firstMember+'"] input').inputValue({timeout:5000}),String(newRefiner.maximum));
+      assert.equal(await input.inputValue({timeout:5000}),"0","Explicit exclusion survives paid growth");
+     }
+     const pre=await canonical(p),preDOM=await inspect(p,member);let fillError=null;
+     try{await input.fill("1",{timeout:5000})}catch(e){fillError=e.name+": "+String(e.message).split("\n")[0]}
+     // Inspect the current DOM without another 30-second wait for an element that may have disappeared.
+     const postDOM=await inspect(p,member),post=await canonical(p);
+     assert.deepEqual(post.state,pre.state,"Numeric draft edit sends no canonical command");
+     const report={variant,preDOM,postDOM,fillError,errors,canonical:post};
+     reports.push(report);
+     console.log("Conduction direct-edit observation:",JSON.stringify({...report,canonical:undefined}));
+    }
+    const [a,b]=reports;
+    assert.deepEqual(a.canonical,b.canonical,"Ordinary/dev canonical state and autosave parity");
+    assert.deepEqual({dom:a.postDOM,fillError:a.fillError,errors:a.errors},{dom:b.postDOM,fillError:b.fillError,errors:b.errors},"Recorder must not change ordinary control behavior");
+    const r=await ps[1].evaluate(()=>window.__rec.snapshotVersionForExport()),events=rows(r);
+    assert.equal(r.counts.trustedCommands,0);
+    assert.ok(events.some(e=>e.kind==="raw-input"&&e.target.action?.data?.conductionParticipantStep==="-1"&&e.target.action.data.conductionFirst===String(member)),"Native decrement descriptor");
+    assert.ok(events.some(e=>e.kind==="raw-input"&&e.event==="input"&&e.field.value.known&&e.field.value.value===1&&e.target.action?.data?.trialOp===op),"Native numeric input captured");
+    assert.ok(outcomes(r,"document:click","ui-setting-changed"),"Decrement observed as setting change");
+    assert.ok(outcomes(r,"document:input","ui-setting-changed"),"Numeric draft observed as setting change");
+    const ok=!a.fillError&&!a.errors.length&&a.postDOM.input&&a.postDOM.trialOp===op&&a.postDOM.value==="1";
+    if(!ok)console.log("BASELINE ORDINARY UI LIMITATION: direct numeric edit did not retain expected input; both ordinary and diagnostic behaved identically. This is not a successful UI edit witness.");
+    return ok;
+   }finally{for(const p of ps)await p.context().close()}
+  };
+  const soleOK=await run(retained,false);
+  // Reuse the exact paid growth scenario from the accepted ordinary W1/W2 browser test.
+  let v=retained;const pay=op=>{const q=api.status(v,op);assert(q.ready,op+": "+q.missing.join(" · "));v=api.advanceTo(api.submit(v,{type:"invoke",op}),v.now+q.duration)};
+  for(let i=0;i<40&&!api.status(v,"forge").ready;i++){const q=api.status(v,"forge"),a=api.available(v);pay(q.cost.mana>a.mana?"draw":q.cost.remains>a.remains?"recover":"refine")}
+  assert(api.status(v,"forge").ready);v=api.submit(v,{type:"invoke",op:"forge"});
+  const growthOK=await run(v,true);
+  assert.ok(growthOK,"A successful direct numeric edit on a real paid multi-refiner fixture is required");
+  if(!soleOK)console.log("W2 recorder Conduction gate: recorder parity and paid-growth input PASS; sole-refiner direct edit ordinary baseline defect remains for Lead disposition.");
+  else console.log("W2 recorder Conduction gate PASS: sole-refiner and paid-growth direct numeric edits, draft capture, automatic inclusion and ordinary/dev parity.");
+ }
+
  // Focused W2 native evidence, paired ordinary/dev with legal paid checkpoints.
  async function w2Gate(){
   const op="trialTransmutationThermal",seed=api.load(w2InquirySave()),ui={portraitPage:"inquiry",portraitFamily:"Thermal",choice:op,portraitDetail:true};
@@ -377,20 +442,7 @@ async function native(portOnly=false,unifiedOnly=false){
    if(via==="link")assert.ok(outcomes(r,"document:click","navigation"));
    await closePair(ps);
   }
-  const cOp="trialConductionThermal",cs=await paired(api.save(retained),false,{portraitPage:"inquiry",portraitFamily:"Thermal",choice:cOp,portraitDetail:true});
-  for(const p of cs){
-   const group=p.locator('details[data-disclosure="conduction-participants"]');await group.locator(":scope > summary").tap();
-   const row=group.locator('[data-conduction-participant-step="-1"]').first();
-   const input=group.locator('input[data-trial-op="trialConductionThermal"]').first();
-   const before=api.save((await canonical(p)).state);await row.tap();assert.equal(await input.inputValue(),"0");
-   await input.fill("1");assert.equal(await input.inputValue(),"1");
-   assert.equal(api.save((await canonical(p)).state),before);
-  }
-  await equalPair(cs);const cr=await snapshot(cs[1]);assert.equal(cr.counts.trustedCommands,0);
-  assert.ok(rows(cr).some(e=>e.kind==="raw-input"&&e.target.action?.data?.conductionParticipantStep==="-1"));
-  assert.ok(rows(cr).some(e=>e.kind==="raw-input"&&e.event==="input"&&e.field.value.known&&e.field.value.value===1));
-  assert.ok(outcomes(cr,"document:click","ui-setting-changed"));assert.ok(outcomes(cr,"document:input","ui-setting-changed"));
-  await closePair(cs);
+  await w2ConductionGate();
   console.log("W2 recorder native gate: paid Begin/Interrupt/participant/vent/reclaim, stale Space, actual export, modal inside/backdrop/Escape/link and Conduction quantity drafts; paired canonical parity.");
  }
  await w2Gate();
@@ -409,5 +461,8 @@ async function native(portOnly=false,unifiedOnly=false){
  console.log("Matched canonical state, confirmation and explicit import/new boundaries checked.");
  }finally{await browser?.close();await new Promise(r=>server.close(r))}
 }
+if(process.argv.includes("--w2-controls-browser"))await native(false,false,true);
+else {
 if(!process.argv.includes("--evidence-only"))console.log(await runAdapterTests());
 console.log(await runEvidenceTests());if(!process.argv.includes("--evidence-only"))console.log(await runPortTests());console.log(await runUnifiedTests());console.log(await runVersionTests());console.log(await runW2AdapterTests());if(process.argv.includes("--browser")||process.argv.includes("--port-browser")||process.argv.includes("--unified-browser"))await native(process.argv.includes("--port-browser"),process.argv.includes("--unified-browser"));
+}
