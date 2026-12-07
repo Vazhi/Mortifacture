@@ -191,6 +191,19 @@ async function native(portOnly=false,unifiedOnly=false){
  function clock({save,ui={}}){let now=0,id=0;const callbacks=new Map();Object.defineProperty(performance,"now",{value:()=>now});window.setInterval=(f,ms,...args)=>(callbacks.set(++id,()=>f(...args)),id);window.clearInterval=k=>callbacks.delete(k);window.__tick=ms=>{now+=ms;for(const f of callbacks.values())f()};if(save)localStorage.setItem("mortifacture-conversion-69",JSON.stringify({save,ui}))}
  async function paired(save=null,realTime=false,ui={}){const pages=[];for(const path of ["/ordinary","/dev"]){const c=await browser.newContext({viewport:{width:390,height:740},hasTouch:true});if(!realTime)await c.addInitScript(clock,{save,ui});else if(save)await c.addInitScript(save=>localStorage.setItem("mortifacture-conversion-69",JSON.stringify({save,ui:{}})),save);const page=await c.newPage();await page.goto(url+path);pages.push(page)}return pages}
 
+ // Use the accepted W2 Workshop's single contextual Draw action, not the removed quick strip button.
+ async function paidDrawAndStop(page){
+  const draw=page.locator('#mw-content [data-admit][data-op="draw"]:visible'),stop=page.locator("#stop");
+  assert.equal(await draw.count(),1,"Expected one visible contextual Draw in W2");
+  assert.ok(await draw.isEnabled(),"Contextual Draw must be actionable");
+  const before=await page.evaluate(()=>window.__last);
+  await draw.tap();
+  assert.equal((await page.evaluate(()=>window.__last)).selected,"draw");
+  await page.evaluate(()=>window.__tick(2000));
+  await stop.tap();
+  const after=await page.evaluate(()=>window.__last),expected=api.submit(api.advanceTo(api.submit(before,{type:"select",op:"draw"}),before.now+2000),{type:"stop"});
+  assert.equal(api.save(after),api.save(expected),"Real Draw/Stop must match canonical replay");
+ }
  if(!unifiedOnly){
  // Exact paid W1 opening, followed by real paired native mixed input and cancellation.
  let seed=api.submit(api.start(),{type:"protectLichCommitment"});
@@ -232,7 +245,7 @@ async function native(portOnly=false,unifiedOnly=false){
  // Offline file-origin observation-only copy; actual reload/claim, injected write denial.
  const {writeFile}=await import("node:fs/promises"),file=new URL("./test-output/engagement-native-file-probe.html",import.meta.url);await writeFile(file,expose(dev,true));
  const fileContext=await browser.newContext({viewport:{width:390,height:740},hasTouch:true});await fileContext.addInitScript(clock,{save:null});const filePage=await fileContext.newPage();await filePage.goto(file.href);
- await filePage.locator("#mw-quick-draw").tap();await filePage.evaluate(()=>window.__tick(2000));await filePage.locator("#stop").click();
+ await paidDrawAndStop(filePage);
  await filePage.waitForFunction(()=>!!JSON.parse(sessionStorage.getItem("mortifacture-engagement-dev-v2:tab")||"null")?.saveWitness,null,{timeout:5000});
  await filePage.evaluate(async()=>{for(let i=0;i<12;i++)await window.__rec.flush()});
  const priorFile=await filePage.evaluate(()=>window.__rec.snapshot()),priorCanonical=await readCanonical(filePage);assert.ok(priorFile.segments[0].lastDurableSeq>0);assert.equal(priorFile.storageStatus,"indexeddb-plus-memory-cut");
@@ -240,14 +253,14 @@ async function native(portOnly=false,unifiedOnly=false){
  assert.ok(resumed.segments.some(s=>s.parent?.segmentId===priorFile.currentSegment&&s.parent?.verified===true));assert.ok(resumed.claims.some(x=>x.id===priorFile.currentSegment&&x.successor===resumed.currentSegment));
  assert.deepEqual(await readCanonical(filePage),priorCanonical);await filePage.evaluate(async()=>{for(let i=0;i<12;i++)await window.__rec.flush()});
  await filePage.evaluate(()=>{const put=IDBObjectStore.prototype.put;IDBObjectStore.prototype.put=function(...args){if(this.transaction.db.name==="mortifacture-engagement-dev-v2")throw new DOMException("Injected diagnostic write denial","QuotaExceededError");return put.apply(this,args)}});
- await filePage.locator("#mw-quick-draw").tap();await filePage.evaluate(()=>window.__tick(2000));await filePage.locator("#stop").click();await filePage.evaluate(()=>window.__rec.flush());
+ await paidDrawAndStop(filePage);await filePage.evaluate(()=>window.__rec.flush());
  const partialFile=await filePage.evaluate(()=>window.__rec.snapshot());assert.equal(partialFile.storageStatus,"memory-or-partial");assert.ok(partialFile.warnings.length);assert.equal(partialFile.deletionManifest,null);assert.ok(partialFile.segments.some(s=>s.lastDurableSeq>0));assert.ok(partialFile.segments.flatMap(s=>s.events).some(e=>e.kind==="command"&&e.site==="player"));
  const finalFile=await readCanonical(filePage);assert.equal(JSON.parse(finalFile.save).save,api.save(finalFile.state));assert.equal(finalFile.state.stock.mana,priorCanonical.state.stock.mana+2);assert.equal(finalFile.state.selected,null);
  console.log("Port file-origin gate: actual matching-witness reload/claim, durable prefix and injected diagnostic write denial; canonical save remains usable.");
  await fileContext.close();
 
  }
- const pair=await paired();for(const page of pair){await page.locator("#mw-quick-draw").tap();await page.evaluate(()=>window.__tick(2000));await page.locator("#stop").click()}
+ const pair=await paired();for(const page of pair){await paidDrawAndStop(page)}
  assert.deepEqual(await pair[0].evaluate(()=>window.__last),await pair[1].evaluate(()=>window.__last));
  const diagnostic=pair[1],before=await diagnostic.evaluate(()=>window.__rec.snapshot());assert.ok(before.counts.acceptedEffective>=2);
  await diagnostic.locator("#menu-open").click();
