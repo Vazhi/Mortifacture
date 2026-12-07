@@ -16,22 +16,23 @@ function inquirySave(){
  return JSON.stringify({schema:"awakening-conversion-69",technicalCap:256,at:141500,journal});
 }
 
+// Paid recurrent preparation reduces journal length; no direct state or stock edits.
 function paidReceiverSeed(){
  let v=api.load(inquirySave());v=api.advanceTo(api.submit(v,{type:"project",op:"trialTransmutationThermal"}),v.now+12000);
  const send=r=>v=api.submit(v,r),at=t=>v=api.advanceTo(v,t);
  const once=op=>{const q=api.status(v,op);if(!q.ready)throw Error(op+": "+q.missing);send({type:"invoke",op});const j=api.lichJob(v);if(j?.op!==op)throw Error("not admitted "+op);at(j.due);if(!v.events.some(e=>e.jobId===j.id&&e.type==="completed"))throw Error("not settled "+op)};
- const supply=cost=>{for(let i=0;i<3000;i++){const a=api.available(v),k=Object.keys(cost).find(k=>a[k]<cost[k]);if(!k)return;const op=k==="mana"?"draw":k==="remains"?"recover":api.status(v,"refine").ready?"refine":api.available(v).mana<(api.status(v,"refine").cost.mana??0)?"draw":"recover";once(op)}throw Error("Supply "+JSON.stringify(cost)+" "+JSON.stringify(api.available(v)))};
+ const supply=cost=>{for(let i=0;i<500;i++){const a=api.available(v),k=Object.keys(cost).find(k=>a[k]<cost[k]);if(!k)return;const op=k==="mana"?"draw":k==="remains"?"recover":api.status(v,"refine").ready?"refine":a.mana<(api.status(v,"refine").cost.mana??0)?"draw":"recover";const resource={draw:"mana",recover:"remains",refine:"material"}[op];send({type:"select",op});const j=api.lichJob(v);if(j?.op!==op||!j.out[resource])throw Error("not admitted "+op);const n=Math.max(1,Math.min(32,Math.ceil((cost[resource]-a[resource])/j.out[resource])||1));at(v.now+n*(j.due-j.start));send({type:"stop"});}throw Error("Supply "+JSON.stringify(cost)+" "+JSON.stringify(api.available(v)))};
  const buy=op=>{const q=api.status(v,op);supply(q.cost);once(op)};
  send({type:"suspend",kind:"refiner",value:true});
- for(let n=0;n<16;n++)buy("deepenDraw");
- for(let n=0;n<10;n++)buy("developTransmutation");
- while(api.workerStatus(v,"refiner").total<10)buy("forge");
- const op="trialConductionThermal",request=()=>({type:"invokeTrial",op,intensity:6,targets:api.trialOptions(v,op).map(w=>({id:w.id,firstMember:w.firstMember,cohortCount:w.cohortCount,count:w.maximum}))});
+ for(let n=0;n<5;n++)buy("deepenRecovery");
+ for(let n=0;n<12;n++)buy("deepenDraw");
+ for(let n=0;n<4;n++)buy("developExcavation");
+ for(let n=0;n<8;n++)buy("developTransmutation");
+ while(api.workerStatus(v,"refiner").total<12)buy("forge");
+ const op="trialConductionThermal",request=()=>({type:"invokeTrial",op,targets:api.trialOptions(v,op).map(w=>({id:w.id,firstMember:w.firstMember,cohortCount:w.cohortCount,count:w.maximum})),intensity:6});
  supply({mana:1024,remains:1024,material:256});
  send({type:"suspend",kind:"refiner",value:false});at(v.now+12000);
- const q=api.trialPlan(v,request());
- if(!q.ready||!q.qualified)throw Error(JSON.stringify(q));
- return v;
+ const q=api.trialPlan(v,request());if(!q.ready||!q.qualified)throw Error(JSON.stringify(q));return v;
 }
 
 const clock=({saved,ui})=>{
@@ -45,9 +46,15 @@ const clock=({saved,ui})=>{
 const op="trialConductionThermal",source=readFileSync(new URL("./mortifacture-D-R.13-industrial.html",import.meta.url),"utf8"),out=new URL("./test-output/",import.meta.url);
 mkdirSync(out,{recursive:true});
 const open=api.load(inquirySave()),weak=api.advanceTo(api.submit(open,{type:"project",op:"trialTransmutationThermal"}),open.now+12000);
-const request=v=>({type:"invokeTrial",op,intensity:6,targets:api.trialOptions(v,op).map(w=>({id:w.id,firstMember:w.firstMember,cohortCount:w.cohortCount,count:w.maximum}))});
+const request=v=>({type:"invokeTrial",op,targets:api.trialOptions(v,op).map(w=>({id:w.id,firstMember:w.firstMember,cohortCount:w.cohortCount,count:w.maximum})),intensity:6});
+const commissioningOnly=process.argv.includes("--commissioning-only");
+console.log("W3: preparing paid receiver checkpoint via recurring production");
 const ready=paidReceiverSeed(),quote=api.trialPlan(ready,request(ready)),admitted=api.submit(ready,request(ready)),job=api.lichJob(admitted),settled=api.advanceTo(admitted,job.due);
-assert(quote.ready&&quote.qualified);assert.equal(quote.receiver.delivered,1278);assert.equal(settled.activeTraits.imprintChannel,"Thermal");assert.equal(api.save(api.load(api.save(settled))),api.save(settled));
+console.log("W3: paid checkpoint",JSON.stringify({commands:ready.journal.length,at:ready.now,delivered:quote.receiver.delivered,load:quote.receiver.load,release:quote.receiver.release}));
+assert(quote.ready&&quote.qualified);assert.equal(quote.receiver.delivered,1248);assert.equal(settled.activeTraits.imprintChannel,"Thermal");
+// Compare complete journal structure (property order is not a gameplay term), with small failure output.
+function assertReplay(actual,expected,label){const a=JSON.parse(api.save(actual)),b=JSON.parse(api.save(expected));const {journal:aj,...ah}=a,{journal:bj,...bh}=b;assert.deepEqual(ah,bh,label+" header");assert.equal(aj.length,bj.length,label+" journal length");for(let i=0;i<aj.length;i++)assert.deepEqual(aj[i],bj[i],label+" journal entry "+i);}
+assertReplay(api.load(api.save(settled)),settled,"Paid fixture save replay");
 const browser=await chromium.launch({headless:true,timeout:15000}),contexts=[];let index=0;
 const state=p=>p.evaluate(()=>window.w3State),tick=(p,ms)=>p.evaluate(ms=>window.w1Advance(ms),ms),shot=(p,n)=>p.screenshot({path:fileURLToPath(new URL("w3-"+n+".png",out))});
 async function setup(v,motion="reduce",ui={}){
@@ -70,6 +77,7 @@ async function reading(p,q){
  const r=await p.locator("#w3-instrument").boundingBox();assert(r.width>=280);
 }
 try{
+ if(!commissioningOnly){
  {const {p,ctx,errors}=await setup(weak);await reading(p,api.trialPlan(weak,request(weak)));assert.equal(await p.locator("#w3-commission").isEnabled(),false);await shot(p,"blocked");
   const g=p.locator('details[data-disclosure="conduction-participants"]');await g.locator(":scope > summary").tap();
   const row=g.locator(".conduction-participant-row").first(),input=row.locator("input"),before=api.save(await state(p));await row.locator('[data-conduction-participant-step="-1"]').tap();assert.equal(await input.inputValue(),"0");await input.fill("1");assert.equal(await input.inputValue(),"1");assert(await g.evaluate(e=>e.open));assert.equal(api.save(await state(p)),before);assert.deepEqual(errors,[]);await ctx.close()}
@@ -81,15 +89,17 @@ try{
   const expected=api.advanceTo(v,birth.due),added=api.trialOptions(expected,op).find(w=>w.id!==first.id);assert(added);
   assert.equal(await g.locator('[data-mw-key="conduction-participant-'+added.firstMember+'"] input').inputValue(),String(added.maximum));
   assert.equal(await row.locator("input").inputValue(),"0");await row.locator("input").fill("1");assert.equal(await row.locator("input").inputValue(),"1");assert.equal(api.save(await state(p)),api.save(expected));assert.deepEqual(errors,[]);await ctx.close()}
- {const {p,ctx,errors}=await setup(ready,"no-preference");await reading(p,quote);assert.equal(await p.locator("#w3-commission").isEnabled(),true);
+ console.log("W3: blocked, sole-refiner numeric restore and paid growth PASS");
+ }
+ {console.log("W3: paid admission and interruption");const {p,ctx,errors}=await setup(ready,"no-preference");await reading(p,quote);assert.equal(await p.locator("#w3-commission").isEnabled(),true);
   await p.locator('[data-conduction-step="1"]').tap();await reading(p,api.trialPlan(ready,{...request(ready),intensity:7}));await p.locator('[data-conduction-step="-1"]').tap();await reading(p,quote);
-  const button=p.locator("#w3-commission");await button.tap();assert.equal(api.save(await state(p)),api.save(admitted));assert.match(await p.locator("#w3-phase").innerText(),/Committed.*feed/);assert(await p.locator("#feedpath").evaluate(e=>e.classList.contains("active")));
+  const button=p.locator("#w3-commission");await button.tap();const actual=await state(p);assertReplay(actual,admitted,"Paid receiver admission");assert.deepEqual(api.lichJob(actual),job,"Admitted job identity and committed terms");assert.match(await p.locator("#w3-phase").innerText(),/Committed.*feed/);assert(await p.locator("#feedpath").evaluate(e=>e.classList.contains("active")));
   await tick(p,job.integration.reaction.feedDuration);assert(await p.locator("#pulsepath").evaluate(e=>e.classList.contains("active")));await shot(p,"release");
-  const committed=api.advanceTo(admitted,job.start+job.integration.reaction.feedDuration);await p.locator("#w3-cancel").tap();assert.equal(api.save(await state(p)),api.save(api.submit(committed,{type:"stop"})));assert.match(await p.locator("#w3-conduction").innerText(),/Last attempt: interrupted/);assert.deepEqual(errors,[]);await ctx.close()}
- {const {p,ctx,errors}=await setup(admitted);assert.match(await p.locator("#w3-phase").innerText(),/Committed/);await reading(p,quote);assert.equal(await p.locator("#feedpath").evaluate(e=>getComputedStyle(e).animationName),"none");
-  await p.locator("#w3-cancel").focus();await p.keyboard.down("Space");await tick(p,job.due-job.start);const completed=await state(p);assert.equal(api.save(completed),api.save(settled));await p.keyboard.up("Space");assert.equal(api.save(await state(p)),api.save(settled),"Delayed Space cannot stop a new action");
+  const committed=api.advanceTo(admitted,job.start+job.integration.reaction.feedDuration);await p.locator("#w3-cancel").tap();assertReplay(await state(p),api.submit(committed,{type:"stop"}),"Fresh interrupt");assert.match(await p.locator("#w3-conduction").innerText(),/Last attempt: interrupted/);assert.deepEqual(errors,[]);await ctx.close()}
+ {console.log("W3: active restore, held Space, settlement and navigation");const {p,ctx,errors}=await setup(admitted);assert.match(await p.locator("#w3-phase").innerText(),/Committed/);await reading(p,quote);assert.equal(await p.locator("#feedpath").evaluate(e=>getComputedStyle(e).animationName),"none");
+  await p.locator("#w3-cancel").focus();await p.keyboard.down("Space");await tick(p,job.due-job.start);const completed=await state(p);assertReplay(completed,settled,"Actual receiver settlement");await p.keyboard.up("Space");assertReplay(await state(p),settled,"Delayed Space cannot stop a new action");
   await p.locator('[data-nav="journal"]').tap();await p.locator('[data-go="thermal-conduction-record"]').tap();await reading(p,quote);assert.match(await p.locator("#w3-phase").innerText(),/Settled/);assert.match(await p.locator("#w3-status").innerText(),/Receiver commissioned/);await shot(p,"retained");
   await p.locator('[data-nav="work"]').tap();assert(await p.locator("#mw-scene").isVisible());assert.deepEqual(errors,[]);await ctx.close()}
- {const {p,ctx,errors}=await setup(settled,"reduce",{portraitPage:"journal",choice:"thermal-conduction-record"});await reading(p,quote);assert.match(await p.locator("#w3-phase").innerText(),/Settled/);assert.equal(api.save(await state(p)),api.save(settled));assert.deepEqual(errors,[]);await ctx.close()}
- console.log("W3 native PASS: legal blocked quote, sole-refiner direct restore, paid growth/exclusion, real paid admission, feed/release, interrupt, held stale Space, retained proof, save replay, Workshop and portrait geometry.");
+ {console.log("W3: retained receipt restore");const {p,ctx,errors}=await setup(settled,"reduce",{portraitPage:"journal",choice:"thermal-conduction-record"});await reading(p,quote);assert.match(await p.locator("#w3-phase").innerText(),/Settled/);assertReplay(await state(p),settled,"Retained save restore");assert.deepEqual(errors,[]);await ctx.close()}
+ console.log("W3 native PASS: "+(commissioningOnly?"focused commissioning continuation; ":"legal blocked quote, sole-refiner direct restore, paid growth/exclusion; ")+"real paid admission, feed/release, interrupt, held stale Space, retained proof, save replay, Workshop and portrait geometry.");
 }finally{for(const ctx of contexts)await ctx.close().catch(()=>{});await browser.close()}
