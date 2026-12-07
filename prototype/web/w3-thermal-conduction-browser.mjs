@@ -1,0 +1,95 @@
+import assert from "node:assert/strict";
+import {mkdirSync,readFileSync,writeFileSync} from "node:fs";
+import {fileURLToPath} from "node:url";
+import {chromium} from "playwright";
+import {conversionOpening as api} from "../conversion-opening.mjs";
+function inquirySave(){
+ // Existing paid UX-A legal checkpoint journal, preserved engine schema and prices.
+ const journal=[],push=(at,request)=>journal.push({at,request}),invoke=(at,op)=>push(at,{type:"invoke",op});
+ push(0,{type:"protectLichCommitment"});
+ for(const [at,op] of [[0,"draw"],[2000,"recover"],[3500,"draw"],[5500,"embody"],[10500,"draw"],[12500,"draw"],[14500,"recover"],[16000,"recover"],[17500,"animate"],[20500,"draw"],[22500,"recover"],[24000,"recover"],[25500,"animate"],[28500,"draw"],[30500,"draw"],[32500,"recover"],[34000,"animate"],[37000,"draw"],[39000,"recover"],[40500,"animate"]])invoke(at,op);
+ push(55500,{type:"modifyTarget",op:"empower",kind:"collector"});push(55500,{type:"empowerPolicy",mode:"highest"});
+ for(let at=55500;at<=81500;at+=2000)invoke(at,"draw");
+ invoke(83500,"empower");invoke(89500,"empower");
+ for(let at=95500;at<=139500;at+=2000)invoke(at,"draw");
+ push(141500,{type:"thermalParticipant",id:1});
+ return JSON.stringify({schema:"awakening-conversion-69",technicalCap:256,at:141500,journal});
+}
+
+function paidReceiverSeed(){
+ let v=api.load(inquirySave());v=api.advanceTo(api.submit(v,{type:"project",op:"trialTransmutationThermal"}),v.now+12000);
+ const send=r=>v=api.submit(v,r),at=t=>v=api.advanceTo(v,t);
+ const once=op=>{const q=api.status(v,op);if(!q.ready)throw Error(op+": "+q.missing);send({type:"invoke",op});const j=api.lichJob(v);if(j?.op!==op)throw Error("not admitted "+op);at(j.due);if(!v.events.some(e=>e.jobId===j.id&&e.type==="completed"))throw Error("not settled "+op)};
+ const supply=cost=>{for(let i=0;i<3000;i++){const a=api.available(v),k=Object.keys(cost).find(k=>a[k]<cost[k]);if(!k)return;const op=k==="mana"?"draw":k==="remains"?"recover":api.status(v,"refine").ready?"refine":api.available(v).mana<(api.status(v,"refine").cost.mana??0)?"draw":"recover";once(op)}throw Error("Supply "+JSON.stringify(cost)+" "+JSON.stringify(api.available(v)))};
+ const buy=op=>{const q=api.status(v,op);supply(q.cost);once(op)};
+ send({type:"suspend",kind:"refiner",value:true});
+ for(let n=0;n<16;n++)buy("deepenDraw");
+ for(let n=0;n<10;n++)buy("developTransmutation");
+ while(api.workerStatus(v,"refiner").total<10)buy("forge");
+ const op="trialConductionThermal",request=()=>({type:"invokeTrial",op,intensity:6,targets:api.trialOptions(v,op).map(w=>({id:w.id,firstMember:w.firstMember,cohortCount:w.cohortCount,count:w.maximum}))});
+ supply({mana:1024,remains:1024,material:256});
+ send({type:"suspend",kind:"refiner",value:false});at(v.now+12000);
+ const q=api.trialPlan(v,request());
+ if(!q.ready||!q.qualified)throw Error(JSON.stringify(q));
+ return v;
+}
+
+const clock=({saved,ui})=>{
+ let time=0,id=1;const intervals=new Map();
+ Object.defineProperty(performance,"now",{value:()=>time});
+ window.setInterval=(fn,delay,...args)=>{const k=id++;intervals.set(k,()=>fn(...args));return k};
+ window.clearInterval=k=>intervals.delete(k);
+ window.w1Advance=ms=>{time+=ms;for(const fn of intervals.values())fn()};
+ if(saved)localStorage.setItem("mortifacture-conversion-69",JSON.stringify({save:saved,ui}));
+};
+const op="trialConductionThermal",source=readFileSync(new URL("./mortifacture-D-R.13-industrial.html",import.meta.url),"utf8"),out=new URL("./test-output/",import.meta.url);
+mkdirSync(out,{recursive:true});
+const open=api.load(inquirySave()),weak=api.advanceTo(api.submit(open,{type:"project",op:"trialTransmutationThermal"}),open.now+12000);
+const request=v=>({type:"invokeTrial",op,intensity:6,targets:api.trialOptions(v,op).map(w=>({id:w.id,firstMember:w.firstMember,cohortCount:w.cohortCount,count:w.maximum}))});
+const ready=paidReceiverSeed(),quote=api.trialPlan(ready,request(ready)),admitted=api.submit(ready,request(ready)),job=api.lichJob(admitted),settled=api.advanceTo(admitted,job.due);
+assert(quote.ready&&quote.qualified);assert.equal(quote.receiver.delivered,1278);assert.equal(settled.activeTraits.imprintChannel,"Thermal");assert.equal(api.save(api.load(api.save(settled))),api.save(settled));
+const browser=await chromium.launch({headless:true,timeout:15000}),contexts=[];let index=0;
+const state=p=>p.evaluate(()=>window.w3State),tick=(p,ms)=>p.evaluate(ms=>window.w1Advance(ms),ms),shot=(p,n)=>p.screenshot({path:fileURLToPath(new URL("w3-"+n+".png",out))});
+async function setup(v,motion="reduce",ui={}){
+ const ctx=await browser.newContext({viewport:{width:360,height:560},hasTouch:true,reducedMotion:motion});contexts.push(ctx);
+ const p=await ctx.newPage(),errors=[];p.on("pageerror",e=>errors.push(e.message));await ctx.route(/^https?:/,r=>r.abort());
+ await p.addInitScript(clock,{saved:api.save(v),ui:{portraitPage:"inquiry",portraitFamily:"Thermal",choice:op,portraitDetail:true,thermalNoticeEvent:null,...ui}});
+ const entry="mountConversionOpening(conversionOpening);",html=source.replace(entry,"{const a=conversionOpening,remember=v=>(window.w3State=v,v);mountConversionOpening({...a,start:()=>remember(a.start()),load:s=>remember(a.load(s)),submit:(v,r)=>remember(a.submit(v,r)),advanceTo:(v,t)=>remember(a.advanceTo(v,t))});}");assert.notEqual(html,source);
+ const file=new URL("w3-browser-"+(++index)+".html",out);writeFileSync(file,html);await p.goto(file.href);await p.locator("#w3-conduction").waitFor({state:"visible",timeout:60000});
+ assert.equal(await p.locator("#mw-content [data-card]").count(),1);assert.equal(await p.locator("#mw-scene").isVisible(),false);
+ assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1&&document.getElementById("mw-scroll").scrollWidth<=document.getElementById("mw-scroll").clientWidth+2));
+ return {p,ctx,errors};
+}
+const num=n=>Number(n).toLocaleString("en-US");
+async function reading(p,q){
+ assert.equal(await p.locator("#w3-pulse").textContent(),num(q.receiver.delivered)+" / "+num(q.receiver.load));
+ const scale=Math.max(q.receiver.delivered,q.receiver.load),fill=await p.locator("#fillbar").getAttribute("width"),extra=await p.locator("#surplusbar").getAttribute("width");
+ assert(Math.abs(Number(fill)-340*Math.min(q.receiver.delivered,q.receiver.load)/scale)<.01);
+ assert(Math.abs(Number(extra)-340*Math.max(0,q.receiver.delivered-q.receiver.load)/scale)<.01);
+ assert.equal(await p.locator("#w3-conduction svg.ruler").count(),1);
+ const r=await p.locator("#w3-instrument").boundingBox();assert(r.width>=280);
+}
+try{
+ {const {p,ctx,errors}=await setup(weak);await reading(p,api.trialPlan(weak,request(weak)));assert.equal(await p.locator("#w3-commission").isEnabled(),false);await shot(p,"blocked");
+  const g=p.locator('details[data-disclosure="conduction-participants"]');await g.locator(":scope > summary").tap();
+  const row=g.locator(".conduction-participant-row").first(),input=row.locator("input"),before=api.save(await state(p));await row.locator('[data-conduction-participant-step="-1"]').tap();assert.equal(await input.inputValue(),"0");await input.fill("1");assert.equal(await input.inputValue(),"1");assert(await g.evaluate(e=>e.open));assert.equal(api.save(await state(p)),before);assert.deepEqual(errors,[]);await ctx.close()}
+ {let v=weak;const pay=op=>{const q=api.status(v,op);assert(q.ready,op+": "+q.missing);v=api.advanceTo(api.submit(v,{type:"invoke",op}),v.now+q.duration)};
+  for(let i=0;i<40&&!api.status(v,"forge").ready;i++){const q=api.status(v,"forge"),a=api.available(v);pay(q.cost.mana>a.mana?"draw":q.cost.remains>a.remains?"recover":"refine")}
+  v=api.submit(v,{type:"invoke",op:"forge"});const birth=api.lichJob(v),first=api.trialOptions(v,op)[0];
+  const {p,ctx,errors}=await setup(v);const g=p.locator('details[data-disclosure="conduction-participants"]');await g.locator(":scope > summary").tap();
+  const row=g.locator('[data-mw-key="conduction-participant-'+first.firstMember+'"]');await row.locator('[data-conduction-participant-step="-1"]').tap();await tick(p,birth.due-v.now);
+  const expected=api.advanceTo(v,birth.due),added=api.trialOptions(expected,op).find(w=>w.id!==first.id);assert(added);
+  assert.equal(await g.locator('[data-mw-key="conduction-participant-'+added.firstMember+'"] input').inputValue(),String(added.maximum));
+  assert.equal(await row.locator("input").inputValue(),"0");await row.locator("input").fill("1");assert.equal(await row.locator("input").inputValue(),"1");assert.equal(api.save(await state(p)),api.save(expected));assert.deepEqual(errors,[]);await ctx.close()}
+ {const {p,ctx,errors}=await setup(ready,"no-preference");await reading(p,quote);assert.equal(await p.locator("#w3-commission").isEnabled(),true);
+  await p.locator('[data-conduction-step="1"]').tap();await reading(p,api.trialPlan(ready,{...request(ready),intensity:7}));await p.locator('[data-conduction-step="-1"]').tap();await reading(p,quote);
+  const button=p.locator("#w3-commission");await button.tap();assert.equal(api.save(await state(p)),api.save(admitted));assert.match(await p.locator("#w3-phase").innerText(),/Committed.*feed/);assert(await p.locator("#feedpath").evaluate(e=>e.classList.contains("active")));
+  await tick(p,job.integration.reaction.feedDuration);assert(await p.locator("#pulsepath").evaluate(e=>e.classList.contains("active")));await shot(p,"release");
+  const committed=api.advanceTo(admitted,job.start+job.integration.reaction.feedDuration);await p.locator("#w3-cancel").tap();assert.equal(api.save(await state(p)),api.save(api.submit(committed,{type:"stop"})));assert.match(await p.locator("#w3-conduction").innerText(),/Last attempt: interrupted/);assert.deepEqual(errors,[]);await ctx.close()}
+ {const {p,ctx,errors}=await setup(admitted);assert.match(await p.locator("#w3-phase").innerText(),/Committed/);await reading(p,quote);assert.equal(await p.locator("#feedpath").evaluate(e=>getComputedStyle(e).animationName),"none");
+  await p.locator("#w3-cancel").focus();await p.keyboard.down("Space");await tick(p,job.due-job.start);const completed=await state(p);assert.equal(api.save(completed),api.save(settled));await p.keyboard.up("Space");assert.equal(api.save(await state(p)),api.save(settled),"Delayed Space cannot stop a new action");
+  await p.locator('[data-nav="journal"]').tap();await p.locator('[data-go="thermal-conduction-record"]').tap();await reading(p,quote);assert.match(await p.locator("#w3-phase").innerText(),/Settled/);assert.match(await p.locator("#w3-status").innerText(),/Receiver commissioned/);await shot(p,"retained");
+  await p.locator('[data-nav="work"]').tap();assert(await p.locator("#mw-scene").isVisible());assert.deepEqual(errors,[]);await ctx.close()}
+ {const {p,ctx,errors}=await setup(settled,"reduce",{portraitPage:"journal",choice:"thermal-conduction-record"});await reading(p,quote);assert.match(await p.locator("#w3-phase").innerText(),/Settled/);assert.equal(api.save(await state(p)),api.save(settled));assert.deepEqual(errors,[]);await ctx.close()}
+ console.log("W3 native PASS: legal blocked quote, sole-refiner direct restore, paid growth/exclusion, real paid admission, feed/release, interrupt, held stale Space, retained proof, save replay, Workshop and portrait geometry.");
+}finally{for(const ctx of contexts)await ctx.close().catch(()=>{});await browser.close()}

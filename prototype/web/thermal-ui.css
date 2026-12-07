@@ -45,3 +45,33 @@
 /* Shared W1 hidden-workshop rule must not pause the visible W2 apparatus. */
 #mw[data-hidden-page=true] #mt-scene:not(.inactive) .flow,#mw[data-hidden-page=true] #mt-scene:not(.inactive) .flame,#mw[data-hidden-page=true] #mt-scene:not(.inactive) .ember,#mw[data-hidden-page=true] #mt-scene:not(.inactive) .float{animation-play-state:running!important}
 #mt .scene-heading h1,#mw #mt .scene-heading h1{margin:5px 0;color:#f3d39c;font-weight:normal}#mt .participant-name,#mt .participant-sub{overflow-wrap:anywhere}#mt .action-area label{display:block;margin-top:8px}
+
+/* W3 — scoped frozen Conduction laboratory, ruler and energy paths. */
+#mw #w3-conduction{min-width:0;border:1px solid #6f5d45;border-radius:10px;overflow:hidden;background:#10161e;color:#e5dfd3;font:14px/1.45 system-ui}
+#mw #w3-conduction *{box-sizing:border-box}
+#mw #w3-conduction .scene{position:relative;background:#181d26}
+#mw #w3-conduction .scene>svg,#mw #w3-conduction .ruler{display:block;width:100%;height:auto}
+#mw #w3-conduction .scene-head{position:absolute;top:12px;left:0;right:0;text-align:center;pointer-events:none;text-shadow:0 2px 8px #000}
+#mw #w3-conduction .scene-head small,#mw #w3-conduction .eyebrow{font:10px system-ui;letter-spacing:1.5px;color:#c5b390;text-transform:uppercase}
+#mw #w3-conduction h2,#mw #w3-conduction h3{font-family:Georgia,serif;font-weight:normal;color:#e9c99a;margin:0}
+#mw #w3-conduction h2{font-size:23px}#mw #w3-conduction h3{font-size:18px}
+#mw #w3-conduction .instrument{background:linear-gradient(135deg,#20262d,#11171e 55%,#262a30);border-top:2px solid #9a8059;padding:10px 13px 12px}
+#mw #w3-conduction .readout{display:flex;align-items:baseline;justify-content:space-between;gap:8px;flex-wrap:wrap}
+#mw #w3-conduction .readout strong{font:600 25px system-ui;color:#f2d6a8;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+#mw #w3-conduction .section{padding:12px 13px;background:linear-gradient(145deg,#24292d,#131b23);border-top:1px solid #6d5d46}
+#mw #w3-conduction .section p,#mw #w3-conduction details,#w3-meter-text{font-size:12px;overflow-wrap:anywhere}
+#mw #w3-conduction .line{display:flex;justify-content:space-between;gap:10px;padding:6px 0;border-bottom:1px solid #414447;font-variant-numeric:tabular-nums;font-size:12px}
+#mw #w3-conduction .line b{text-align:right;color:#e8d7b8;overflow-wrap:anywhere}
+#mw #w3-conduction .status{border-left:3px solid #c49658;padding:6px 9px;background:#161f27;color:#e7c48f;margin:9px 0;font-size:12px;overflow-wrap:anywhere}
+#mw #w3-conduction .status.good{border-color:#8cc9b7;color:#b7e1d1}#mw #w3-conduction .status.bad{border-color:#d39785;color:#f0b5a2}
+#mw #w3-conduction .primary{background:linear-gradient(#51432e,#2c261f);border-color:#b38b53;color:#f5d5a1;width:100%;font-weight:650;min-height:44px}
+#mw #w3-conduction summary{min-height:44px;display:flex;align-items:center;cursor:pointer}
+#mw #w3-conduction .controls{display:flex;align-items:center;justify-content:space-between;gap:8px;font-variant-numeric:tabular-nums}
+#mw #w3-conduction .controls button{min-width:44px;min-height:44px}
+#mw #w3-conduction .route{opacity:.25}
+#mw #w3-conduction .route.preview{opacity:.65;stroke-dasharray:4 6}
+#mw #w3-conduction .route.active{opacity:1;stroke-dasharray:7 6;animation:w3flow .6s linear infinite}
+@keyframes w3flow{to{stroke-dashoffset:-26}}
+#mw #w3-progress progress{display:block;width:100%;height:8px;accent-color:#c8a16c}
+@media(prefers-reduced-motion:reduce){#mw #w3-conduction .route.active{animation:none!important}}
+@media(max-width:350px){#mw #w3-conduction .section{padding:10px}#mw #w3-conduction .readout strong{font-size:22px}}
