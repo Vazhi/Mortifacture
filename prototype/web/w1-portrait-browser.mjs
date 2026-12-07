@@ -206,12 +206,12 @@ async function run(browser){
   const beforeBurn=api.save(await state(burn));
   await visible(burn.locator("#mw-content [data-conduction-step='1']"),"Crystal burn controls visible immediately");
   assert.equal(await burn.locator('#mw-content details[data-disclosure="conduction-participants"]').getAttribute("open"),null);
-  assert.match(await burn.locator("#mw-content .thermal-firing").innerText(),/6 crystals/);
+  assert.match(await burn.locator('#w3-conduction [data-mw-key="w3-burn"]').innerText(),/6 crystals/);
   await burn.locator("#mw-content [data-conduction-step='1']").click();
-  assert.match(await burn.locator("#mw-content .thermal-firing").innerText(),/7 crystals/);
+  assert.match(await burn.locator('#w3-conduction [data-mw-key="w3-burn"]').innerText(),/7 crystals/);
   assert.equal(api.save(await state(burn)),beforeBurn,"Adjusting the quote must not issue game commands");
   await burn.locator("#mw-content [data-conduction-step='-1']").click();
-  assert.match(await burn.locator("#mw-content .thermal-firing").innerText(),/6 crystals/);
+  assert.match(await burn.locator('#w3-conduction [data-mw-key="w3-burn"]').innerText(),/6 crystals/);
   const q=await setup({viewport:desktop,touch:false,saved:api.save(unlocked),ui:{portraitPage:"work",portraitTool:"lich"}});
   const snapshot=api.save(await state(q));
   for(const family of ["Thermal","Binding","Runic"]){
