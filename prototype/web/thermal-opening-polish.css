@@ -1,0 +1,12 @@
+/* Opening polish shared decision layer; original scene art and instrument geometry unchanged. */
+:root{--opening-ink:#eadcc0;--opening-muted:#c4b59a;--opening-edge:#766347;--opening-focus:#a9e6ed;--opening-gap:8px}
+#mw-content .opening-decision,#mw-content .opening-action{display:grid;gap:var(--opening-gap);min-width:0}
+#mw-content .opening-decision{padding:var(--opening-gap);border:1px solid var(--opening-edge);border-radius:6px;color:var(--opening-ink);margin:8px 0}
+#mw-content .opening-decision p,#mw-content .opening-action p{margin:0}
+#mw-content .choice small.opening-terms{display:block;color:var(--opening-muted);font-variant-numeric:tabular-nums}
+#mw-content .choice{min-width:0;min-height:44px}
+#mw-content .controls button,#mw-content .primary,#mw-content .action,#mw-content .secondary,dialog button{min-height:44px}
+#mw-content button:focus-visible,dialog button:focus-visible,dialog select:focus-visible,#mw-content select:focus-visible{outline:2px solid var(--opening-focus);outline-offset:2px}
+#mw-content .line,#mw-content .cost,#mw-content .action-state,#mw-content .readout{font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+#mw-content .controls{flex-wrap:wrap}
+@media(max-width:360px){#mw-content .choice{grid-template-columns:32px minmax(0,1fr) auto}#mw-content .choice .end{font-size:10px}#mw-content .controls{gap:4px}}
