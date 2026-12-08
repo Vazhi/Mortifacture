@@ -13,6 +13,8 @@ const sources=[
  "../thermal-opening-workforce.mjs",
  "../thermal-opening-conduction.mjs",
  "../thermal-opening-polish-74-engine.mjs",
+ "./workshop-presentation.mjs",
+ "./thermal-opening-furnace-view.mjs",
  "./thermal-opening-polish-74-ui.mjs",
 ];
 const src=(await Promise.all(sources.map(read))).map(clean).join("\n")+"\nmountConversionOpening(conversionOpening);";
