@@ -688,6 +688,113 @@ function revisedFurnace(capacity,power,generation,mastery,dose){
 // Opening polish: exact approved collector tooling law. Find least integer t with t(1+sqrt(j)) >= 12000.
 function openingToolingDuration(level){const j=thermalBig(level),base=12000n;let lo=1n,hi=base;while(lo<hi){const m=(lo+hi)/2n;if(m*m*j>=(base-m)*(base-m))hi=m;else lo=m+1n}return Number(lo)}
 
+// Shared schema 74 state reads. The transient query index never enters a save.
+const openingNeed=(ok,message)=>{if(!ok)throw Error(message)};
+const openingNat=n=>Number.isSafeInteger(n)&&n>=0;
+const openingCopy=value=>JSON.parse(JSON.stringify(value));
+
+const queryWorkers=Symbol("queryWorkers");
+function workerQueryView(v){return {...v,[queryWorkers]:new Map(v.workers.map(w=>[w.id,w]))}}
+const worker=(v,id)=>v[queryWorkers]?v[queryWorkers].get(id):v.workers.find(w=>w.id===id);
+const job=(v,id)=>v.jobs.find(j=>j.actors.includes(id));
+const lichJob=v=>job(v,"lich");
+const locked=(v,id)=>!!worker(v,id)?.titanId||(lichJob(v)?.actors.includes(id)??false)||!!job(v,id)?.prepaid;
+const workerPaused=(v,w)=>v.suspendAll?!(!w?.titanId&&w?.resumeDuringAll):!!w&&(!!v.suspended[w.kind]||!w.titanId&&!!w.suspended);
+
+
+// Read models and terms for retained installations. The engine installs the paid effects.
+const developmentNames={imprintRefine:{Thermal:"Reaction chamber",Binding:"Linked refinement bank",Runic:"Refinement matrix"},imprintChannel:{Thermal:"Energy amplifier",Binding:"Linked conduit bank",Runic:"Conduction matrix"},imprintAssembly:{Thermal:"Accelerated forge",Binding:"Linked workshop bank",Runic:"Replication matrix"}};
+function retainedAsset(v,stage){return v.commissionLedger.find(a=>a.stage===stage&&a.retiredAt===null)}
+function nativeDevelopmentCount(a){return a?.development.filter(d=>!d.retrofit).length??0}
+function thermalRetrofitCount(a){return a?.development.filter(d=>d.retrofit==="thermal-combustion").length??0}
+function developmentLevel(v,stage){return nativeDevelopmentCount(retainedAsset(v,stage))}
+function thermalRetrofitEligible(v,stage){return ["imprintRefine","imprintAssembly"].includes(stage)&&!!retainedAsset(v,stage)&&!!combustionSource(v)}
+function developmentMode(v,stage){return v.developmentModes?.[stage]==="thermal"&&thermalRetrofitEligible(v,stage)?"thermal":"native"}
+function quoteDevelopmentLevel(a,q){return q.retrofit?thermalRetrofitCount(a):nativeDevelopmentCount(a)}
+function cinderAvailable(v){return v.thermal.combustion.cinderProduced-v.thermal.combustion.cinderSpent}
+function developmentEffect(stage,method){
+return ({imprintRefine:{Thermal:"Doubles material output, mana and remains input per personal or independent refinement cycle; unchanged cycle duration",Binding:"+1 batch multiplier; proportional paid inputs",Runic:"First three levels improve ordinary yield; each level expands optional patient refinement for paid input efficiency at longer duration"},imprintChannel:{Thermal:"Each amplifier adds a full base output batch and 24 remains of fuel to every Thermal channeler. Burst doubles amplified output for triple fuel.",Binding:"+2 dependent conduit stations",Runic:"First three levels improve ordinary yield; each level expands optional patient conduction for paid fuel efficiency at longer duration"},imprintAssembly:{Thermal:"Accelerate construction at increased mana cost. At Foundry, develop heated mass construction capacity; actual crystal combustion fuels accelerated batches.",Binding:"+1 dependent workshop station and +1 optional coordinated construction batch capacity",Runic:"Initial three levels improve ordinary construction; repeatable pattern capacity adds bodies per patient batch, sharing setup mana at a longer commitment"}})[stage][method]}
+function developmentQuote(v,stage){const a=retainedAsset(v,stage);if(!a)return null;if(developmentMode(v,stage)==="thermal"){const level=thermalRetrofitCount(a),source=combustionSource(v),cinderCost=2*(level+1),cost={mana:4+4*level,material:2+2*level},duration=8000+4000*level;return {assetId:a.id,sourceAssetId:source.id,stage,method:"Thermal",hostMethod:a.method,retrofit:"thermal-combustion",level,nextLevel:level+1,maximum:null,name:"Cinder-lined "+(stage==="imprintRefine"?"reaction chamber":"forge"),effect:"Increase productive combustion speed coefficient by "+(0.25*(Math.sqrt(level+1)-Math.sqrt(level))).toFixed(3)+"; diminishing returns, no benefit without paid combustion.",cost,cinderCost,duration,ready:[cinderCost,...Object.values(cost),duration].every(openingNat)}}const level=nativeDevelopmentCount(a),scale=a.method==="Thermal"&&stage==="imprintRefine"?3**level:a.method==="Thermal"&&stage!=="imprintAssembly"?(level+1)**2:level>2?4+4*(level-2)+2*(level-2)*(level-3):2**level,base={imprintRefine:{Thermal:[60,24,60],Binding:[4,6,5],Runic:[6,4,4]},imprintChannel:{Thermal:[240,96,160],Binding:[6,8,6],Runic:[8,4,5]},imprintAssembly:{Thermal:[12,4,6],Binding:[8,10,7],Runic:[10,6,6]}}[stage][a.method];return {assetId:a.id,stage,method:a.method,level,nextLevel:level+1,maximum:null,name:developmentNames[stage][a.method],effect:developmentEffect(stage,a.method),cost:{mana:base[0]*scale,remains:base[1]*scale,material:base[2]*scale},duration:10000+4000*level,ready:base.every(n=>openingNat(n*scale))&&openingNat(10000+4000*level)}}
+function combustionSource(v){const a=retainedAsset(v,"imprintChannel");return a?.method==="Thermal"?a:null}
+
+
+// Furnace capital has no machine identity: sparse vacant levels plus actual worker entitlements.
+function furnaceWorkers(v){return v.workers.filter(w=>w.kind==="stoker"&&openingNat(w.furnaceLevel))}
+function furnaceVacant(v){return Object.values(v.furnaceVacancies).reduce((n,c)=>n+c,0)}
+function furnaceCount(v){return furnaceVacant(v)+furnaceWorkers(v).reduce((n,w)=>n+w.count,0)}
+function changeFurnaceVacancy(v,level,delta){
+ const n=(v.furnaceVacancies[level]??0)+delta;
+ openingNeed(openingNat(level)&&openingNat(n),"Invalid furnace vacancy");
+ if(n)v.furnaceVacancies[level]=n;
+ else delete v.furnaceVacancies[level];
+}
+
+function furnaceCapacity(v,level){return 96*2**(developmentLevel(v,"imprintRefine")+level)}
+function furnaceTiers(v){
+ const tiers=new Map();
+ function row(level){
+  if(!tiers.has(level))tiers.set(level,{level,installed:0,staffed:0,vacant:0,capacity:furnaceCapacity(v,level)});
+  return tiers.get(level);
+ }
+ for(const [level,count] of Object.entries(v.furnaceVacancies)){
+  const tier=row(Number(level));
+  tier.vacant+=count;
+  tier.installed+=count;
+ }
+ for(const worker of furnaceWorkers(v)){
+  const tier=row(worker.furnaceLevel);
+  tier.staffed+=worker.count;
+  tier.installed+=worker.count;
+ }
+ return [...tiers.values()].sort((a,b)=>a.level-b.level);
+}
+function highestFurnaceVacancy(v){return furnaceTiers(v).filter(t=>t.vacant>0).at(-1)?.level}
+function furnaceDevelopment(v,tier=null){
+ const tiers=furnaceTiers(v),level=tier??tiers[0]?.level,selected=tiers.find(t=>t.level===level);
+ if(!selected)return null;
+ const worker=furnaceWorkers(v).filter(w=>w.furnaceLevel===level).sort((a,b)=>a.firstMember-b.firstMember)[0];
+ const active=worker?job(v,worker.id):null;
+ const capacity=selected.capacity,nextCapacity=capacity*2;
+ const cost={mana:180*3**level,remains:80*3**level,material:144*3**level},duration=8000+4000*level;
+ const consequence=worker?(active?.actor==="lich"?"occupied":active?.op==="stoke"?"working":workerPaused(v,worker)?"suspended":"staffed"):"vacant";
+ return {level,member:worker?.firstMember??null,consequence,capacity,nextCapacity,cost,duration,
+  supported:openingNat(capacity)&&openingNat(nextCapacity)&&Object.values(cost).every(openingNat)&&openingNat(duration)};
+}
+function furnaceRecipientValid(v,q){return !!q&&(q.member===null?(v.furnaceVacancies[q.level]??0)>0:furnaceWorkers(v).some(w=>w.firstMember===q.member&&w.furnaceLevel===q.level&&w.count===1))}
+
+// Quote against the engine's live inventory/claims rules, or a dispatch-pass budget.
+// Admission, charge claims, paid settlement and recipient changes remain engine operations.
+function createFurnaceQuotes({uncommitted,proofRoute}){
+ function furnaceQuote(v,w,scratch=null){
+  if(!openingNat(w.furnaceLevel))return {cost:{},out:{},duration:4000,missing:"No staffed furnace"};
+  const f=v.furnacePolicy,cap=furnaceCapacity(v,w.furnaceLevel),a=scratch??uncommitted(v),power=Math.max(0,w.power-w.generation),maxMana=power?96*Math.floor(a.mana/power):cap;
+  const B=Math.max(0,Math.min(cap,f.target??cap,a.material-f.retention,maxMana));
+  if(!openingNat(cap)||!openingNat(B)||!B)return {cost:{},out:{},duration:4000,missing:"Furnace feed unavailable or unsupported",capacity:cap};
+  const q=revisedFurnace(cap,w.power,w.generation,w.mastery,B),desired=f.charge,active=job(v,w.id),quoteView=active?.op==="stoke"?{...v,jobs:v.jobs.filter(j=>j!==active)}:v;
+  let C=desired,route=proofRoute(quoteView,[],C,"installed",scratch?.crystal??Infinity);
+  if(!route&&C>0&&f.fallback){C=0;route=proofRoute(quoteView,[],0,"installed")}
+  if(!route)return {...q,missing:"Configured furnace charge or lane unavailable",capacity:cap};
+  return {...q,cost:{...q.cost,crystal:C},duration:2000+revisedRelease(C,2000),route,capacity:cap,level:w.furnaceLevel,retention:f.retention,desiredCharge:desired};
+ }
+ function furnaceStatus(v){
+  const tiers=furnaceTiers(v),installed=furnaceCount(v);
+  const workers=furnaceWorkers(v).map(w=>{
+   const j=job(v,w.id);
+   return {member:w.firstMember,workerId:w.id,level:w.furnaceLevel,power:w.power,
+    generation:w.generation,mastery:w.mastery,capacity:furnaceCapacity(v,w.furnaceLevel),
+    quote:furnaceQuote(v,w),job:j?.op==="stoke"?openingCopy(j):null,
+    occupation:j?.actor==="lich"?j.op:null,suspended:workerPaused(v,w)};
+  });
+  return {installed,staffed:workers.length,vacant:furnaceVacant(v),
+   working:workers.filter(w=>w.job).length,occupied:workers.filter(w=>w.occupation).length,
+   suspended:workers.filter(w=>w.suspended).length,
+   average:installed?tiers.reduce((n,t)=>n+t.level*t.installed,0)/installed:null,
+   capacity:tiers.reduce((n,t)=>n+t.capacity*t.installed,0),tiers,policy:openingCopy(v.furnacePolicy),
+   workers,highestVacancy:highestFurnaceVacancy(v)??null,development:furnaceDevelopment(v)};
+ }
+ return {furnaceQuote,furnaceStatus};
+}
+
 // D2-13 isolated scheduler candidate; D2-12 mechanics and artifact remain unchanged.
 // Coefficients of the surcharge over the old nominal recipe, in ascending order.
 const thermalFormation={
@@ -718,9 +825,10 @@ function thermalFormationTotal(range,count,{base={},divisor={}}={}){
 }
 
 function createConversionOpening({technicalCap=256}={}){
- const need=(x,m)=>{if(!x)throw Error(m)},nat=x=>Number.isSafeInteger(x)&&x>=0,copy=x=>JSON.parse(JSON.stringify(x)),raw=["mana","remains","material"],dense={mana:"crystal",remains:"compact",material:"matrix"},keys=[...raw,...Object.values(dense)],blank=()=>Object.fromEntries(keys.map(k=>[k,0]));
+ const need=openingNeed,nat=openingNat,copy=openingCopy,raw=["mana","remains","material"],dense={mana:"crystal",remains:"compact",material:"matrix"},keys=[...raw,...Object.values(dense)],blank=()=>Object.fromEntries(keys.map(k=>[k,0]));
  const timeLimit=1e12,timeSupported=t=>nat(t)&&t<=timeLimit,timeBlocker="Completion exceeds supported simulation time";
  need(nat(technicalCap)&&technicalCap>=8&&technicalCap<=256,"Invalid cap");
+ const {furnaceQuote,furnaceStatus}=createFurnaceQuotes({uncommitted,proofRoute});
  const thermalReceiverCore=384,thermalConduit=Object.freeze({mana:96,remains:96,material:128});
  const conduitRecipe=v=>v.activeTraits.imprintChannel==="Thermal"?{...thermalConduit}:{mana:6,remains:8,material:4};
  const kinds={collector:"collect",refiner:"refine",channeler:"channel",assembler:"assemble",stoker:"stoke"},builds={animate:"collector",forge:"refiner",createChanneler:"channeler",createAssembler:"assembler",createStoker:"stoker"},recipes={collector:{remains:2,mana:3},refiner:{remains:3,mana:5,material:1},channeler:{remains:3,mana:6,material:2},assembler:{remains:4,mana:8,material:3},stoker:{mana:36,remains:16,material:24}};
@@ -747,7 +855,6 @@ function createConversionOpening({technicalCap=256}={}){
  ops.expandRelay=["Build","Expand selected logistics relay","Paid local capacity and transfer throughput expansion"];durations.expandRelay=8000;vectors.expandRelay=[20,6];
  ops.salvageArchitecture=["Work","Salvage retired architecture","Recover a bounded portion of paid development material"];durations.salvageArchitecture=3000;vectors.salvageArchitecture=[50,0];
  const developments={developTransmutation:"imprintRefine",developConduction:"imprintChannel",developAssembly:"imprintAssembly"};
- const developmentNames={imprintRefine:{Thermal:"Reaction chamber",Binding:"Linked refinement bank",Runic:"Refinement matrix"},imprintChannel:{Thermal:"Energy amplifier",Binding:"Linked conduit bank",Runic:"Conduction matrix"},imprintAssembly:{Thermal:"Accelerated forge",Binding:"Linked workshop bank",Runic:"Replication matrix"}};
  for(const [op,stage] of Object.entries(developments)){ops[op]=["Evolve","Develop "+trialStages.find(t=>t[0]===stage)[2],"Install productive capital into the retained architecture"];durations[op]=10000;vectors[op]=[50,6]}
  const productiveInvestments=Object.freeze({
    deepenDraw:{scope:"personal",work:"draw",resource:"mana",duration:4000,title:"Deepen mana channel",cost:l=>({mana:6+4*l+2*l*l,remains:4+3*l+l*l}),output:l=>2*revisedDraw(l)},
@@ -767,25 +874,11 @@ function createConversionOpening({technicalCap=256}={}){
    return {level,nextLevel:level+1,scope:q.scope,work:q.work,resource:q.resource,metric:q.metric??"output",current,next,cost,duration:q.duration};
  }
  const permanent=new Set(["embody","imprintRefine","imprintChannel","conduit","imprintAssembly","workshop","foundry","lattice"]),oneShot=new Set([...permanent,...Object.keys(productiveInvestments),"release","installCompression","expandCompression","installPressureChamber","expandPressureChamber","installCirculation","expandCirculation","installRelay","expandRelay","salvageArchitecture",...Object.keys(trials),...Object.keys(developments),reclaimOp,"thermalPilot","buildManaFurnace","createStoker","expandManaFurnace","lining"]);
- // Only private, read-only status views carry this transient identity index.
- const queryWorkers=Symbol("queryWorkers");
- function workerQueryView(v){return {...v,[queryWorkers]:new Map(v.workers.map(w=>[w.id,w]))}}
- const count=w=>w.count,population=v=>v.workers.reduce((n,w)=>n+count(w),0),macro=v=>v.phase==="expansion",worker=(v,id)=>v[queryWorkers]?v[queryWorkers].get(id):v.workers.find(w=>w.id===id),job=(v,id)=>v.jobs.find(j=>j.actors.includes(id)),lichJob=v=>job(v,"lich"),locked=(v,id)=>!!worker(v,id)?.titanId||(lichJob(v)?.actors.includes(id)??false)||!!job(v,id)?.prepaid;
+ const count=w=>w.count,population=v=>v.workers.reduce((n,w)=>n+count(w),0),macro=v=>v.phase==="expansion";
  // Snapshot event payloads: partial cancellation mutates live job reservations, never prior admissions.
  const evt=(v,type,data={})=>v.events.push({at:v.now,type,...copy(data)}),done=(v,op)=>!!v.discoveries[op],nkind=(v,k)=>v.workers.filter(w=>w.kind===k).reduce((n,w)=>n+w.count,0),capacity=v=>macro(v)?population(v)+(Number.MAX_SAFE_INTEGER-v.nextMember):technicalCap;
 
  function densePayment(v,c){const a=available(v),p={...c};if(done(v,"lattice"))for(const k of raw){if(!p[k]||p[k]<=a[k])continue;const n=Math.min(a[dense[k]],Math.floor(p[k]/4),Math.ceil((p[k]-a[k])/4));if(n){p[k]-=4*n;p[dense[k]]=n;if(!p[k])delete p[k]}}return p}
- function retainedAsset(v,stage){return v.commissionLedger.find(a=>a.stage===stage&&a.retiredAt===null)}
- function nativeDevelopmentCount(a){return a?.development.filter(d=>!d.retrofit).length??0}
- function thermalRetrofitCount(a){return a?.development.filter(d=>d.retrofit==="thermal-combustion").length??0}
- function developmentLevel(v,stage){return nativeDevelopmentCount(retainedAsset(v,stage))}
- function thermalRetrofitEligible(v,stage){return ["imprintRefine","imprintAssembly"].includes(stage)&&!!retainedAsset(v,stage)&&!!combustionSource(v)}
- function developmentMode(v,stage){return v.developmentModes?.[stage]==="thermal"&&thermalRetrofitEligible(v,stage)?"thermal":"native"}
- function quoteDevelopmentLevel(a,q){return q.retrofit?thermalRetrofitCount(a):nativeDevelopmentCount(a)}
- function cinderAvailable(v){return v.thermal.combustion.cinderProduced-v.thermal.combustion.cinderSpent}
- function developmentEffect(stage,method){
- return ({imprintRefine:{Thermal:"Doubles material output, mana and remains input per personal or independent refinement cycle; unchanged cycle duration",Binding:"+1 batch multiplier; proportional paid inputs",Runic:"First three levels improve ordinary yield; each level expands optional patient refinement for paid input efficiency at longer duration"},imprintChannel:{Thermal:"Each amplifier adds a full base output batch and 24 remains of fuel to every Thermal channeler. Burst doubles amplified output for triple fuel.",Binding:"+2 dependent conduit stations",Runic:"First three levels improve ordinary yield; each level expands optional patient conduction for paid fuel efficiency at longer duration"},imprintAssembly:{Thermal:"Accelerate construction at increased mana cost. At Foundry, develop heated mass construction capacity; actual crystal combustion fuels accelerated batches.",Binding:"+1 dependent workshop station and +1 optional coordinated construction batch capacity",Runic:"Initial three levels improve ordinary construction; repeatable pattern capacity adds bodies per patient batch, sharing setup mana at a longer commitment"}})[stage][method]}
- function developmentQuote(v,stage){const a=retainedAsset(v,stage);if(!a)return null;if(developmentMode(v,stage)==="thermal"){const level=thermalRetrofitCount(a),source=combustionSource(v),cinderCost=2*(level+1),cost={mana:4+4*level,material:2+2*level},duration=8000+4000*level;return {assetId:a.id,sourceAssetId:source.id,stage,method:"Thermal",hostMethod:a.method,retrofit:"thermal-combustion",level,nextLevel:level+1,maximum:null,name:"Cinder-lined "+(stage==="imprintRefine"?"reaction chamber":"forge"),effect:"Increase productive combustion speed coefficient by "+(0.25*(Math.sqrt(level+1)-Math.sqrt(level))).toFixed(3)+"; diminishing returns, no benefit without paid combustion.",cost,cinderCost,duration,ready:[cinderCost,...Object.values(cost),duration].every(nat)}}const level=nativeDevelopmentCount(a),scale=a.method==="Thermal"&&stage==="imprintRefine"?3**level:a.method==="Thermal"&&stage!=="imprintAssembly"?(level+1)**2:level>2?4+4*(level-2)+2*(level-2)*(level-3):2**level,base={imprintRefine:{Thermal:[60,24,60],Binding:[4,6,5],Runic:[6,4,4]},imprintChannel:{Thermal:[240,96,160],Binding:[6,8,6],Runic:[8,4,5]},imprintAssembly:{Thermal:[12,4,6],Binding:[8,10,7],Runic:[10,6,6]}}[stage][a.method];return {assetId:a.id,stage,method:a.method,level,nextLevel:level+1,maximum:null,name:developmentNames[stage][a.method],effect:developmentEffect(stage,a.method),cost:{mana:base[0]*scale,remains:base[1]*scale,material:base[2]*scale},duration:10000+4000*level,ready:base.every(n=>nat(n*scale))&&nat(10000+4000*level)}}
  function capitalPrincipal(a){const total=blank();let cinder=0;for(const d of a?.development??[]){for(const k of keys)total[k]+=d.cost[k]??0;cinder+=d.cinderCost??0}if(cinder)total.cinder=cinder;return total}
  function installDevelopment(v,p){const q=p.development,a=retainedAsset(v,q.stage);need(a&&a.id===q.assetId&&quoteDevelopmentLevel(a,q)===q.level,"Stale development");if(q.retrofit){need(thermalRetrofitEligible(v,q.stage)&&combustionSource(v)?.id===q.sourceAssetId&&cinderAvailable(v)>=q.cinderCost,"Cinder or retained combustion capability unavailable");v.thermal.combustion.cinderSpent+=q.cinderCost}
  const item={level:q.nextLevel,at:v.now,jobId:p.id,name:q.name,cost:copy(p.cost),effect:q.effect,...(q.retrofit?{retrofit:q.retrofit,family:q.method,cinderCost:q.cinderCost,sourceAssetId:q.sourceAssetId}:{})};a.development.push(item);if(!q.retrofit&&a.method==="Binding"&&a.stage!=="imprintRefine"){const n=a.stage==="imprintChannel"?2:1;a.bonusStations+=n;v.bindingStations[a.stage]=a.bonusStations}evt(v,"architectureDeveloped",{assetId:a.id,stage:a.stage,method:q.method,...item})}
@@ -1314,7 +1407,6 @@ function createConversionOpening({technicalCap=256}={}){
  function chamberExpansionQuote(v){const n=v.compression.chamber.expansions.length,cost={mana:12*3**n,remains:6*3**n,material:10*3**n};return {level:n,nextLevel:n+1,cost,duration:8000,ready:!!v.compression.chamber.installation&&Object.values(cost).every(nat)&&nat((n+2)*chargeMaximum(v))}}
  const combustionFuels=Object.freeze({crystal:{mana:4,cinder:1},compact:{mana:3,cinder:2},matrix:{mana:2,cinder:3}});
  function combustionBurn(assetId,resource,quantity){const fuel=combustionFuels[resource];return {assetId,resource,quantity,mana:quantity*fuel.mana,cinder:quantity*fuel.cinder}}
- function combustionSource(v){const a=retainedAsset(v,"imprintChannel");return a?.method==="Thermal"?a:null}
  function combustionStatus(v){const ledger=v.thermal.combustion,source=combustionSource(v),c=v.compression.chamber;return {...copy(ledger),cinder:ledger.cinderProduced-ledger.cinderSpent,eligible:!!source,selected:c.combustionFuel??"crystal",units:c.laneCharge??1,fuels:copy(combustionFuels),pending:v.jobs.filter(j=>j.chamber?.burn).map(j=>({jobId:j.id,due:j.due,...copy(j.chamber.burn)}))}}
  function combustionRepresentable(v,b){const l=v.thermal.combustion;return nat(l.fuel[b.resource]+b.quantity)&&nat(l.releasedMana+b.mana)&&nat(l.cinderProduced+b.cinder)&&nat(l.completed+1)}
  function combustionQuote(v,p,lane,thermal){
@@ -1350,7 +1442,6 @@ function createConversionOpening({technicalCap=256}={}){
  const priority=(v,p)=>v.priorities[p.actor==="lich"?"lich":worker(v,p.actor)?.kind]??1;
  const quoteMana=p=>(p.cost?.mana??0)+4*(p.cost?.crystal??0)>0;
  const maskMatches=(v,p,m)=>m.tag==="all"||m.tag==="mana"&&quoteMana(p)||m.tag==="op"&&p.op===m.target||m.tag==="kind"&&p.actor!=="lich"&&worker(v,p.actor)?.kind===m.target;
- const workerPaused=(v,w)=>v.suspendAll?!(!w?.titanId&&w?.resumeDuringAll):!!w&&(!!v.suspended[w.kind]||!w.titanId&&!!w.suspended);
  const actorPaused=(v,p)=>p.actor==="lich"?!!v.suspendAll&&!v.resumeLichDuringAll:workerPaused(v,worker(v,p.actor));
  const isPaused=(v,p)=>!p.prepaid&&p.scope==="recurring"&&(actorPaused(v,p)||Object.values(v.masks).some(m=>maskMatches(v,p,m)));
  const selectedPaused=v=>{if(!v.selected)return false;let p;try{p=describe(v,v.selected)}catch{p={op:v.selected,actor:"lich",cost:status(v,v.selected).cost}}return isPaused(v,{...p,scope:"recurring"})};
@@ -1637,33 +1728,6 @@ function createConversionOpening({technicalCap=256}={}){
 
  const revisedAllowedOps=new Set(["lining","processControl","concentrationControl","draw","recover","embody","animate","refine","forge","empower","advance","deepenDraw","deepenRecovery","developExcavation","developExcavationTools","trialTransmutationThermal","thermalReclaim","trialConductionThermal","developTransmutation","lattice","condenseMana","installCompression","expandCompression","installPressureChamber","expandPressureChamber","thermalPilot","buildManaFurnace","createStoker","expandManaFurnace","stoke"]);
  const revisedAllowedCommands=new Set(["select","invoke","stop","project","default","protectLichCommitment","modifyTarget","empowerPolicy","thermalParticipant","thermalReclaim","invokeTrial","thermalPilot","suspend","suspendWorkers","resumeWorkers","suspendCohort","suspendMask","priority","inheritancePolicy","productionPolicy","compressionBatch","chamberReserve","chamberPolicy","pressureCharge","chamberLaneCharge","chamberRoute","setFurnaceFleet","reclaim","refinerPolicyPatch","resume","suspendAll","suspendLich"]);
- // Furnace capital has no machine identity: sparse vacant levels plus actual worker entitlements.
- function furnaceWorkers(v){return v.workers.filter(w=>w.kind==="stoker"&&nat(w.furnaceLevel))}
- function furnaceVacant(v){return Object.values(v.furnaceVacancies).reduce((n,c)=>n+c,0)}
- function furnaceCount(v){return furnaceVacant(v)+furnaceWorkers(v).reduce((n,w)=>n+w.count,0)}
- function changeFurnaceVacancy(v,level,delta){const n=(v.furnaceVacancies[level]??0)+delta;need(nat(level)&&nat(n),"Invalid furnace vacancy");if(n)v.furnaceVacancies[level]=n;else delete v.furnaceVacancies[level]}
- function furnaceCapacity(v,level){return 96*2**(developmentLevel(v,"imprintRefine")+level)}
- function furnaceTiers(v){const t=new Map();function row(level){if(!t.has(level))t.set(level,{level,installed:0,staffed:0,vacant:0,capacity:furnaceCapacity(v,level)});return t.get(level)}
-  for(const [level,count] of Object.entries(v.furnaceVacancies)){const r=row(Number(level));r.vacant+=count;r.installed+=count}
-  for(const w of furnaceWorkers(v)){const r=row(w.furnaceLevel);r.staffed+=w.count;r.installed+=w.count}
-  return [...t.values()].sort((a,b)=>a.level-b.level)}
- function highestFurnaceVacancy(v){return furnaceTiers(v).filter(t=>t.vacant>0).at(-1)?.level}
- function furnaceDevelopment(v,tier=null){const ts=furnaceTiers(v),l=tier??ts[0]?.level,t=ts.find(t=>t.level===l);if(!t)return null;
-  const w=furnaceWorkers(v).filter(w=>w.furnaceLevel===l).sort((a,b)=>a.firstMember-b.firstMember)[0],j=w?job(v,w.id):null,cap=t.capacity,cost={mana:180*3**l,remains:80*3**l,material:144*3**l},duration=8000+4000*l;
-  return {level:l,member:w?.firstMember??null,consequence:w?(j?.actor==="lich"?"occupied":j?.op==="stoke"?"working":workerPaused(v,w)?"suspended":"staffed"):"vacant",capacity:cap,nextCapacity:cap*2,cost,duration,supported:nat(cap)&&nat(cap*2)&&Object.values(cost).every(nat)&&nat(duration)}}
- function furnaceRecipientValid(v,q){return !!q&&(q.member===null?(v.furnaceVacancies[q.level]??0)>0:furnaceWorkers(v).some(w=>w.firstMember===q.member&&w.furnaceLevel===q.level&&w.count===1))}
- function furnaceQuote(v,w,scratch=null){
-  if(!nat(w.furnaceLevel))return {cost:{},out:{},duration:4000,missing:"No staffed furnace"};
-  const f=v.furnacePolicy,cap=furnaceCapacity(v,w.furnaceLevel),a=scratch??uncommitted(v),power=Math.max(0,w.power-w.generation),maxMana=power?96*Math.floor(a.mana/power):cap;
-  const B=Math.max(0,Math.min(cap,f.target??cap,a.material-f.retention,maxMana));
-  if(!nat(cap)||!nat(B)||!B)return {cost:{},out:{},duration:4000,missing:"Furnace feed unavailable or unsupported",capacity:cap};
-  const q=revisedFurnace(cap,w.power,w.generation,w.mastery,B),desired=f.charge,active=job(v,w.id),quoteView=active?.op==="stoke"?{...v,jobs:v.jobs.filter(j=>j!==active)}:v;
-  let C=desired,route=proofRoute(quoteView,[],C,"installed",scratch?.crystal??Infinity);
-  if(!route&&C>0&&f.fallback){C=0;route=proofRoute(quoteView,[],0,"installed")}
-  if(!route)return {...q,missing:"Configured furnace charge or lane unavailable",capacity:cap};
-  return {...q,cost:{...q.cost,crystal:C},duration:2000+revisedRelease(C,2000),route,capacity:cap,level:w.furnaceLevel,retention:f.retention,desiredCharge:desired};
- }
- function furnaceStatus(v){const tiers=furnaceTiers(v),installed=furnaceCount(v),workers=furnaceWorkers(v).map(w=>{const j=job(v,w.id);return {member:w.firstMember,workerId:w.id,level:w.furnaceLevel,power:w.power,generation:w.generation,mastery:w.mastery,capacity:furnaceCapacity(v,w.furnaceLevel),quote:furnaceQuote(v,w),job:j?.op==="stoke"?copy(j):null,occupation:j?.actor==="lich"?j.op:null,suspended:workerPaused(v,w)}});return {installed,staffed:workers.length,vacant:furnaceVacant(v),working:workers.filter(w=>w.job).length,occupied:workers.filter(w=>w.occupation).length,suspended:workers.filter(w=>w.suspended).length,average:installed?tiers.reduce((n,t)=>n+t.level*t.installed,0)/installed:null,capacity:tiers.reduce((n,t)=>n+t.capacity*t.installed,0),tiers,policy:copy(v.furnacePolicy),workers,highestVacancy:highestFurnaceVacancy(v)??null,development:furnaceDevelopment(v)}}
  function visible(v,op){if(op==="lining")return !!combustionSource(v)&&v.compression.chamber.installation;if(op==="concentrationControl"||op==="processControl")return false;if(op==="buildManaFurnace"||op==="expandManaFurnace"||op==="createStoker")return v.activeTraits.imprintChannel==="Thermal"&&(op==="buildManaFurnace"||op==="expandManaFurnace"&&furnaceCount(v)>0||op==="createStoker"&&furnaceVacant(v)>0);if(!revisedAllowedOps.has(op))return false;if(op==="thermalPilot")return !!pilotSource(v);if(Object.hasOwn(productiveInvestments,op))return done(v,"embody")&&(op!=="developExcavation"||nkind(v,"collector")>0||demo(v,"collect")>0)&&(op!=="developExcavationTools"||v.stats.produced.material>0);if(op==="salvageArchitecture")return salvageStatus(v).assets.some(a=>a.recovered<a.bound);if(op==="expandPressureChamber")return !!v.compression.chamber.installation;if(op==="expandRelay")return v.relays.length>0;if(op==="installCompression")return done(v,"lattice")&&!v.compression.installation;if(op==="expandCompression")return !!v.compression.installation;if(op==="installPressureChamber")return done(v,"lattice")&&!v.compression.chamber.installation;if(op==="installCirculation")return done(v,"lattice")&&!v.circulation.installation;if(op==="expandCirculation"||op==="circulate"||op==="installRelay")return !!v.circulation.installation;if(developments[op])return !!developmentQuote(v,developments[op])?.ready;if(op===thermalOp)return done(v,"embody")&&!v.activeTraits.imprintRefine;if(op===reclaimOp)return v.thermal.lots.some(l=>l.remaining>0);if(trials[op]){const t=trials[op];if(v.activeTraits[t.imprint])return false;return t.imprint==="imprintRefine"?done(v,"embody"):t.imprint==="imprintChannel"?done(v,"imprintRefine"):done(v,"conduit")}switch(op){case "draw":return true;case "recover":return ccount(v,"draw")>0;case "embody":return ccount(v,"recover")>0;case "animate":return done(v,"embody");case "imprintRefine":return false;case "refine":case "forge":return done(v,"imprintRefine");case "imprintChannel":return false;case "conduit":return done(v,"imprintChannel");case "createChanneler":return done(v,"conduit");case "imprintAssembly":return false;case "workshop":return done(v,"imprintAssembly");case "createAssembler":case "foundry":return done(v,"workshop");case "expandWorkshop":return done(v,"workshop");case "expandConduit":return done(v,"conduit");case "lattice":return done(v,"imprintRefine");case "condenseMana":case "compactRemains":case "densifyMaterial":return done(v,"lattice")&&!!concentrationSource(v);case "empower":return done(v,"embody");case "advance":return done(v,"embody");case "release":return population(v)>0;default:return false}}
  function availableKind(v,k){if(k==="stoker")return v.activeTraits.imprintChannel==="Thermal";return Object.entries(builds).some(([op,kind])=>kind===k&&visible(v,op))}
  const stationOps=["expandWorkshop","expandConduit"];

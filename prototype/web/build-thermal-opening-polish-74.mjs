@@ -2,7 +2,18 @@ import {readFile,writeFile,mkdir} from "node:fs/promises";
 import {createHash} from "node:crypto";
 const read=p=>readFile(new URL(p,import.meta.url),"utf8");
 const clean=s=>s.replace(/^import[^\n]*\n/gm,"").replace(/^export (function|const) /gm,"$1 ");
-const src=(await Promise.all(["../task-scheduler.mjs","../mana-flow.mjs","../thermal-opening-polish-law.mjs","../thermal-opening-polish-74-engine.mjs","./thermal-opening-polish-74-ui.mjs"].map(read))).map(clean).join("\n")+"\nmountConversionOpening(conversionOpening);";
+// Dependencies precede callers. Embedded top-level names share classic script scope.
+const sources=[
+ "../task-scheduler.mjs",
+ "../mana-flow.mjs",
+ "../thermal-opening-polish-law.mjs",
+ "../thermal-opening-state.mjs",
+ "../thermal-opening-development.mjs",
+ "../thermal-opening-furnace.mjs",
+ "../thermal-opening-polish-74-engine.mjs",
+ "./thermal-opening-polish-74-ui.mjs",
+];
+const src=(await Promise.all(sources.map(read))).map(clean).join("\n")+"\nmountConversionOpening(conversionOpening);";
 const css=(await Promise.all(["./breakthrough-ui.css","./scheduler-ui.css","./thermal-ui.css","./conversion-ui.css","./thermal-opening-polish.css"].map(read))).join("\n");
 const html=(await read("./conversion-ui.html")).replace("<!--STYLE-->","<style>"+css+"</style>").replace("<!--SCRIPT-->","<script>"+src.replace(/<\/script/gi,"<\\/script")+"</script>");
 const out=new URL("./test-output/",import.meta.url);await mkdir(out,{recursive:true});await writeFile(new URL("mortifacture-thermal-opening-polish-74.html",out),html);
