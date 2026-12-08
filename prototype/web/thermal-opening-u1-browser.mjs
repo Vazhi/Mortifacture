@@ -32,7 +32,7 @@ try{
     assert(await fit(),"Lich horizontal fit "+width);
     const term=p.locator('#mw-content [data-u1-tip]').first();await term.click();assert(await p.locator("#u1-tooltip").isVisible());await p.keyboard.press("Escape");assert(!await p.locator("#u1-tooltip").isVisible());
     await nav("workers").click();await p.locator('[data-u1-scene="workers"]').waitFor({state:"visible"});assert(await fit(),"Workshop fit "+width);
-    await p.locator('#mw-content [data-select="inquiry"]').click();await p.locator('#mw-content [data-tool="workers"]').click();
+    const inquiry=p.locator('#mw-content [data-select="inquiry"]');assert.equal(await inquiry.count(),i>0?1:0);if(i>0){await inquiry.click();await nav("workers").click();}
     await nav("architecture").click();await p.locator('[data-u1-scene="architecture"]').waitFor({state:"visible"});assert(await fit(),"Architecture fit "+width);
     if(i===3){const f=p.locator('[data-mw-key="opening-furnace-summary"]');assert(await f.isVisible());const opener=f.locator('[data-furnace-open]');await opener.click();assert(await p.locator('#furnace-fleet').isVisible());await p.keyboard.press("Escape");assert(!await p.locator('#furnace-fleet').isVisible());assert(await opener.evaluate(e=>e===document.activeElement));}
     await p.locator("#u1-journal").click();assert(await p.getByRole("heading",{name:"Journal",exact:true}).isVisible());await nav("lich").click();assert.deepEqual(await state(),before,"navigation and tooltips must not change economic state");

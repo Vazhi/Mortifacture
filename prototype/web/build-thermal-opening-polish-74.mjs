@@ -17,6 +17,7 @@ const sources=[
  "./portrait-scenes-u1.mjs",
  "./compact-actions-u1.mjs",
  "./thermal-opening-furnace-view.mjs",
+ "./conduction-view-u2.mjs",
  "./thermal-opening-polish-74-ui.mjs",
 ];
 const src=(await Promise.all(sources.map(read))).map(clean).join("\n")+"\nmountConversionOpening(conversionOpening);";

@@ -96,3 +96,7 @@ For a furnace receipt or compact fleet display edit, targeted inspection at [the
 ### U1 portrait presentation
 
 [Scene compositions](../prototype/web/portrait-scenes-u1.mjs) owns V3 SVG geometry and read-only projection. [Compact actions](../prototype/web/compact-actions-u1.mjs) owns the bounded foundational action quote, tooltip and disclosure markup. The shell supplies projections and retains command admission, routing, draft state, clock and storage. V3 is preserved at [the approved reference](../design-reference/Mortifacture-portrait-UX-v3.html). The shared legacy template is unchanged; U1 installs the scenes once before restored state renders. No economic modules changed.
+
+
+### U2 Conduction presentation
+`prototype/web/conduction-view-u2.mjs` owns live, committed and recorded Conduction markup and selection presentation. The engine remains the sole quote and settlement authority; the shell retains draft ownership, command bindings, context navigation and admission. Embedded before the UI shell by the schema74 builder.
