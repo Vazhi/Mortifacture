@@ -55,7 +55,7 @@ async function architecture(p,expected,occupied){
  await p.locator('[data-portrait-back]').click();await p.locator('[data-tool="architecture"]').click();
  const summary=p.locator('[data-mw-key="opening-furnace-summary"]');await summary.waitFor({state:"visible"});
  assert.match(await summary.innerText(),/Stokers: 1\/1 assigned/);
- assert.match(await summary.innerText(),occupied?/empowering|empowerment/i:/due on completion/);
+ assert.match(await summary.innerText(),occupied?/empower/i:/due on completion/);
  await go(p,"thermal-allocation").click();
  const panel=p.locator('[data-mw-key="furnace-'+furnace(expected).id+'"]');await panel.waitFor({state:"visible"});
  assert.match(await panel.innerText(),occupied?/Assignment retained during Empower/i:/due on completion/);
@@ -89,7 +89,7 @@ async function configuration(){
  const v=seeds.charged,id=furnace(v).id,{p,ctx,errors}=await setup(v,390,740,true,true);
  const summary=p.locator('[data-mw-key="opening-furnace-summary"]');assert.match(await summary.innerText(),/Working · unpaid until settlement/);
  await go(p,"thermal-allocation").tap();assert.equal(await p.locator("[data-furnace-apply]").count(),0);await configOpen(p,id).tap();assert.equal(await p.locator("[data-furnace-apply]").count(),1);
- await editExact(p,id);saveEqual(await state(p),v,"All draft steps read-only");
+ await editExact(p,id);const input=configEditor(p,id).locator('[data-furnace-field="retention"]');await input.fill("17");await input.blur();assert.equal(await input.inputValue(),"17");await input.fill("16");await input.blur();saveEqual(await state(p),v,"Draft steps, exact optional typing and blur read-only");
  await configEditor(p,id).locator("[data-furnace-cancel]").tap();assert.equal(await p.locator("[data-furnace-apply]").count(),0);assert(await configOpen(p,id).evaluate(b=>document.activeElement===b),"Return focus to exact furnace");saveEqual(await state(p),v,"Cancel read-only");
  await configOpen(p,id).tap();await editExact(p,id);await p.locator('[data-tool="workers"]').tap();await p.locator('[data-tool="architecture"]').tap();assert.equal(await configEditor(p,id).locator('[data-furnace-field="target"]').inputValue(),"17");saveEqual(await state(p),v,"Navigation retains draft without commands");
  await geometry(p);await shot(p,"s1-editor-390");
@@ -109,7 +109,7 @@ async function heldApply(width,height,keyboard){
 }
 async function expansion(){
  const v=paidStokerSeed(true,true),f=v.furnaces[1],id=f.id,{p,ctx,errors}=await setup(v,1280,800,false,true);assert.equal(f.member,null);assert.notEqual(v.furnaceTarget,id);
- const panel=p.locator('[data-mw-key="furnace-'+id+'"]');assert.match(await panel.innerText(),/Unstaffed · no production/);assert.doesNotMatch(await panel.innerText(),/Last actual settlement/);
+ const panel=p.locator('[data-mw-key="furnace-'+id+'"]');assert.match(await panel.innerText(),/Unstaffed · no production/);assert.doesNotMatch(await panel.innerText(),/Last actual settlement/);const staff=p.locator('#mw-content [data-go="createStoker"]:visible');assert.equal(await staff.count(),1,"One direct staffing link");await staff.click();assert(await p.locator('#mw-content [data-card="createStoker"]').isVisible());await p.locator('[data-portrait-back]').click();await p.locator('[data-tool="architecture"]').click();saveEqual(await state(p),v,"Staffing link and return read-only");
  await configOpen(p,id).click();assert.match(await configEditor(p,id).innerText(),/Persistent Max/);await configStep(p,id,"target:capacity").click();assert.equal(await configEditor(p,id).locator('[data-furnace-field="target"]').inputValue(),String(api.furnaceStatus(v)[1].capacity));await configStep(p,id,"target:max").click();assert(await configEditor(p,id).locator('[data-furnace-field="target"]').isDisabled());
  saveEqual(await state(p),v,"Persistent Max and fixed capacity are draft-only");await geometry(p);await shot(p,"s1-expansion-1280");
  await configApply(p,id).click();const actual=await state(p),expected=api.submit(v,{type:"setFurnace",id,target:null,retention:0,charge:0});saveEqual(actual,expected,"Equal settings on other exact furnace changes expansion target");assert.equal(actual.furnaceTarget,id);assert.equal(actual.furnaces[1].member,null);assert.deepEqual(errors,[]);await ctx.close();console.log("S1 native expansion target PASS: equal settings, distinct Max, vacancy unchanged");
