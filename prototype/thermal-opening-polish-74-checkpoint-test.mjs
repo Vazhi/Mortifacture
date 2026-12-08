@@ -1,6 +1,37 @@
 import assert from "node:assert/strict";
-import {conversionOpening as api} from "./thermal-opening-polish-74-engine.mjs";
+import {resolve} from "node:path";
+import {pathToFileURL} from "node:url";
+import {isDeepStrictEqual} from "node:util";
+import {conversionOpening as candidate} from "./thermal-opening-polish-74-engine.mjs";
 import {revisedRelease,revisedReceiver,revisedDraw,revisedRefinerPrice,revisedRefining,revisedFurnace,openingToolingDuration} from "./thermal-opening-polish-law.mjs";
+
+// Optional lockstep check against the accepted source tree. Each engine advances
+// its own state, including reloads and partitions. Existing paid assertions still run.
+const baselinePath=process.argv[2];
+const baseline=baselinePath?(await import(pathToFileURL(resolve(baselinePath)))).conversionOpening:null;
+const states=new WeakMap(),stateMethods=new Set(["start","submit","advanceTo","load"]);
+let comparisons=0,rejections=0,firstMismatch;
+function outcome(fn,args){
+ try{return {value:fn(...args)}}
+ catch(error){return {error}}
+}
+function compareCall(name,args){
+ const expected=outcome(baseline[name],args.map(arg=>states.get(arg)??arg));
+ const actual=outcome(candidate[name],args);
+ comparisons++;
+ if(actual.error)rejections++;
+ const report=result=>result.error?{name:result.error.name,message:result.error.message}:{value:result.value};
+ if(!isDeepStrictEqual(report(actual),report(expected))){
+  firstMismatch??=name+" at comparison "+comparisons+(args[0]?.now===undefined?"":" (t="+args[0].now+")");
+  throw Error("Accepted baseline mismatch: "+firstMismatch);
+ }
+ if(actual.error)throw actual.error;
+ if(stateMethods.has(name))states.set(actual.value,expected.value);
+ return actual.value;
+}
+const api=baseline?Object.fromEntries(Object.entries(candidate).map(([name,value])=>[
+ name,typeof value==="function"?(...args)=>compareCall(name,args):value,
+])):candidate;
 for(const [C,Y,T] of [[0,384,4000],[1,192,2000],[4,129,1334],[9,96,1000],[16,96,800]]){assert.equal(revisedRelease(C),T);assert.equal(revisedReceiver(Y-1,C).qualified,false);assert.equal(revisedReceiver(Y,C).qualified,true)}
 for(const schema of ["awakening-conversion-69","awakening-conversion-70","awakening-conversion-71","awakening-conversion-72","awakening-conversion-73"])assert.throws(()=>api.load(JSON.stringify({schema,technicalCap:256,at:0,journal:[]})),/Incompatible save/);
 for(const [j,t] of [[0,12000],[1,6000],[2,4971],[4,4000],[5,3709],[9,3000]])assert.equal(openingToolingDuration(j),t);
@@ -47,5 +78,19 @@ try{submit({type:"protectLichCommitment"});recur("draw",16000);recur("recover",9
  submit({type:"modifyTarget",op:"advance",kind:"stoker"});const adv=api.status(v,"advance");ok(adv.ready,"reachable advancement: "+adv.missing);const old=v.workers.find(w=>w.id===adv.target),level=old.furnaceLevel,countBefore=api.furnaceStatus(v).installed;buy("advance");const successor=v.workers.find(w=>w.firstMember===old.firstMember);ok(successor.id!==old.id&&successor.generation===old.generation+1&&successor.furnaceLevel===level&&api.furnaceStatus(v).installed===countBefore,"identity preserving advancement retains entitlement");
  same(v,api.load(api.save(v)),"full final replay");same(api.advanceTo(v,v.now+10000),api.advanceTo(api.advanceTo(v,v.now+3333),v.now+10000),"final partition replay");
  trace.push(["aggregate capital",v.now,fleet3.installed,fleet3.average,fleet3.capacity,staffed.member]);
- submit({type:"suspend",kind:"refiner",value:false});advance(8000);acquire("deepenDraw");return {trace,stock:v.stock,traits:v.activeTraits,legacyConduit:!!v.discoveries.conduit,furnaces:api.furnaceStatus(v),commands:v.journal.length,at:v.now,events:v.events.filter(x=>x.type==="completed"&&x.op==="stoke").slice(-3),replay:JSON.stringify(api.load(api.save(v)))===JSON.stringify(v)}}catch(e){return {error:e.message,trace,stock:v.stock,traits:v.activeTraits,job:api.lichJob(v),events:v.events.slice(-4)}}}
-const result=freshWitness();assert(!result.error,JSON.stringify(result));assert(result.replay);assert(!result.legacyConduit);assert.equal(result.traits.imprintChannel,"Thermal");assert(result.events.length>0);console.log(JSON.stringify(result,null,2));console.log("Schema74 aggregate furnace checkpoint: fresh paid path, exact boundary arithmetic, stale request rejection, prepayment, weak/abort/pass, furnace/stoker production, next investment and replay PASS.");
+ submit({type:"suspend",kind:"refiner",value:false});advance(8000);acquire("deepenDraw");
+ if(baseline){
+  for(const mode of ["highest","lowest","equalize"]){
+   submit({type:"empowerPolicy",mode});
+   ok(api.empowermentPlan(v).target!==null,"live workforce policy target");
+   api.status(v,"empower");
+  }
+  submit({type:"inheritancePolicy",kind:"stoker",generation:1});
+  api.inheritanceStatus(v,"stoker");
+  assert.throws(()=>api.submit(v,{type:"inheritancePolicy",kind:"stoker",generation:2}),/Invalid or unearned inheritance/);
+  assert.throws(()=>api.submit(v,{type:"workforceOrder",mode:"discard"}),/Outside the fresh pure Thermal candidate/);
+  assert.deepEqual(api.load(api.save(v)),v,"workforce policies replay exactly");
+ }
+ return {trace,stock:v.stock,traits:v.activeTraits,legacyConduit:!!v.discoveries.conduit,furnaces:api.furnaceStatus(v),commands:v.journal.length,at:v.now,events:v.events.filter(x=>x.type==="completed"&&x.op==="stoke").slice(-3),replay:JSON.stringify(api.load(api.save(v)))===JSON.stringify(v)}}catch(e){return {error:e.message,trace,stock:v.stock,traits:v.activeTraits,job:api.lichJob(v),events:v.events.slice(-4)}}}
+const result=freshWitness();assert.equal(firstMismatch,undefined);assert(!result.error,JSON.stringify(result));assert(result.replay);assert(!result.legacyConduit);assert.equal(result.traits.imprintChannel,"Thermal");assert(result.events.length>0);console.log(JSON.stringify(result,null,2));console.log("Schema74 aggregate furnace checkpoint: fresh paid path, exact boundary arithmetic, stale request rejection, prepayment, weak/abort/pass, furnace/stoker production, next investment and replay PASS.");
+if(baseline)console.log(`Accepted baseline parity PASS: ${comparisons} strict comparisons, ${rejections} matching rejections, including full reconstructed state and save/load.`);

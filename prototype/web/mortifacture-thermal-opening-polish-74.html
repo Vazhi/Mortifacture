@@ -795,6 +795,65 @@ function createFurnaceQuotes({uncommitted,proofRoute}){
  return {furnaceQuote,furnaceStatus};
 }
 
+
+// Practice, lineage and power terms shared by worker production and upgrades.
+function collectorProficiency(cycles){openingNeed(openingNat(cycles),"Invalid collector service history");let tier=0,next=6;while(next!==null&&cycles>=next){tier++;next=next<=Math.floor(Number.MAX_SAFE_INTEGER/2)?next*2:null}return {cycles,tier,next,remaining:next===null?null:next-cycles}}
+function serviceMastery(w,cycles,prior=w.mastery){const limit=w.kind==="collector"?Number.MAX_SAFE_INTEGER:12;return prior+Math.min(cycles,Math.max(0,limit-prior))}
+function baseProduction(w){const m=w.kind==="collector"?collectorProficiency(Math.max(w.mastery,w.inheritedPractice??0)).tier:Math.floor(w.mastery/6),p=w.power,g=w.generation;return w.kind==="collector"?{cost:p?{mana:Math.max(0,p-g)}:{},out:{remains:1+m+2*p}}:w.kind==="refiner"?{cost:{remains:g?1:2,...(p?{mana:Math.max(0,p-g)}:{})},out:{material:1+m+2*p}}:w.kind==="channeler"?{cost:p?{remains:Math.max(0,p-g)}:{},out:{mana:4+2*m+4*p}}:{cost:p?{mana:Math.max(0,p-g)}:{},out:{},duration:Math.max(4000,12000-1000*m-2000*p)}}
+
+const legacyInheritanceTier=k=>k==="collector"?2:3;
+function inheritanceLevel(v,k,template=v.architecture[k]){return Math.min(template,v.inheritance[k]??legacyInheritanceTier(k),1)}
+function inheritancePremium(k,g){const x=Math.max(0,g-legacyInheritanceTier(k));return {mana:2*x+x*x,remains:x}}
+function lineagePractice(v,k,g){return (v.lineagePractice[k]??[]).filter(x=>x.generation<=g).reduce((best,x)=>x.practice>best.practice?x:best,{practice:0,generation:0,sourceMember:null,jobId:null})}
+function inheritanceStatus(v,k){const generation=inheritanceLevel(v,k);return {kind:k,known:v.architecture[k],selected:v.inheritance[k]??null,defaultGeneration:Math.min(v.architecture[k],legacyInheritanceTier(k),1),generation,premium:inheritancePremium(k,generation),practice:lineagePractice(v,k,generation)}}
+function addInheritance(cost,k,g){const premium=inheritancePremium(k,g);for(const [r,n] of Object.entries(premium))if(n)cost[r]=(cost[r]??0)+n;openingNeed(Object.values(cost).every(openingNat),"Inherited recipe exceeds supported integer range");return cost}
+
+function growthCost(op,w){if(op==="empower"){const mana=8*2**w.power;openingNeed(openingNat(mana),"Empowerment cost exceeds supported integer range");return {mana}}const x=Math.max(0,w.generation-legacyInheritanceTier(w.kind)+1);return {mana:8+4*w.generation+4*x*x,remains:6+3*w.generation+2*x*x}}
+function modificationCost(v,op,w){const c=growthCost(op,w);if(op!=="empower"||v.compression.empowerMode==="raw")return c;const crystal=c.mana/4+(v.compression.empowerMode==="pressure"?v.compression.charge:0);openingNeed(openingNat(crystal)&&openingNat(4*crystal),"Empowerment cost exceeds supported integer range");return {crystal}}
+function representableEmpowerment(v,w){try{return openingNat(w.power+1)&&!!modificationCost(v,"empower",w)}catch{return false}}
+function empowermentPlan(v){
+const mode=v.empowerPolicy??"legacy",pool=v.workers.filter(w=>!v.modifyTarget.empower||w.kind===v.modifyTarget.empower),count=pool.reduce((n,w)=>n+BigInt(w.count),0n),sum=pool.reduce((n,w)=>n+BigInt(w.count)*BigInt(w.power),0n),floor=count?Number(sum/count):0,ceiling=count?Number((sum+count-1n)/count):0;
+const eligible=pool.filter(w=>!locked(v,w.id)&&representableEmpowerment(v,w)),tie=(a,b)=>b.mastery-a.mastery||a.firstMember-b.firstMember,high=(a,b)=>b.power-a.power||tie(a,b),low=(a,b)=>a.power-b.power||tie(a,b);
+let ranked=eligible.slice().sort(mode==="lowest"?low:high),goal=null;
+if(mode==="equalize"&&pool.length){const min=pool.reduce((n,w)=>Math.min(n,w.power),Infinity),max=pool.reduce((n,w)=>Math.max(n,w.power),0);
+if(min===max){goal=openingNat(max+1)?max+1:max;ranked=eligible.slice().sort(low)}
+else {goal=pool.some(w=>w.power<floor)?floor:ceiling;ranked=eligible.filter(w=>w.power<goal).sort(high)}}
+return {mode,count:Number(count),floor,ceiling,goal,target:ranked[0]?.id??null};
+}
+
+
+function pilotSource(v){const a=retainedAsset(v,"imprintRefine");return a?.method==="Thermal"?a:null}
+
+// Query the shared stock, worker and release-lane authorities. A quote holds
+// no resources or actors. The engine validates its signature before admission.
+function createConductionQuotes({available,production,stationAllowance,proofRoute,refineDuration,conductionTrait}){
+ function proofEligible(v,w){const j=job(v,w.id);return w.kind==="refiner"&&stationAllowance(v,w)>0&&!locked(v,w.id)&&(!j||j.actor===w.id&&j.op==="refine"&&!j.prepaid)}
+ function revisedProofQuote(v,parts,C=0,choice){
+  openingNeed(openingNat(C),"Invalid crystal charge");const cost={mana:2,remains:0,material:2,crystal:C};
+  const feed=parts.map(x=>{const w=worker(v,x.id),p=production(w,v);const f={id:w.id,member:w.firstMember,count:x.count,power:w.power,generation:w.generation,mastery:w.mastery,material:p.out.material*x.count,duration:p.duration??refineDuration(),cost:{mana:(p.cost.mana??0)*x.count,remains:(p.cost.remains??0)*x.count}};cost.mana+=f.cost.mana;cost.remains+=f.cost.remains;return f});
+  const Y=feed.reduce((n,f)=>n+f.material,0),P=feed.length?Math.max(...feed.map(f=>f.duration)):4000,receiver=revisedReceiver(Y,C),route=proofRoute(v,parts,C,choice),duration=P+receiver.release;
+  openingNeed(Object.values(cost).every(openingNat)&&openingNat(duration),"Unsupported experiment quote");
+  const missing=[];if(!pilotSource(v)||v.activeTraits.imprintChannel)missing.push("Conduction unavailable");if(!parts.length)missing.push("Choose an eligible refiner");if(!route)missing.push("Crystal charge or release lane unavailable");
+  const av=available(v);for(const k of ["mana","remains","material"])if(cost[k]>av[k])missing.push("Need "+(cost[k]-av[k])+" more "+k);
+  const lj=lichJob(v);if(lj&&lj.prepaid)missing.push("Lich has a paid commitment");
+  const asset=pilotSource(v)?.id??null,signature=JSON.stringify({asset,parts,feed,cost,duration,receiver,route});
+  return {cost,out:{},birth:null,ids:parts.map(x=>x.id),parts,participantCount:parts.reduce((n,x)=>n+x.count,0),method:"Thermal",trait:conductionTrait(),power:feed[0]?.power??0,gen:Math.max(0,...feed.map(x=>x.generation)),integrated:true,qualified:receiver.qualified,metric:receiver.delivered+"/384 mana in first second",duration,required:1,coordination:null,feed,upstreamAsset:asset,netMana:-cost.mana,internallyRefined:Y,reaction:{grossMana:receiver.energy,feedDuration:P,duration:receiver.release,charge:C},receiver:{...receiver,sourceAsset:asset,stockCost:openingCopy(cost)},route,signature,missing,ready:!missing.length};
+ }
+ function revisedTrialPlan(v,r){
+  openingNeed(r.type==="invokeTrial"&&r.op==="trialConductionThermal"&&Array.isArray(r.targets)&&openingNat(r.intensity??0)&&Object.keys(r).every(k=>["type","op","targets","intensity","route","signature"].includes(k)),"Invalid Conduction request");
+  const seen=new Set();for(const x of r.targets){const w=worker(v,x.id);openingNeed(w&&proofEligible(v,w)&&!seen.has(w.id)&&x.firstMember===w.firstMember&&x.cohortCount===w.count&&openingNat(x.count)&&x.count>0&&x.count<=stationAllowance(v,w),"Stale or unavailable participant interval");seen.add(w.id)}
+  return revisedProofQuote(v,r.targets,r.intensity??0,r.route);
+ }
+ function conductionDraft(v,C=0,mode="auto",choice){
+  const ranked=v.workers.filter(w=>proofEligible(v,w)&&!workerPaused(v,w)).map(w=>({w,p:production(w,v)})).sort((a,b)=>b.p.out.material-a.p.out.material||(a.p.duration??4000)-(b.p.duration??4000)||(a.p.cost.mana??0)-(b.p.cost.mana??0)||(a.p.cost.remains??0)-(b.p.cost.remains??0)||a.w.firstMember-b.w.firstMember);
+  const a=available(v),budget={mana:a.mana-2,remains:a.remains},target=revisedReceiver(0,C).minimumY,parts=[];let Y=0;
+  if(a.material>=2&&budget.mana>=0)for(const {w,p} of ranked){const m=p.cost.mana??0,h=p.cost.remains??0,y=p.out.material;let n=Math.min(stationAllowance(v,w),m?Math.floor(budget.mana/m):Infinity,h?Math.floor(budget.remains/h):Infinity,Math.ceil(Math.max(0,target-Y)/y));if(n<1)continue;parts.push({id:w.id,firstMember:w.firstMember,cohortCount:w.count,count:n});Y+=n*y;budget.mana-=m*n;budget.remains-=h*n;if(Y>=target)break}
+  const chosen=mode==="bank"||Y>=target?parts:parts.length?[{...parts[0],count:1}]:[];
+  return {targets:chosen,quote:revisedProofQuote(v,chosen,C,choice),fundedY:Y,eligibleY:ranked.reduce((n,{w,p})=>n+stationAllowance(v,w)*p.out.material,0)};
+ }
+ return {proofEligible,revisedProofQuote,revisedTrialPlan,conductionDraft};
+}
+
 // D2-13 isolated scheduler candidate; D2-12 mechanics and artifact remain unchanged.
 // Coefficients of the surcharge over the old nominal recipe, in ascending order.
 const thermalFormation={
@@ -894,9 +953,6 @@ function createConversionOpening({technicalCap=256}={}){
  function buyFamilyResearch(v,r){need(Object.keys(r).length===2&&Object.hasOwn(familyResearchSpecs,r.family),"Unknown family research");const q=familyResearchStatus(v).find(x=>x.family===r.family);need(q.ready,q.bought?"Research already purchased":q.missing.join(" · ")||"Unsupported cost");need(settleGrossResources(v,q.cost),"Invalid research settlement");(v.familyResearch??={})[r.family]={at:v.now,cost:copy(q.cost)};const p={op:"familyResearch",actor:"lich",start:v.now,n:1,cost:q.cost,out:{}};observeCapability(v,p);observeIndustrial(v,p);evt(v,"familyResearchPurchased",{family:r.family,title:q.title,cost:copy(q.cost)})}
  function baseRecipe(v,k,gen=0,template=v.architecture[k]){const level=Math.min(3,Math.max(template,gen),1),p={};for(const [key,n] of Object.entries(recipes[k]))p[key]=Math.max(1,n-Math.floor((n+1)*level/4));if((k==="refiner"&&v.activeTraits.imprintRefine==="Runic")||(k==="channeler"&&v.activeTraits.imprintChannel==="Runic"))p.mana=Math.max(1,p.mana-1);if(familyResearchActive(v,"Runic"))p.mana=Math.max(1,p.mana-1);return p}
  // Collector expertise is earned per settled service cycle, not per cohort or elapsed time.
- function collectorProficiency(cycles){need(nat(cycles),"Invalid collector service history");let tier=0,next=6;while(next!==null&&cycles>=next){tier++;next=next<=Math.floor(Number.MAX_SAFE_INTEGER/2)?next*2:null}return {cycles,tier,next,remaining:next===null?null:next-cycles}}
- function serviceMastery(w,cycles,prior=w.mastery){const limit=w.kind==="collector"?Number.MAX_SAFE_INTEGER:12;return prior+Math.min(cycles,Math.max(0,limit-prior))}
- function baseProduction(w){const m=w.kind==="collector"?collectorProficiency(Math.max(w.mastery,w.inheritedPractice??0)).tier:Math.floor(w.mastery/6),p=w.power,g=w.generation;return w.kind==="collector"?{cost:p?{mana:Math.max(0,p-g)}:{},out:{remains:1+m+2*p}}:w.kind==="refiner"?{cost:{remains:g?1:2,...(p?{mana:Math.max(0,p-g)}:{})},out:{material:1+m+2*p}}:w.kind==="channeler"?{cost:p?{remains:Math.max(0,p-g)}:{},out:{mana:4+2*m+4*p}}:{cost:p?{mana:Math.max(0,p-g)}:{},out:{},duration:Math.max(4000,12000-1000*m-2000*p)}}
  function patientProcessStatus(v,k){const stage=stageForKind(k),a=["refiner","channeler"].includes(k)?retainedAsset(v,stage):null,native=a?.method==="Runic"&&v.activeTraits[stage]==="Runic",level=native?nativeDevelopmentCount(a):0,setting=v.patientProcesses[k];return {kind:k,available:!!native,maximum:native?Math.max(3,level+2):1,batch:native?(typeof setting==="object"?setting.batch:setting??1):1,assetId:native?a.id:null,...(native&&setting?.feed==="reserves"?{feed:"reserves"}:{})}}
  function applyPatientProcess(v,w,p){const z=patientProcessStatus(v,w.kind),n=z.batch;if(n<=1)return p;const baseDuration=p.duration??durations[kinds[w.kind]],unit={cost:copy(p.cost),out:copy(p.out),duration:baseDuration};for(const k of Object.keys(p.cost))p.cost[k]*=n;for(const k of Object.keys(p.out))p.out[k]*=n;if(unit.cost.remains)p.cost.remains=Math.ceil(unit.cost.remains*(n+1)/2);p.duration=baseDuration*n+(n-1)*1000;need(nat(p.duration)&&Object.values(p.cost).every(nat)&&Object.values(p.out).every(nat),"Patient process quote exceeds supported integer range");p.patientProcess={assetId:z.assetId,batch:n,unit,savedRemains:(unit.cost.remains??0)*n-(p.cost.remains??0),duration:p.duration};if(z.feed==="reserves"&&p.cost.remains){const units=Math.min(available(v).compact,Math.floor(p.cost.remains/4));if(units){p.cost.remains-=4*units;p.cost.compact=units;p.patientProcess.reserveFeed={compact:units,rawEquivalent:4*units}}}return p}
  // Worker inscriptions are physical capital attached to a member interval, not consumable mana.
@@ -908,12 +964,6 @@ function createConversionOpening({technicalCap=256}={}){
  function thermalConcentrationReady(v){return macro(v)&&done(v,"lattice")&&!!v.compression.installation&&!!combustionSource(v)}
  function thermalChannelMode(v,w){const mode=w.thermalFiring??v.thermalFiring;return mode==="concentrate"&&!thermalConcentrationReady(v)?"steady":mode}
  function production(w,v=null,internal=false){if(w.kind==="stoker"&&v)return furnaceQuote(v,w);const excess=w.kind==="assembler"?Math.max(0,w.power-3):0,p=baseProduction(excess?{...w,power:3}:w);if(excess)p.cost.mana=Math.max(0,w.power-w.generation);const finish=()=>{if(excess)p.duration=Math.max(1,Math.ceil(p.duration/(1+Math.log1p(excess)/2)));return p};if(!v)return finish();if(w.kind==="collector"){p.out.remains*=productiveInvestments.developExcavation.output(ccount(v,"developExcavation"));const l=ccount(v,"developExcavationTools");if(l)p.duration=productiveInvestments.developExcavationTools.output(l)}const op={refiner:"imprintRefine",channeler:"imprintChannel",assembler:"imprintAssembly"}[w.kind],m=v.activeTraits[op];if(w.kind==="refiner"){if(m==="Thermal")return revisedRefining(w.power,w.generation,w.mastery,developmentLevel(v,op),w.handlingPractice??0);else if(m==="Binding"){const n=bindingBatch(v);for(const k of Object.keys(p.cost))p.cost[k]*=n;p.out.material*=n;p.duration=6000}else if(m==="Runic"){p.cost.remains=Math.max(1,p.cost.remains-1);p.out.material+=Math.min(3,developmentLevel(v,op))}}if(w.kind==="channeler"){if(m==="Thermal"){const l=developmentLevel(v,op);p.cost.remains=12*((p.cost.remains??0)+2+2*l);p.out.mana=24*(p.out.mana+4)*(1+l);p.duration=12000;if(thermalChannelMode(v,w)==="burst"){p.cost.remains*=3;p.out.mana*=2;p.outputDelay=8000}}else if(m==="Binding"){const n=2;p.out.mana*=n;for(const k of Object.keys(p.cost))p.cost[k]*=n;p.duration=18000}else if(m==="Runic"){if(p.cost.remains)p.cost.remains=Math.max(0,p.cost.remains-1);p.out.mana+=Math.min(3,developmentLevel(v,op))}}if(w.kind==="assembler"&&m==="Thermal"){p.cost.mana=(p.cost.mana??0)+1+developmentLevel(v,op);const n=developmentLevel(v,op),base=Math.max(4000,p.duration-3000),linear=Math.max(2000,base-1000*n),beyond=Math.max(0,n-(base-2000)/1000);p.duration=beyond?Math.max(1,Math.ceil(500+(linear-500)/(1+Math.log1p(beyond)/2))):linear}if(w.kind==="assembler"&&m==="Runic")p.duration=Math.min(p.duration,Math.max(6000,p.duration-1000*Math.min(3,developmentLevel(v,op))));if(familyResearchActive(v,"Binding")&&w.kind==="collector")p.out.remains++;if(familyResearchActive(v,"Thermal")&&w.power>0&&w.kind!=="assembler"&&v.schema!=="awakening-conversion-74"){const key={collector:"remains",refiner:"material",channeler:"mana"}[w.kind];p.out[key]++}const inscription=runeEffect(v,w);if(inscription){p.cost.mana-=inscription.savedMana;p.duration=Math.ceil((p.duration??durations[kinds[w.kind]])*1.25);p.embeddedRune=inscription}if(w.kind==="refiner"&&w.handlingPractice){p.duration=Math.max(1,Math.ceil((p.duration??durations.refine)*100/(100+10*w.handlingPractice)))}if(m==="Runic"&&["refiner","channeler"].includes(w.kind))applyPatientProcess(v,w,p);if(w.kind==="channeler"&&m==="Thermal"&&!internal&&thermalChannelMode(v,w)==="concentrate"){const potential=p.out.mana;need(nat(potential),"Thermal channel potential exceeds supported integer range");const crystal=Math.min(compressionMaximum(v),Math.floor(potential/4));p.out={mana:0,crystal};p.thermalConcentration={assetId:combustionSource(v).id,equipmentId:v.compression.installation.jobId,potential,converted:4*crystal,dissipated:potential-4*crystal}}return finish()}
- const legacyInheritanceTier=k=>k==="collector"?2:3;
- function inheritanceLevel(v,k,template=v.architecture[k]){return Math.min(template,v.inheritance[k]??legacyInheritanceTier(k),1)}
- function inheritancePremium(k,g){const x=Math.max(0,g-legacyInheritanceTier(k));return {mana:2*x+x*x,remains:x}}
- function lineagePractice(v,k,g){return (v.lineagePractice[k]??[]).filter(x=>x.generation<=g).reduce((best,x)=>x.practice>best.practice?x:best,{practice:0,generation:0,sourceMember:null,jobId:null})}
- function inheritanceStatus(v,k){const generation=inheritanceLevel(v,k);return {kind:k,known:v.architecture[k],selected:v.inheritance[k]??null,defaultGeneration:Math.min(v.architecture[k],legacyInheritanceTier(k),1),generation,premium:inheritancePremium(k,generation),practice:lineagePractice(v,k,generation)}}
- function addInheritance(cost,k,g){const premium=inheritancePremium(k,g);for(const [r,n] of Object.entries(premium))if(n)cost[r]=(cost[r]??0)+n;need(Object.values(cost).every(nat),"Inherited recipe exceeds supported integer range");return cost}
  function thermalRole(v,k){return (k==="refiner"||k==="channeler")&&retainedAsset(v,stageForKind(k))?.method==="Thermal"}
  function refinerAdmissions(v){return nkind(v,"refiner")+pendingBirth(v,"refiner")}
  function formationRange(v,k,gen,template,first){return thermalRole(v,k)?{kind:k,first:k==="refiner"?(first??refinerAdmissions(v)):0,discount:Math.min(3,template+gen)}:null}
@@ -1205,7 +1255,6 @@ function createConversionOpening({technicalCap=256}={}){
  function detachTrial(v,w,n){const j=job(v,w.id);if(!j)return split(v,w,n);need(j.actor===w.id&&j.n===w.count,"Participant already committed to another operation");interrupt(v,j,n);if(n===w.count)return w;const x={...w,id:v.nextId++,count:n};w.count-=n;w.firstMember+=n;v.workers.push(x);return x}
  function trialPlan(v,r){if(r.op==="trialConductionThermal")return revisedTrialPlan(v,r);need(r.type==="invokeTrial"&&Object.keys(r).every(k=>["type","op","targets","birthGoal","intensity","lotId"].includes(k))&&trials[r.op]&&integratedTrial(r.op)&&Array.isArray(r.targets)&&r.targets.length>0,"Invalid experiment allocation");const t=trials[r.op];need((!Object.hasOwn(r,"birthGoal")||t.imprint==="imprintAssembly"&&nat(r.birthGoal)&&r.birthGoal>0)&&(!Object.hasOwn(r,"intensity")||["trialConductionRunic","trialConductionThermal","trialAssemblyThermal"].includes(r.op)&&nat(r.intensity)&&r.intensity>0)&&(!Object.hasOwn(r,"lotId")||nat(r.lotId)&&["trialConductionBinding","trialAssemblyBinding"].includes(r.op)),"Invalid experiment goal or framework");const seen=new Set();for(const x of r.targets){const w=worker(v,x.id);need(Object.keys(x).length===4&&w&&w.kind===t.kind&&!locked(v,w.id)&&w.firstMember===x.firstMember&&w.count===x.cohortCount&&!seen.has(x.id)&&nat(x.count)&&x.count>0&&x.count<=stationAllowance(v,w),"Stale, duplicate or unavailable participant interval");seen.add(x.id)}const parts=trialParts(v,t,r.targets),p=describe(v,r.op,"lich",{parts,birthGoal:r.birthGoal,intensity:r.intensity,lotId:r.lotId});p.scope="once";p.source="manual";const q=trialQuote(v,r.op,parts,r.birthGoal,r.intensity,r.lotId),missing=admissionReasons(v,p);return {...q,missing,ready:!missing.length}}
  function startTrial(v,r){if(r.op==="trialConductionThermal"){startRevisedTrial(v,r);return}const q=trialPlan(v,r);need(q.ready,q.missing.join(" · "));prepareCorrection(v);const parts=q.parts.map(x=>{const w=detachTrial(v,worker(v,x.id),x.count);return {id:w.id,count:w.count}});const p=describe(v,r.op,"lich",{parts,birthGoal:r.birthGoal,intensity:r.intensity,lotId:r.lotId});p.scope="once";p.source="manual";begin(v,p)}
- function pilotSource(v){const a=retainedAsset(v,"imprintRefine");return a?.method==="Thermal"?a:null}
  function pilotOptions(v){return pilotSource(v)?trialOptions(v,"trialConductionThermal"):[]}
  function pilotJob(v,parts,intensity,repeat){
   const q=thermalFeed(v,parts,intensity,false),ids=q.ids;
@@ -1297,7 +1346,6 @@ function createConversionOpening({technicalCap=256}={}){
   return {cost,out:{mana:surplus},birth:null,ids:parts.map(x=>x.id),parts,participantCount:parts.reduce((n,p)=>n+p.count,0),method:"Thermal",trait:traitText.imprintChannel.Thermal,power:worker(v,parts[0]?.id)?.power??0,gen:Math.max(0,...parts.map(p=>worker(v,p.id).generation)),integrated:true,qualified,metric:commission?delivered+"/"+load+" mana delivered · "+release+"/1000 ms release · "+net+" useful direct net mana":net+" net mana · "+release+"ms release",duration,required:1,coordination:null,feed,upstreamAsset:asset?.id??null,netMana:surplus-cost.mana,internallyRefined:yielded,reaction,...(receiver?{receiver}:{})};
  }
 
- function proofEligible(v,w){const j=job(v,w.id);return w.kind==="refiner"&&stationAllowance(v,w)>0&&!locked(v,w.id)&&(!j||j.actor===w.id&&j.op==="refine"&&!j.prepaid)}
  function proofRoute(v,parts,C,choice,generalLimit=Infinity){
   if(!C)return {route:"none",lane:null,assigned:0,general:0};
   const selected=new Set(parts.map(x=>x.id)),released=v.jobs.filter(j=>selected.has(j.actor)&&j.op==="refine"&&!j.prepaid&&j.chamber),general=Math.min(available(v).crystal,generalLimit);
@@ -1307,29 +1355,10 @@ function createConversionOpening({technicalCap=256}={}){
   const free=chamberStored(v)-chamberLocked(v)+released.reduce((n,j)=>n+(j.chamber?.charge??0),0),assigned=Math.min(C,Math.max(0,free));if(C-assigned>general)return null;
   return {route:"installed",lane,assigned,general:C-assigned};
  }
- function revisedProofQuote(v,parts,C=0,choice){
-  need(nat(C),"Invalid crystal charge");const cost={mana:2,remains:0,material:2,crystal:C};
-  const feed=parts.map(x=>{const w=worker(v,x.id),p=production(w,v);const f={id:w.id,member:w.firstMember,count:x.count,power:w.power,generation:w.generation,mastery:w.mastery,material:p.out.material*x.count,duration:p.duration??durations.refine,cost:{mana:(p.cost.mana??0)*x.count,remains:(p.cost.remains??0)*x.count}};cost.mana+=f.cost.mana;cost.remains+=f.cost.remains;return f});
-  const Y=feed.reduce((n,f)=>n+f.material,0),P=feed.length?Math.max(...feed.map(f=>f.duration)):4000,receiver=revisedReceiver(Y,C),route=proofRoute(v,parts,C,choice),duration=P+receiver.release;
-  need(Object.values(cost).every(nat)&&nat(duration),"Unsupported experiment quote");
-  const missing=[];if(!pilotSource(v)||v.activeTraits.imprintChannel)missing.push("Conduction unavailable");if(!parts.length)missing.push("Choose an eligible refiner");if(!route)missing.push("Crystal charge or release lane unavailable");
-  const av=available(v);for(const k of ["mana","remains","material"])if(cost[k]>av[k])missing.push("Need "+(cost[k]-av[k])+" more "+k);
-  const lj=lichJob(v);if(lj&&lj.prepaid)missing.push("Lich has a paid commitment");
-  const asset=pilotSource(v)?.id??null,signature=JSON.stringify({asset,parts,feed,cost,duration,receiver,route});
-  return {cost,out:{},birth:null,ids:parts.map(x=>x.id),parts,participantCount:parts.reduce((n,x)=>n+x.count,0),method:"Thermal",trait:traitText.imprintChannel.Thermal,power:feed[0]?.power??0,gen:Math.max(0,...feed.map(x=>x.generation)),integrated:true,qualified:receiver.qualified,metric:receiver.delivered+"/384 mana in first second",duration,required:1,coordination:null,feed,upstreamAsset:asset,netMana:-cost.mana,internallyRefined:Y,reaction:{grossMana:receiver.energy,feedDuration:P,duration:receiver.release,charge:C},receiver:{...receiver,sourceAsset:asset,stockCost:copy(cost)},route,signature,missing,ready:!missing.length};
- }
- function revisedTrialPlan(v,r){
-  need(r.type==="invokeTrial"&&r.op==="trialConductionThermal"&&Array.isArray(r.targets)&&nat(r.intensity??0)&&Object.keys(r).every(k=>["type","op","targets","intensity","route","signature"].includes(k)),"Invalid Conduction request");
-  const seen=new Set();for(const x of r.targets){const w=worker(v,x.id);need(w&&proofEligible(v,w)&&!seen.has(w.id)&&x.firstMember===w.firstMember&&x.cohortCount===w.count&&nat(x.count)&&x.count>0&&x.count<=stationAllowance(v,w),"Stale or unavailable participant interval");seen.add(w.id)}
-  return revisedProofQuote(v,r.targets,r.intensity??0,r.route);
- }
- function conductionDraft(v,C=0,mode="auto",choice){
-  const ranked=v.workers.filter(w=>proofEligible(v,w)&&!workerPaused(v,w)).map(w=>({w,p:production(w,v)})).sort((a,b)=>b.p.out.material-a.p.out.material||(a.p.duration??4000)-(b.p.duration??4000)||(a.p.cost.mana??0)-(b.p.cost.mana??0)||(a.p.cost.remains??0)-(b.p.cost.remains??0)||a.w.firstMember-b.w.firstMember);
-  const a=available(v),budget={mana:a.mana-2,remains:a.remains},target=revisedReceiver(0,C).minimumY,parts=[];let Y=0;
-  if(a.material>=2&&budget.mana>=0)for(const {w,p} of ranked){const m=p.cost.mana??0,h=p.cost.remains??0,y=p.out.material;let n=Math.min(stationAllowance(v,w),m?Math.floor(budget.mana/m):Infinity,h?Math.floor(budget.remains/h):Infinity,Math.ceil(Math.max(0,target-Y)/y));if(n<1)continue;parts.push({id:w.id,firstMember:w.firstMember,cohortCount:w.count,count:n});Y+=n*y;budget.mana-=m*n;budget.remains-=h*n;if(Y>=target)break}
-  const chosen=mode==="bank"||Y>=target?parts:parts.length?[{...parts[0],count:1}]:[];
-  return {targets:chosen,quote:revisedProofQuote(v,chosen,C,choice),fundedY:Y,eligibleY:ranked.reduce((n,{w,p})=>n+stationAllowance(v,w)*p.out.material,0)};
- }
+ const {proofEligible,revisedProofQuote,revisedTrialPlan,conductionDraft}=createConductionQuotes({
+  available,production,stationAllowance,proofRoute,refineDuration:()=>durations.refine,
+  conductionTrait:()=>traitText.imprintChannel.Thermal,
+ });
  function startRevisedTrial(v,r){
   const q=revisedTrialPlan(v,r);need(q.ready,q.missing.join(" · "));need(typeof r.signature==="string"&&r.signature===q.signature,"Conduction terms changed; review the live quote");
   prepareCorrection(v);const ps=q.parts.map(x=>detachTrial(v,worker(v,x.id),x.count)),ids=ps.map(w=>w.id);
@@ -1398,7 +1427,6 @@ function createConversionOpening({technicalCap=256}={}){
  
 
  function excess(v){return v.workers.filter(w=>!locked(v,w.id)&&(!v.modifyTarget.release||w.kind===v.modifyTarget.release)).sort((a,b)=>(nkind(v,b.kind)>1)-(nkind(v,a.kind)>1)||a.mastery-b.mastery||a.power-b.power||a.generation-b.generation||a.id-b.id)[0]}
- function growthCost(op,w){if(op==="empower"){const mana=8*2**w.power;need(nat(mana),"Empowerment cost exceeds supported integer range");return {mana}}const x=Math.max(0,w.generation-legacyInheritanceTier(w.kind)+1);return {mana:8+4*w.generation+4*x*x,remains:6+3*w.generation+2*x*x}}
  const compressionMaximum=v=>v.compression.installation?3*2**v.compression.expansions.length:1;
  const chargeMaximum=v=>v.compression.chamber.installation?4*2**v.compression.expansions.length:0;
  function chamberLanes(v){const c=v.compression.chamber;return c.installation?1+c.expansions.length:0}
@@ -1424,17 +1452,6 @@ function createConversionOpening({technicalCap=256}={}){
  function applyWorkingPressure(v,p,n){const q=workingPressure(v,p);if(q){need(n===1,"One actor per charged lane");p.chamber=q;const resource=q.burn?.resource??"crystal";p.cost[resource]=(p.cost[resource]??0)+q.fuel;p.due=v.now+q.duration}}
  function compressionExpansionCost(v){const n=v.compression.expansions.length,c={mana:12*3**n,remains:4*3**n,material:6*3**n};need(Object.values(c).every(nat),"Expansion exceeds supported integer range");return c}
  function pressureQuote(v,w){const charge=v.compression.charge,thermal=v.activeTraits[stageForKind(w.kind)]==="Thermal",speed=1+Math.sqrt(charge)*(thermal?1.25:1);return {charge,capacity:chargeMaximum(v),thermal,duration:Math.ceil(2000/speed)}}
- function modificationCost(v,op,w){const c=growthCost(op,w);if(op!=="empower"||v.compression.empowerMode==="raw")return c;const crystal=c.mana/4+(v.compression.empowerMode==="pressure"?v.compression.charge:0);need(nat(crystal)&&nat(4*crystal),"Empowerment cost exceeds supported integer range");return {crystal}}
- function representableEmpowerment(v,w){try{return nat(w.power+1)&&!!modificationCost(v,"empower",w)}catch{return false}}
- function empowermentPlan(v){
- const mode=v.empowerPolicy??"legacy",pool=v.workers.filter(w=>!v.modifyTarget.empower||w.kind===v.modifyTarget.empower),count=pool.reduce((n,w)=>n+BigInt(w.count),0n),sum=pool.reduce((n,w)=>n+BigInt(w.count)*BigInt(w.power),0n),floor=count?Number(sum/count):0,ceiling=count?Number((sum+count-1n)/count):0;
- const eligible=pool.filter(w=>!locked(v,w.id)&&representableEmpowerment(v,w)),tie=(a,b)=>b.mastery-a.mastery||a.firstMember-b.firstMember,high=(a,b)=>b.power-a.power||tie(a,b),low=(a,b)=>a.power-b.power||tie(a,b);
- let ranked=eligible.slice().sort(mode==="lowest"?low:high),goal=null;
- if(mode==="equalize"&&pool.length){const min=pool.reduce((n,w)=>Math.min(n,w.power),Infinity),max=pool.reduce((n,w)=>Math.max(n,w.power),0);
- if(min===max){goal=nat(max+1)?max+1:max;ranked=eligible.slice().sort(low)}
- else {goal=pool.some(w=>w.power<floor)?floor:ceiling;ranked=eligible.filter(w=>w.power<goal).sort(high)}}
- return {mode,count:Number(count),floor,ceiling,goal,target:ranked[0]?.id??null};
- }
  function growth(v,op){if(op==="empower"&&v.empowerPolicy)return worker(v,empowermentPlan(v).target);const ranked=v.workers.filter(w=>(!v.modifyTarget[op]||w.kind===v.modifyTarget[op])&&!locked(v,w.id)&&(op==="empower"?representableEmpowerment(v,w):eligibleAdvance(v,w))).sort((a,b)=>op==="empower"?b.power-a.power||b.mastery-a.mastery||a.id-b.id:b.mastery-a.mastery||b.generation-a.generation||a.id-b.id);const a=available(v);return ranked.find(w=>Object.entries(modificationCost(v,op,w)).every(([key,n])=>a[key]>=n))??ranked[0]}
  
  const rank=(v,j)=>j.actor==="lich"?0:worker(v,j.actor)?.firstMember??Number.MAX_SAFE_INTEGER;

@@ -10,6 +10,8 @@ const sources=[
  "../thermal-opening-state.mjs",
  "../thermal-opening-development.mjs",
  "../thermal-opening-furnace.mjs",
+ "../thermal-opening-workforce.mjs",
+ "../thermal-opening-conduction.mjs",
  "../thermal-opening-polish-74-engine.mjs",
  "./thermal-opening-polish-74-ui.mjs",
 ];
