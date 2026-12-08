@@ -10,3 +10,14 @@
 #mw-content .line,#mw-content .cost,#mw-content .action-state,#mw-content .readout{font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
 #mw-content .controls{flex-wrap:wrap}
 @media(max-width:360px){#mw-content .choice{grid-template-columns:32px minmax(0,1fr) auto}#mw-content .choice .end{font-size:10px}#mw-content .controls{gap:4px}}
+
+/* Canonical aggregate fleet entry: fixed tracks, no activity-dependent content. */
+#mw-content .compact-fleet{border:1px solid var(--opening-edge);border-radius:6px;padding:8px;gap:7px;min-width:0}
+#mw-content .compact-fleet .fleet-heading{display:grid;grid-template-columns:minmax(0,1fr) 44px;align-items:center;min-height:44px;gap:6px}
+#mw-content .compact-fleet .fleet-heading button{width:44px;min-width:0;padding:0}
+#mw-content .compact-fleet .fleet-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;text-align:center}
+#mw-content .compact-fleet .fleet-stat{display:grid;grid-template-rows:2.5em minmax(2.4em,auto);align-items:center;min-width:0;line-height:1.2;font-size:12px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+#mw-content .compact-fleet .fleet-stat span{color:var(--opening-muted)}
+#mw-content .compact-fleet .fleet-stat strong{color:var(--opening-ink);font-size:inherit;min-width:0}
+#mw-content .compact-fleet .fleet-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+#mw-content .compact-fleet .fleet-actions button{min-width:0;width:100%;min-height:44px;padding:6px 2px;white-space:normal;overflow-wrap:anywhere}
