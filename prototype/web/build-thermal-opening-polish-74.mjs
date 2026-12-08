@@ -14,6 +14,8 @@ const sources=[
  "../thermal-opening-conduction.mjs",
  "../thermal-opening-polish-74-engine.mjs",
  "./workshop-presentation.mjs",
+ "./portrait-scenes-u1.mjs",
+ "./compact-actions-u1.mjs",
  "./thermal-opening-furnace-view.mjs",
  "./thermal-opening-polish-74-ui.mjs",
 ];

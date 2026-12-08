@@ -21,3 +21,33 @@
 #mw-content .compact-fleet .fleet-stat strong{color:var(--opening-ink);font-size:inherit;min-width:0}
 #mw-content .compact-fleet .fleet-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
 #mw-content .compact-fleet .fleet-actions button{min-width:0;width:100%;min-height:44px;padding:6px 2px;white-space:normal;overflow-wrap:anywhere}
+
+/* U1 bounded portrait presentation. */
+#mw .u1-scene{position:relative}
+#mw .u1-scene[hidden],#mw [data-u1-spot][hidden]{display:none!important}
+#mw .u1-scene>svg{display:block;width:100%;height:auto}
+#mw .u1-scene .worker{animation-play-state:paused}
+#mw .u1-scene .mw-working .worker{animation-play-state:running}
+#mw #u1-journal{font:10px system-ui;padding:4px;min-width:42px}
+#mw #u1-journal.active{color:#edcb90;border-color:#a98b5d}
+#mw .u1-action{display:grid;grid-template-columns:36px minmax(0,1fr) minmax(84px,auto);gap:6px;align-items:start;min-width:0;border:1px solid #61543d;border-radius:6px;background:linear-gradient(112deg,#273036,#172028 58%,#171d23);margin:6px 0;padding:8px}
+#mw .u1-icon{width:36px;height:38px;display:grid;place-items:center;border:1px solid #69604e;border-radius:5px;background:radial-gradient(#35434a,#101a22 78%)}
+#mw .u1-icon svg{width:29px;height:32px}
+#mw .u1-action-copy{min-width:0;overflow-wrap:anywhere}
+#mw .u1-action-copy strong{display:block;color:#e9d5b1;font:16px Georgia;margin-bottom:4px}
+#mw .u1-action-copy small{display:block;color:#bce3d7;font:11px/1.35 system-ui}
+#mw .u1-commit{min-width:0;max-width:130px}
+#mw .u1-commit>.action,#mw .u1-commit>.secondary{width:100%;font:600 11px system-ui;padding:6px}
+#mw .u1-terms{display:flex;justify-content:flex-end;flex-wrap:wrap;gap:2px 4px;padding-top:4px}
+#mw .u1-term{display:inline-flex;align-items:center;gap:3px;min-height:26px;padding:2px;border:0;background:none;color:#d6d0c3;font:11px system-ui;font-variant-numeric:tabular-nums}
+#mw .u1-term svg{width:14px;height:16px;flex:none}
+#mw .u1-action-state{grid-column:2/-1;min-height:15px;font:11px/1.35 system-ui;color:#e7bc90;overflow-wrap:anywhere}
+#u1-tooltip{position:fixed;z-index:100;max-width:min(230px,90vw);background:#18212a;border:1px solid #a68b63;border-radius:5px;padding:9px 11px;color:#e5dfd3;font:12px/1.4 system-ui;box-shadow:0 5px 18px #0009}
+@media(max-width:350px){#mw .header{flex-wrap:wrap}#mw .header-actions{margin-left:auto;max-width:100%}#mw .u1-action{grid-template-columns:30px minmax(0,1fr) minmax(76px,auto);gap:5px;padding:6px}#mw .u1-icon{width:30px;height:34px}#mw .u1-commit{max-width:105px}}
+
+/* Keep symbol storage out of layout; productive heat reflects actual working projection. */
+#mw #mw-scene>svg{width:0;height:0;position:absolute;overflow:hidden}
+#mw .u1-heat{opacity:var(--u1-heat-opacity,.25);animation:mwflame 1.5s ease-in-out infinite alternate;animation-play-state:var(--u1-heat-play,paused);transform-box:fill-box;transform-origin:bottom center}
+#mw .u1-scene .mw-working{--u1-heat-opacity:.9;--u1-heat-play:running}
+#mw .u1-remedy{padding:3px 6px;color:#e7bc90;font:11px system-ui;border-color:#9b7450;background:#392b22}
+@media(prefers-reduced-motion:reduce){#mw .u1-heat,#mw .u1-scene .worker{animation:none!important}}
