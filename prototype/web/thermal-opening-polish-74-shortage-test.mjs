@@ -1,6 +1,6 @@
 // Focused real-command regression: no latched shutdown; individual work remains funded.
 import assert from "node:assert/strict";
-import {conversionOpening as api} from "../thermal-opening-polish-73-engine.mjs";
+import {conversionOpening as api} from "../thermal-opening-polish-74-engine.mjs";
 function witness(api,ok){
  let v=api.start();const send=r=>v=api.submit(v,r),advance=ms=>v=api.advanceTo(v,v.now+ms),recur=(op,ms)=>{send({type:"select",op});advance(ms);send({type:"stop"})},buy=op=>{send({type:"invoke",op});advance(api.lichJob(v).due-v.now)};
  send({type:"protectLichCommitment"});recur("draw",16000);recur("recover",9000);buy("embody");buy("animate");buy("animate");advance(15000);recur("draw",40000);buy("empower");buy("empower");recur("draw",20000);send({type:"project",op:"trialTransmutationThermal"});advance(16000);buy("deepenDraw");
