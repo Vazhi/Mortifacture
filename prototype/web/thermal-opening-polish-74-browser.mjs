@@ -1,6 +1,7 @@
 // Native Chromium DOM/input witness. Deterministic clock and legally earned journal seeds.
 // Seed reproduces the exact checkpoint paid path through Stoker construction.
 import assert from "node:assert/strict";
+import {isDeepStrictEqual,inspect} from "node:util";
 import {mkdirSync,readFileSync,writeFileSync} from "node:fs";
 import {fileURLToPath} from "node:url";
 import {chromium} from "playwright";
@@ -28,7 +29,7 @@ const clock=({saved,ui})=>{
  localStorage.setItem("mortifacture-conversion-74",JSON.stringify({save:saved,ui}));
 };
 const state=p=>p.evaluate(()=>window.schema74State),tick=(p,ms)=>p.evaluate(ms=>window.schema74Advance(ms),ms);
-const saveEqual=(a,b,label)=>assert.deepEqual(JSON.parse(api.save(a)),JSON.parse(api.save(b)),label);
+const saveEqual=(a,b,label)=>equal(JSON.parse(api.save(a)),JSON.parse(api.save(b)),label);
 const batch=v=>v.jobs.find(j=>j.op==="stoke");
 const primary=p=>p.locator('#mw-content [data-admit="invoke"][data-op="empower"]');
 const card=p=>p.locator('#mw-content [data-card="empower"]');
@@ -40,26 +41,47 @@ const geometry=async p=>{
  assert((await p.locator("#mw-content [data-card]").count())<=1,"Single detail surface");
 };
 const seeds={ordinary:paidStokerSeed(),charged:paidStokerSeed(true)};
-for(const v of Object.values(seeds)){assert(batch(v)&&!batch(v).prepaid);assert(api.status(v,"empower").ready);saveEqual(api.load(api.save(v)),v,"Legal seed replay")}
+for(const v of Object.values(seeds)){assert(batch(v)&&!batch(v).prepaid);assert(api.status(v,"empower").ready);const replay=api.load(api.save(v));assert(!Object.hasOwn(batch(v),"quoteBlocker")&&!Object.hasOwn(batch(replay),"quoteBlocker"),"Successful Stoking job omits optional blocker");saveEqual(replay,v,"Legal seed journal replay");equal(replay,v,"Legal seed full-state replay before UI");equal(batch(replay),batch(v),"Frozen admitted batch replay")}
 assert.equal(batch(seeds.charged).releaseRoute.assigned,2);
 const browser=await chromium.launch({headless:true,timeout:15000}),contexts=[];
 async function setup(v,width,height,touch=false,configuration=false){
  const ctx=await browser.newContext({viewport:{width,height},hasTouch:touch,reducedMotion:"reduce"});contexts.push(ctx);
  const errors=[],p=await ctx.newPage();p.setDefaultTimeout(12000);p.on("pageerror",e=>errors.push(e.message));await ctx.route(/^https?:/,r=>r.abort());
  await p.addInitScript(clock,{saved:api.save(v),ui:{portraitPage:"work",portraitTool:configuration?"architecture":"workers",portraitFamily:"Thermal",choice:"empower",portraitDetail:!configuration}});
- await p.goto(file.href);if(configuration)await p.locator('[data-mw-key="opening-furnace-summary"]').waitFor({state:"visible"});else await card(p).waitFor({state:"visible"});saveEqual(await state(p),v,"Restored legal journal");
+ await p.goto(file.href);if(configuration)await p.locator('[data-mw-key="opening-furnace-summary"]').waitFor({state:"visible"});else await card(p).waitFor({state:"visible"});saveEqual(await state(p),v,"Restored legal journal");equal(await state(p),v,"Restored full state before opening any UI");
  if(!configuration&&!api.lichJob(v)){assert(await primary(p).isEnabled());assert.match(await card(p).innerText(),/assignment|assigned|furnace/i);}
  await geometry(p);return {p,ctx,errors};
 }
 const summary=p=>p.locator('[data-mw-key="opening-furnace-summary"]'),dialog=p=>p.locator("#furnace-fleet"),opener=p=>summary(p).locator("[data-furnace-open]"),apply=p=>dialog(p).locator("[data-furnace-apply]"),step=(p,field)=>dialog(p).locator('[data-furnace-step="'+field+'"]');
-const equal=(a,b,label)=>assert.deepEqual(a,b,label);
+// Strict comparison remains authoritative; only the diagnostic is bounded.
+function equal(actual,expected,label){
+ if(isDeepStrictEqual(actual,expected))return;
+ const differences=[],limit=8;
+ const show=x=>inspect(x,{depth:0,maxArrayLength:3,maxStringLength:80,breakLength:Infinity,compact:true,customInspect:false}).slice(0,180);
+ function walk(a,b,path){
+  if(differences.length>=limit||isDeepStrictEqual(a,b))return;
+  if(a!==null&&b!==null&&typeof a==="object"&&typeof b==="object"&&Object.getPrototypeOf(a)===Object.getPrototypeOf(b)){
+   const keys=new Set([...Reflect.ownKeys(a),...Reflect.ownKeys(b)]),before=differences.length;
+   for(const k of keys){
+    if(differences.length>=limit)break;
+    const child=path+"["+JSON.stringify(String(k))+"]",hasA=Object.hasOwn(a,k),hasB=Object.hasOwn(b,k);
+    if(hasA!==hasB)differences.push(child+": actual "+(hasA?show(a[k]):"<absent>")+"; expected "+(hasB?show(b[k]):"<absent>"));
+    else walk(a[k],b[k],child);
+   }
+   if(differences.length===before)differences.push(path+": strict structural mismatch");
+  }else differences.push(path+": actual "+show(a)+"; expected "+show(b));
+ }
+ walk(actual,expected,"$");
+ throw new Error(label+" — full state mismatch (up to "+limit+" differences):\n"+differences.join("\n"));
+}
+assert.throws(()=>equal({jobs:[{}]},{jobs:[{quoteBlocker:undefined}]},"Diagnostic regression"),/quoteBlocker.*actual <absent>; expected undefined/);
 async function open(p){await opener(p).click();await dialog(p).waitFor({state:"visible"});assert.equal(await apply(p).count(),1);assert(await p.evaluate(()=>{const d=document.getElementById("furnace-fleet"),r=d.getBoundingClientRect();return r.left>=0&&r.right<=innerWidth+1&&r.top>=0&&r.bottom<=innerHeight+1&&d.scrollWidth<=d.clientWidth+2}),"Dialog viewport fit");}
 async function edit(p){await step(p,"target:1").click();await step(p,"retention:16").click();await step(p,"charge:-1").click();await dialog(p).locator('[data-furnace-fallback="ordinary"]').click();}
 async function guard(width,height,keyboard){
  const v=seeds.charged,{p,ctx,errors}=await setup(v,width,height,false,true);
  await open(p);await step(p,"target:1").click();await apply(p).scrollIntoViewIfNeeded();assert(await apply(p).isEnabled());
  if(keyboard){await apply(p).focus();await p.keyboard.down("Space")}else{const r=await apply(p).boundingBox();await p.mouse.move(r.x+r.width/2,r.y+r.height/2);await p.mouse.down()}
- const j=batch(v);await tick(p,j.due-v.now);const expected=api.advanceTo(v,j.due);equal(await state(p),expected,"Real due boundary");
+ const j=batch(v);await tick(p,j.due-v.now);const expected=api.advanceTo(v,j.due);equal(await state(p),expected,"Real due boundary");equal(api.load(api.save(expected)),expected,"Due boundary full-state replay");
  if(keyboard)await p.keyboard.up("Space");else await p.mouse.up();
  equal(await state(p),expected,"Stale held Apply sends nothing");assert.equal(await dialog(p).locator('[data-furnace-field="target"]').inputValue(),"17");
  const review=dialog(p).locator("[data-furnace-review]");if(await review.count())await review.click();assert(await apply(p).isEnabled());
@@ -67,10 +89,10 @@ async function guard(width,height,keyboard){
 }
 try{
  const v=seeds.charged,{p,ctx,errors}=await setup(v,390,740,true,true);
- await open(p);await edit(p);equal(await state(p),v,"Draft is read only");await dialog(p).locator('[data-furnace-cancel]').last().tap();assert(!await dialog(p).isVisible());equal(await state(p),v,"Cancel is read only");assert(await opener(p).evaluate(x=>x===document.activeElement));
+ await open(p);equal(await state(p),v,"Opening is read only");await edit(p);equal(await state(p),v,"Draft is read only");await dialog(p).locator('[data-furnace-cancel]').last().tap();assert(!await dialog(p).isVisible());equal(await state(p),v,"Cancel is read only");equal(api.load(api.save(await state(p))),v,"Cancel full-state replay");assert(await opener(p).evaluate(x=>x===document.activeElement));
  await open(p);await p.keyboard.press("Escape");assert(!await dialog(p).isVisible());equal(await state(p),v,"Escape is read only");
  await open(p);await p.mouse.click(1,1);assert(!await dialog(p).isVisible());equal(await state(p),v,"Backdrop is read only");
- await open(p);await edit(p);await shot(p,"fleet-draft");await apply(p).tap();const expected=api.submit(v,{type:"setFurnaceFleet",target:17,retention:16,charge:1,fallback:true});equal(await state(p),expected,"One physical policy apply");equal(batch(await state(p)),batch(v),"Existing paid terms frozen");assert.equal((await state(p)).journal.length,v.journal.length+1);assert(!await dialog(p).isVisible());assert.deepEqual(errors,[]);await ctx.close();
+ await open(p);await edit(p);await shot(p,"fleet-draft");await apply(p).tap();const expected=api.submit(v,{type:"setFurnaceFleet",target:17,retention:16,charge:1,fallback:true});equal(await state(p),expected,"One physical policy apply");equal(batch(await state(p)),batch(v),"Existing paid terms frozen");const replay=api.load(api.save(await state(p)));equal(replay,expected,"Applied policy full-state replay");equal(batch(replay),batch(v),"Frozen actual batch survives policy replay");assert.equal((await state(p)).journal.length,v.journal.length+1);assert(!await dialog(p).isVisible());assert.deepEqual(errors,[]);await ctx.close();
  await guard(320,640,false);await guard(430,800,true);
  const counts=[];
  for(const [name,seed] of [["zero",paidStokerSeed(false,false,true)],["one",seeds.ordinary],["two",paidStokerSeed(false,true)]]){
