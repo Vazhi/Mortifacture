@@ -17,6 +17,8 @@ const sources=[
  "./portrait-scenes-u1.mjs",
  "./compact-actions-u1.mjs",
  "./thermal-opening-furnace-view.mjs",
+ "./workshop-workforce-view.mjs",
+ "./workshop-resource-view.mjs",
  "./architecture-view-u3b.mjs",
  "./conduction-view-u2.mjs",
  "./lich-view-u3c.mjs",

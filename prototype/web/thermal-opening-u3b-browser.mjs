@@ -13,9 +13,57 @@ submit({type:"protectLichCommitment"});recur("draw",16000);recur("recover",9000)
 
 const source=readFileSync(new URL("./mortifacture-thermal-opening-polish-74.html",import.meta.url),"utf8"),out=new URL("./test-output/",import.meta.url);
 mkdirSync(out,{recursive:true});
-const entry="mountConversionOpening(conversionOpening);";assert.equal(source.split(entry).length,2);
-const html=source.replace(entry,"{const a=conversionOpening,remember=v=>(window.u3bState=v,v);mountConversionOpening({...a,start:()=>remember(a.start()),load:s=>remember(a.load(s)),submit:(v,r)=>remember(a.submit(v,r)),advanceTo:(v,t)=>remember(a.advanceTo(v,t))});}");
-const file=new URL("schema74-u3b-instrumented.html",out);writeFileSync(file,html);
+function instrument(source,name){
+ const entry="mountConversionOpening(conversionOpening);";
+ assert.equal(source.split(entry).length,2);
+ const html=source.replace(entry,"{const a=conversionOpening,remember=v=>(window.u3bState=v,v);mountConversionOpening({...a,start:()=>remember(a.start()),load:s=>remember(a.load(s)),submit:(v,r)=>remember(a.submit(v,r)),advanceTo:(v,t)=>remember(a.advanceTo(v,t))});}");
+ const file=new URL(name,out);writeFileSync(file,html);return file;
+}
+const file=instrument(source,"schema74-u3b-instrumented.html");
+const baseline=process.argv[2]?instrument(readFileSync(process.argv[2],"utf8"),"schema74-m2-baseline.html"):null;
+
+// M2: compare affected rendered surfaces from the same earned save and clock.
+async function projectionMarkup(ctx,artifact,seed){
+ const p=await ctx.newPage(),errors=[];
+ p.on("pageerror",e=>errors.push(e.message));
+ try{
+  await p.addInitScript(save=>{
+   let now=0,timer;
+   Object.defineProperty(performance,"now",{value:()=>now});
+   window.setInterval=fn=>(timer=fn,1);
+   window.m2Advance=ms=>{now+=ms;timer()};
+   localStorage.setItem("mortifacture-conversion-74",JSON.stringify({save,ui:{portraitPage:"work",portraitTool:"workers",portraitDetail:false}}));
+  },api.save(seed));
+  await p.goto(artifact.href);
+  await p.evaluate(()=>window.m2Advance(1501));
+  const nav=k=>p.locator('#mw .nav [data-tool="'+k+'"]'),content=p.locator("#mw-content");
+  const snap={roles:await content.innerHTML()};
+  await content.locator('[data-u3-detail="collector"]').click();
+  snap.roleDetail=await p.locator("#u3-detail").innerHTML();
+  await p.keyboard.press("Escape");
+  for(const key of ["worker-detail","excavation"]){
+   await p.locator('#mw-scene [data-u1-scene="workers"] [data-select="'+key+'"]').click();
+   snap[key]=await content.innerHTML();
+   await nav("workers").click();
+  }
+  await nav("architecture").click();
+  snap.architecture=await content.innerHTML();
+  for(const key of ["pressure","compression"]){
+   await p.locator('#mw-scene [data-u1-scene="architecture"] [data-u3-detail="'+key+'"]').click();
+   snap[key]=await p.locator("#u3-detail").innerHTML();
+   await p.keyboard.press("Escape");
+  }
+  await p.locator("#resource-mana").press("Enter");
+  snap.overview=await p.locator("#info-content").innerHTML();
+  await p.locator('#info [data-resource-view="mana"][data-detailed="true"]').click();
+  snap.flows=await p.locator("#info-content").innerHTML();
+  assert(snap.flows.includes("Actual paid flows · last 1.501s"));
+  snap.state=await p.evaluate(()=>window.u3bState);
+  assert.deepEqual(snap.state,api.advanceTo(seed,seed.now+1501),"projection checks are read-only");
+  assert.deepEqual(errors,[]);
+  return snap;
+ }finally{await p.close()}
+}
 const browser=await chromium.launch({headless:true,timeout:15000});
 const seeds=[["lattice",paidStokerSeed(false,false,false,"lattice")],["installed",paidStokerSeed(false,false,false,"pressure")],["fleet",paidStokerSeed(true,2)]];
 try{
@@ -49,6 +97,15 @@ try{
    assert.deepEqual(await state(),api.submit(before,{type:mode,op:"condenseMana"}),"exact condensation admission");
    assert.deepEqual(errors,[]);
   }finally{await ctx.close()}
+ }
+ if(baseline){
+  const ctx=await browser.newContext({viewport:{width:390,height:900}});
+  try{
+   for(const [stage,seed] of seeds){
+    assert.deepEqual(await projectionMarkup(ctx,file,seed),await projectionMarkup(ctx,baseline,seed),stage+" M2 markup and state");
+   }
+  }finally{await ctx.close()}
+  console.log("M2 exact parent parity passed for rendered Workshop, Architecture and resource projections plus state in three earned saves.");
  }
  console.log("U3b native Architecture witness passed at 320, 390 and 430px, across lattice-only, installed and fleet states.");
 }finally{await browser.close()}

@@ -1,4 +1,5 @@
-import {esc,num,rate,money,request,seconds} from "./workshop-presentation.mjs";
+import {esc,num,rate,money,request,seconds,field,form,section,sel} from "./workshop-presentation.mjs";
+import {renderU3aCard} from "./compact-actions-u1.mjs";
 import {furnaceStaffingText} from "./thermal-opening-furnace-view.mjs";
 import {cinderAvailable} from "../thermal-opening-development.mjs";
 
@@ -74,4 +75,38 @@ export function u3bCompressionQuantity(q,broken=false){
  if(!q.visible||m<=1)return "";
  const button=(n,label)=>request({type:"compressionBatch",batch:n},label,broken||n===b||n<1||n>m);
  return '<div class="u3b-quantity"><span>Batch '+num(b)+' / '+num(m)+'</span>'+button(Math.max(1,b-1),"−")+button(Math.min(m,b+1),"+")+button(m,"Max")+'</div>';
+}
+
+export function renderArchitectureCard(api,v,key,investment,{tier,broken,collapsed,insidePanel=false}){
+ const m=u3bCardModel(api,v,key,tier);if(!m)return "";
+ const investments=m.cols.map(({q,label,transition,command})=>{
+  const inv=investment(q,label,transition);
+  if(command)inv.button='<button class="u3-primary" data-request="'+esc(JSON.stringify(command))+'" '+(!q.ready||q.current||broken?"disabled":"")+'>'+esc(label)+'</button>';
+  return inv;
+ });
+ const extra=key==="condenseMana"?u3bCompressionQuantity(api.status(v,"condenseMana"),broken):"";
+ return renderU3aCard({...m,investments,extra,collapsed:!insidePanel&&collapsed,hideHelp:insidePanel});
+}
+export function renderPressurePanel(api,v,guidance){
+ const c=api.chamberStatus(v),b=u3bPressureBounds(api,v);
+ let h=u3bPanelArt("pressure")+u3bPressureReadings(c);
+ if(!c.installation)return h+'<p>Install a pressure chamber from its Architecture card. Manual lattice condensation is separate.</p>';
+ h+='<p>Allocation moves existing crystals between general and assigned stock; it does not spend fuel or start a Lich action. Occupied claims remain protected.</p>';
+ h+=b.manual?section("Crystal allocation",'<p>Assignable range '+num(b.min)+' – '+num(b.max)+'</p>'+form("chamberReserve",field("quantity",c.stored,b.min,b.max),"Apply allocation")):'<p class="risk">Switch refill policy to off or burst before manual allocation.</p>';
+ h+=section("Pressure policy",form("chamberPolicy",sel("mode",c.legacyEligible?["off","burst","sustain"]:["off"],c.mode)+field("target",c.target,0,c.capacity),"Apply policy")+form("chamberLaneCharge",field("charge",c.laneCharge,1,c.perLaneMaximum),"Apply exact lane charge (blank = auto)")+form("chamberRoute",field("materialTarget",c.materialTarget,0)+'<input type="hidden" name="operation" value="refine">',"Apply refinement target (blank = none)"));
+ return h+'<p>Settings apply to future admissions; paid active lanes retain their committed terms.</p>'+guidance();
+}
+export function renderCompressionPanel(api,v,investment,cardOptions){
+ const q=api.status(v,"condenseMana"),c=api.chamberStatus(v),installed=!!v.compression.installation;
+ let h=u3bPanelArt("compression")+'<p>Development '+num(installed?1+v.compression.expansions.length:0)+' · maximum '+num(q.compression.maximum)+' crystals per batch · 4s per manual cycle.</p><p>Manual condensation occupies the Lich. Pressure release: '+num(c.perLaneMaximum)+' crystals per installed lane; not condensation capacity.</p>';
+ if(q.visible)h+=renderArchitectureCard(api,v,"condenseMana",investment,{...cardOptions,insidePanel:true});
+ else h+='<p>Inscribe the crystal lattice when available to unlock manual condensation.</p>';
+ if(installed)h+=section("Empowerment energy",form("empowerMode",sel("mode",c.legacyEligible?["raw","crystal","pressure"]:["raw"],v.compression.empowerMode),"Apply energy mode")+(c.installation?form("pressureCharge",field("charge",v.compression.charge,1,c.perLaneMaximum),"Apply working charge"):""));
+ return h;
+}
+export function renderArchitectureDetail(api,v,k,tier,extra){
+ const m=u3bCardModel(api,v,k,tier);
+ if(!m)return {title:"Architecture",html:"<p>This opportunity is not currently available.</p>"};
+ const q=m.cols[0].q;
+ return {title:m.title,html:'<p>'+esc(m.benefit)+'</p><p>'+esc(m.cols[0].transition)+'</p><p>'+esc(money(q.cost)+" · "+seconds(q.duration??0))+'</p>'+((q.missing??[]).length?'<p class="risk">'+esc(q.missing.join(" · "))+'</p>':"")+(k==="lattice"?'<p>Manual lattice condensation is available before installing compression equipment.</p>':extra(k))};
 }
