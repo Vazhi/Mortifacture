@@ -34,7 +34,14 @@ try{
     await nav("workers").click();await p.locator('[data-u1-scene="workers"]').waitFor({state:"visible"});assert(await fit(),"Workshop fit "+width);
     const inquiry=p.locator('#mw-scene [data-u1-scene="workers"] [data-select="inquiry"]:not([hidden])');assert.equal(await inquiry.count(),i>0?1:0);if(i>0){await inquiry.click();await nav("workers").click();}
     await nav("architecture").click();await p.locator('[data-u1-scene="architecture"]').waitFor({state:"visible"});assert(await fit(),"Architecture fit "+width);
-    if(i===3){const f=p.locator('[data-mw-key="opening-furnace-summary"]');assert(await f.isVisible());const opener=f.locator('[data-furnace-open]');await opener.click();assert(await p.locator('#furnace-fleet').isVisible());await p.keyboard.press("Escape");assert(!await p.locator('#furnace-fleet').isVisible());assert(await opener.evaluate(e=>e===document.activeElement));}
+    if(i===3){
+     const fleet=p.locator('#mw-content [data-u3-card="mana-furnaces"]');assert.equal(await fleet.count(),1);assert(await fleet.isVisible());
+     const opener=p.locator('#mw-scene [data-u1-scene="architecture"] button.hotspot[data-furnace-open]');assert.equal(await opener.count(),1);assert(await opener.isVisible());
+     const dialog=p.locator('#furnace-fleet');assert(!await dialog.isVisible());
+     await opener.click();assert(await dialog.isVisible());assert(await dialog.evaluate(e=>e.open&&e.matches(":modal")));assert(await dialog.locator('[data-furnace-apply]').isVisible());
+     await p.keyboard.press("Escape");assert(!await dialog.isVisible());assert.equal(await dialog.evaluate(e=>e.open),false);assert(await opener.evaluate(e=>e===document.activeElement),"Escape must restore focus to the Architecture fleet hotspot");
+     assert.deepEqual(await state(),before,"fleet opening and Escape dismissal must not change economic state");
+    }
     await p.locator("#u1-journal").click();assert(await p.getByRole("heading",{name:"Journal",exact:true}).isVisible());await nav("lich").click();assert.deepEqual(await state(),before,"navigation and tooltips must not change economic state");
     if(i===0){const draw=p.locator('#mw-content [data-admit][data-op="draw"]');assert(await draw.isEnabled());await draw.click();assert.equal((await state()).selected,"draw","fresh physical Draw");assert.deepEqual(await state(),api.submit(before,{type:"select",op:"draw"}),"fresh exact admission");}
     assert.deepEqual(errors,[]);await p.close();
