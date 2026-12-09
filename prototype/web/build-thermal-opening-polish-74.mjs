@@ -17,6 +17,7 @@ const sources=[
  "./portrait-scenes-u1.mjs",
  "./compact-actions-u1.mjs",
  "./thermal-opening-furnace-view.mjs",
+ "./architecture-view-u3b.mjs",
  "./conduction-view-u2.mjs",
  "./thermal-opening-polish-74-ui.mjs",
 ];

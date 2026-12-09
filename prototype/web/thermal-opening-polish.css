@@ -83,3 +83,18 @@
 #mw #u3-detail .completion-result{background:linear-gradient(#19222b,#111921);padding:14px}
 #mw #u3-detail .controls{flex-wrap:wrap}
 @media(max-width:350px){#mw .u3-body{padding:0 5px 5px}#mw .u3-investments{gap:3px}#mw .u3-investment{padding:3px}#mw .u3-term{font-size:10px}#mw .u3-transition{font-size:11px}}
+
+/* U3b: shared card grammar, canonical subsystem details. Original scene SVG unchanged. */
+#mw [data-u1-scene="architecture"] button.hotspot:not([hidden]):not(:disabled):is(:hover,:focus-visible,:active){border-color:#f3c77f;color:#ffe4b4;box-shadow:0 0 12px #e0b26988}
+#mw .u3b-panel-art{background:linear-gradient(#1b2931,#111921);border:1px solid #786446;border-radius:6px;margin:6px 0 10px}
+#mw .u3b-panel-art svg{display:block;width:100%;height:84px}
+#mw .u3b-panel-art svg svg{height:auto}
+#mw .u3b-readings{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}
+#mw .u3b-readings>div{padding:6px;background:#111a22;border:1px solid #665842;border-radius:4px;min-width:0;overflow-wrap:anywhere}
+#mw .u3b-readings small{display:block;color:#bec9cc;font-size:11px}
+#mw .u3b-readings b{display:block;color:#eed5a8;font-size:15px}
+#mw .u3b-quantity{display:flex;align-items:center;flex-wrap:wrap;gap:4px;margin:0 0 6px}
+#mw .u3b-quantity span{color:#c5a7e6;font-size:12px;flex:1}
+#mw .u3b-quantity button{min-width:40px;min-height:40px}
+#mw #u3-detail .policy-section{min-width:0;overflow-wrap:anywhere}
+#mw #u3-detail .policy-section input,#mw #u3-detail .policy-section select{max-width:100%;min-width:0}

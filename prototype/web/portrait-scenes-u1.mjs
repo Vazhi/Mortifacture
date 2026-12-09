@@ -11,7 +11,15 @@ export function mountU1Scenes(){
   else if(k==="excavation"){delete b.dataset.go;b.dataset.select="excavation"}
   else if(k!=="inquiry")b.remove();
  }
- root.querySelector('[data-u1-scene="architecture"] [data-u1-spot="excavation"]')?.remove();
+ const architecture=root.querySelector('[data-u1-scene="architecture"]');
+ for(const b of architecture.querySelectorAll(".hotspot")){
+  const k=b.dataset.u1Spot;
+  if(!["fleet","lattice","pressure"].includes(k)){b.remove();continue}
+  delete b.dataset.go;delete b.dataset.select;
+  if(k==="fleet"){b.dataset.furnaceOpen="1";b.textContent="Furnace Fleet"}
+  if(k==="lattice"){b.dataset.u3Detail="compression";b.textContent="Compression"}
+  if(k==="pressure"){b.dataset.u3Detail="pressure";b.textContent="Pressure Chamber"}
+ }
  for(const b of root.querySelectorAll("[data-select]")){
   if(workshop.contains(b))continue;
   const label=document.createElement("span");label.className=b.className;label.style.cssText=b.style.cssText;label.style.pointerEvents="none";label.dataset.u1Spot=b.dataset.u1Spot;label.textContent=b.textContent;b.replaceWith(label);
@@ -28,8 +36,8 @@ export function updateU1Scenes({page,tool,body,collectors,refiners,retained,reac
  for(let i=0;i<4;i++){art["collector"+i]=i<collectors.total;active["collector"+i]=i<collectors.active}
  for(let i=0;i<3;i++){art["fleet"+i]=i<fleet.installed;active["fleet"+i]=i<fleet.working}
  for(const el of root.querySelectorAll("[data-u1-art]")){const k=el.dataset.u1Art;el.style.display=art[k]?"":"none";el.classList.toggle("mw-working",!!active[k])}
- const show={draw:true,body:body||available.has("embody"),recover:available.has("recover"),forge:available.has("forge"),animate:available.has("animate")||collectors.total>0,excavation:available.has("developExcavation")||available.has("developExcavationTools"),inquiry,allocation:available.has("thermal-allocation"),fleet:available.has("buildManaFurnace")||fleet.installed>0,lattice:available.has("lattice"),pressure:available.has("installPressureChamber")||available.has("expandPressureChamber"),lining:available.has("lining")};
- for(const el of root.querySelectorAll("[data-u1-spot]")){const k=el.dataset.u1Spot;el.hidden=!show[k];if(k==="animate"&&el.dataset.select==="worker-detail"){el.hidden=!body;el.title="Worker activity, tiers and policies"}else if(k==="animate"){const label="Collectors · "+collectors.display;if(el.textContent!==label)el.textContent=label;el.title=collectors.total+" collectors"}if(k==="pressure")el.dataset.go=available.has("installPressureChamber")?"installPressureChamber":"expandPressureChamber"}
+ const show={draw:true,body:body||available.has("embody"),recover:available.has("recover"),forge:available.has("forge"),animate:available.has("animate")||collectors.total>0,excavation:available.has("developExcavation")||available.has("developExcavationTools"),inquiry,allocation:available.has("thermal-allocation"),fleet:available.has("buildManaFurnace")||fleet.installed>0,lattice:lattice||available.has("lattice")||available.has("condenseMana"),pressure:pressure||available.has("installPressureChamber")||available.has("expandPressureChamber"),lining:available.has("lining")};
+ for(const el of root.querySelectorAll("[data-u1-spot]")){const k=el.dataset.u1Spot;el.hidden=!show[k];if(k==="animate"&&el.dataset.select==="worker-detail"){el.hidden=!body;el.title="Worker activity, tiers and policies"}else if(k==="animate"){const label="Collectors · "+collectors.display;if(el.textContent!==label)el.textContent=label;el.title=collectors.total+" collectors"}if(k==="pressure"||k==="lattice"||k==="fleet")el.setAttribute("aria-haspopup","dialog")}
  for(const b of document.querySelectorAll("#mw .nav [data-tool]")){const on=(page==="inquiry"?"workers":page==="work"?selected:null)===b.dataset.tool;b.classList.toggle("active",on);if(on)b.setAttribute("aria-current","page");else b.removeAttribute("aria-current")}
  const j=document.getElementById("u1-journal");j.classList.toggle("active",page==="journal");if(page==="journal")j.setAttribute("aria-current","page");else j.removeAttribute("aria-current");
 }

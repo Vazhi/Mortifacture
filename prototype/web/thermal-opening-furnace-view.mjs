@@ -6,7 +6,7 @@ export function furnaceStaffingText(fs){
  return num(fs.installed)+" furnaces · "+(fs.average===null?"—":rate(fs.average))+" avg. development · "+num(fs.staffed)+"/"+num(fs.installed)+" staffed";
 }
 function fleetStatusText(fs){
- return num(fs.working)+" working · "+num(fs.vacant)+" vacant · "+num(fs.occupied)+" occupied · "+num(fs.suspended)+" suspended"}
+ return num(fs.working)+" working · "+num(fs.workers.filter(w=>!w.job&&!w.occupation&&!w.suspended).length)+" waiting · "+num(fs.vacant)+" vacant · "+num(fs.occupied)+" occupied · "+num(fs.suspended)+" suspended"}
 export function renderFurnaceStaffing(fs){
  return '<div class="detail" data-mw-key="furnace-staffing"><b>'+esc(furnaceStaffingText(fs))+'</b><div class="controls">'+(fs.installed?furnaceLink():"")+'</div></div>';
 }
@@ -63,15 +63,14 @@ export function renderFurnaceTerms(fs,now,events,name){
   '<p>Configured quote: '+(q?.missing?esc(q.missing):q?esc(money(q.cost))+' → '+esc(money(q.out))+' · '+seconds(q.duration)+' · '+furnaceRoute(q.route):"Unsupported")+'. Future admission depends on actual funding and claims.</p>'+
   (last?'<p>Last paid #'+num(last.jobId)+': '+esc(money(last.cost))+' → '+esc(money(last.out))+(paid?' · '+num(paid.quantity)+' Cinder earned':"")+'</p>':'<p>No paid Stoking receipt.</p>')+'</div>';
  }).join("");
- return '<div class="policy-section"><h3>Actual Stoker work</h3>'+
+ return '<div class="policy-section"><h3>Stoker activity and paid receipts</h3>'+
   (fs.workers.length?receipts:'<p>No staffed furnaces.</p>')+'</div>';
 }
 
-export function renderFurnaceTier(fs,furnaceTier,q,s,broken){
- const choices=fs.tiers.length>1?'<div class="controls"><button data-furnace-tier="default" aria-pressed="'+(furnaceTier===null)+'">Lowest</button>'+fs.tiers.map(t=>'<button data-furnace-tier="'+t.level+'" aria-pressed="'+(furnaceTier===t.level)+'">L'+t.level+'</button>').join("")+'</div>':"";
+export function renderFurnaceTier(fs,furnaceTier,q){
+ const choices=fs.tiers.length>1||furnaceTier!==null?'<div class="controls"><button data-furnace-tier="default" aria-pressed="'+(furnaceTier===null)+'">Lowest</button>'+fs.tiers.map(t=>'<button data-furnace-tier="'+t.level+'" aria-pressed="'+(furnaceTier===t.level)+'">L'+t.level+'</button>').join("")+'</div>':"";
  return '<div class="policy-section"><h3>Develop one plant</h3><p>'+esc(furnaceDevelopmentText(q))+'</p>'+choices+
-  (q?.supported?'<p>'+esc(money(q.cost))+' · '+seconds(q.duration)+
-  '</p><p>'+esc(s.current?"Committed":s.ready?"":s.missing.join(" · "))+'</p>'+request({type:"invoke",op:"expandManaFurnace",furnaceTier:q.level,furnaceMember:q.member},"Develop",!s.ready||s.current||broken):"")+
+  '<p>Choose the development tier here, then use Develop on the Architecture card for the live cost and admission.</p>'+
   '<p>Staffed first within the chosen tier, then lowest member number. Capacity is not guaranteed output.</p></div>';
 }
 
