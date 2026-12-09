@@ -1063,7 +1063,7 @@ export function mountConversionOpening(api){
    portraitReading("mw-stock-"+k,portraitAmount(x.owned,k==="mana"?v.manaFraction:0),owned+" owned");
    if(api.raw.includes(k)){$("mw-available-"+k).hidden=true;$("mw-dense-"+k).hidden=true}
    const measured=g2bcMeasuredRate(flows,k),reading=$("g2bc-rate-"+k);if(reading&&reading.textContent!==measured)reading.textContent=measured;
-    const label=k+" · "+owned+" owned · measured net "+measured · "+num(x.available)+" available · "+num(x.allocated)+" assigned · "+num(x.claimed)+" claimed · "+num(x.reserved)+" Lich reserve";
+    const label=k+" · "+owned+" owned · measured net "+measured+" · "+num(x.available)+" available · "+num(x.allocated)+" assigned · "+num(x.claimed)+" claimed · "+num(x.reserved)+" Lich reserve";
    if(el.getAttribute("aria-label")!==label)el.setAttribute("aria-label",label);if(el.title!==label)el.title=label;
    el.setAttribute("aria-expanded",String($("info").open&&resourceInfoKey===k));
   }
