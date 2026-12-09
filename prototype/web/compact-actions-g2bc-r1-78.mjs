@@ -5,7 +5,7 @@ const u1Icon=id=>'<svg aria-hidden="true" viewBox="0 0 30 34"><use href="#u1-'+e
 export function renderU1CompactAction({id,title,icon,benefit,button,cost,duration,missing,current,remedies={}}){
  const terms=Object.entries(cost??{}).filter(([,value])=>value>0).map(([resource,value])=>'<button type="button" class="u1-term" data-u1-tip="'+esc(resource+": "+num(value))+'" aria-label="'+esc(resource+" "+num(value))+'">'+(u1ResourceIcons[resource]?u1Icon(u1ResourceIcons[resource]):esc(resource))+' '+num(value)+'</button>');
  if(duration!=null)terms.push('<button type="button" class="u1-term" data-u1-tip="'+esc("Duration: "+rate(duration/1000)+"s")+'" aria-label="'+esc("Duration "+rate(duration/1000)+" seconds")+'">'+u1Icon("clock")+' '+rate(duration/1000)+'s</button>');
- const state=current?"Committed":(missing??[]).map(reason=>remedies[reason]?'<button type="button" class="u1-remedy" data-go="'+esc(remedies[reason])+'">'+esc(reason)+'</button>':esc(reason)).join(" · ");
+ const state=current?"Committed":(missing??[]).map(reason=>remedies[reason]?'<button type="button" class="u1-remedy" data-go="'+esc(remedies[reason])+'">'+esc(reason)+'</button>':g2bcDeficitLink(reason)).join(" · ");
  return '<article class="u1-action" data-mw-key="action-'+esc(id)+'"><div class="u1-icon">'+u1Icon(icon)+'</div><div class="u1-action-copy"><strong>'+esc(title)+'</strong><small>'+esc(benefit)+'</small></div><div class="u1-commit">'+button+'<div class="u1-terms">'+terms.join("")+'</div></div><div class="u1-action-state">'+state+'</div></article>';
 }
 export function mountU1Tooltip(){

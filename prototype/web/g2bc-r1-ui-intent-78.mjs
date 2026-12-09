@@ -5,7 +5,13 @@ export function restoreG2bcProof(raw){
  const route=["none","manual","installed"].includes(raw.route)?raw.route:undefined,routeIntent=typeof raw.routeIntent==="string"?raw.routeIntent:null;
  return {mode:raw.mode,intensity:raw.intensity,manual,route,routeIntent};
 }
-export function g2bcRouteIdentity(route){return route?JSON.stringify([route.route,route.lane??null,route.assigned,route.general]):null}
+export function g2bcRouteIdentity(route){
+ if(!route)return null;
+ const identity=[route.route,route.lane??null,route.assigned,route.general];
+ // Legacy installed intents lack a chamber identity and require explicit refresh.
+ if(route.installation!=null)identity.push(route.installation);
+ return JSON.stringify(identity);
+}
 export function g2bcPressureDraftStep(value,min,max,step,allowAuto){
  if(step==="auto")return allowAuto?"":null;
  if(!Number.isSafeInteger(min)||!Number.isSafeInteger(max)||min>max)return null;

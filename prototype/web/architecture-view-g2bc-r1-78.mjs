@@ -1,6 +1,6 @@
 import {esc,num,rate,money,request,seconds,field,form,section,sel} from "./workshop-presentation.mjs";
 import {renderU3aCard,g2bcDeficitLinks} from "./compact-actions-g2bc-r1-78.mjs";
-import {furnaceStaffingText} from "./thermal-opening-furnace-view.mjs";
+import {furnaceStaffingText} from "./thermal-opening-furnace-view-78.mjs";
 import {cinderAvailable} from "../thermal-opening-development.mjs";
 
 // Presentation only; all admission remains within the existing schema74 command boundary.

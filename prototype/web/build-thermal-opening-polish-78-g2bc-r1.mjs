@@ -25,14 +25,21 @@ const sources=[
  "./workshop-resource-view-g2bc-r1-78.mjs",
  "./architecture-view-g2bc-r1-78.mjs",
  "./conduction-view-g2bc-r1-78.mjs",
- "./extraction-view-77.mjs",
+ ["./compact-actions-u1.mjs","./extraction-view-77.mjs"],
  "./lich-view-g2bc-r1-78.mjs",
  "./g2bc-r1-ui-intent-78.mjs",
  "./thermal-opening-polish-78-g2bc-r1-ui.mjs",
 ];
-const src=(await Promise.all(sources.map(read))).map(clean).join("\n")+"\nmountConversionOpening(conversionOpening);";
+async function embed(source){
+ if(typeof source==="string")return clean(await read(source));
+ // The unchanged extraction view imports the historical card renderer.
+ // Keep its dependency private so native ESM and the standalone use the same view.
+ const legacy=(await Promise.all(source.map(read))).map(clean).join("\n");
+ return "const {renderExtractionCard,renderExtractionPanel}=(()=>{\n"+legacy+"\nreturn {renderExtractionCard,renderExtractionPanel};\n})();";
+}
+const src=(await Promise.all(sources.map(embed))).join("\n")+"\nmountConversionOpening(conversionOpening);";
 const css=(await Promise.all(["./breakthrough-ui.css","./scheduler-ui.css","./thermal-ui.css","./conversion-ui.css","./thermal-opening-polish-g2bc-r1-78.css"].map(read))).join("\n");
-const html=(await read("./conversion-ui.html")).replace("<!--STYLE-->","<style>"+css+"</style>").replace("<!--SCRIPT-->","<script>"+src.replace(/<\/script/gi,"<\\/script")+"</script>");
+const html=(await read("./conversion-ui.html")).replace("<!--STYLE-->",()=>"<style>"+css+"</style>").replace("<!--SCRIPT-->",()=>"<script>"+src.replace(/<\/script/gi,"<\\/script")+"</script>");
 const out=new URL("./test-output/",import.meta.url);await mkdir(out,{recursive:true});await writeFile(new URL("mortifacture-thermal-opening-polish-78-g2bc-r1.html",out),html);
 
 if(process.argv.includes("--write"))await writeFile(new URL("./mortifacture-thermal-opening-polish-78-g2bc-r1.html",import.meta.url),html);

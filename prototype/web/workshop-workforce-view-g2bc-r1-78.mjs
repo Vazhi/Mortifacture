@@ -1,5 +1,5 @@
 import {esc,money,num,rate,request,seconds,workshopGoLink} from "./workshop-presentation.mjs";
-import {furnaceStaffingText} from "./thermal-opening-furnace-view.mjs";
+import {furnaceStaffingText} from "./thermal-opening-furnace-view-78.mjs";
 import {renderU1Disclosure,renderU3aCard,u3aRoleQuote,g2bcDeficitLinks,g2bcStructuredDeficits} from "./compact-actions-g2bc-r1-78.mjs";
 
 // Display existing workforce quotes and policy controls. The shell supplies admission buttons.
@@ -29,8 +29,8 @@ export function renderWorkshopRoleCard(api,v,k,collapsed,investment,empower,brok
  if(api.status(v,"empower").visible&&s.state.total)columns.push(empowerInvestment(k,empower,broken));
  if(adv.visible){const q=u3aRoleQuote(api,v,"advance",k);columns.push(investment(q,"Advance",u3RoleTransition(v,q,k),k))}
  if(k==="stoker"&&!recruit.visible&&!s.state.total)return renderU3aCard({id:k,title:u3RoleTitle(k),icon:u3RoleIcon[k],summary:"0 forms",benefit:"Construct an available Mana Furnace in Architecture before recruiting a Stoker.",investments:[],collapsed});
- const summary=num(s.state.total)+" forms · Max power "+num(s.maxPower)+" · Highest lineage "+num(s.maxGeneration);
- return renderU3aCard({id:k,title:u3RoleTitle(k),icon:u3RoleIcon[k],summary,benefit:u3RoleDescription[k]+" "+num(s.state.active)+" working · "+num(s.paused)+" paused.",investments:columns,collapsed});
+ const summary=num(s.state.total)+" forms · "+num(s.state.active)+" working · "+num(s.paused)+" paused · Max power "+num(s.maxPower)+" · Highest lineage "+num(s.maxGeneration);
+ return renderU3aCard({id:k,title:u3RoleTitle(k),icon:u3RoleIcon[k],summary,benefit:u3RoleDescription[k],investments:columns,collapsed});
 }
 export function renderExcavationCard(api,v,op,collapsed,investment){
  const q=api.status(v,op),p=q.productiveInvestment;if(!q.visible||q.complete||!p)return "";
