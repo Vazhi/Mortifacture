@@ -89,7 +89,8 @@ try{
  assert.equal(await arch.getAttribute("aria-current"),"page");
  assert(await p.locator('[data-u3-card="mana-furnaces"]').isVisible());
  assert.equal(await p.locator('[data-go="direction"]').count(),0);
- assert.equal(await p.getByText("Industrial direction",{exact:true}).count(),0);
+ // The retained, closed #policies dialog still has this historical heading; check live navigation, not hidden dialog text.
+ assert.equal(await p.getByText("Industrial direction",{exact:true}).filter({visible:true}).count(),0);
  assert.equal(await p.locator('[data-mw-key="detail-direction"]').count(),0);
  await p.locator('#mw-scene [data-furnace-open]').click();
  const fd=p.locator("#furnace-fleet");
