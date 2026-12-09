@@ -3,9 +3,17 @@ const u1SceneMarkup="<svg width=\"0\" height=\"0\" style=\"position:absolute;ove
 const u1NavMarkup="<button class=\"active\" data-tool=\"lich\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\"><path d=\"M12 2L20 9 16 22H8L4 9Z M12 2V16M4 9L12 16 20 9\"/></svg>Lich</button><button data-tool=\"workers\"><svg><use href=\"#u1-workerIcon\"/></svg>Workshop</button><button data-tool=\"architecture\"><svg><use href=\"#u1-architectureIcon\"/></svg>Architecture</button>";
 export function mountU1Scenes(){
  const root=document.getElementById("mw-scene");root.innerHTML=u1SceneMarkup;
- // Preserve artwork and live labels, not clickable self-routes. Inquiry lives in Workshop content.
+ // Preserve original artwork. Only the approved Workshop entry points change.
+ const workshop=root.querySelector('[data-u1-scene="workers"]');
+ for(const b of workshop.querySelectorAll(".hotspot")){
+  const k=b.dataset.u1Spot;
+  if(k==="animate"){b.dataset.select="worker-detail";b.textContent="Workers"}
+  else if(k==="excavation"){delete b.dataset.go;b.dataset.select="excavation"}
+  else if(k!=="inquiry")b.remove();
+ }
+ root.querySelector('[data-u1-scene="architecture"] [data-u1-spot="excavation"]')?.remove();
  for(const b of root.querySelectorAll("[data-select]")){
-  if(b.dataset.select==="inquiry"){b.remove();continue}
+  if(workshop.contains(b))continue;
   const label=document.createElement("span");label.className=b.className;label.style.cssText=b.style.cssText;label.style.pointerEvents="none";label.dataset.u1Spot=b.dataset.u1Spot;label.textContent=b.textContent;b.replaceWith(label);
  }
  const nav=document.querySelector("#mw .nav");nav.innerHTML=u1NavMarkup;nav.setAttribute("aria-label","Primary destinations");
@@ -14,14 +22,14 @@ export function mountU1Scenes(){
  document.querySelector("#mw .header-actions").append(journal);
 }
 export function updateU1Scenes({page,tool,body,collectors,refiners,retained,reaction,fleet,lattice,pressure,available,inquiry}){
- const root=document.getElementById("mw-scene"),selected=tool==="excavation"?"architecture":tool;root.hidden=page!=="work";
+ const root=document.getElementById("mw-scene"),selected=["excavation","worker-detail"].includes(tool)?"workers":tool;root.hidden=page!=="work"||tool==="excavation"||tool==="worker-detail";
  for(const el of root.querySelectorAll("[data-u1-scene]"))el.hidden=el.dataset.u1Scene!==selected;
  const art={body,refiner:refiners.total>0,apparatus:retained||reaction,lattice,pressure},active={refiner:refiners.active>0,apparatus:reaction};
  for(let i=0;i<4;i++){art["collector"+i]=i<collectors.total;active["collector"+i]=i<collectors.active}
  for(let i=0;i<3;i++){art["fleet"+i]=i<fleet.installed;active["fleet"+i]=i<fleet.working}
  for(const el of root.querySelectorAll("[data-u1-art]")){const k=el.dataset.u1Art;el.style.display=art[k]?"":"none";el.classList.toggle("mw-working",!!active[k])}
- const show={draw:true,body:body||available.has("embody"),recover:available.has("recover"),forge:available.has("forge"),animate:available.has("animate")||collectors.total>0,excavation:available.has("developExcavation"),inquiry,allocation:available.has("thermal-allocation"),fleet:available.has("buildManaFurnace")||fleet.installed>0,lattice:available.has("lattice"),pressure:available.has("installPressureChamber")||available.has("expandPressureChamber"),lining:available.has("lining")};
- for(const el of root.querySelectorAll("[data-u1-spot]")){const k=el.dataset.u1Spot;el.hidden=!show[k];if(k==="animate"){const label="Collectors · "+collectors.display;if(el.textContent!==label)el.textContent=label;el.title=collectors.total+" collectors"}if(k==="pressure")el.dataset.go=available.has("installPressureChamber")?"installPressureChamber":"expandPressureChamber"}
+ const show={draw:true,body:body||available.has("embody"),recover:available.has("recover"),forge:available.has("forge"),animate:available.has("animate")||collectors.total>0,excavation:available.has("developExcavation")||available.has("developExcavationTools"),inquiry,allocation:available.has("thermal-allocation"),fleet:available.has("buildManaFurnace")||fleet.installed>0,lattice:available.has("lattice"),pressure:available.has("installPressureChamber")||available.has("expandPressureChamber"),lining:available.has("lining")};
+ for(const el of root.querySelectorAll("[data-u1-spot]")){const k=el.dataset.u1Spot;el.hidden=!show[k];if(k==="animate"&&el.dataset.select==="worker-detail"){el.hidden=!body;el.title="Worker activity, tiers and policies"}else if(k==="animate"){const label="Collectors · "+collectors.display;if(el.textContent!==label)el.textContent=label;el.title=collectors.total+" collectors"}if(k==="pressure")el.dataset.go=available.has("installPressureChamber")?"installPressureChamber":"expandPressureChamber"}
  for(const b of document.querySelectorAll("#mw .nav [data-tool]")){const on=(page==="inquiry"?"workers":page==="work"?selected:null)===b.dataset.tool;b.classList.toggle("active",on);if(on)b.setAttribute("aria-current","page");else b.removeAttribute("aria-current")}
  const j=document.getElementById("u1-journal");j.classList.toggle("active",page==="journal");if(page==="journal")j.setAttribute("aria-current","page");else j.removeAttribute("aria-current");
 }

@@ -51,3 +51,35 @@
 #mw .u1-scene .mw-working{--u1-heat-opacity:.9;--u1-heat-play:running}
 #mw .u1-remedy{padding:3px 6px;color:#e7bc90;font:11px system-ui;border-color:#9b7450;background:#392b22}
 @media(prefers-reduced-motion:reduce){#mw .u1-heat,#mw .u1-scene .worker{animation:none!important}}
+
+/* U3a compact Workshop cards; W1-W3 scene artwork and instruments untouched. */
+#mw .u3-card{margin:8px 0;border:1px solid #786446;border-radius:7px;background:#19222b;min-width:0;color:#d3d3cc}
+#mw .u3-title{display:flex;align-items:center;justify-content:space-between;width:100%;min-height:44px;padding:8px 10px;border:0;background:transparent;color:#eed5a8;font:17px Georgia,serif;text-align:left}
+#mw .u3-body{padding:0 8px 8px}
+#mw .u3-body[hidden]{display:none!important}
+#mw .u3-intro{display:grid;grid-template-columns:46px minmax(0,1fr);gap:8px;align-items:start;margin:0 0 8px}
+#mw .u3-icon{width:46px;height:46px;border-radius:5px;border:1px solid #5c5444;background:#222d36;display:grid;place-items:center;color:#eed5a8}
+#mw .u3-icon svg{width:30px;height:34px}
+#mw .u3-summary{font:600 12px/1.4 system-ui;color:#eed5a8}
+#mw .u3-intro p{font:11px/1.4 system-ui;margin:3px 0;color:#bec9cc}
+#mw .u3-investments{display:grid;grid-template-columns:repeat(var(--u3-columns),minmax(0,1fr));gap:5px;align-items:stretch}
+#mw .u3-investment{min-width:0;display:grid;grid-template-rows:minmax(36px,auto) 44px minmax(32px,auto) minmax(26px,1fr);gap:4px;padding:4px;border:1px solid #66584288;border-radius:5px;background:#111a22;overflow-wrap:anywhere}
+#mw .u3-transition{color:#eed5a8;font:600 12px/1.25 system-ui;align-content:center}
+#mw .u3-primary{width:100%;min-width:0;min-height:44px;border:1px solid #a98b5d;border-radius:5px;background:linear-gradient(#574931,#2c261e);color:#eed5a8;font:600 11px system-ui;padding:3px;overflow-wrap:anywhere}
+#mw .u3-primary:disabled{border-color:#625747;background:#24282b;color:#a3a5a2}
+#mw .u3-terms{display:flex;align-content:start;align-items:flex-start;flex-wrap:wrap;gap:2px 4px}
+#mw .u3-term{display:inline-flex;align-items:center;gap:2px;border:0;background:none;padding:2px;color:#c5bba5;min-height:24px;font:11px/1.2 system-ui;font-variant-numeric:tabular-nums;max-width:100%;overflow-wrap:anywhere}
+#mw .u3-term svg{width:13px;height:15px;flex:none}
+#mw .u3-resource-mana{color:#8bdce7}#mw .u3-resource-material,#mw .u3-resource-matrix{color:#acbec0}#mw .u3-resource-remains,#mw .u3-resource-compact{color:#c5bba5}#mw .u3-resource-crystal{color:#c5a7e6}#mw .u3-resource-cinder{color:#d9a05c}
+#mw .u3-deficits{font:10px/1.3 system-ui;color:#e5b386;min-height:26px}
+#mw .u3-committed{color:#bce3d7}
+#mw .u3-help{display:flex;justify-content:flex-end;margin-top:4px}
+#mw .u3-help button{width:44px;height:44px;border:1px solid #786446;border-radius:5px;background:#222d36;color:#eed5a8}
+#mw [data-u1-scene="workers"] button.hotspot:not([hidden]):not(:disabled):is(:hover,:focus-visible,:active){border-color:#f3c77f;color:#ffe4b4;box-shadow:0 0 12px #e0b26988}
+#mw .u3-excavation{padding:10px;border:1px solid #786446;border-radius:7px;background:#19222b}
+#mw .u3-excavation svg{width:100%;height:92px}
+#mw #u3-detail{position:fixed;inset:0;margin:auto;width:min(480px,calc(100vw - 28px));max-width:none;height:max-content;max-height:calc(100dvh - 28px);padding:0;border:0;border-radius:8px;background:transparent;overflow:auto}
+#mw #u3-detail:not([open]){display:none!important}#mw #u3-detail[open]{display:block}#mw #u3-detail::backdrop{background:#0008}
+#mw #u3-detail .completion-result{background:linear-gradient(#19222b,#111921);padding:14px}
+#mw #u3-detail .controls{flex-wrap:wrap}
+@media(max-width:350px){#mw .u3-body{padding:0 5px 5px}#mw .u3-investments{gap:3px}#mw .u3-investment{padding:3px}#mw .u3-term{font-size:10px}#mw .u3-transition{font-size:11px}}

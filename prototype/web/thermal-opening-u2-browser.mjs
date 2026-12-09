@@ -23,8 +23,8 @@ try{
    for(const [seed,kind] of [[api.submit(api.start(),{type:"protectLichCommitment"}),"opening"],[weak,"weak"],[charged,"charged"]]){
     const p=await ctx.newPage(),errors=[];p.on("pageerror",e=>errors.push(e.message));await p.addInitScript(({save})=>{let clock=0,tick;Object.defineProperty(performance,"now",{value:()=>clock});window.setInterval=f=>(tick=f,1);window.u2Tick=ms=>{clock+=ms;tick()};localStorage.setItem("mortifacture-conversion-74",JSON.stringify({save,ui:{portraitPage:"work",portraitTool:"lich",portraitDetail:false}}))},{save:api.save(seed)});
     await p.goto(file.href);const state=()=>p.evaluate(()=>window.u2State),nav=k=>p.locator('#mw .nav [data-tool="'+k+'"]'),fit=()=>p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1&&document.getElementById("mw").scrollWidth<=document.getElementById("mw").clientWidth+1);
-    const before=await state();assert.equal(await p.locator("#mw-mode").evaluate(e=>e.tagName),"SPAN");assert.equal(await p.locator("#mw-scene button[data-select]").count(),0);await nav("workers").click();
-    const inquiry=p.locator('#mw-content [data-select="inquiry"]');assert.equal(await inquiry.count(),kind==="opening"?0:1);assert(await fit());
+    const before=await state();assert.equal(await p.locator("#mw-mode").evaluate(e=>e.tagName),"SPAN");assert.equal(await p.locator('#mw-scene [data-u1-scene="workers"] button[data-select]').count(),3);await nav("workers").click();
+    const inquiry=p.locator('#mw-scene [data-u1-scene="workers"] [data-select="inquiry"]:not([hidden])');assert.equal(await inquiry.count(),kind==="opening"?0:1);assert(await fit());
     if(kind!=="opening"){
      await inquiry.click();await p.locator('#mw-content [data-go="trialConductionThermal"]').click();assert(await p.locator("#w3-conduction").isVisible());assert(await fit());
      const quote=(mode,C,route)=>api.conductionDraft(before,C,mode,route).quote;
@@ -45,7 +45,7 @@ try{
    for(const gesture of ["pointer","keyboard"]){
     const p=await ctx.newPage(),errors=[];p.on("pageerror",e=>errors.push(e.message));
     await p.addInitScript(({save})=>{let clock=0,tick;Object.defineProperty(performance,"now",{value:()=>clock});window.setInterval=f=>(tick=f,1);window.u2Tick=ms=>{clock+=ms;tick()};localStorage.setItem("mortifacture-conversion-74",JSON.stringify({save,ui:{portraitPage:"work",portraitTool:"workers",portraitDetail:false}}))},{save:api.save(charged)});
-    await p.goto(file.href);await p.locator('#mw-content [data-select="inquiry"]').click();await p.locator('#mw-content [data-go="trialConductionThermal"]').click();await p.locator('[data-proof-plan="bank"]').click();
+    await p.goto(file.href);await p.locator('#mw-scene [data-u1-scene="workers"] [data-select="inquiry"]:not([hidden])').click();await p.locator('#mw-content [data-go="trialConductionThermal"]').click();await p.locator('[data-proof-plan="bank"]').click();
     const before=await p.evaluate(()=>window.u2State),old=api.conductionDraft(before,0,"bank"),projected=api.advanceTo(before,before.now+4000),fresh=api.conductionDraft(projected,0,"bank");assert(old.quote.ready&&fresh.quote.ready&&old.quote.signature!==fresh.quote.signature,"real quote change");
     const begin=p.locator("#w3-commission");assert(await begin.isEnabled());await begin.scrollIntoViewIfNeeded();
     if(gesture==="pointer"){const b=await begin.boundingBox();assert(b);await p.mouse.move(b.x+b.width/2,b.y+b.height/2);await p.mouse.down();await p.evaluate(()=>window.u2Tick(4000));await p.mouse.up()}
