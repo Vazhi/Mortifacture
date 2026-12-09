@@ -19,6 +19,7 @@ const sources=[
  "./thermal-opening-furnace-view.mjs",
  "./architecture-view-u3b.mjs",
  "./conduction-view-u2.mjs",
+ "./lich-view-u3c.mjs",
  "./thermal-opening-polish-74-ui.mjs",
 ];
 const src=(await Promise.all(sources.map(read))).map(clean).join("\n")+"\nmountConversionOpening(conversionOpening);";

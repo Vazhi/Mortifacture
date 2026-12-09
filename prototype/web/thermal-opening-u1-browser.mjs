@@ -42,7 +42,7 @@ try{
      await p.keyboard.press("Escape");assert(!await dialog.isVisible());assert.equal(await dialog.evaluate(e=>e.open),false);assert(await opener.evaluate(e=>e===document.activeElement),"Escape must restore focus to the Architecture fleet hotspot");
      assert.deepEqual(await state(),before,"fleet opening and Escape dismissal must not change economic state");
     }
-    await p.locator("#u1-journal").click();assert(await p.getByRole("heading",{name:"Journal",exact:true}).isVisible());await nav("lich").click();assert.deepEqual(await state(),before,"navigation and tooltips must not change economic state");
+    await nav("lich").click();await p.locator("#u1-journal").click();assert(await p.getByRole("heading",{name:"Journal",exact:true}).isVisible());await nav("lich").click();assert.deepEqual(await state(),before,"navigation and tooltips must not change economic state");
     if(i===0){const draw=p.locator('#mw-content [data-admit][data-op="draw"]');assert(await draw.isEnabled());await draw.click();assert.equal((await state()).selected,"draw","fresh physical Draw");assert.deepEqual(await state(),api.submit(before,{type:"select",op:"draw"}),"fresh exact admission");}
     assert.deepEqual(errors,[]);await p.close();
    }

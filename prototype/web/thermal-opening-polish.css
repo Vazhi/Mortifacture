@@ -98,3 +98,22 @@
 #mw .u3b-quantity button{min-width:40px;min-height:40px}
 #mw #u3-detail .policy-section{min-width:0;overflow-wrap:anywhere}
 #mw #u3-detail .policy-section input,#mw #u3-detail .policy-section select{max-width:100%;min-width:0}
+
+/* U3c: compact persistent chrome, explicit sticky resource inspection and Sanctum hotspots. */
+#mw #resources{grid-template-columns:repeat(12,minmax(0,1fr));padding:3px 5px;row-gap:0}
+#mw #resources .resource{grid-column:span 4;min-height:42px;padding:2px 4px}
+#mw #resources.u3c-cinder .u3c-dense{grid-column:span 3}
+#mw #resources .resource[hidden]{display:none!important}
+#mw #resources .resource strong{height:19px;line-height:19px}
+#mw #resources .resource[aria-expanded="true"]{background:#26343e;outline:1px solid #9ae5ee;outline-offset:-1px}
+#mw #resources .u3c-dense svg{width:18px;height:23px}
+#mw #resource-crystal{color:#c5a7e6}#mw #resource-compact{color:#c5bba5}#mw #resource-matrix{color:#acbec0}#mw #resource-cinder{color:#d9a05c}
+#mw #activity{border-top:0;border-bottom:1px solid #65563f;padding:4px 7px}
+#mw #current{display:flex;align-items:center;gap:5px}
+#mw .u3c-activity-icon{flex:none;width:19px;height:24px;color:#bcd8df}
+#mw #u3c-current-text{min-width:0;overflow-wrap:anywhere}
+#mw .u3c-panel-art{display:block;width:130px;height:76px;margin:0 auto 8px;color:#eed5a8}
+#mw [data-u1-scene="lich"] button.hotspot:not([hidden]):not(:disabled):is(:hover,:focus-visible,:active){border-color:#f3c77f;color:#ffe4b4;box-shadow:0 0 12px #e0b26988}
+#mw [data-u3-card="thermalReclaim"] .u3-investments{grid-template-columns:minmax(0,1fr)}
+#mw #info[open]:not(:modal){position:fixed;inset:auto;top:var(--u3c-info-top,110px);left:50%;transform:translateX(-50%);margin:0;width:min(480px,calc(100vw - 18px));max-width:none;max-height:calc(100dvh - var(--u3c-info-top,110px) - 10px);overflow:auto;z-index:30;box-shadow:0 8px 28px #000b;border:1px solid #a58b64}
+@media(max-width:370px){#mw #resources .u3c-dense{gap:2px;padding:2px}#mw #resources .u3c-dense svg{width:13px}#mw #resources .u3c-dense strong{font-size:12px}#mw #resources .u3c-dense span{font-size:10px}}

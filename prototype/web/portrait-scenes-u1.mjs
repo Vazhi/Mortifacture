@@ -4,6 +4,13 @@ const u1NavMarkup="<button class=\"active\" data-tool=\"lich\"><svg viewBox=\"0 
 export function mountU1Scenes(){
  const root=document.getElementById("mw-scene");root.innerHTML=u1SceneMarkup;
  // Preserve original artwork. Only the approved Workshop entry points change.
+ const lich=root.querySelector('[data-u1-scene="lich"]');
+ const phylactery=lich.querySelector('[data-u1-spot="draw"]'),reliquary=lich.querySelector('[data-u1-spot="recover"]'),journal=lich.querySelector('[data-u1-spot="body"]');
+ delete phylactery.dataset.select;phylactery.dataset.u3Detail="phylactery";phylactery.setAttribute("aria-haspopup","dialog");
+ delete reliquary.dataset.go;reliquary.dataset.u3Detail="reliquary";reliquary.setAttribute("aria-haspopup","dialog");
+ delete journal.dataset.select;journal.dataset.u1Spot="journal";journal.dataset.nav="journal";journal.id="u1-journal";journal.textContent="Journal";journal.style.cssText="top:51%;right:6%";
+ // Minimal ledger marker within the accepted Sanctum, not replacement art.
+ lich.querySelector("svg").insertAdjacentHTML("beforeend",'<g transform="translate(302 151)" aria-hidden="true"><path d="M0 8L23 0 46 9 46 30 23 22 0 30Z" fill="#62503c" stroke="#ac9676"/><path d="M3 8L23 3 43 10V25L23 17 3 25Z" fill="#c2ac86" stroke="#7c664c"/><path d="M23 3V17M7 12L19 9M27 9L39 13" stroke="#77674f"/></g>');
  const workshop=root.querySelector('[data-u1-scene="workers"]');
  for(const b of workshop.querySelectorAll(".hotspot")){
   const k=b.dataset.u1Spot;
@@ -26,8 +33,6 @@ export function mountU1Scenes(){
  }
  const nav=document.querySelector("#mw .nav");nav.innerHTML=u1NavMarkup;nav.setAttribute("aria-label","Primary destinations");
  document.getElementById("mw-tools").hidden=true;
- const journal=document.createElement("button");journal.type="button";journal.dataset.nav="journal";journal.id="u1-journal";journal.textContent="Journal";
- document.querySelector("#mw .header-actions").append(journal);
 }
 export function updateU1Scenes({page,tool,body,collectors,refiners,retained,reaction,fleet,lattice,pressure,available,inquiry}){
  const root=document.getElementById("mw-scene"),selected=["excavation","worker-detail"].includes(tool)?"workers":tool;root.hidden=page!=="work"||tool==="excavation"||tool==="worker-detail";
@@ -36,8 +41,8 @@ export function updateU1Scenes({page,tool,body,collectors,refiners,retained,reac
  for(let i=0;i<4;i++){art["collector"+i]=i<collectors.total;active["collector"+i]=i<collectors.active}
  for(let i=0;i<3;i++){art["fleet"+i]=i<fleet.installed;active["fleet"+i]=i<fleet.working}
  for(const el of root.querySelectorAll("[data-u1-art]")){const k=el.dataset.u1Art;el.style.display=art[k]?"":"none";el.classList.toggle("mw-working",!!active[k])}
- const show={draw:true,body:body||available.has("embody"),recover:available.has("recover"),forge:available.has("forge"),animate:available.has("animate")||collectors.total>0,excavation:available.has("developExcavation")||available.has("developExcavationTools"),inquiry,allocation:available.has("thermal-allocation"),fleet:available.has("buildManaFurnace")||fleet.installed>0,lattice:lattice||available.has("lattice")||available.has("condenseMana"),pressure:pressure||available.has("installPressureChamber")||available.has("expandPressureChamber"),lining:available.has("lining")};
+ const show={draw:true,journal:true,recover:true,body:body||available.has("embody"),forge:available.has("forge"),animate:available.has("animate")||collectors.total>0,excavation:available.has("developExcavation")||available.has("developExcavationTools"),inquiry,allocation:available.has("thermal-allocation"),fleet:available.has("buildManaFurnace")||fleet.installed>0,lattice:lattice||available.has("lattice")||available.has("condenseMana"),pressure:pressure||available.has("installPressureChamber")||available.has("expandPressureChamber"),lining:available.has("lining")};
  for(const el of root.querySelectorAll("[data-u1-spot]")){const k=el.dataset.u1Spot;el.hidden=!show[k];if(k==="animate"&&el.dataset.select==="worker-detail"){el.hidden=!body;el.title="Worker activity, tiers and policies"}else if(k==="animate"){const label="Collectors · "+collectors.display;if(el.textContent!==label)el.textContent=label;el.title=collectors.total+" collectors"}if(k==="pressure"||k==="lattice"||k==="fleet")el.setAttribute("aria-haspopup","dialog")}
- for(const b of document.querySelectorAll("#mw .nav [data-tool]")){const on=(page==="inquiry"?"workers":page==="work"?selected:null)===b.dataset.tool;b.classList.toggle("active",on);if(on)b.setAttribute("aria-current","page");else b.removeAttribute("aria-current")}
+ for(const b of document.querySelectorAll("#mw .nav [data-tool]")){const on=(page==="inquiry"?"workers":page==="journal"?"lich":page==="work"?selected:null)===b.dataset.tool;b.classList.toggle("active",on);if(on)b.setAttribute("aria-current","page");else b.removeAttribute("aria-current")}
  const j=document.getElementById("u1-journal");j.classList.toggle("active",page==="journal");if(page==="journal")j.setAttribute("aria-current","page");else j.removeAttribute("aria-current");
 }
