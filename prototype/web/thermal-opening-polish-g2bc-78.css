@@ -1,0 +1,133 @@
+/* Opening polish shared decision layer; original scene art and instrument geometry unchanged. */
+:root{--opening-ink:#eadcc0;--opening-muted:#c4b59a;--opening-edge:#766347;--opening-focus:#a9e6ed;--opening-gap:8px}
+#mw-content .opening-decision,#mw-content .opening-action{display:grid;gap:var(--opening-gap);min-width:0}
+#mw-content .opening-decision{padding:var(--opening-gap);border:1px solid var(--opening-edge);border-radius:6px;color:var(--opening-ink);margin:8px 0}
+#mw-content .opening-decision p,#mw-content .opening-action p{margin:0}
+#mw-content .choice small.opening-terms{display:block;color:var(--opening-muted);font-variant-numeric:tabular-nums}
+#mw-content .choice{min-width:0;min-height:44px}
+#mw-content .controls button,#mw-content .primary,#mw-content .action,#mw-content .secondary,dialog button{min-height:44px}
+#mw-content button:focus-visible,dialog button:focus-visible,dialog select:focus-visible,#mw-content select:focus-visible{outline:2px solid var(--opening-focus);outline-offset:2px}
+#mw-content .line,#mw-content .cost,#mw-content .action-state,#mw-content .readout{font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+#mw-content .controls{flex-wrap:wrap}
+@media(max-width:360px){#mw-content .choice{grid-template-columns:32px minmax(0,1fr) auto}#mw-content .choice .end{font-size:10px}#mw-content .controls{gap:4px}}
+
+/* Canonical aggregate fleet entry: fixed tracks, no activity-dependent content. */
+#mw-content .compact-fleet{border:1px solid var(--opening-edge);border-radius:6px;padding:8px;gap:7px;min-width:0}
+#mw-content .compact-fleet .fleet-heading{display:grid;grid-template-columns:minmax(0,1fr) 44px;align-items:center;min-height:44px;gap:6px}
+#mw-content .compact-fleet .fleet-heading button{width:44px;min-width:0;padding:0}
+#mw-content .compact-fleet .fleet-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;text-align:center}
+#mw-content .compact-fleet .fleet-stat{display:grid;grid-template-rows:2.5em minmax(2.4em,auto);align-items:center;min-width:0;line-height:1.2;font-size:12px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+#mw-content .compact-fleet .fleet-stat span{color:var(--opening-muted)}
+#mw-content .compact-fleet .fleet-stat strong{color:var(--opening-ink);font-size:inherit;min-width:0}
+#mw-content .compact-fleet .fleet-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+#mw-content .compact-fleet .fleet-actions button{min-width:0;width:100%;min-height:44px;padding:6px 2px;white-space:normal;overflow-wrap:anywhere}
+
+/* U1 bounded portrait presentation. */
+#mw .u1-scene{position:relative}
+#mw .u1-scene[hidden],#mw [data-u1-spot][hidden]{display:none!important}
+#mw .u1-scene>svg{display:block;width:100%;height:auto}
+#mw .u1-scene .worker{animation-play-state:paused}
+#mw .u1-scene .mw-working .worker{animation-play-state:running}
+#mw #u1-journal{font:10px system-ui;padding:4px;min-width:42px}
+#mw #u1-journal.active{color:#edcb90;border-color:#a98b5d}
+#mw .u1-action{display:grid;grid-template-columns:36px minmax(0,1fr) minmax(84px,auto);gap:6px;align-items:start;min-width:0;border:1px solid #61543d;border-radius:6px;background:linear-gradient(112deg,#273036,#172028 58%,#171d23);margin:6px 0;padding:8px}
+#mw .u1-icon{width:36px;height:38px;display:grid;place-items:center;border:1px solid #69604e;border-radius:5px;background:radial-gradient(#35434a,#101a22 78%)}
+#mw .u1-icon svg{width:29px;height:32px}
+#mw .u1-action-copy{min-width:0;overflow-wrap:anywhere}
+#mw .u1-action-copy strong{display:block;color:#e9d5b1;font:16px Georgia;margin-bottom:4px}
+#mw .u1-action-copy small{display:block;color:#bce3d7;font:11px/1.35 system-ui}
+#mw .u1-commit{min-width:0;max-width:130px}
+#mw .u1-commit>.action,#mw .u1-commit>.secondary{width:100%;font:600 11px system-ui;padding:6px}
+#mw .u1-terms{display:flex;justify-content:flex-end;flex-wrap:wrap;gap:2px 4px;padding-top:4px}
+#mw .u1-term{display:inline-flex;align-items:center;gap:3px;min-height:26px;padding:2px;border:0;background:none;color:#d6d0c3;font:11px system-ui;font-variant-numeric:tabular-nums}
+#mw .u1-term svg{width:14px;height:16px;flex:none}
+#mw .u1-action-state{grid-column:2/-1;min-height:15px;font:11px/1.35 system-ui;color:#e7bc90;overflow-wrap:anywhere}
+#u1-tooltip{position:fixed;z-index:100;max-width:min(230px,90vw);background:#18212a;border:1px solid #a68b63;border-radius:5px;padding:9px 11px;color:#e5dfd3;font:12px/1.4 system-ui;box-shadow:0 5px 18px #0009}
+@media(max-width:350px){#mw .header{flex-wrap:wrap}#mw .header-actions{margin-left:auto;max-width:100%}#mw .u1-action{grid-template-columns:30px minmax(0,1fr) minmax(76px,auto);gap:5px;padding:6px}#mw .u1-icon{width:30px;height:34px}#mw .u1-commit{max-width:105px}}
+
+/* Keep symbol storage out of layout; productive heat reflects actual working projection. */
+#mw #mw-scene>svg{width:0;height:0;position:absolute;overflow:hidden}
+#mw .u1-heat{opacity:var(--u1-heat-opacity,.25);animation:mwflame 1.5s ease-in-out infinite alternate;animation-play-state:var(--u1-heat-play,paused);transform-box:fill-box;transform-origin:bottom center}
+#mw .u1-scene .mw-working{--u1-heat-opacity:.9;--u1-heat-play:running}
+#mw .u1-remedy{padding:3px 6px;color:#e7bc90;font:11px system-ui;border-color:#9b7450;background:#392b22}
+@media(prefers-reduced-motion:reduce){#mw .u1-heat,#mw .u1-scene .worker{animation:none!important}}
+
+/* U3a compact Workshop cards; W1-W3 scene artwork and instruments untouched. */
+#mw .u3-card{margin:8px 0;border:1px solid #786446;border-radius:7px;background:#19222b;min-width:0;color:#d3d3cc}
+#mw .u3-title{display:flex;align-items:center;justify-content:space-between;width:100%;min-height:44px;padding:8px 10px;border:0;background:transparent;color:#eed5a8;font:17px Georgia,serif;text-align:left}
+#mw .u3-body{padding:0 8px 8px}
+#mw .u3-body[hidden]{display:none!important}
+#mw .u3-intro{display:grid;grid-template-columns:46px minmax(0,1fr);gap:8px;align-items:start;margin:0 0 8px}
+#mw .u3-icon{width:46px;height:46px;border-radius:5px;border:1px solid #5c5444;background:#222d36;display:grid;place-items:center;color:#eed5a8}
+#mw .u3-icon svg{width:30px;height:34px}
+#mw .u3-summary{font:600 12px/1.4 system-ui;color:#eed5a8}
+#mw .u3-intro p{font:11px/1.4 system-ui;margin:3px 0;color:#bec9cc}
+#mw .u3-investments{display:grid;grid-template-columns:repeat(var(--u3-columns),minmax(0,1fr));gap:5px;align-items:stretch}
+#mw .u3-investment{min-width:0;display:grid;grid-template-rows:minmax(36px,auto) 44px minmax(32px,auto) minmax(26px,1fr);gap:4px;padding:4px;border:1px solid #66584288;border-radius:5px;background:#111a22;overflow-wrap:anywhere}
+#mw .u3-transition{color:#eed5a8;font:600 12px/1.25 system-ui;align-content:center}
+#mw .u3-primary{width:100%;min-width:0;min-height:44px;border:1px solid #a98b5d;border-radius:5px;background:linear-gradient(#574931,#2c261e);color:#eed5a8;font:600 11px system-ui;padding:3px;overflow-wrap:anywhere}
+#mw .u3-primary:disabled{border-color:#625747;background:#24282b;color:#a3a5a2}
+#mw .u3-terms{display:flex;align-content:start;align-items:flex-start;flex-wrap:wrap;gap:2px 4px}
+#mw .u3-term{display:inline-flex;align-items:center;gap:2px;border:0;background:none;padding:2px;color:#c5bba5;min-height:24px;font:11px/1.2 system-ui;font-variant-numeric:tabular-nums;max-width:100%;overflow-wrap:anywhere}
+#mw .u3-term svg{width:13px;height:15px;flex:none}
+#mw .u3-resource-mana{color:#8bdce7}#mw .u3-resource-material,#mw .u3-resource-matrix{color:#acbec0}#mw .u3-resource-remains,#mw .u3-resource-compact{color:#c5bba5}#mw .u3-resource-crystal{color:#c5a7e6}#mw .u3-resource-cinder{color:#d9a05c}
+#mw .u3-deficits{font:10px/1.3 system-ui;color:#e5b386;min-height:26px}
+#mw .u3-committed{color:#bce3d7}
+#mw .u3-help{display:flex;justify-content:flex-end;margin-top:4px}
+#mw .u3-help button{width:44px;height:44px;border:1px solid #786446;border-radius:5px;background:#222d36;color:#eed5a8}
+#mw [data-u1-scene="workers"] button.hotspot:not([hidden]):not(:disabled):is(:hover,:focus-visible,:active){border-color:#f3c77f;color:#ffe4b4;box-shadow:0 0 12px #e0b26988}
+#mw .u3-excavation{padding:10px;border:1px solid #786446;border-radius:7px;background:#19222b}
+#mw .u3-excavation svg{width:100%;height:92px}
+#mw #u3-detail{position:fixed;inset:0;margin:auto;width:min(480px,calc(100vw - 28px));max-width:none;height:max-content;max-height:calc(100dvh - 28px);padding:0;border:0;border-radius:8px;background:transparent;overflow:auto}
+#mw #u3-detail:not([open]){display:none!important}#mw #u3-detail[open]{display:block}#mw #u3-detail::backdrop{background:#0008}
+#mw #u3-detail .completion-result{background:linear-gradient(#19222b,#111921);padding:14px}
+#mw #u3-detail .controls{flex-wrap:wrap}
+@media(max-width:350px){#mw .u3-body{padding:0 5px 5px}#mw .u3-investments{gap:3px}#mw .u3-investment{padding:3px}#mw .u3-term{font-size:10px}#mw .u3-transition{font-size:11px}}
+
+/* U3b: shared card grammar, canonical subsystem details. Original scene SVG unchanged. */
+#mw [data-u1-scene="architecture"] button.hotspot:not([hidden]):not(:disabled):is(:hover,:focus-visible,:active){border-color:#f3c77f;color:#ffe4b4;box-shadow:0 0 12px #e0b26988}
+#mw .u3b-panel-art{background:linear-gradient(#1b2931,#111921);border:1px solid #786446;border-radius:6px;margin:6px 0 10px}
+#mw .u3b-panel-art svg{display:block;width:100%;height:84px}
+#mw .u3b-panel-art svg svg{height:auto}
+#mw .u3b-readings{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}
+#mw .u3b-readings>div{padding:6px;background:#111a22;border:1px solid #665842;border-radius:4px;min-width:0;overflow-wrap:anywhere}
+#mw .u3b-readings small{display:block;color:#bec9cc;font-size:11px}
+#mw .u3b-readings b{display:block;color:#eed5a8;font-size:15px}
+#mw .u3b-quantity{display:flex;align-items:center;flex-wrap:wrap;gap:4px;margin:0 0 6px}
+#mw .u3b-quantity span{color:#c5a7e6;font-size:12px;flex:1}
+#mw .u3b-quantity button{min-width:40px;min-height:40px}
+#mw #u3-detail .policy-section{min-width:0;overflow-wrap:anywhere}
+#mw #u3-detail .policy-section input,#mw #u3-detail .policy-section select{max-width:100%;min-width:0}
+
+/* U3c: compact persistent chrome, explicit sticky resource inspection and Sanctum hotspots. */
+#mw #resources{grid-template-columns:repeat(12,minmax(0,1fr));padding:3px 5px;row-gap:0}
+#mw #resources .resource{grid-column:span 4;min-height:42px;padding:2px 4px}
+#mw #resources.u3c-cinder .u3c-dense{grid-column:span 3}
+#mw #resources .resource[hidden]{display:none!important}
+#mw #resources .resource strong{height:19px;line-height:19px}
+#mw #resources .resource[aria-expanded="true"]{background:#26343e;outline:1px solid #9ae5ee;outline-offset:-1px}
+#mw #resources .u3c-dense svg{width:18px;height:23px}
+#mw #resource-crystal{color:#c5a7e6}#mw #resource-compact{color:#c5bba5}#mw #resource-matrix{color:#acbec0}#mw #resource-cinder{color:#d9a05c}
+#mw #activity{border-top:0;border-bottom:1px solid #65563f;padding:4px 7px}
+#mw #current{display:flex;align-items:center;gap:5px}
+#mw .u3c-activity-icon{flex:none;width:19px;height:24px;color:#bcd8df}
+#mw #u3c-current-text{min-width:0;overflow-wrap:anywhere}
+#mw .u3c-panel-art{display:block;width:130px;height:76px;margin:0 auto 8px;color:#eed5a8}
+#mw [data-u1-scene="lich"] button.hotspot:not([hidden]):not(:disabled):is(:hover,:focus-visible,:active){border-color:#f3c77f;color:#ffe4b4;box-shadow:0 0 12px #e0b26988}
+#mw [data-u3-card="thermalReclaim"] .u3-investments{grid-template-columns:minmax(0,1fr)}
+#mw #info[open]:not(:modal){position:fixed;inset:auto;top:var(--u3c-info-top,110px);left:50%;transform:translateX(-50%);margin:0;width:min(480px,calc(100vw - 18px));max-width:none;max-height:calc(100dvh - var(--u3c-info-top,110px) - 10px);overflow:auto;z-index:30;box-shadow:0 8px 28px #000b;border:1px solid #a58b64}
+@media(max-width:370px){#mw #resources .u3c-dense{gap:2px;padding:2px}#mw #resources .u3c-dense svg{width:13px}#mw #resources .u3c-dense strong{font-size:12px}#mw #resources .u3c-dense span{font-size:10px}}
+
+/* G2BC: compact measured readings and persistent single investment group. */
+#mw .nav{grid-template-columns:repeat(4,minmax(0,1fr))}
+#mw .nav button{min-width:0;padding-inline:2px;font-size:12px}
+#mw .u3-intro[hidden]{display:none}
+#mw .u3-investments{background:#141c24;border-radius:6px;padding:4px}
+#mw .u3-investments .u3-help{grid-column:1/-1;margin:0;justify-self:end}
+#mw .u3-investments .u3-help button{border-radius:50%}
+#mw #resources .resource{min-height:58px;min-width:0}
+#mw #resources .g2bc-measured{display:block;font-size:10px;line-height:13px;white-space:nowrap;color:#c4dbe5}
+#mw .g2bc-pressure-steps button{min-width:36px;min-height:40px}
+
+#mw [data-g2bc-idle-selected] .u3-title{box-shadow:inset 2px 0 #d8af6b;color:#f6d295}
+#mw .u3-deficits .u1-remedy{white-space:normal;max-width:100%;overflow-wrap:anywhere}
