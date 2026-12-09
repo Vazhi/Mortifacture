@@ -72,6 +72,7 @@ Prefer one independent lightweight local hourly monitor that reads activity/goal
 ## H8 — Standard dispatch and checkpoint
 Use existing owning issue and links. Minimum Codex dispatch (fail closed if incomplete; concise fields, not repeated paperwork):
 - Pinned approved policy, issue, exact base/branch and exclusive writer; one playable result or bounded verification target, allowed paths/exclusions, relevant evidence and assumptions.
+- Mandatory modular implementation for changed domain responsibilities: identify affected module ownership, narrow interfaces, protected authoritative boundaries and architecture acceptance evidence. Review actual source/diff and task-local dependencies; document and resolve any material exception before acceptance. No unrelated sweep or extra spend implied.
 - One model stream/no children by default; exact authorized delegation if exceptional; owner spending, CI and merge restrictions.
 - Bounded task stages, relevant evidence and applicable owner limits. Follow standing H4 usage/stop rules. Preset elapsed-time, command/check-count, numeric retry, exact test selectors/tiers/timeouts and scheduled no-progress fields are not required; the worker selects appropriate targeted execution within scope.
 - Changed contracts mapped to must-run checks and integration significance, optional/deferred evidence, exact first preservation checkpoint and incremental evidence, terminal conditions and handoff location.
