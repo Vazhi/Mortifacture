@@ -18,7 +18,7 @@ const file=new URL("schema74-u3c-instrumented.html",out);writeFileSync(file,sour
 const browser=await chromium.launch({headless:true,timeout:15000});
 try{for(const width of [320,390,430]){const ctx=await browser.newContext({viewport:{width,height:800}});try{
  for(const [i,seed] of [api.submit(api.start(),{type:"protectLichCommitment"}),paidStokerSeed(false,false,false,"body"),paidStokerSeed(false,false,false,"transmutation"),paidStokerSeed(true)].entries()){
-  const p=await ctx.newPage(),errors=[];p.on("pageerror",e=>errors.push(e.message));await p.addInitScript(({save})=>{Object.defineProperty(performance,"now",{value:()=>0});window.setInterval=()=>1;localStorage.setItem("mortifacture-conversion-74",JSON.stringify({save,ui:{portraitPage:"work",portraitTool:"lich",portraitDetail:false}}))},{save:api.save(seed)});await p.goto(file.href);
+  const p=await ctx.newPage(),errors=[];p.on("pageerror",e=>errors.push(e.message));await p.addInitScript(({save})=>{let clock=0,tick;Object.defineProperty(performance,"now",{value:()=>clock});window.setInterval=f=>(tick=f,1);window.u3cTick=ms=>{clock+=ms;tick()};localStorage.setItem("mortifacture-conversion-74",JSON.stringify({save,ui:{portraitPage:"work",portraitTool:"lich",portraitDetail:false}}))},{save:api.save(seed)});await p.goto(file.href);
   const state=()=>p.evaluate(()=>window.u3cState),nav=k=>p.locator('#mw .nav [data-tool="'+k+'"]'),fit=()=>p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1&&document.getElementById("mw").scrollWidth<=document.getElementById("mw").clientWidth+1);
   const before=await state(),scene=p.locator('[data-u1-scene="lich"]'),dialog=p.locator("#u3-detail");
   assert.equal(await scene.locator("button.hotspot").count(),3);
@@ -29,6 +29,22 @@ try{for(const width of [320,390,430]){const ctx=await browser.newContext({viewpo
   const draw=p.locator('[data-u3-card="draw"]');assert(await draw.isVisible());const collapse=draw.locator("[data-u3-collapse]");await collapse.click();assert.equal(await collapse.getAttribute("aria-expanded"),"false");await nav("architecture").click();assert(await p.locator("#activity").isVisible());assert(await p.locator("#resources").isVisible());await nav("lich").click();assert.equal(await collapse.getAttribute("aria-expanded"),"false");await collapse.click();
   assert.deepEqual(await state(),before,"inspection and collapse are read-only");assert(await fit());
   assert.equal(await p.locator('#mw-content [data-op="condenseMana"],#mw-content [data-go="condenseMana"]').count(),0);
+  // The relocated extraction draft and reclaim button are real, guarded paid actions.
+  if(i===2){
+   const pilot=p.locator('[data-u3-card="thermalPilot"]'),begin=pilot.locator('[data-pilot="once"]'),help=pilot.locator('[data-u3-detail="thermalPilot"]');
+   const quote=(v,dose)=>{const targets=api.pilotOptions(v).map(w=>({id:w.id,firstMember:w.firstMember,cohortCount:w.cohortCount,count:w.maximum})),r={type:"thermalPilot",targets,intensity:0,dose,repeat:false},q=api.pilotPlan(v,r);return {q,r:{...r,signature:q.signature}}};
+   const initial=quote(before,1),old=quote(before,2);assert(initial.q.ready&&old.q.ready);assert.notEqual(initial.q.signature,old.q.signature);
+   await help.focus();await help.press("Enter");assert(await dialog.isVisible());const plus=dialog.locator('[data-extract-dose="1"]');assert(await plus.isEnabled());await plus.press("Enter");assert.deepEqual(await state(),before,"changing extraction dose is draft-only");
+   await p.keyboard.press("Escape");assert(!await dialog.isVisible());assert(await help.evaluate(b=>b===document.activeElement));assert((await pilot.locator(".u3-summary").innerText()).startsWith("2 / "+old.q.capacity+" material"));assert(await begin.isEnabled());
+   const projected=api.advanceTo(before,before.now+4000),fresh=quote(projected,2);assert(fresh.q.ready&&fresh.q.signature!==old.q.signature,"paid refiner completion changes the extraction quote");
+   await begin.scrollIntoViewIfNeeded();
+   if(width===390){await begin.focus();await p.keyboard.down(" ");await p.evaluate(()=>window.u3cTick(4000));await p.keyboard.up(" ")}
+   else{const b=await begin.boundingBox();assert(b);await p.mouse.move(b.x+b.width/2,b.y+b.height/2);await p.mouse.down();await p.evaluate(()=>window.u3cTick(4000));await p.mouse.up()}
+   assert.deepEqual(await state(),projected,"stale relocated extraction activation must not admit");
+   assert(await begin.isEnabled());await begin.click();const paid=await state();assert.deepEqual(paid,api.submit(projected,fresh.r),"fresh extraction submits the exact refreshed dose and terms");const j=api.lichJob(paid);assert(j?.prepaid&&j.integration.signature===fresh.q.signature);
+   await p.evaluate(ms=>window.u3cTick(ms),j.due-paid.now);const settled=await state(),lot=api.status(settled,"thermalReclaim").lots[0];assert(lot?.remaining>0);
+   const reclaim=p.locator('[data-u3-card="thermalReclaim"] [data-u3-lot="'+lot.id+'"]');assert(await reclaim.isEnabled());await reclaim.focus();await reclaim.press("Enter");assert.deepEqual(await state(),api.submit(settled,{type:"reclaim",lotId:lot.id,quantity:lot.remaining}),"canonical reclaim keyboard admission preserves exact live lot");
+  }
   if(i===0){await draw.locator('[data-op="draw"]').click();assert.deepEqual(await state(),api.submit(before,{type:"select",op:"draw"}));assert(await p.locator("#current").getByText(/Draw mana/).isVisible());await p.locator("#stop").click();assert.equal((await state()).selected,null)}
   assert.deepEqual(errors,[]);await p.close();
  }

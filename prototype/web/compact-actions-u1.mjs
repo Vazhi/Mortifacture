@@ -10,11 +10,24 @@ export function renderU1CompactAction({id,title,icon,benefit,button,cost,duratio
 }
 export function mountU1Tooltip(){
  const tip=document.createElement("div");tip.id="u1-tooltip";tip.setAttribute("role","tooltip");tip.hidden=true;document.body.append(tip);
+ const scroll=document.getElementById("mw-scroll");
  let owner=null;const hide=()=>{owner?.removeAttribute("aria-describedby");owner=null;tip.hidden=true};
+ // A physical click/focus may scroll the owner into view before its queued scroll event fires.
+ // Keep the open tooltip anchored while the owner remains visible; do not dismiss on that event.
+ const refresh=()=>{
+  if(!owner)return;
+  if(!owner.isConnected||owner.dataset.u1Tip!==tip.textContent||!owner.getClientRects().length){hide();return}
+  const r=owner.getBoundingClientRect(),s=scroll.getBoundingClientRect(),inScroll=scroll.contains(owner);
+  if(r.right<=Math.max(0,inScroll?s.left:0)||r.left>=Math.min(innerWidth,inScroll?s.right:innerWidth)||r.bottom<=Math.max(0,inScroll?s.top:0)||r.top>=Math.min(innerHeight,inScroll?s.bottom:innerHeight)){hide();return}
+  owner.setAttribute("aria-describedby",tip.id);
+  const w=tip.offsetWidth,h=tip.offsetHeight,below=r.bottom+5,above=r.top-h-5;
+  tip.style.left=Math.max(8,Math.min(innerWidth-w-8,r.left))+"px";
+  tip.style.top=Math.max(8,Math.min(innerHeight-h-8,below+h<=innerHeight-8?below:above))+"px";
+ };
  document.addEventListener("keydown",e=>{if(e.key==="Escape")hide()});
  document.addEventListener("click",e=>{if(owner&&!owner.contains(e.target)&&!tip.contains(e.target))hide()},true);
- document.getElementById("mw-scroll").addEventListener("scroll",hide,{passive:true});
- return {toggle(b){if(owner===b&&!tip.hidden){hide();return}hide();owner=b;tip.textContent=b.dataset.u1Tip;tip.hidden=false;b.setAttribute("aria-describedby",tip.id);const r=b.getBoundingClientRect();tip.style.left=Math.max(8,Math.min(innerWidth-tip.offsetWidth-8,r.left))+"px";tip.style.top=Math.max(8,Math.min(innerHeight-tip.offsetHeight-8,r.bottom+5))+"px"},refresh(){if(owner&&(!owner.isConnected||owner.dataset.u1Tip!==tip.textContent||!owner.getClientRects().length))hide();else if(owner)owner.setAttribute("aria-describedby",tip.id)},hide};
+ scroll.addEventListener("scroll",refresh,{passive:true});
+ return {toggle(b){if(owner===b&&!tip.hidden){hide();return}hide();owner=b;tip.textContent=b.dataset.u1Tip;tip.hidden=false;refresh()},refresh,hide};
 }
 export function renderU1Disclosure(key,label,markup,initiallyOpen=false){return markup?'<details data-disclosure="'+esc(key)+'" data-mw-key="'+esc(key)+'" '+(initiallyOpen?"open":"") + '><summary>'+esc(label)+'</summary>'+markup+'</details>':""}
 

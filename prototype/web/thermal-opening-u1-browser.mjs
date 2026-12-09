@@ -30,8 +30,17 @@ try{
     assert.equal(await p.locator('[data-u1-art="body"]').isVisible(),i>0);
     const fit=()=>p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1&&document.getElementById("mw").scrollWidth<=document.getElementById("mw").clientWidth+1);
     assert(await fit(),"Lich horizontal fit "+width);
-    const term=p.locator('#mw-content [data-u1-tip]').first();await term.click();assert(await p.locator("#u1-tooltip").isVisible());await p.keyboard.press("Escape");assert(!await p.locator("#u1-tooltip").isVisible());
-    await nav("workers").click();await p.locator('[data-u1-scene="workers"]').waitFor({state:"visible"});assert(await fit(),"Workshop fit "+width);
+    const term=p.locator('#mw-content [data-u1-tip]').first(),tip=p.locator("#u1-tooltip");
+    assert.equal(await term.evaluate(b=>b.closest("[data-u3-card]")?.dataset.u3Card),"draw","original first symbol is the canonical Draw Mana compact-card term");
+    const frames=()=>p.evaluate(()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve))));
+    const shown=async()=>{assert(await tip.isVisible(),"compact symbol tooltip remains visible");assert.equal(await tip.getAttribute("role"),"tooltip");assert.equal(await tip.innerText(),await term.getAttribute("data-u1-tip"));assert.equal(await term.getAttribute("aria-describedby"),"u1-tooltip");assert(await tip.evaluate(t=>{const r=t.getBoundingClientRect();return r.left>=0&&r.top>=0&&r.right<=innerWidth+1&&r.bottom<=innerHeight+1&&t.contains(document.elementFromPoint(r.x+r.width/2,r.y+r.height/2))}),"tooltip is on-screen and not occluded")};
+    await term.click();await shown();await frames();await shown();
+    await p.evaluate(()=>{const s=document.getElementById("mw-scroll");s.scrollTop+=s.scrollTop<s.scrollHeight-s.clientHeight-4?4:-4});await frames();await shown();
+    await p.evaluate(()=>window.dispatchEvent(new Event("resize")));await frames();await shown();
+    await p.keyboard.press("Escape");assert(!await tip.isVisible());assert.equal(await term.getAttribute("aria-describedby"),null);assert(await term.evaluate(b=>b===document.activeElement),"Escape preserves symbol focus");
+    await term.press("Enter");await frames();await shown();await term.press("Space");assert(!await tip.isVisible());await term.press("Space");await frames();await shown();await term.click();assert(!await tip.isVisible());assert.deepEqual(await state(),before,"tooltip, scrolling, refresh and keyboard activation are read-only");
+    await term.click();await frames();await shown();
+    await nav("workers").click();assert(!await tip.isVisible(),"outside navigation dismisses tooltip");await p.locator('[data-u1-scene="workers"]').waitFor({state:"visible"});assert(await fit(),"Workshop fit "+width);
     const inquiry=p.locator('#mw-scene [data-u1-scene="workers"] [data-select="inquiry"]:not([hidden])');assert.equal(await inquiry.count(),i>0?1:0);if(i>0){await inquiry.click();await nav("workers").click();}
     await nav("architecture").click();await p.locator('[data-u1-scene="architecture"]').waitFor({state:"visible"});assert(await fit(),"Architecture fit "+width);
     if(i===3){

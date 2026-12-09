@@ -2121,11 +2121,24 @@ function renderU1CompactAction({id,title,icon,benefit,button,cost,duration,missi
 }
 function mountU1Tooltip(){
  const tip=document.createElement("div");tip.id="u1-tooltip";tip.setAttribute("role","tooltip");tip.hidden=true;document.body.append(tip);
+ const scroll=document.getElementById("mw-scroll");
  let owner=null;const hide=()=>{owner?.removeAttribute("aria-describedby");owner=null;tip.hidden=true};
+ // A physical click/focus may scroll the owner into view before its queued scroll event fires.
+ // Keep the open tooltip anchored while the owner remains visible; do not dismiss on that event.
+ const refresh=()=>{
+  if(!owner)return;
+  if(!owner.isConnected||owner.dataset.u1Tip!==tip.textContent||!owner.getClientRects().length){hide();return}
+  const r=owner.getBoundingClientRect(),s=scroll.getBoundingClientRect(),inScroll=scroll.contains(owner);
+  if(r.right<=Math.max(0,inScroll?s.left:0)||r.left>=Math.min(innerWidth,inScroll?s.right:innerWidth)||r.bottom<=Math.max(0,inScroll?s.top:0)||r.top>=Math.min(innerHeight,inScroll?s.bottom:innerHeight)){hide();return}
+  owner.setAttribute("aria-describedby",tip.id);
+  const w=tip.offsetWidth,h=tip.offsetHeight,below=r.bottom+5,above=r.top-h-5;
+  tip.style.left=Math.max(8,Math.min(innerWidth-w-8,r.left))+"px";
+  tip.style.top=Math.max(8,Math.min(innerHeight-h-8,below+h<=innerHeight-8?below:above))+"px";
+ };
  document.addEventListener("keydown",e=>{if(e.key==="Escape")hide()});
  document.addEventListener("click",e=>{if(owner&&!owner.contains(e.target)&&!tip.contains(e.target))hide()},true);
- document.getElementById("mw-scroll").addEventListener("scroll",hide,{passive:true});
- return {toggle(b){if(owner===b&&!tip.hidden){hide();return}hide();owner=b;tip.textContent=b.dataset.u1Tip;tip.hidden=false;b.setAttribute("aria-describedby",tip.id);const r=b.getBoundingClientRect();tip.style.left=Math.max(8,Math.min(innerWidth-tip.offsetWidth-8,r.left))+"px";tip.style.top=Math.max(8,Math.min(innerHeight-tip.offsetHeight-8,r.bottom+5))+"px"},refresh(){if(owner&&(!owner.isConnected||owner.dataset.u1Tip!==tip.textContent||!owner.getClientRects().length))hide();else if(owner)owner.setAttribute("aria-describedby",tip.id)},hide};
+ scroll.addEventListener("scroll",refresh,{passive:true});
+ return {toggle(b){if(owner===b&&!tip.hidden){hide();return}hide();owner=b;tip.textContent=b.dataset.u1Tip;tip.hidden=false;refresh()},refresh,hide};
 }
 function renderU1Disclosure(key,label,markup,initiallyOpen=false){return markup?'<details data-disclosure="'+esc(key)+'" data-mw-key="'+esc(key)+'" '+(initiallyOpen?"open":"") + '><summary>'+esc(label)+'</summary>'+markup+'</details>':""}
 
@@ -3510,7 +3523,7 @@ function mountConversionOpening(api){
   $("resources").classList.toggle("u3c-cinder",!$("resource-cinder").hidden);
   if($("info").open){renderResourceInfo();$("info").style.setProperty("--u3c-info-top",Math.ceil($("resources").getBoundingClientRect().bottom+4)+"px")}
   // No speculative rates in the strip. Original measured/committed readings remain in the inspector.
-  setHTML("mw-content",portraitContent(ts));u1Tooltip.refresh();updateThermalPortrait();
+  setHTML("mw-content",portraitContent(ts));updateThermalPortrait();
   $("mw").dataset.hiddenPage=String(document.hidden||portraitPage!=="work");
  }
  function render(){
@@ -3524,7 +3537,7 @@ function mountConversionOpening(api){
  const j=api.lichJob(v),activity=u3cActivity(api,v,name);$("suspend-all").hidden=!api.population(v);$("activity").classList.toggle("has-workers",!!api.population(v));$("stop").disabled=broken||!activity.stop;$("stop").textContent="Stop";$("suspend-all").textContent=v.suspendAll?"Resume workers":"Pause workers";$("suspend-all").setAttribute("aria-pressed",String(v.suspendAll));portraitReading("u3c-current-text",activity.text,activity.text);$("current").title=activity.text;$("u3c-job-icon").setAttribute("href","#u1-"+activity.icon);$("progress").setAttribute("aria-valuenow",String(Math.round(activity.progress)));if(message!==feedbackSeen){feedbackSeen=message;feedbackUntil=performance.now()+6000}const feedback=message&&performance.now()<feedbackUntil?message:"";for(const id of ["mw-feedback","task-feedback","info-feedback"]){textTo(id,feedback);$(id).title=feedback;$(id).hidden=!feedback}$("progress").firstElementChild.style.width=j?Math.max(0,Math.min(100,(v.now-j.start)/(j.due-j.start)*100))+"%":"0%";
  if($("tasks").open)setHTML("task-content",'<p>Suspend all workers parks independent workers and relays, remembers earlier settings, and never stops the lich. Resume individual cohorts temporarily or resume all workers to restore saved preferences. Use Stop task to stop the lich.</p>'+["lich",...roles].map(k=>'<div class="task-line"><b>'+k+'</b><select data-priority="'+k+'" aria-label="'+k+' priority">'+opt([0,1,2],v.priorities[k]??1)+'</select>'+'</div>').join("")+'<h3>Individual cohorts</h3>'+api.cohortStatus(v).filter(w=>!w.titanId).map(w=>'<div class="task-line"><div><b>'+esc(w.kind)+' × '+num(w.count)+'</b><small>Members '+num(w.firstMember)+'–'+num(w.firstMember+w.count-1)+' · power '+w.power+' · lineage '+w.generation+' · '+(v.suspendAll?(w.resumeDuringAll?"temporarily enabled":"globally suspended")+(w.savedSuspended||w.roleSuspended?" · previously suspended":""):w.savedSuspended?"individually suspended":w.roleSuspended?"role suspended":w.active?"working":"enabled")+'</small></div>'+request({type:"suspendCohort",id:w.id,firstMember:w.firstMember,count:w.count,value:v.suspendAll?!w.suspended:!w.savedSuspended},v.suspendAll?(w.suspended?"Resume temporarily":"Suspend again"):(w.savedSuspended?"Enable cohort":"Suspend cohort"))+'</div>').join("")+openPolicy("production","Production policies"))
  if($("policies").open)setHTML("policy-content",'<div class="controls">'+["proofs","production","equipment","logistics","salvage","recovery"].map(x=>openPolicy(x,x==="proofs"?"construction":x)).join("")+'</div>'+policyHtml(policyPage));
- renderThermalNotice();renderFurnaceOverlay();renderU3Detail();pruneKeyboard();stampIntents();
+ renderThermalNotice();renderFurnaceOverlay();renderU3Detail();pruneKeyboard();stampIntents();u1Tooltip.refresh();
  }
  // The journal and captured state are essential. Optional diagnostics must not prevent their export.
  function playtestRecord(){const record={schema:"thermal-opening-polish-74-candidate",final:api.save(v),state:v},errors={};
