@@ -34,9 +34,9 @@ export function g2dOperatingWindow(current,first,elapsed){
   for(const s of g2dSources){
    const d=Object.fromEntries(Object.keys(total).map(t=>[t,current[s][k][t]-first[s][k][t]]));
    for(const t of Object.keys(total))total[t]+=d[t];
-   if(elapsed&&Object.values(d).some(x=>x!==0n))sources[k].push({source:s,...Object.fromEntries(Object.entries(d).map(([t,n])=>[t,Number(n)/MANA_SCALE/elapsed]))});
+   if(elapsed&&Object.values(d).some(x=>x!==0n))sources[k].push({source:s,...Object.fromEntries(Object.entries(d).map(([t,n])=>[t,Number(n)/MANA_SCALE/elapsed])),net:Number(d.output-d.input-d.loss)/MANA_SCALE/elapsed});
   }
-  actual[k]=Object.fromEntries(Object.entries(total).map(([t,n])=>[t,elapsed?Number(n)/MANA_SCALE/elapsed:0]));
+  actual[k]={...Object.fromEntries(Object.entries(total).map(([t,n])=>[t,elapsed?Number(n)/MANA_SCALE/elapsed:0])),net:elapsed?Number(total.output-total.input-total.loss)/MANA_SCALE/elapsed:0};
  }
  return {actual,sources};
 }
