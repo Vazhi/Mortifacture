@@ -54,7 +54,7 @@ try{
   assert(await p.locator('[data-u3-card="draw"]').isVisible());assert(await p.locator('[data-u3-card="recover"]').isVisible());
   assert.equal(await p.locator('[data-mw-key="g2d-group-mana"]').count(),1);
   assert(await overflow(p));await reading(p,"mana","—/s");
-  const early=await compactCards(p);assert(early.some(b=>!b.active&&!b.disabled),"Available action");assert(early.some(b=>!b.active&&b.disabled),"Unavailable action");
+  const early=await compactCards(p);assert(early.some(b=>!b.active&&!b.disabled),"Available action");
   const previous=await open(drawn,width,oldStandalone),oldHeight=await drawHelpHeight(previous.page),newHeight=await drawHelpHeight(p);
   assert(newHeight<=oldHeight-45,"Draw card compactness: "+oldHeight+" → "+newHeight+" at "+width);
   const oldStrip=await resourceHeight(previous.page),newStrip=await resourceHeight(p);
@@ -79,6 +79,13 @@ try{
   await p.locator("#resource-mana").click();await p.locator("#info").getByRole("button",{name:"Detailed resource flows",exact:true}).click();
   const info=p.locator("#info");for(const text of ["Actual persistent operation","All paid transactions","Conditional configured capacity","Personal and finite commitments"])assert((await info.innerText()).includes(text),text);
   await p.keyboard.press("Escape");assert(await overflow(p));await a.close();
+
+  // Exhaust four mana through real personal recovery; the discovered action remains visible but unaffordable.
+  let empty=drawn;for(let i=0;i<4;i++)empty=work(empty,"recover",1500);
+  assert(!api.status(empty,"recover").ready&&api.status(empty,"recover").visible);
+  const unavailable=await open(empty,width),disabled=unavailable.page.locator('[data-u3-card="recover"] [data-op="recover"]');
+  assert(await disabled.isDisabled());assert.equal(await disabled.evaluate(b=>getComputedStyle(b).backgroundColor),"rgb(37, 46, 55)");
+  await compactCards(unavailable.page);await unavailable.close();
 
   const b=await open(fleet,width),q=b.page,initial=(await b.saved()).save;
   await compactCards(q);let order=await ids(q);adjacent(order,"draw","deepenDraw");adjacent(order,"recover","deepenRecovery");assert(order.indexOf("embody")===-1||order.indexOf("embody")>order.indexOf("deepenRecovery"));
