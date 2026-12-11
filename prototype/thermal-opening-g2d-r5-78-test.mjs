@@ -1,12 +1,13 @@
 import assert from "node:assert/strict";
 import {conversionOpening as api} from "./thermal-opening-polish-78-g2d-r5-engine.mjs";
-import {paidFurnaceFleet} from "./thermal-opening-g2a-78-test.mjs";
+import {paidS3Seed} from "./thermal-opening-s3-77-test.mjs";
+import {conversionOpening as schema77} from "./thermal-opening-polish-77-engine.mjs";
 import {g2dCurrentFlows} from "./web/workshop-resource-view-g2d-r5-78.mjs";
 const replay=v=>assert.deepEqual(api.load(api.save(v)),v);
 const count=(v,op)=>v.events.filter(e=>e.type==="completed"&&e.op===op).length;
 const work=(v,op,ms)=>api.submit(api.advanceTo(api.submit(v,{type:"select",op}),v.now+ms),{type:"stop"});
-let seed=api.load(api.save(paidFurnaceFleet()));
-seed=api.submit(seed,{type:"suspendWorkers",value:true});
+let seed=api.load(JSON.stringify({...JSON.parse(schema77.save(paidS3Seed("refiners"))),schema:api.start().schema}));
+for(const kind of ["collector","refiner"])seed=api.submit(seed,{type:"suspend",kind,value:true});
 function supply(v,op){
  for(let i=0;i<60;i++){
   const c=api.status(v,op).cost;
