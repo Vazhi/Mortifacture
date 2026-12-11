@@ -1,6 +1,6 @@
 # Mortifacture — governing agent instructions
 
-This branch begins the owner-approved Apotheosis redesign through selective reconstruction of the existing game, not a new repository or clean-room rewrite. Read these governing documents before any development:
+This branch begins the owner-approved Apotheosis redesign through selective reconstruction of the existing game, not a new repository or clean-room rewrite. These are authoritative references, not a mandatory startup reading list. H0 of the Hybrid Development Cycle governs context recovery: load only the applicable sections needed for the current finite task.
 
 - [Apotheosis Constitution](docs/Apotheosis%20Constitution.md) — owner-approved game identity, mechanics, persistence and narrative.
 - [Architecture and Coding Brief](docs/Apotheosis%20Architecture%20and%20Coding%20Brief.md) — target architecture, migration and acceptance.
@@ -9,6 +9,13 @@ This branch begins the owner-approved Apotheosis redesign through selective reco
 - [Codex Operating Constitution](docs/Codex%20Operating%20Constitution.md) — bounded implementation, native verification, branch discipline, goals and handoffs under the hybrid cycle.
 - [Verification Policy](docs/Verification%20Policy.md) — retain existing local-first cost controls and explicit hosted CI authorization.
 - [Codex Starter Prompt](docs/Codex%20Starter%20Prompt.md) — session handoff.
+
+## Context budget — mandatory for ChatGPT and Codex
+
+- Start with the current owner request/finite dispatch and latest compact checkpoint in #37 (or its exact pinned handoff), plus relevant governing clauses. For narrow tasks, skip campaign recovery entirely unless it changes the task. Do not retrieve the complete issue discussion, PR stack, governance corpus, historical chats or repository tree by default.
+- Request a single relevant file range, issue body, selected comment, metadata record or patch at a time; use available filtering, pagination and exact paths/SHAs. Prefer <= 8,000 characters of returned evidence per retrieval and <= 24,000 cumulative characters per finite assignment before a deliberate checkpoint. These are behavioral evidence budgets, not measured token limits. If an essential result exceeds a limit, retrieve smaller slices or filter before exposing it to the model; document any necessary bounded expansion and its decision purpose. Do not truncate decisive evidence or omit required checks.
+- No repeated retrieval of unchanged evidence. Summarize tool results as decision, relevant source references and residual uncertainty; no bulk transcripts or full diffs unless indispensable. Stop investigation when the question is answered. At a planned boundary or signs of context pressure, preserve the compact checkpoint and finish the turn; resume in a fresh conversation if needed, without loading old conversation history. Do not claim to observe a context meter that is unavailable.
+- Apply stricter H4 limits and all existing authority/verification gates. These limits do not authorize extra spending, skipped required verification or automatic continuation.
 
 The Apotheosis Constitution supersedes contradictory legacy design and phase instructions, including forced termination, destructive collapse, recovery guarantees, prestige timing and phase scope. Historical Game Design, Technical Contract, Industrial Gameplay, Development Plan, Current Phase, Work Packages, Development Cycle, Evidence Register and issues are audit inputs; preserve valid invariants and evidence, reconcile them during migration and do not blindly reapply stale goals. The prior implementation is preserved at archive/pre-apotheosis-2026-12-03 (8eb2e9f545d335752e633a6f4c495fbff19fc20e). Keep historical pins, artifacts and incompatible saves intact. Do not resume historical main merely because it is the default.
 
