@@ -1,6 +1,14 @@
 # Current phase — D-R.13: Integrated Architectural Economy and Developmental Progression
 
-## Apotheosis migration checkpoint
+## Active entry point (2026-12-11)
+
+Recover live state from [#37 — canonical checkpoint and work queue](https://github.com/Vazhi/Mortifacture/issues/37) and [#54 — active implementation assignment](https://github.com/Vazhi/Mortifacture/issues/54), not from the default branch or old PR descriptions. [Canonical AGENTS](https://github.com/Vazhi/Mortifacture/blob/0a5f406910f0657f1fd138f8e95470de4048f474/AGENTS.md) and [Hybrid H0](https://github.com/Vazhi/Mortifacture/blob/0a5f406910f0657f1fd138f8e95470de4048f474/docs/Hybrid%20Development%20Cycle.md#h0--bounded-autonomy-owner-amendment-2026-12-10) at [policy revision 0a5f4069](https://github.com/Vazhi/Mortifacture/commit/0a5f406910f0657f1fd138f8e95470de4048f474) govern this work until superseded; [adoption](https://github.com/Vazhi/Mortifacture/issues/37#issuecomment-7578571282) and [reconciliation](https://github.com/Vazhi/Mortifacture/issues/37#issuecomment-7578664137) establish the pin even where local gameplay-branch copies predate it. Read the applicable governing design, architecture and verification documents there.
+
+**Accepted technical/presentation checkpoint as of 2026-12-11:** schema 78 (`awakening-conversion-78`), G2B/C r2, [`d0c2e8fe`](https://github.com/Vazhi/Mortifacture/commit/d0c2e8fe57da921988b14d244c117555e84834a2) on draft [PR #81](https://github.com/Vazhi/Mortifacture/pull/81), [Lead disposition](https://github.com/Vazhi/Mortifacture/pull/81#issuecomment-7578330232). Mechanical base [`c9ce0485`](https://github.com/Vazhi/Mortifacture/commit/c9ce04853b3e9becaa1f63a47227b70452ab912d). This is not gameplay acceptance or a release. G2 remains open. [G2D release](https://github.com/Vazhi/Mortifacture/issues/54#issuecomment-7578345174) covers attributed actual persistent productive rates and card grouping, preserving schema 78 mechanics. Forecast admission and progressive upgrades are separately approved, not implemented by r2 or authorized within G2D. Consult #37/#54 for any superseding pin.
+
+See [prototype README](../prototype/README.md) for the matching playable, sources and verification; [Evidence Register](Evidence%20Register.md) distinguishes actual play and technical/approval evidence. The following migration and phase text is retained as historical context, not the current work queue or launch instruction.
+
+## Historical Apotheosis migration checkpoint
 
 The [Apotheosis Constitution](Apotheosis%20Constitution.md) governs the active milestone. The D-R.13 material below records the prior phase. The [existing tracker #37](https://github.com/Vazhi/Mortifacture/issues/37) carries milestone order and [#54](https://github.com/Vazhi/Mortifacture/issues/54) owns this opening slice.
 

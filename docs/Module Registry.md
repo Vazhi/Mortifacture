@@ -2,6 +2,10 @@
 
 Initial dispositions: 2026-12-05. Verified reference: [develop@f9f896f](https://github.com/Vazhi/Mortifacture/commit/f9f896f7ca124fabda1e98e44039b3972eabe56c), schema 68, provisional integration of PR #66. This is an inventory of reviewed responsibilities, not a new design authority, backlog, or execution authorization. [Owner-approved policy](https://github.com/Vazhi/Mortifacture/issues/37#issuecomment-7427841238), [Technical Architect](https://github.com/Vazhi/Mortifacture/issues/37#issuecomment-7428051641), [Independent Auditor](https://github.com/Vazhi/Mortifacture/issues/37#issuecomment-7428082801), [Lead disposition](https://github.com/Vazhi/Mortifacture/issues/37#issuecomment-7428137230). [AGENTS](../AGENTS.md), Hybrid Development Cycle H4/H8 and Verification Policy govern execution; #37 governs current priorities. Line ranges below identify symbols at the reference pin, not permanent line numbers.
 
+## Active entry reference (2026-12-11)
+
+The initial register below is pinned to schema 68; it does not identify the active implementation by itself. The [prototype guide](../prototype/README.md#active-development-entry-2026-12-11) identifies schema 78 G2B/C r2 entry points and actual builder dependency manifest. [#37](https://github.com/Vazhi/Mortifacture/issues/37) and [#54](https://github.com/Vazhi/Mortifacture/issues/54) determine the current pin and writable scope. Apply [canonical AGENTS](https://github.com/Vazhi/Mortifacture/blob/0a5f406910f0657f1fd138f8e95470de4048f474/AGENTS.md) and H0 at 0a5f4069 (or authoritative successor). Existing symbol-level maturity and evidence apply only within verified contracts, not automatically to copied/versioned files; comprehensive active dependency mapping and extraction remain A4, not performed here.
+
 ## Maturity and change rules
 
 - **Experimental:** provisional gameplay, content or presentation; changes within explicit dispatch.
