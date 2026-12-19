@@ -34,3 +34,9 @@ assert.equal(g2dCurrentFlows(api,q).mana.net,103.75);
 q.jobs=[j("stoke",1,{material:80},{mana:440},3000),j("refine",2,{mana:464},{},4000),j("condenseMana","lich",{mana:24},{crystal:6},4000)];assert(Math.abs(g2dCurrentFlows(api,q).mana.net-24.66666666666667)<1e-9);
 q.jobs=[j("draw","lich",{}, {mana:8},4000,{flow:{},outputDelay:2000})];assert.equal(g2dCurrentFlows(api,q).mana.net,0);q.now=2000;assert.equal(g2dCurrentFlows(api,q).mana.net,4);q.jobs=[];assert.equal(g2dCurrentFlows(api,q).mana.net,0);
 console.log("PASS G2D R5 repeat/stop/shortage/replay and current rate terms");
+
+// A foreign schema is rejected without changing an existing current state.
+const original=api.start(),currentSave=api.save(original),foreign=JSON.stringify({...JSON.parse(currentSave),schema:"awakening-conversion-78"});
+assert.throws(()=>api.load(foreign),/Incompatible save/);
+assert.equal(api.save(original),currentSave);
+assert.deepEqual(api.load(currentSave),original);

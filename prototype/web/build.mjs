@@ -45,12 +45,13 @@ const sources=[
 ];
 async function embed(source){return clean(await read(source))}
 async function main(){
- if(process.argv.length!==3||!["--write","--check"].includes(process.argv[2]))throw Error("Usage: node prototype/web/build.mjs --write|--check");
+ if(process.argv.length!==3||!["--write","--check","--promote"].includes(process.argv[2]))throw Error("Usage: node prototype/web/build.mjs --write|--check|--promote");
  await assembleSources();
  const src=(await Promise.all(sources.map(embed))).join("\n")+"\nmountConversionOpening(conversionOpening);";
  const css=(await Promise.all(["./breakthrough-ui.css","./scheduler-ui.css","./thermal-ui.css","./conversion-ui.css","./thermal-opening-polish-g2d-r4-78.css"].map(read))).join("\n");
  const html=(await read("./conversion-ui.html")).replace("<!--STYLE-->",()=>"<style>"+css+"</style>").replace("<!--SCRIPT-->",()=>"<script>"+src.replace(/<\/script/gi,"<\\/script")+"</script>");
  if(process.argv.includes("--write"))await writeFile(new URL("./development.html",import.meta.url),html);
- if(process.argv.includes("--check")){const committed=await read("./development.html");if(html!==committed){const digest=s=>createHash("sha256").update(s).digest("hex");throw Error("Standalone candidate stale: generated "+digest(html)+" vs committed "+digest(committed)+". Regenerate from same source revision.")}console.log("Standalone candidate matches deterministic source build.")}
+ if(process.argv.includes("--check")||process.argv.includes("--promote")){const committed=await read("./development.html");if(html!==committed){const digest=s=>createHash("sha256").update(s).digest("hex");throw Error("Standalone candidate stale: generated "+digest(html)+" vs committed "+digest(committed)+". Regenerate from same source revision.")}console.log("Standalone candidate matches deterministic source build.")}
+ if(process.argv.includes("--promote"))await writeFile(new URL("./stable.html",import.meta.url),html.replace('data-build-slot="development"','data-build-slot="stable"'));
 }
 if(process.argv[1]&&pathToFileURL(process.argv[1]).href===import.meta.url)await main();

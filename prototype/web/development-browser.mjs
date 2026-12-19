@@ -3,7 +3,7 @@ import {chromium} from "playwright";
 import {conversionOpening as api} from "../engine.mjs";
 import {paidFurnaceFleet} from "../paid-fixture.mjs";
 import {g2dCurrentFlows,g2dCurrentRate} from "./workshop-resource-view-g2d-r5-78.mjs";
-const key="mortifacture-conversion-78",artifact=new URL("./development.html",import.meta.url);
+const key="mortifacture-development-"+api.start().schema,artifact=new URL("./development.html",import.meta.url);
 const browser=await chromium.launch({headless:true,timeout:15000});
 const seed=api.load(api.save(paidFurnaceFleet()));
 async function open(){

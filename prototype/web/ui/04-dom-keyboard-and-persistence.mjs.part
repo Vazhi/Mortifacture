@@ -78,22 +78,5 @@
   if(portraitDetail){const restored=find(choice);if(restored){const route=portraitLocation(restored);portraitPage=route.page;portraitTool=route.tool??portraitTool}else portraitDetail=false}
   eventIndex=v.events.length;broken=false;message="";notice="";last=performance.now();lastSave=last;
  }
- function showSaveCompatibility(){
-  const note=document.createElement("p");
-  note.className="muted";
-  let prior=[];
-  try{prior=Object.keys(legacyArtifacts).filter(version=>localStorage.getItem("mortifacture-conversion-"+version)!==null)}catch{}
-  const stored=prior.length?"This browser stores earlier autosaves separately for "+(prior.length===1?"schema ":"schemas ")+prior.join(" and ")+". ":"";
-  note.textContent=stored+"This build uses schema "+saveVersion+". Start a new civilization or load a schema "+saveVersion+" save. To continue an earlier run, choose its standalone. ";
-  for(const [index,[version,href]] of Object.entries(legacyArtifacts).entries()){
-   const link=document.createElement("a");
-   link.href=href;
-   link.textContent="schema "+version+" standalone";
-   if(index)note.append(" or ");
-   note.append(link);
-  }
-  note.append(". To export an earlier autosave, reopen its original file first.");
-  $("save-status").after(note);
- }
  function restore(){try{const data=JSON.parse(localStorage.getItem(key)||"null");if(data){restoreSession(api.load(data.save),data.ui)}}catch(e){message="Stored save was not loaded: "+e.message;autosaveBlocked=true;reportAutosave("Stored save could not be loaded. Automatic saving is paused to preserve it. Load a save or explicitly begin again to resume automatic saving.")}}
  const families=["Thermal"],sharedTabs=["Work","Build","Discover","Evolve","Strategy"],familyOps=new Set(["condenseMana","compactRemains","densifyMaterial","installCompression","expandCompression","installPressureChamber","expandPressureChamber","installCirculation","expandCirculation","circulate","installRelay","expandRelay","developTransmutation","developConduction","developAssembly"]);

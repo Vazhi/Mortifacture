@@ -18,3 +18,5 @@ The numbered `.mjs.part` files are contiguous source compartments in lexical ord
 - Both: `scripts/local-ci.sh full`
 
 The builder assembles the native sources before checking or writing development HTML. Run it before invoking individual native tests directly. No historical suites or legacy fallback.
+
+Stable and development have independent autosave namespaces. Development starts fresh under schema 79. After acceptance, `node prototype/web/build.mjs --promote` promotes the checked development build to the stable slot without changing its simulation or overwriting its save namespace.
