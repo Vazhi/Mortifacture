@@ -1,0 +1,11 @@
+## Experimental and archived scope
+
+- Experimental: prices, multipliers, recipes, thresholds, progression and provisional Thermal balance, Binding/Runic redesign, UI (prototype/web/conversion-ui.mjs and styles), later campaign. Mechanically established execution of a recipe does not certify its experiential value. Do not freeze these content values under architectural protection.
+- Archived: original historical pins and evidence via [Historical Index](../../../Historical%20Index.md), [Evidence Register](../../../Evidence%20Register.md), [#42](https://github.com/Vazhi/Mortifacture/issues/42), schema66 `d1306403196f599257d7e887799449a9c8617633` and schema67 `7a4a8dae80e36ae67885a23e634bd9488ba00e72`. Do not overwrite or reinterpret them. Current schema68 integrated baseline is not a claim of human acceptance or a freeze of the working tree.
+
+## Evidence and limits
+
+- [PR64 native evidence reconciliation](https://github.com/Vazhi/Mortifacture/pull/64#issuecomment-7406315499): named smoke20/20 includes heap/deferred and relevant mana arithmetic; inventory4/4 and targeted3/3 reported, full107/108 with mixed Assembly fixture failure; exact final-tree caveat. [Exact-pin independent adapter review](https://github.com/Vazhi/Mortifacture/pull/64#issuecomment-7406411793) is V8 adapter, not native/browser.
+- [PR66 exact corrected native report](https://github.com/Vazhi/Mortifacture/pull/66#issuecomment-7414874783) at `a945455781f41fb208690b20e4af0f23136b1d2e`, integrated unchanged at reference. [Auditor](https://github.com/Vazhi/Mortifacture/pull/66#issuecomment-7415080731), [Architect](https://github.com/Vazhi/Mortifacture/pull/66#issuecomment-7415155569), [integration](https://github.com/Vazhi/Mortifacture/issues/37#issuecomment-7415186575). Actual paid witness and replay, not a broad matrix or human acceptance.
+- Primitive blobs and direct test blob `3416bedba420e9882f67e29c8f50a59d92251571` match recovered evidence pins per independent audit. No fresh native execution, raw local log/checkpoint inspection, full green claim, or universal contract certification; earlier historical source fetch failed. Reuse precise evidence, retain negative results, only run focused residual cases if needed under a later authorized dispatch.
+

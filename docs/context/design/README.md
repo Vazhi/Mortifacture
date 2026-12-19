@@ -1,7 +1,11 @@
-# Gameplay design / Game Director
+# Gameplay design
 
-Own player-facing design proposals, not implementation or fundamental design approval. Identify the player ambition, competing investments, preparation, commitment, consequences, adaptation and earned capability. Early pure Thermal should reward consequential engineering choices rather than obligatory clicks, prescribed routes or arbitrary waiting. Stable accumulation and lawful unexpectedly strong strategies are legitimate.
+Propose meaningful player choices and productive loops, not prescribed solutions or needless clicks. Owner retains fundamental design and experiential acceptance. Read actual relevant feedback and only the needed canonical contract:
+- [Identity, loop, disciplines and design authority](constitution/foundations.md)
+- [Lifecycle, discovery and risk](constitution/lifecycle.md)
+- [Harvest, Ascension and world legacy](constitution/world-prestige.md)
+- [Narrative and ending — spoilers](constitution/narrative-spoilers.md)
+- [Interface](../interface/design-contract.md)
+- [Playable milestone direction](playable-milestone.md)
 
-Read the current owner question and relevant player feedback or mechanic evidence. Consult the [design constitution](../../Apotheosis%20Constitution.md) V1–V3 for identity, loop and disciplines; V4–V8 only for lifecycle, risk, progression, Harvest or world-history questions; V9 only for narrative (spoilers); V10 only when interface affects the decision. Read the current mechanics/source only where claims depend on them. Use [economy](../economy/README.md) for a material economic question or [interface](../interface/README.md) for interaction design, not as compulsory reviews.
-
-Return concrete alternatives, player-facing tradeoffs, assumptions, the proposed outcome and what evidence would disprove the expected improvement. Distinguish human feedback from inference. Escalate changes to governing mechanics to Lead/owner.
+Return concrete alternatives, tradeoffs, assumptions and falsifiable outcome; distinguish human evidence from inference. Consult economy or interface context only when consequential.

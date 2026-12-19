@@ -1,6 +1,6 @@
 # Codex operating constitution
 
-Codex owns implementation and native technical evidence for the current finite assignment. The [Hybrid Development Cycle](../../Hybrid%20Development%20Cycle.md) governs delegation and allocation; H4/H8 and stricter explicit owner restrictions govern admission, expenditure, retry, verification and termination. The owner retains design and spending authority; Lead owns assignment and integration.
+Codex owns implementation and native technical evidence for the current finite assignment. [H4 allocation](policy/codex-allocation.md) and [H8 dispatch](policy/dispatch.md) and stricter explicit owner restrictions govern admission, expenditure, retry, verification and termination. The owner retains design and spending authority; Lead owns assignment and integration.
 
 ## Execution
 

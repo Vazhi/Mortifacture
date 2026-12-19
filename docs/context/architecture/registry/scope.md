@@ -1,0 +1,20 @@
+# Module Registry
+
+Initial dispositions: 2026-12-05. Verified reference: [develop@f9f896f](https://github.com/Vazhi/Mortifacture/commit/f9f896f7ca124fabda1e98e44039b3972eabe56c), schema 68, provisional integration of PR #66. This is an inventory of reviewed responsibilities, not a new design authority, backlog, or execution authorization. [Owner-approved policy](https://github.com/Vazhi/Mortifacture/issues/37#issuecomment-7427841238), [Technical Architect](https://github.com/Vazhi/Mortifacture/issues/37#issuecomment-7428051641), [Independent Auditor](https://github.com/Vazhi/Mortifacture/issues/37#issuecomment-7428082801), [Lead disposition](https://github.com/Vazhi/Mortifacture/issues/37#issuecomment-7428137230). [AGENTS](../../../../AGENTS.md), Hybrid Development Cycle H4/H8 and Verification Policy govern execution; #37 governs current priorities. Line ranges below identify symbols at the reference pin, not permanent line numbers.
+
+## Maturity and change rules
+
+- **Experimental:** provisional gameplay, content or presentation; changes within explicit dispatch.
+- **Established:** integrated, mechanically evidenced responsibility; scoped changes must preserve applicable contracts and revalidate affected callers.
+- **Protected:** reviewed stable responsibility, read-only for ordinary work. A dedicated justified change requires Lead scope and appropriate independent review; owner approval where fundamental design or spending is affected. Protection is reversible, not a proof of universal correctness or a filesystem lock.
+- **Archived:** original historical artifacts, journals, evidence and revision pins preserved for reproduction; not instructions to continue obsolete gameplay.
+
+The Architect proposes actual boundaries and evidence; the Auditor challenges readiness; the Lead records disposition. Human acceptance applies to experiential responsibilities, not pure arithmetic. A material defect or changed contract/dependency triggers reassessment; unchanged evidence is reusable. Do not promote entire mixed-maturity paths, freeze mutable prices or require broad regression suites merely because a module exists.
+
+## Scoped modification and review
+
+Every finite dispatch names exact base, one writer, writable paths, read-only dependencies and expected protected blobs/modes, changed contracts, required evidence and H4/H8 limits. Reading Protected responsibilities is allowed; no unauthorized modification, deletion, rename, copy-replacement, semantic bypass, weakened oracle or registry self-promotion. A file with symbol-level protection requires semantic review of those symbols; do not pretend path checks enforce partial-file protection. Both primitive files may be declared entirely read-only for unrelated UI work without upgrading their maturity.
+
+Check candidate tree against pinned base, including additions, deletes and both sides of renames, staged/unstaged/untracked local changes when using a local checkout. For local automated checks use NUL-delimited paths and exact allowlist, verify protected blob/mode, reject traversal/symlink substitution; don't treat ignored source or generated copies as loopholes. Review actual dependency direction and semantic contracts in addition to path checks. Preserve and report unexpected changes; no unauthorized reset/delete. Connector-only work checks published candidate tree and cannot attest to owner local worktree. Generated standalone is derivative, not permission to change protected source; rebuild and check parity for authorized runtime changes. No hooks, CI or new guard infrastructure authorized here.
+
+Next useful boundary: authoritative read-only economic/progression projections for #54, then narrow ledger extraction only if necessary for actual causal attribution. No blanket refactor or speculative family framework. Keep scheduler/mana arithmetic stable while balancing or redesigning legal gameplay. Later entitlement or codec extraction only for demonstrated need. Pending focused primitive residual checks do not block unrelated player-facing work.

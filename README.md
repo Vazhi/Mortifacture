@@ -14,21 +14,11 @@ The schema 52 owner developmental playtest reached Foundry and exported a record
 
 Current priorities: enjoyable pure Thermal progression, substantial earned numerical growth, cascading investment and intuitive economic/progression feedback. See [development tracker #37](https://github.com/Vazhi/Mortifacture/issues/37) and [Thermal milestone #54](https://github.com/Vazhi/Mortifacture/issues/54). The schema 68 baseline was provisionally integrated; schema 69 adds the targeted liquidity correction. Mechanical evidence and owner playtest feedback do not constitute gameplay acceptance. Ancient technology, world reconstruction, Genesis and civilization mastery prestige remain deferred.
 
-## Governing documentation
-| Document | Purpose |
-|---|---|
-| [Apotheosis Constitution](docs/Apotheosis%20Constitution.md) | Governing game design |
-| [Architecture and Coding Brief](docs/Apotheosis%20Architecture%20and%20Coding%20Brief.md) | Target architecture and acceptance |
-| [Hybrid Development Cycle](docs/Hybrid%20Development%20Cycle.md) | Governing coordination, bounded execution (H4/H8), review and integration |
-| [Codex Operating Constitution](docs/Codex%20Operating%20Constitution.md) | Execution within the Hybrid cycle |
-| [Verification Policy](docs/Verification%20Policy.md) | Local-first evidence and explicit hosted-CI permission |
-| [Development Lead Prompt](docs/Development%20Lead%20Prompt.md) | Lead session initialization |
-| [Codex Starter Prompt](docs/Codex%20Starter%20Prompt.md) | Execution session handoff |
-| [AGENTS.md](AGENTS.md) | Development entrypoint and precedence |
-| [Module Registry](docs/Module%20Registry.md) | Reviewed module contracts, maturity, evidence and change boundaries |
-| [Historical Index](docs/Historical%20Index.md) · [Evidence Register](docs/Evidence%20Register.md) | Historical documentation, pinned evidence and limitations |
+## Governing context
 
-Historical Game Design, phase plans, Technical Contract, Work Packages and Development Cycle are audit inputs, not competing governing instructions. Preserve valid historical evidence under the precedence in AGENTS.
+[Agent entry](AGENTS.md) · [Task context folders](docs/context/README.md) · [Historical evidence](docs/Historical%20Index.md) · [Evidence register](docs/Evidence%20Register.md).
+
+Historical documents are audit inputs, not current instructions. Read only the relevant task context.
 
 ## Running existing prototypes
 See [prototype README](prototype/README.md) for historical launch and scoped native test commands. These are versioned experiments, not release builds of the latest design. Do not import old saves into incompatible candidates. Historical artifacts remain pinned; current technical and human acceptance are tracked separately in #37.

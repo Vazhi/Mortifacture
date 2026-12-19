@@ -1,6 +1,6 @@
 # Prototype and verification entrypoint
 
-The [Apotheosis Constitution](../docs/Apotheosis%20Constitution.md) governs the game design and the [Hybrid Development Cycle](../docs/Hybrid%20Development%20Cycle.md) governs development. Prior requirements and evidence are preserved in the [Historical Index](../docs/Historical%20Index.md) and [Evidence Register](../docs/Evidence%20Register.md).
+The [Apotheosis Constitution](../docs/context/design/constitution/foundations.md) governs the game design and the [Hybrid Development Cycle](../docs/context/shared/authority.md) governs development. Prior requirements and evidence are preserved in the [Historical Index](../docs/Historical%20Index.md) and [Evidence Register](../docs/Evidence%20Register.md).
 
 ## Current and historical candidates
 
@@ -21,7 +21,7 @@ Historical legacy regression only (not a routine current gate):
 ```sh
 node prototype/run-tests.mjs
 ```
-On the latest active branch, see [Hybrid Development Cycle](../docs/Hybrid%20Development%20Cycle.md) and [Verification Policy](../docs/Verification%20Policy.md). Focused schema 69 liquidity check (run only when authorized):
+On the latest active branch, see [Hybrid Development Cycle](../docs/context/shared/authority.md) and [Verification Policy](../docs/context/verification/policy/evidence.md). Focused schema 69 liquidity check (run only when authorized):
 ```sh
 node prototype/thermal-liquidity-tests.mjs
 node prototype/web/build-conversion-opening.mjs --check

@@ -1,22 +1,11 @@
 # Mortifacture — agent entry point
 
-Advance meaningful playable gameplay within the owner's approved design. The active development branch is not historical main. Work from the current request or finite Lead dispatch and the actual candidate; preserve existing work and avoid competing writers.
+Advance the requested outcome within owner-approved design and actual authority. Work from the current request or finite dispatch and exact candidate, not historical main. Preserve existing work, exclusive write ownership, recoverable source and evidence. Own routine reversible decisions and tactics; escalate material design decisions, expenditure, destructive actions and genuine blockers. Diagnose first failure; after two materially similar failures change approach or hand off, subject to stricter binding stops.
 
-## Authority, not micromanagement
+**Load by task:** choose the requested task from [context routes](docs/context/README.md) or use the path in the dispatch. Read only that entry and necessary canonical files/evidence; add other contexts only when needed. No full corpus, mandatory startup audit, compatibility pointers, retrieval quotas or invented approvals. [Shared authority](docs/context/shared/authority.md) governs autonomy and pre-alpha policy.
 
-- Choose implementation, investigation, tools, sequencing and routine reversible decisions independently within scope. Do not invent permission gates, compulsory specialist rounds, arbitrary context quotas or additional process requirements. Escalate material design choices, unauthorized expenditure, destructive changes and genuine blockers only.
-- Retrieve the minimum relevant evidence: current assignment, affected modules, exact revisions and applicable rules. These references are not a startup reading list. Expand when necessary for correctness; reuse evidence, checkpoint compactly, and abandon unproductive loops. Diagnose first failure; after two materially similar failures change approach or hand off, subject to any earlier binding stop.
-- Preserve paid accounting, deterministic replay, lawful emergent interactions, modular boundaries, current-schema correctness and recoverable source/evidence. Historical compatibility is deferred under the [owner directive](https://github.com/Vazhi/Mortifacture/issues/54#issuecomment-7608680795). Do not destroy owner data or mistake tests for enjoyable gameplay.
-- Use the smallest decisive verification; record actual environment, results, limitations and candidate. Preserve coherent work early on scoped branches/PRs. Nonblocking defects go to the backlog; material correctness and human acceptance gates remain.
-- Codex follows the binding H4/H8 allocation and stop rules, including any stricter explicit owner restrictions; no independent merge, routine /goal, unapproved delegation, automatic next assignment or additional spending. Hosted CI requires separate explicit owner approval for each run. Local verification and scoped repository operations are authorized within the dispatch.
+Preserve paid accounting, deterministic replay, lawful emergence, modular boundaries and current-schema correctness. Historical save compatibility and migration are out of scope. Preserve pinned source/evidence and owner data; obsolete development saves/fixtures may be discarded. Incompatible semantics require a distinct schema/storage identity and non-destructive import rejection. Do not build legacy compatibility infrastructure.
 
-## References (consult applicable sections only)
+Use the smallest decisive authorized verification; report actual candidate, evidence and limits. Nonblocking imperfections belong in backlog; material correctness and human acceptance gates remain. Codex follows binding [H4](docs/context/implementation/policy/codex-allocation.md), [H8](docs/context/implementation/policy/dispatch.md) and stricter owner limits. No independent Codex merge, routine /goal, unauthorized delegation, automatic next task, extra expenditure or hosted CI without separate owner authorization.
 
-- [Apotheosis Constitution](docs/Apotheosis%20Constitution.md) — design authority.
-- [Architecture and Coding Brief](docs/Apotheosis%20Architecture%20and%20Coding%20Brief.md), [Module Registry](docs/Module%20Registry.md) — architecture and contracts.
-- [Hybrid Development Cycle](docs/Hybrid%20Development%20Cycle.md) — workflow, role authority, H0 autonomy, H4/H8 Codex boundaries, integration.
-- [Verification Policy](docs/Verification%20Policy.md) — evidence and expenditure.
-- [Development Lead Prompt](docs/Development%20Lead%20Prompt.md), [Codex Operating Constitution](docs/Codex%20Operating%20Constitution.md), [Codex Starter Prompt](docs/Codex%20Starter%20Prompt.md) — role entry points.
-- [Issue #37](https://github.com/Vazhi/Mortifacture/issues/37) — canonical tracker; read the relevant compact checkpoint only.
-
-Historical policies and baseline archives are evidence, not current assignments. Never claim unsupported execution, communication, verification or acceptance.
+[Issue #37](https://github.com/Vazhi/Mortifacture/issues/37) is the canonical tracker; read the relevant compact checkpoint only when needed. Historical policies are evidence, not current assignments. Never claim unsupported execution, communication, verification or acceptance.
