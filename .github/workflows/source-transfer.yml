@@ -1,0 +1,23 @@
+name: Current source transfer
+on:
+  push:
+    branches: [ci/approved]
+    paths: ['.github/transfer-request.txt']
+permissions:
+  contents: read
+jobs:
+  source:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: e77a5358874e7a7bc4ddccee6c829daf7213e1c2
+          persist-credentials: false
+      - name: Package current tracked source
+        run: git archive --format=zip --output="$RUNNER_TEMP/mortifacture-current.zip" HEAD
+      - uses: actions/upload-artifact@v6
+        with:
+          name: current-source
+          path: ${{ runner.temp }}/mortifacture-current.zip
+          retention-days: 1
