@@ -1,0 +1,43 @@
+ const numericStockLimit=Object.fromEntries(keys.map(k=>[k,Number.MAX_SAFE_INTEGER]));
+ const structureStock=v=>v.titans.lots.reduce((n,l)=>n+l.remaining,0);
+ function inventoryStatus(v){
+  const free=available(v),spendable=uncommitted(v),protectedStock={remains:structureStock(v)};
+  return Object.fromEntries(keys.map(k=>[k,{
+   owned:v.stock[k],available:free[k],uncommitted:spendable[k],
+   allocated:v.stock[k]-free[k],protected:protectedStock[k]??0
+  }]));
+ }
+ // Ordinary inventory has no decay. Retain the canonical flow clock for
+ // continuous fuel accounting and automatic dispatch of waiting work.
+ const flowTick=1000;
+ const nextFlowTick=now=>(Math.floor(now/flowTick)+1)*flowTick;
+ function flowQuote(j){const s=j.integration?.sustain;return {duration:j.due-j.start,count:j.n,mana:(j.out.mana??0)/j.n,...(j.outputDelay?{outputDelay:j.outputDelay}:{}),...(s?{ritual:true,outputDelay:s.warmup,feedSchedule:s.schedule,setup:s.setup}:{}),drain:(j.cost.mana??0)/j.n,fuel:Object.fromEntries(Object.entries(j.cost).filter(([k,x])=>k!=="mana"&&x>0).map(([k,x])=>[k,x/j.n]))}}
+ function flowRemaining(j,k,type){if(!j.flow)return j[type][k]??0;const d=channelDelta(flowQuote(j),j.flow.elapsed,j.due-j.start);return type==="out"?(k==="mana"?d.mana.whole+(d.mana.fraction>0?1:0):0):(k==="mana"?((d.drain?.whole??0)+(d.drain?.fraction>0?1:0)):d.fuel[k]??0)}
+ function nextFuelWake(v){let next=Infinity;for(const j of v.jobs){if(!j.flow)continue;const at=j.start+nextPhysicalBoundary(flowQuote(j),j.flow.elapsed);if(at>v.now)next=Math.min(next,at)}return next}
+ function payFlowFuel(v,j,cost){
+  // The forecasting shadow and actual channels use the same whole-unit debit.
+  // Local stock allocations are bookkeeping within that stock, not extra costs.
+  if(!Object.values(cost).some(n=>n!==0))return;
+  need(settleGrossResources(v,cost),"Invalid channel fuel settlement");
+  const kind=worker(v,j.actor)?.kind;for(const [k,n] of Object.entries(cost)){if(!n)continue;let remaining=n;const c=v.circulation;if(localConsumer(v,j)&&c.resource===k){const used=Math.min(c.stored,remaining);c.stored-=used;c.consumed+=used;remaining-=used;if(used)evt(v,"circulationConsumed",{resource:k,kind:c.kind,quantity:used,jobId:j.id})}for(const r of v.relays.filter(r=>kind&&r.kind===kind&&r.resource===k)){const used=Math.min(r.stored,remaining);r.stored-=used;r.consumed+=used;remaining-=used;if(used)evt(v,"relayConsumed",{id:r.id,resource:k,kind,quantity:used,jobId:j.id})}}}
+ function flowOrder(v){return v.jobs.filter(j=>j.flow).sort((a,b)=>b.priority-a.priority||service(v,a)-service(v,b)||rank(v,a)-rank(v,b)||a.id-b.id)}
+ function paidFlow(j,elapsed=j.flow.elapsed){const d=channelDelta(flowQuote(j),0,elapsed);return {...d.fuel,...(d.drain?{mana:d.drain.whole+d.drain.fraction/MANA_SCALE}:{})}}
+ function flowPlans(v,t){const shadow={...v,stock:{...v.stock},stats:{...v.stats,spent:{...v.stats.spent}},events:[],circulation:{...v.circulation},relays:v.relays.map(r=>({...r})),jobs:v.jobs.map(j=>j.flow?{...j,flow:{...j.flow}}:j)};const plans=[];for(const j of flowOrder(shadow)){const q=flowQuote(j),from=j.flow.elapsed,to=Math.min(q.duration,t-j.start);if(to<=from)continue;const funded=fundedThrough(q,from,to,jobAvailable(shadow,j)),delta=channelDelta(q,from,funded);payFlowFuel(shadow,j,delta.fuel);j.flow.elapsed=funded;plans.push({id:j.id,q,from,to,funded,length:funded-from})}return plans}
+ function availableManaMicro(v){return manaMicro(available(v).mana,v.manaFraction)}
+ function manaWake(v,limit){if(!v.jobs.some(j=>j.flow&&(j.cost.mana??0)>0))return Infinity;const t=Math.min(limit,nextFlowTick(v.now));if(t<=v.now)return Infinity;const plans=flowPlans(v,t),hit=firstManaShortage(availableManaMicro(v),plans,t-v.now);return hit===null?Infinity:v.now+hit}
+ function creditDebit(v,produced,spent){const p=manaPair(manaMicro(v.stats.produced.mana,v.manaProducedFraction)+produced),s=manaPair(manaMicro(v.stats.spent.mana,v.manaSpentFraction)+spent),b=manaPair(manaMicro(v.stock.mana,v.manaFraction)+produced-spent);v.stats.produced.mana=p.whole;v.manaProducedFraction=p.fraction;v.stats.spent.mana=s.whole;v.manaSpentFraction=s.fraction;v.stock.mana=b.whole;v.manaFraction=b.fraction}
+ function accrueChannels(v,t){
+  const old=v.now,hasDrain=v.jobs.some(j=>j.flow&&(j.cost.mana??0)>0);if(hasDrain&&t>old){const plans=flowPlans(v,t),hit=firstManaShortage(availableManaMicro(v),plans,t-old);if(hit!==null){const at=old+hit;if(at>old+1)accrueChannels(v,at-1);v.now=at;const j=lichJob(v);need(j?.flow&&(j.cost.mana??0)>0,"Unsupported simultaneous mana consumers");evt(v,"channelFuelBlocked",{jobId:j.id,actor:j.actor,count:j.n,elapsed:j.flow.elapsed,needed:{mana:1/MANA_SCALE}});cancelLich(v,"Continuous mana supply exhausted");v.now=at-1;accrueChannels(v,t);return}}
+  v.now=t;let produced=0n,spent=0n;
+  for(const j of flowOrder(v)){const q=flowQuote(j),from=j.flow.elapsed,to=Math.min(q.duration,t-j.start);if(to<=from)continue;const funded=fundedThrough(q,from,to,jobAvailable(v,j)),delta=channelDelta(q,from,funded);
+   payFlowFuel(v,j,delta.fuel);if(g2dPersistentJob(j))g2dObservation.record(v,j.op,delta.fuel,{}, {manaOutput:manaMicro(delta.mana.whole,delta.mana.fraction),manaInput:delta.drain?manaMicro(delta.drain.whole,delta.drain.fraction):0n});produced+=manaMicro(delta.mana.whole,delta.mana.fraction);if(delta.drain)spent+=manaMicro(delta.drain.whole,delta.drain.fraction);j.flow.elapsed=funded;
+   const before=channelDelta(q,0,from),after=channelDelta(q,0,funded),earned=after.mana.whole-before.mana.whole,debited=(after.drain?.whole??0)-(before.drain?.whole??0),cap=v.capability.active,ind=v.industrial.active?.current;if(cap&&t>cap.start&&t<=cap.end){for(const k of raw)cap.metrics.cost[k]+=(delta.fuel[k]??0)+4*(delta.fuel[dense[k]]??0)+(k==="mana"?debited:0);if(j.actor!=="lich")cap.metrics.output.mana+=earned}if(ind&&j.actor!=="lich"&&t>ind.start&&t<=ind.end)ind.work.mana+=earned;
+   if(funded<to){evt(v,"channelFuelBlocked",{jobId:j.id,actor:j.actor,count:j.n,elapsed:funded,needed:channelDelta(q,funded,Math.min(q.duration,funded+1)).fuel});if(j.actor==="lich")cancelLich(v,"Channel fuel unavailable");else interrupt(v,j)}
+  }
+  creditDebit(v,produced,spent);
+ }
+ function advanceFlows(v,t){
+  for(let next=nextFlowTick(v.now);next<=t&&v.jobs.some(j=>j.flow);next+=flowTick)accrueChannels(v,next);
+  accrueChannels(v,t);
+ }
+

@@ -1,0 +1,99 @@
+ function patchPortrait(parent,fresh){
+  const incoming=[...fresh.childNodes];
+  for(let i=0;i<incoming.length;i++){
+   const next=incoming[i];let old=parent.childNodes[i];
+   if(!old){parent.append(next);continue}
+   if(old.nodeType!==next.nodeType||old.nodeName!==next.nodeName||controlKey(old)!==controlKey(next)){
+    const key=controlKey(next),match=key&&[...parent.childNodes].slice(i+1).find(n=>controlKey(n)===key);
+    if(match){parent.insertBefore(match,old);old=match}else{parent.insertBefore(next,old);continue}
+   }
+   if(old.nodeType===3||old.nodeType===8){if(old.nodeValue!==next.nodeValue)old.nodeValue=next.nodeValue;continue}
+   if(old.nodeType!==1)continue;
+   const ledgerRow=old.dataset.trialId||old.dataset.titanTarget||old.dataset.furnaceField,editing=!ledgerRow&&old.matches("input,select,textarea")&&(old===document.activeElement||drafts.has(old)),value=editing?old.value:null;
+   for(const a of [...old.attributes])if(a.name!=="open"&&!next.hasAttribute(a.name))old.removeAttribute(a.name);
+   for(const a of [...next.attributes])if(a.name!=="open"&&old.getAttribute(a.name)!==a.value)old.setAttribute(a.name,a.value);
+   patchPortrait(old,next);
+   if(ledgerRow&&old.value!==next.value)old.value=next.value;
+   if(editing&&old.value!==value){if(old.matches("select")&&![...old.options].some(x=>x.value===value)){const stale=document.createElement("option");stale.value=value;stale.textContent="Selection changed — choose again";stale.disabled=true;stale.dataset.staleChoice="true";old.append(stale);drafts.set(old,value)}old.value=value}
+  }
+  while(parent.childNodes.length>incoming.length)parent.lastChild.remove();
+ }
+ function setHTML(id,s){
+  const el=$(id);if(!el||rendered[id]===s)return;
+  const fresh=document.createElement("template");fresh.innerHTML=s;patchPortrait(el,fresh.content);rendered[id]=s;
+ }
+ // Native Space activates on release; retain the same displayed binding as a pointer hold.
+ // Cancellation drops the element reference but suppresses the outstanding Space release.
+ function cancelKeyboard(reason="cancelled"){if(keyboardIntent?.activationKey===" "&&!keyboardIntent.released)cancelledSpace=reason;keyboardIntent=null}
+ function keyboardAvailable(h){const b=h.element;return b.isConnected&&!b.disabled&&!b.hidden&&!b.closest("dialog:not([open]),[hidden]")&&document.activeElement===b&&controlKey(b)===h.key}
+ function pruneKeyboard(){if(keyboardIntent&&!keyboardAvailable(keyboardIntent))cancelKeyboard("invalidated")}
+ function expireKeyboard(h){setTimeout(()=>{if(keyboardIntent===h)keyboardIntent=null},0)}
+ function keyboardDown(e){
+  if(e.key==="Escape"){cancelKeyboard();return}
+  if(e.key!==" "&&e.key!=="Enter")return;
+  const b=e.target.closest?.("button");if(e.key===" "&&e.repeat)return;
+  cancelKeyboard();if(e.key===" ")cancelledSpace=null;
+  if(!b||b!==document.activeElement||b.disabled||e.defaultPrevented||e.isComposing||e.altKey||e.ctrlKey||e.metaKey)return;
+  // A keyboard activation must not discard an outstanding pointer's original binding.
+  // Pointer release still compares its own snapshot even after a keyboard command.
+  const h={element:b,key:controlKey(b),activationKey:e.key,binding:displayedIntent.get(b),released:e.key==="Enter"};keyboardIntent=h;
+  if(e.key==="Enter")expireKeyboard(h);
+ }
+ function keyboardUp(e){
+  if(e.key!==" ")return;
+  const h=keyboardIntent;
+  if(cancelledSpace){const reason=cancelledSpace;cancelledSpace=null;e.preventDefault();if(reason==="invalidated")requote();return}
+  if(h?.activationKey!==" ")return;
+  if(e.defaultPrevented||!keyboardAvailable(h)||e.target!==h.element){keyboardIntent=null;e.preventDefault();return requote()}
+  h.released=true;
+  // The keyup default action is the native click. Never synthesize another activation.
+  expireKeyboard(h);
+ }
+ document.addEventListener("keydown",keyboardDown,true);
+ document.addEventListener("keyup",keyboardUp,true);
+ document.addEventListener("focusout",e=>{if(keyboardIntent?.element===e.target)cancelKeyboard()},true);
+ document.addEventListener("pointerdown",e=>{if(e.isPrimary!==false){cancelKeyboard();pressedControl=e.target.closest?.("button,[role=button],summary,input,select,textarea")??null;heldIntent=pressedControl?{element:pressedControl,key:controlKey(pressedControl),binding:displayedIntent.get(pressedControl),disabled:!!pressedControl.disabled}:null;captureEdit(pressedControl)}},true);
+ document.addEventListener("pointerup",()=>{pressedControl=null;if(heldIntent?.binding?.request&&(!heldIntent.element.isConnected||!heldIntent.disabled&&heldIntent.element.disabled||!sameBinding(heldIntent.binding,commandBinding(heldIntent.element))))requote()},true);
+ document.addEventListener("pointercancel",()=>{pressedControl=null;heldIntent=null},true);
+ window.addEventListener("blur",()=>{pressedControl=null;heldIntent=null;cancelKeyboard()});
+ function saveUI(){return {uiVersion:"78-g2bc",proofIntent:trialEdits.trialConductionThermal?.initialized?restoreG2bcProof(trialEdits.trialConductionThermal):null,participantReturn,ack:[...seen],muted:[...muted],screen,choice,sceneContinued,batches,completion,tutorial,portraitPage,portraitTool,portraitFamily,portraitDetail,thermalNoticeEvent,empowerDrafts,u3Collapsed:[...u3Collapsed]}}
+ function reportAutosave(problem){if(problem===autosaveProblem)return;autosaveProblem=problem;const button=$("menu-open"),status=$("autosave-status");button.textContent=problem?"Save!":"⋯";button.setAttribute("aria-label",problem?"Session options — automatic save unavailable":"Session options");button.title=problem;status.textContent=problem;status.hidden=!problem}
+ function persist(){if(autosaveBlocked)return false;try{localStorage.setItem(key,JSON.stringify({save:api.save(v),ui:saveUI()}));reportAutosave("");return true}catch{reportAutosave("Automatic save failed. Export a save before closing this session.");return false}}
+ function replaceSession(state,u){restoreSession(state,u);autosaveBlocked=false;return persist()}
+ // Normalize the incoming simulation before replacing the running civilization.
+ function restoreSession(state,u={}){resetNeedle();
+  if(!u||typeof u!=="object"||Array.isArray(u))u={};
+  if(!state.lichCommitmentProtection)state=api.submit(state,{type:"protectLichCommitment"});
+  if(state.suspendAll&&!state.resumeLichDuringAll)state=api.submit(state,{type:"suspendWorkers",value:true});
+  allocationConfirmation=null;if($("allocation-confirm").open)$("allocation-confirm").close();
+  if($("milestone").open)$("milestone").close();thermalNoticeEvent=null;
+  v=state;pressedControl=null;deficitReturn=null;resetInteraction();empowerDrafts=restoreEmpowerDrafts(u.empowerDrafts);u3Collapsed=new Set(Array.isArray(u.u3Collapsed)?u.u3Collapsed.filter(k=>typeof k==="string"):[]);portraitFamily=["Thermal","Binding","Runic"].includes(u.portraitFamily)?u.portraitFamily:"Thermal";portraitTool=["lich","workers","architecture","excavation","worker-detail"].includes(u.portraitTool)?u.portraitTool:"lich";portraitPage=["work","inquiry","journal"].includes(u.portraitPage)?u.portraitPage:"work";portraitDetail=typeof u.portraitDetail==="boolean"?u.portraitDetail:!!(u.portraitPage==="legacy"||u.portraitPage==="inquiry"||!u.portraitPage&&state.discoveries.embody&&u.choice&&!["draw","recover","embody"].includes(u.choice));participantReturn=u.uiVersion==="78-g2bc"&&u.participantReturn?.source==="trialConductionThermal"&&typeof u.participantReturn.target==="string"?{source:"trialConductionThermal",target:u.participantReturn.target}:null;expandedExperiment=null;resourceInfoKey=null;resourceInfoOrigin=null;resourceInfoDetailed=false;if($("info").open)$("info").close();trialEdits={};const restoredProof=u.uiVersion==="78-g2bc"?restoreG2bcProof(u.proofIntent):null;if(restoredProof)trialEdits.trialConductionThermal={...restoredProof,initialized:true};titanEdits={};titanLot="";titanSpans={};rendered={};
+  lastGain={};lastWorkerFailure={};for(const e of v.events)recordGain(e);
+  if(typeof u.tutorial==="boolean")tutorial=u.tutorial;flowSamples=[];screen=typeof u.screen==="string"?u.screen:"Work";choice=typeof u.choice==="string"?u.choice:"draw";completion=null;
+  // Retired presentation-only wrapper: restore its active detail to the canonical Architecture list.
+  if(choice==="direction"){if(portraitDetail){portraitPage="work";portraitTool="architecture";portraitDetail=false;screen="Work"}choice="draw"}
+  const saved=u.completion;if(saved&&Number.isSafeInteger(saved.event)&&saved.source===choice&&[...sharedTabs,...families].includes(saved.category)&&completedChoice(choice,v.events[saved.event]))completion={event:saved.event,source:saved.source,category:saved.category};
+  const pending=Object.hasOwn(u,"thermalNoticeEvent")?u.thermalNoticeEvent:completion?.event;if(Number.isSafeInteger(pending)&&isThermalMilestone(v.events[pending]))thermalNoticeEvent=pending;
+  seen=new Set(Array.isArray(u.ack)?u.ack.filter(x=>typeof x==="string"):[]);muted=new Set(Array.isArray(u.muted)?u.muted.filter(x=>typeof x==="string"):[]);sceneContinued=!!u.sceneContinued;batches={};for(const k of roles){let n=u.batches?.[k];if(Number.isSafeInteger(n)&&n>0)batches[k]=n}
+  if(portraitDetail){const restored=find(choice);if(restored){const route=portraitLocation(restored);portraitPage=route.page;portraitTool=route.tool??portraitTool}else portraitDetail=false}
+  eventIndex=v.events.length;broken=false;message="";notice="";last=performance.now();lastSave=last;
+ }
+ function showSaveCompatibility(){
+  const note=document.createElement("p");
+  note.className="muted";
+  let prior=[];
+  try{prior=Object.keys(legacyArtifacts).filter(version=>localStorage.getItem("mortifacture-conversion-"+version)!==null)}catch{}
+  const stored=prior.length?"This browser stores earlier autosaves separately for "+(prior.length===1?"schema ":"schemas ")+prior.join(" and ")+". ":"";
+  note.textContent=stored+"This build uses schema "+saveVersion+". Start a new civilization or load a schema "+saveVersion+" save. To continue an earlier run, choose its standalone. ";
+  for(const [index,[version,href]] of Object.entries(legacyArtifacts).entries()){
+   const link=document.createElement("a");
+   link.href=href;
+   link.textContent="schema "+version+" standalone";
+   if(index)note.append(" or ");
+   note.append(link);
+  }
+  note.append(". To export an earlier autosave, reopen its original file first.");
+  $("save-status").after(note);
+ }
+ function restore(){try{const data=JSON.parse(localStorage.getItem(key)||"null");if(data){restoreSession(api.load(data.save),data.ui)}}catch(e){message="Stored save was not loaded: "+e.message;autosaveBlocked=true;reportAutosave("Stored save could not be loaded. Automatic saving is paused to preserve it. Load a save or explicitly begin again to resume automatic saving.")}}
+ const families=["Thermal"],sharedTabs=["Work","Build","Discover","Evolve","Strategy"],familyOps=new Set(["condenseMana","compactRemains","densifyMaterial","installCompression","expandCompression","installPressureChamber","expandPressureChamber","installCirculation","expandCirculation","circulate","installRelay","expandRelay","developTransmutation","developConduction","developAssembly"]);

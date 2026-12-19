@@ -1,0 +1,81 @@
+ function portraitAmount(whole,fraction=0){
+  if(whole>=1000){
+   const suffixes=["","k","M","B","T","q"],order=Math.min(suffixes.length-1,Math.floor(Math.log10(whole)/3)),unit=1000**order;
+   const scaled=whole/unit,places=scaled>=100?0:scaled>=10?1:2,scale=10**places;
+   const value=Math.floor(whole/(unit/scale))/scale;
+   return String(value)+suffixes[order];
+  }
+  if(!fraction)return String(whole);
+  const digits=whole>=100?1:2,part=Math.floor(fraction/10**(6-digits));
+  if(whole===0&&part===0)return "<0.01";
+  return whole+"."+String(part).padStart(digits,"0");
+ }
+ const textTo=(id,value)=>{const el=$(id),s=String(value);if(el.textContent!==s)el.textContent=s};
+ function portraitReading(id,short,exact){textTo(id,short);const el=$(id);if(el.title!==exact)el.title=exact}
+
+ const showSVG=(id,visible)=>{const el=$(id),display=visible?"":"none";if(el.style.display!==display)el.style.display=display};
+ const setPressed=(el,active)=>{el.classList.toggle("active",active);const s=String(active);if(el.getAttribute("aria-pressed")!==s)el.setAttribute("aria-pressed",s)};
+ // One navigation model. Each available action belongs to a contextual destination,
+ // not to a second Work/Build/Discover/Evolve/Strategy tab strip.
+ const portraitPersonal=new Set(["draw","recover","embody","deepenDraw","deepenRecovery","thermalPilot","refine","compactRemains","densifyMaterial","idleDefault"]);
+ const portraitWorker=new Set(["thermal-allocation","developExcavation","developExcavationTools","animate","forge","createStoker","createChanneler","createAssembler","empower","advance","assembly","release","reclaimForm","depowerForm","repurposeForm","recovery","titans","runes","embedRune","eraseRune","masterRune","joinTitan","separateTitan","harvestStructure","fragmentStructure"]);
+ const portraitJournal=new Set(["ledger","history"]);
+ function portraitLocation(c){
+  if(c.thermalRecord||c.conductionRecord||c.researchUpgrade?.bought)return {page:"journal"};
+  if(c.researchUpgrade||c.thermal||c.trial||Object.hasOwn(api.trials,c.id))return {page:"inquiry"};
+  if(portraitJournal.has(c.id))return {page:"journal"};
+  if(Object.hasOwn(u3bCanonical,c.id))return {page:"work",tool:"architecture"};
+  if(portraitPersonal.has(c.id)||c.id==="recovery"||c.stage)return {page:"work",tool:"lich"};
+  if(portraitWorker.has(c.id)||c.correction||c.titans||c.runes)return {page:"work",tool:"workers"};
+  return {page:"work",tool:"architecture"};
+ }
+ function portraitInquiryChoice(ts){
+  const items=ts.find(t=>t.name===portraitFamily)?.items??[];
+  const choices=items.filter(c=>!c.researchUpgrade&&portraitLocation(c).page==="inquiry");return choices.length===1&&ts.flatMap(t=>t.items).filter(c=>portraitLocation(c).page==="inquiry").length===1?choices[0].id:null;
+ }
+ function portraitOpenInquiry(){
+  const id=portraitInquiryChoice(tabs());portraitDetail=!!id;
+  if(id){initializeProofEntry(id);choice=id;screen=portraitFamily;completion=null;expandedExperiment=null;seen.add(id)}
+ }
+ function portraitRoute(page,tool=null){
+  portraitPage=page;portraitDetail=false;if(tool)portraitTool=tool;
+  if(page==="inquiry"){portraitTool="workers";}
+  render();if(page==="work"&&tool)scrollPortraitWorkspace();else $("mw-scroll").scrollTop=0;persist();
+ }
+ function portraitBack(){
+  const previous=choice;portraitDetail=false;render();scrollPortraitWorkspace();
+  const target=[...$("mw-content").querySelectorAll("[data-go],[data-op]")].find(b=>(b.dataset.go??b.dataset.op)===previous&&!b.disabled);
+  for(let ancestor=target?.parentElement;ancestor;ancestor=ancestor.parentElement)if(ancestor.tagName==="DETAILS")ancestor.open=true;
+  target?.scrollIntoView({block:"nearest"});target?.focus({preventScroll:true});persist();
+ }
+ function selectPortraitFamily(f){
+  if(!families.includes(f))return;
+  portraitFamily=f;$("mw-mode-menu").hidden=true;$("mw-mode").setAttribute("aria-expanded","false");
+  if(portraitPage==="inquiry")portraitOpenInquiry();
+  // Retain the shared contextual workspace in every family. Never submit on view change.
+  render();persist();$("mw-mode").focus({preventScroll:true});
+ }
+ function portraitHead(label,title,description,shared=true){
+  return '<div class="sectionlabel" data-mw-key="heading">'+esc(label)+'<span class="shared">'+(shared?"NEUTRAL":esc(portraitFamily.toUpperCase()))+'</span></div><h3 data-mw-key="title">'+esc(title)+'</h3><div class="desc" data-mw-key="description">'+esc(description)+'</div>';
+ }
+ function portraitChoice(c,icon="structure",desc=null){
+  if(!c)return "";
+  const end=c.current?"In progress":c.ready||c.researchUpgrade?.ready?"Ready":c.complete?"Retained":c.trial||c.thermal||c.researchUpgrade?"Prepare":c.missing?.length?"Blocked":"›";
+  return '<button class="choice" data-go="'+esc(c.id)+'" data-mw-key="'+esc(c.id)+'"><span class="choice-icon">'+portraitIcons[icon]+'</span><span><strong>'+esc(c.title)+'</strong><small>'+esc(desc??(actionBenefit(c)||"Inspect actual terms"))+(c.cost&&!c.complete?'<small class="opening-terms">'+esc(money(c.cost)+" · "+seconds(c.duration??0)+(c.trial||c.thermal||c.stage||!Object.hasOwn(api.ops,c.id)?"":" · "+actionCadence(c)))+'</small>':"")+'</small></span><span class="end">'+esc(end)+'</span></button>';
+ }
+ function portraitAction(c,label,primary=true){
+  if(!c?.visible||c.complete)return "";
+  const disabled=!c.ready||c.current||broken,icon={draw:"mana",recover:"remains",embody:"skull",animate:"skull"}[c.id]??"hammer";
+  const button='<button class="'+(primary?"action":"secondary")+'" data-admit="'+actionMode(c)+'" data-op="'+esc(c.id)+'" '+(disabled?"disabled":"")+'>'+esc(actionLabel(c,label))+'</button>';
+  const remedies={};for(const reason of c.missing??[]){const m=/^Need [0-9]+ more (remains|mana)$/.exec(reason),op=m&&({remains:"recover",mana:"draw"}[m[1]]);if(op&&find(op))remedies[reason]=op}
+  return renderU1CompactAction({id:c.id,title:c.title,icon,benefit:actionBenefit(c),button,cost:c.cost,duration:c.duration,missing:c.ready?[]:c.missing,current:c.current,remedies});
+ }
+ function idleActionControl(){return '<label class="idle-action" data-mw-key="idle-action"><span>Lich idle action</span><select id="default-select" aria-label="Lich idle action" title="Optional work when selected work cannot continue"><option value="">None</option>'+api.defaultOptions(v).map(op=>'<option value="'+esc(op)+'" '+(v.defaultAction===op?"selected":"")+'>'+esc(name(op))+'</option>').join("")+'</select></label>'}
+ const portraitDetailGroup=renderU1Disclosure;
+ function u3ActionButton(q,label,kind=null,mode=null,disabled=false){
+  return '<button class="u3-primary" data-admit="'+esc(mode??actionMode(q))+'" data-op="'+esc(q.id)+'" '+(kind?'data-u3-role="'+esc(kind)+'" ':"")+(!q.ready||q.current||broken||disabled||repeatInvestmentActions.has(q.id)&&q.recurringSuspended?"disabled ":"")+'>'+esc(actionLabel(q,label))+'</button>';
+ }
+ function u3Investment(q,label,transition,kind=null,mode=null){
+  const foreign=kind&&q.current&&q.targetKind!==kind,invalid=kind&&q.targetKind!==kind;
+  return {id:q.id,transition,button:u3ActionButton(q,label,kind,mode,invalid),cost:foreign?{}:{...q.cost,...(q.development?.retrofit?{cinder:q.development.cinderCost}:{})},duration:foreign?null:q.duration,missing:foreign?["Lich developing "+q.targetKind]:q.ready&&!invalid?[]:invalid&&!(q.missing??[]).length?["No eligible "+kind+" target"]:q.missing??[],current:q.current&&!foreign,exposure:q.recoveryExposure&&!foreign?q.recoveryExposure.reason+" · explicit consent required":""};
+ }

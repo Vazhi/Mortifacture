@@ -1,0 +1,76 @@
+ function activityText(a){return a?'<p class="state '+(a.state==="working"?"ready":"")+'">'+esc(a.reason)+'</p>':""}
+ function activityRows(a,k){if(!a?.length)return "";const sorted=a.slice().sort((x,y)=>(x.state==="working")-(y.state==="working")||y.count-x.count),line=x=>'<p class="state '+(x.state==="working"?"ready":"")+'">'+num(x.count)+' · '+esc(x.reason)+'</p>';return line(sorted[0])+(sorted.length>1?'<details data-disclosure="worker-'+esc(k)+'"><summary>Other worker states</summary>'+sorted.slice(1).map(line).join("")+'</details>':"")}
+ function thermalFiringControl(){if(v.activeTraits.imprintChannel!=="Thermal")return "";const jobs=v.jobs.filter(j=>j.op==="channel"&&j.method==="Thermal"),forms=v.workers.filter(w=>w.kind==="channeler"),total=jobs.reduce((n,j)=>n+j.n,0),charging=jobs.filter(j=>j.outputDelay&&v.now<j.start+j.outputDelay).reduce((n,j)=>n+j.n,0),mana=jobs.reduce((n,j)=>n+(j.out.mana??0),0),crystal=jobs.reduce((n,j)=>n+(j.out.crystal??0),0),ready=api.thermalConcentrationReady(v);return '<section class="thermal-firing"><h3>Thermal firing</h3><div class="controls">'+request({type:"thermalFiring",mode:"steady"},"Steady default",v.thermalFiring==="steady")+request({type:"thermalFiring",mode:"burst"},"Burst default",v.thermalFiring==="burst")+'</div><div class="heat-cycle"><i style="width:'+(total?100*charging/total:0)+'%"></i></div><p>'+num(charging)+' charging · '+num(mana)+' mana / '+num(crystal)+' crystal committed</p><small>Steady supplies energy throughout. Burst consumes triple fuel, charges for 8s, then releases double energy over 4s.</small>'+(api.macro(v)&&!ready?'<p>Install concentration tooling to dedicate channelers to industrial fuel production.</p>'+goLink(v.discoveries.lattice?"installCompression":"lattice","Concentration tooling"):"")+forms.map(w=>{const p=api.production(w,v),mode=api.thermalChannelMode(v,w),j=jobs.find(j=>j.actor===w.id);return '<div class="thermal-cohort"><b>'+num(w.count)+' × channeler #'+num(w.firstMember)+'</b><small>'+esc(money(p.cost))+' → '+esc(money(p.out))+' / '+seconds(p.duration??12000)+'</small>'+(j?'<div class="heat-cycle"><i style="width:'+Math.max(0,Math.min(100,100*(v.now-j.start)/(j.due-j.start)))+'%"></i></div>':"")+'<select aria-label="Channeler firing mode" data-firing="'+esc(JSON.stringify({id:w.id,firstMember:w.firstMember,cohortCount:w.count}))+'">'+["default","steady","burst",...(ready||w.thermalFiring==="concentrate"?["concentrate"]:[])].map(k=>'<option value="'+k+'" '+((w.thermalFiring??"default")===k?"selected":"")+'>'+k+'</option>').join("")+'</select>'+(p.thermalConcentration?'<small>'+num(p.thermalConcentration.converted)+' internal mana bound · '+num(p.thermalConcentration.dissipated)+' heat dissipated</small>':"")+'</div>'}).join("")+'<small>Assign modes by cohort. Changes apply to the next cycle. Concentration uses the same fuel but directs internal energy into crystals instead of the mana pool.</small></section>'}
+ // A view of the existing shared-stock policy, not a second allocator.
+ function allocationRequest(f){
+  const d=new FormData(f),p=api.productionPolicyStatus(v,"refiner"),inputs={...p?.inputs};
+  const integer=k=>{const raw=d.get(k),n=Number(raw);if(raw===null||String(raw).trim()===""||!Number.isSafeInteger(n)||n<0)throw Error("Enter a non-negative whole number for "+k);return n};
+  const floor=integer("mana floor");if(floor)inputs.mana=floor;else delete inputs.mana;
+  let output=null;if(d.get("material band")==="on"){const low=integer("resume material"),high=integer("hold material");if(low>=high)throw Error("Material resume level must be below hold level.");output={resource:"material",low,high}}
+  return {type:"productionPolicy",kind:"refiner",inputs,output};
+ }
+ // Compare settings, not the live latch. Keep historical whole-policy command semantics.
+ function refinerSettings(p){
+  const inputs={};for(const [k,n] of Object.entries(p?.inputs??{}).sort(([a],[b])=>a.localeCompare(b))){if(!Object.hasOwn(v.stock,k)||!Number.isSafeInteger(n)||n<0)throw Error("Invalid refiner input reserve");if(n)inputs[k]=n}
+  const b=p?.output;let output=null;if(b){if(b.resource!=="material"||!Number.isSafeInteger(b.low)||!Number.isSafeInteger(b.high)||b.low<0||b.high<=b.low)throw Error("Material resume level must be below hold level.");output={resource:"material",low:b.low,high:b.high}}
+  return {inputs,output};
+ }
+ function allocationDecision(r,source){
+  const p=api.productionPolicyStatus(v,"refiner"),current=refinerSettings(p),requested=refinerSettings(r),same=JSON.stringify(current)===JSON.stringify(requested),b=p?.output;
+  // Material is ordinary stock; flow jobs have no remaining material output (engine flowRemaining).
+  const pending=v.jobs.reduce((n,j)=>n+(j.flow?0:(j.out.material??0)),0),stock=v.stock.material;
+  const bandChanged=JSON.stringify(current.output)!==JSON.stringify(requested.output),earlyReopen=!same&&!!b?.held&&stock>b.low&&(source!=="allocation"||bandChanged)&&(!requested.output||stock+pending<requested.output.high);
+  return {same,earlyReopen,signature:JSON.stringify({settings:current,held:!!b?.held}),current,request:{type:"productionPolicy",kind:"refiner",...requested},patch:{type:"refinerPolicyPatch",...((current.inputs.mana??0)!==(requested.inputs.mana??0)?{mana:requested.inputs.mana??0}:{}),...(bandChanged?{output:requested.output}:{})}};
+ }
+ function closeAllocationConfirmation(){allocationConfirmation=null;if($("allocation-confirm").open)$("allocation-confirm").close()}
+ function allocationFeedback(text,source){message=text;if(source==="policies")$("policy-error").textContent=text;render()}
+ function applyRefinerPolicy(r,source){
+  const q=allocationDecision(r,source);
+  if(q.same){allocationFeedback("Allocation unchanged; no policy command sent.",source);return}
+  if(q.earlyReopen){
+   allocationConfirmation={request:q.request,signature:q.signature,source};
+   const b=q.current.output,next=q.request.output;
+   $("allocation-confirm-text").textContent="Material output is held until "+b.low+". This deliberate policy change would reopen the band before that level and may admit new refinement now.";
+   $("allocation-confirm-settings").textContent="Requested reserves: "+(Object.keys(q.request.inputs).length?money(q.request.inputs):"none")+". Material band: "+(next?"resume "+next.low+", hold "+next.high:"off")+". Existing committed jobs retain their terms.";
+   $("allocation-confirm").showModal();stampIntents($("allocation-confirm"));return;
+  }
+  if(send(source==="allocation"?q.patch:q.request)){if(source==="policies")updatePolicies()}else if(source==="policies")$("policy-error").textContent=message;
+ }
+ function confirmRefinerPolicy(){
+  const pending=allocationConfirmation;if(!pending)return;
+  closeAllocationConfirmation();
+  try{
+   // Re-evaluate against the actual current state; a natural wake or changed policy invalidates consent.
+   const q=allocationDecision(pending.request,pending.source);
+   if(q.signature!==pending.signature||!q.earlyReopen||q.same){allocationFeedback("Allocation conditions changed. Review current settings and apply again; no policy command sent.",pending.source);if(pending.source==="policies"){const note=message;updatePolicies();$("policy-error").textContent=note}return}
+   if(send(pending.source==="allocation"?q.patch:q.request)){if(pending.source==="policies")updatePolicies()}else if(pending.source==="policies")$("policy-error").textContent=message;
+  }catch(e){allocationFeedback(e.message,pending.source)}
+ }
+ function allocationRole(k,inlineControl=true){
+  const state=api.workerStatus(v,k),members=v.workers.filter(w=>w.kind===k),cohorts=new Map(api.cohortStatus(v).filter(w=>w.kind===k).map(w=>[w.id,w])),full={cost:{},out:{}},committed={cost:{},out:{}};
+  const add=(dest,q,n,dt)=>{if(dt<=0)return;for(const side of ["cost","out"])for(const [r,x] of Object.entries(q[side]??{}))dest[side][r]=(dest[side][r]??0)+x*n/dt};
+  let stationed=0,paused=0;for(const w of members){const n=api.stationAllowance(v,w),q=workshopProductionQuote(api,v,w);stationed+=n;if(cohorts.get(w.id)?.suspended)paused+=n;add(full,q,n,q.seconds)}
+  for(const j of v.jobs.filter(j=>j.op===api.kinds[k]&&cohorts.has(j.actor)))add(committed,j,1,(j.due-j.start)/1000);
+  const fmt=x=>Object.entries(x).filter(([,n])=>n>0).map(([r,n])=>rate(n)+" "+r+"/s").join(" + ")||"none";
+  const line=q=>esc(fmt(q.cost))+" → "+esc(fmt(q.out));
+  const label=k[0].toUpperCase()+k.slice(1)+"s",control=(k==="refiner"||k==="channeler")&&state.total?request({type:"suspend",kind:k,value:!v.suspended[k]},v.suspended[k]?"Enable "+label.toLowerCase():"Suspend "+label.toLowerCase(),v.suspendAll||broken):"";
+  return {full,committed,control,html:'<div class="allocation-role"><div class="worker-top"><b>'+label+'</b>'+(inlineControl?control:"")+'</div><p>'+num(state.active)+' working / '+num(stationed)+' stationed · '+num(paused)+' stationed suspended · '+num(state.total-stationed)+' unstationed · '+num(state.failedCycles)+' cumulative failed cycles</p><p>Committed cycle average: '+line(committed)+'</p><p>Full stationed operation: '+line(full)+'</p>'+state.activity.filter(x=>x.state!=="working").map(x=>'<p class="ui-note">'+num(x.count)+' · '+esc(x.reason)+'</p>').join("")+'</div>'};
+ }
+  const allocationInvestmentRows=[["forge","Additional refiner","Adds one independently operating refiner with the selected lineage and retained refinement method."],["developTransmutation","Reaction chamber",""],["empower","Refiner empowerment",""],["buildManaFurnace","Mana Furnace","Paid physical plant, no automatic staffing."],["createStoker","Stoker","Staff a paid furnace."],["expandManaFurnace","Furnace capacity","Double one furnace capacity."],["deepenDraw","Deepen Mana Channel",""]];
+ function allocationInvestmentLinks(){return allocationInvestmentRows.filter(([op])=>!["buildManaFurnace","createStoker","expandManaFurnace"].includes(op)&&find(op)&&!api.status(v,op).complete).map(([op])=>goLink(op,api.status(v,op).title)).join("")}
+ function allocationInvestments(){
+  const rows=allocationInvestmentRows;
+  const visible=new Set(tabs().flatMap(t=>t.items).map(c=>c.id));
+  return rows.map(([op,label,effect])=>{const q=api.status(v,op);if(!q.visible||q.complete||!visible.has(op))return "";if(op==="empower")return '<div class="allocation-investment"><b>Refiner empowerment</b><p>Review the Refiner order for targets, payment and upkeep.</p>'+goLink("empower","Review empowerment")+'</div>';
+   let detail=op==="developTransmutation"&&v.activeTraits.imprintRefine==="Thermal"?reactionChamberEffect():q.effect||effect;
+   // Births begin at power/mastery zero; quote the selected lineage via the same production function.
+   // Later inherited inscriptions and apparatus have their own construction/equipment views.
+   if(!api.macro(v)&&!api.runeStatus(v).installed&&["forge","createChanneler"].includes(op)){
+    const kind=api.builds[op],generation=q.inheritedGeneration??q.inheritance?.generation??0,fresh=api.production({kind,power:0,mastery:0,generation},v),dt=fresh.duration??api.durations[api.kinds[kind]];
+    detail+=" New form at lineage "+generation+": "+money(fresh.cost).replace("No resource cost","no input")+" → "+money(fresh.out)+" per "+rate(dt/1000)+"s of ordinary work.";
+   }
+
+   return '<div class="allocation-investment"><b>'+esc(op==="developTransmutation"||op==="developConduction"?q.title:label)+'</b><p>'+esc(money(q.cost))+(op==='forge'?(q.current?' · committed price':' · next formation'):'')+(q.development?.cinderCost?" + "+num(q.development.cinderCost)+" Cinder":"")+' · '+rate((q.duration??api.durations[op]??0)/1000)+'s</p><p>'+esc(detail)+'</p><p class="state '+(q.ready?"ready":"")+'">'+esc(q.current?"Committed":q.ready?"Available":q.missing.join(" · ")||"Unavailable")+'</p>'+'</div>';
+  }).join("");
+ }
+

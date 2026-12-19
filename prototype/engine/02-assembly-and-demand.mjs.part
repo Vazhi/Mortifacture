@@ -1,0 +1,84 @@
+ const demandHeadroom=v=>Number.MAX_SAFE_INTEGER-queued(v)-delegated(v);
+ const queued=(v,k)=>v.queue.filter(q=>!k||q.kind===k).reduce((n,q)=>n+q.remaining,0);
+ const delegated=(v,k)=>v.jobs.filter(j=>j.op==="assemble"&&(!k||j.birth===k)).reduce((n,j)=>n+birthUnits(j),0);
+ function assemblyFormation(v,k,w){
+  const unit=baseRecipe(v,k,w.generation),operatingMana=production(w,v).cost.mana??0;
+  if(v.activeTraits.imprintAssembly==="Runic"){unit.mana=Math.max(1,unit.mana-1);unit.remains=Math.max(1,unit.remains-1);if(unit.material)unit.material=Math.max(1,unit.material-Math.min(3,developmentLevel(v,"imprintAssembly")))}
+  return {unit,range:formationRange(v,k,w.generation,v.architecture[k]),operatingMana,premium:inheritancePremium(k,inheritanceLevel(v,k)),rune:inheritedRune(v,k)?.unit??{}};
+ }
+ function assemblyPayment(formation,count,setupSaved=0){
+  const {unit,range,operatingMana,premium,rune}=formation;
+  const grossUnit={...unit,mana:unit.mana+operatingMana};
+  for(const cost of [premium,rune])for(const [k,n] of Object.entries(cost))if(n)grossUnit[k]=(grossUnit[k]??0)+n;
+  const cost=formationCost(grossUnit,range,count);
+  cost.mana-=setupSaved;
+  return cost;
+ }
+ function assemblyRecipe(v,k,w){return assemblyPayment(assemblyFormation(v,k,w),1)}
+ function patternPayment(formation,count,setupSaved=0){
+  const cost=assemblyPayment(formation,count,setupSaved);
+  return {cost,unit:assemblyPayment(formation,1),...(formation.range?{formation:{...formation,setupSaved}}:{})};
+ }
+ function patientStatus(v){const a=retainedAsset(v,"imprintAssembly"),level=a?.method==="Runic"?nativeDevelopmentCount(a):0;return {available:macro(v)&&level>0,enabled:v.patientReplication&&macro(v)&&level>0,maximum:level?level+2:1,assetId:level?a.id:null}}
+ function patientQuote(v,w,k,n){
+  const z=patientStatus(v);if(!z.available||!nat(n)||n<2||n>z.maximum)return null;
+  const formation=assemblyFormation(v,k,w),p=production(w,v),mark=inheritedRune(v,k),setup=formation.unit.mana;
+  const saved=setup*n-Math.ceil(setup*(n+1)/2),duration=p.duration*n+(n-1)*1000+(mark?.duration??0)*n;
+  if(saved<=0||!nat(saved)||!timeSupported(v.now+duration))return null;
+  return optionalFormation(()=>({assetId:z.assetId,count:n,...patternPayment(formation,n,saved),duration,savedMana:saved,ordinaryDuration:p.duration}));
+ }
+ function optionalFormation(quote){try{return quote()}catch(e){if(!(e instanceof FormationRangeError))throw e;return null}}
+ // Aggregate price and working requirements are monotone in the pattern size.
+ function affordablePattern(max,quote,min=2){
+  let low=min-1,high=max,best=null;
+  while(low<high){const n=low+Math.ceil((high-low)/2),next=quote(n);if(next){low=n;best=next}else high=n-1}
+  return best;
+ }
+ function bindingAssemblyStatus(v){const a=retainedAsset(v,"imprintAssembly"),available=a?.method==="Binding";return {available,batch:available?v.bindingAssemblyBatch:1,maximum:available?2+nativeDevelopmentCount(a):1,assetId:available?a.id:null}}
+ function thermalForgeStatus(v){const a=retainedAsset(v,"imprintAssembly"),l=a?.method==="Thermal"?nativeDevelopmentCount(a):0,source=combustionSource(v),available=macro(v)&&l>0&&!!source;return {available,level:l,maximum:available?2+2*l:1,batch:available?Math.min(v.thermalForgeBatch,2+2*l):1,fuel:v.thermalForgeFuel,assetId:available?a.id:null,sourceAssetId:available?source.id:null}}
+ function thermalForgeCandidate(v,p,w,q){
+  const forge=thermalForgeStatus(v);
+  if(!forge.available||forge.batch<2)return null;
+  const free=Math.min(capacity(v)-population(v)-pendingBirth(v),limit(v,q.kind)-nkind(v,q.kind)-pendingBirth(v,q.kind));
+  const count=Math.min(forge.batch,q.remaining,free);
+  if(count<2)return null;
+  const payment=optionalFormation(()=>patternPayment(assemblyFormation(v,q.kind,w),count));
+  if(!payment)return null;
+  const {cost}=payment,burn=combustionBurn(forge.sourceAssetId,forge.fuel,Math.ceil(count/2));
+  cost[burn.resource]=(cost[burn.resource]??0)+burn.quantity;
+  const ordinaryDuration=p.due-v.now,retrofitLevel=thermalRetrofitCount(retainedAsset(v,"imprintAssembly"));
+  const utilization=1.25+0.25*Math.sqrt(retrofitLevel);
+  const duration=Math.max(1,Math.ceil(ordinaryDuration*count/(1+utilization*Math.sqrt(burn.mana/4))));
+  if(!nat(duration)||!Object.values(cost).every(nat)||!combustionRepresentable(v,burn))return null;
+  const pattern={assetId:forge.assetId,method:"Thermal",count,...payment,duration,ordinaryDuration,burn:{...burn,ordinaryDuration:ordinaryDuration*count,duration,retrofitLevel}};
+  return {...p,birthCount:count,pattern,cost,due:v.now+duration};
+ }
+ function bindingAssemblyCandidate(v,p,w,q){
+  const z=bindingAssemblyStatus(v);if(!z.available||z.batch<2)return null;
+  const free=Math.min(capacity(v)-population(v)-pendingBirth(v),limit(v,q.kind)-nkind(v,q.kind)-pendingBirth(v,q.kind)),formation=assemblyFormation(v,q.kind,w),ordinaryDuration=p.due-v.now;
+  return affordablePattern(Math.min(z.batch,z.maximum,q.remaining,free),count=>{
+   const payment=optionalFormation(()=>patternPayment(formation,count)),duration=Math.ceil(ordinaryDuration*(100+(count-1)*65)/100);
+   if(!payment||!timeSupported(v.now+duration))return null;
+   const pattern={assetId:z.assetId,method:"Binding",count,...payment,duration,ordinaryDuration};
+   const next={...p,birthCount:count,pattern,cost:pattern.cost,due:v.now+duration};
+   return issues(v,next).length||!representablePrefix(v,next,1)?null:next;
+  });
+ }
+ function patientCandidate(v,p,w,q){
+  const z=patientStatus(v);if(!z.enabled)return null;
+  const free=Math.min(capacity(v)-population(v)-pendingBirth(v),limit(v,q.kind)-nkind(v,q.kind)-pendingBirth(v,q.kind));
+  return affordablePattern(Math.min(z.maximum,q.remaining,free),n=>{
+   const pattern=patientQuote(v,w,q.kind,n);
+   if(!pattern)return null;
+   const next={...p,birthCount:n,pattern,cost:pattern.cost,due:v.now+pattern.duration};
+   return issues(v,next).length||!representablePrefix(v,next,1)?null:next;
+  },assemblyFormation(v,q.kind,w).unit.mana===1?3:2);
+ }
+ // Forecast one request using the same quote builder as dispatch, without mutating the real queue.
+ function demandStatus(v,k){v=workerQueryView(v);const all=v.workers.filter(w=>w.kind==="assembler"),allowances=stationProjection(v,"assembler",all),ws=all.filter(w=>allowances.get(w)>0),free=ws.filter(w=>!job(v,w.id)),count=queued(v,k),committed=delegated(v,k),destination=["assembler","channeler"].includes(k)?{occupied:nkind(v,k),reserved:pendingBirth(v,k),total:limit(v,k)}:null;
+ const view={...v,queue:count?v.queue.filter(q=>q.kind===k):[{id:v.nextDemand,kind:k,remaining:1}]};
+ const candidates=(free.length?free:ws).map(w=>{try{const p=describe(view,"assemble",w.id);p.scope="recurring";const missing=admissionReasons(view,p),paused=isPaused(view,p),actual=count&&free.includes(w)&&!missing.length?workerOperation(v,w):null;if(actual&&actual!=="assemble")missing.push("Competing work selected: "+(ops[actual]?.[1]??actual));else if(actual==="assemble"&&describe(v,actual,w.id).birth!==k)missing.push("Another worker order is selected first");return {cost:assemblyRecipe(v,k,w),quote:{cost:copy(p.cost),count:birthUnits(p),duration:p.due-p.start,pressure:!!p.chamber&&!p.chamber.burn,burn:p.chamber?.burn||p.pattern?.burn?copy(p.chamber?.burn??p.pattern.burn):null,patient:!!p.pattern&&!p.pattern.method,coordinated:p.pattern?.method==="Binding",thermalForge:p.pattern?.method==="Thermal"},paused,missing}}catch(err){return {cost:optionalFormation(()=>assemblyRecipe(v,k,w))??{},quote:null,paused:false,missing:["Cannot quote next order: "+err.message]}}});
+ const best=candidates.find(p=>!p.paused&&!p.missing.length)??candidates.find(p=>!p.paused)??candidates[0],missing=[];if(v.migration)missing.push("Foundry transition pending");if(!ws.length)missing.push(all.length?"No stationed assemblers; restore or expand workshop capacity":"No assemblers; construct one personally");else if(candidates.every(p=>p.paused))missing.push("Recurring assembly suspended; requests can still be queued");else if(!free.length)missing.push("Assemblers occupied; requests wait for completion");if(best&&free.length)missing.push(...best.missing);if(destination&&destination.occupied+destination.reserved>=destination.total){const structural=missing.find(x=>x.startsWith(k+" stations occupied/reserved:"))??(k+" stations occupied/reserved: "+(destination.occupied+destination.reserved)+"/"+destination.total);const i=missing.indexOf(structural);if(i>=0)missing.splice(i,1);missing.unshift(structural)}
+ const active=v.jobs.filter(j=>j.op==="assemble"&&j.birth===k).map(j=>({count:birthUnits(j),remaining:Math.max(0,j.due-v.now),duration:j.due-j.start,cost:copy(j.cost)}));return {kind:k,destination,queued:count,committed,cost:best?.cost??recipePreview(v,k),nextQuote:best?.quote??null,active,inheritance:inheritanceStatus(v,k),patient:patientStatus(v),patientQuote:ws.length?patientQuote(v,free[0]??ws[0],k,patientStatus(v).maximum):null,missing:[...new Set(missing)],ready:!missing.length,canRequest:all.length>0&&demandHeadroom(v)>0}}
+
+

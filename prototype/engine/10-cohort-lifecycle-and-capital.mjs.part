@@ -1,0 +1,75 @@
+ function growth(v,op){const ranked=v.workers.filter(w=>(!v.modifyTarget[op]||w.kind===v.modifyTarget[op])&&!locked(v,w.id)&&eligibleAdvance(v,w)).sort((a,b)=>b.mastery-a.mastery||b.generation-a.generation||a.id-b.id);const a=available(v);return ranked.find(w=>Object.entries(modificationCost(v,op,w)).every(([key,n])=>a[key]>=n))??ranked[0]}
+
+ const rank=(v,j)=>j.actor==="lich"?0:worker(v,j.actor)?.firstMember??Number.MAX_SAFE_INTEGER;
+ const service=(v,j)=>j.actor==="lich"?v.lichService:worker(v,j.actor)?.serviceAt??v.now;
+ const priority=(v,p)=>v.priorities[p.actor==="lich"?"lich":worker(v,p.actor)?.kind]??1;
+ const quoteMana=p=>(p.cost?.mana??0)+4*(p.cost?.crystal??0)>0;
+ const maskMatches=(v,p,m)=>m.tag==="all"||m.tag==="mana"&&quoteMana(p)||m.tag==="op"&&p.op===m.target||m.tag==="kind"&&p.actor!=="lich"&&worker(v,p.actor)?.kind===m.target;
+ const actorPaused=(v,p)=>p.actor==="lich"?!!v.suspendAll&&!v.resumeLichDuringAll:workerPaused(v,worker(v,p.actor));
+ const isPaused=(v,p)=>p.scope==="recurring"&&(actorPaused(v,p)||Object.values(v.masks).some(m=>maskMatches(v,p,m)));
+ const selectedPaused=v=>{if(!v.selected)return false;let p;try{p=describe(v,v.selected)}catch{p={op:v.selected,actor:"lich",cost:status(v,v.selected).cost}}return isPaused(v,{...p,scope:"recurring"})};
+ const scaled=(p,n)=>({...p,n,cost:Object.fromEntries(Object.entries(p.cost).map(([k,x])=>[k,x/p.n*n])),out:Object.fromEntries(Object.entries(p.out).map(([k,x])=>[k,x/p.n*n]))});
+ function returnDemand(v,p,n=p.n){if(p.demandId==null)return;if(p.pattern){need(n===1,"Invalid patient cancellation");n=p.birthCount}let q=v.queue.find(q=>q.id===p.demandId);if(!q){q={id:p.demandId,kind:p.birth,remaining:0};v.queue.push(q);v.queue.sort((a,b)=>a.id-b.id)}q.remaining+=n;evt(v,"demandReturned",{id:q.id,kind:q.kind,count:n})}
+
+ function split(v,w,n){need(nat(n)&&n>0&&n<=w.count&&!job(v,w.id),"Cannot split committed form");if(n===w.count)return w;const x={...w,id:v.nextId++,count:n};w.count-=n;w.firstMember+=n;v.workers.push(x);return x}
+ function interrupt(v,j,n=j.n){need(j.actor!=="lich"&&n>0&&n<=j.n,"Cannot interrupt lich commitment");returnDemand(v,j,n);if(n===j.n)v.jobs=v.jobs.filter(x=>x!==j);else{const next=scaled(j,j.n-n);j.cost=next.cost;j.out=next.out;j.n=next.n}need(nat(v.stats.interrupted+n),"Interruption counter exceeds supported range");v.stats.interrupted+=n;evt(v,"interrupted",{...(j.furnaceMode?{furnaceMode:copy(j.furnaceMode)}:{}),op:j.op,count:n,jobId:j.id,firstMember:worker(v,j.actor)?.firstMember??null})}
+ function detach(v,w){const j=job(v,w.id);if(w.count===1){if(j)interrupt(v,j);return w}if(j){interrupt(v,j,1);const x={...w,id:v.nextId++,count:1};w.count--;w.firstMember++;v.workers.push(x);return x}return split(v,w,1)}
+ function merge(v){if(!macro(v))return;const proofIds=new Set(Object.values(v.proofs).flatMap(ps=>ps.flatMap(p=>p.participants)));const ordered=v.workers.slice().sort((a,b)=>a.firstMember-b.firstMember),merged=[];for(const w of ordered){const last=merged.at(-1);if(last&&w.kind!=="stoker"&&!last.titanId&&!w.titanId&&!job(v,last.id)&&!job(v,w.id)&&!proofIds.has(last.id)&&!proofIds.has(w.id)&&last.firstMember+last.count===w.firstMember&&!!last.suspended===!!w.suspended&&!!last.resumeDuringAll===!!w.resumeDuringAll&&["kind","mastery","inheritedPractice","handlingPractice","power","generation","generationWork","serviceAt","runeId","thermalFiring","furnaceLevel"].every(k=>last[k]===w[k]))last.count+=w.count;else merged.push(w)}v.workers=merged}
+ const bodyCapitalOps=new Set(["animate","forge","createChanneler","createAssembler","assemble","createStoker"]);
+ const foundationCapitalOps=new Set(["conduit","workshop","foundry","lattice"]);
+ const infrastructureCapitalOps=new Set(["expandWorkshop","expandConduit","installCompression","expandCompression","installPressureChamber","expandPressureChamber","installCirculation","expandCirculation","installRelay","expandRelay","buildManaFurnace","expandManaFurnace"]);
+ function physicalCapital(cost){const remains=(cost.remains??0)+4*(cost.compact??0),material=(cost.material??0)+4*(cost.matrix??0);need(nat(remains)&&nat(material),"Unrepresentable physical capital");return {remains,material}}
+ function formationFuel(p){
+  const chamber=p.chamber,burn=chamber?.burn;
+  if(!p.pattern?.formation)return p.singleFormation&&burn&&["compact","matrix"].includes(burn.resource)
+   ?[{resource:burn.resource,quantity:burn.quantity}]:[];
+  return [p.pattern.burn,chamber?{resource:burn?.resource??"crystal",quantity:chamber.fuel}:null]
+   .filter(Boolean).map(({resource,quantity})=>({resource,quantity}));
+ }
+ function recordBodyCapital(v,p){
+  const count=birthUnits(p),attributable=bodyCapitalOps.has(p.op),bodyCost={...p.cost};
+  if(p.runeInheritance)for(const [k,n] of Object.entries(p.runeInheritance.unit))bodyCost[k]-=n*count;
+  const formation=p.pattern?.formation;
+  for(const fuel of formationFuel(p))bodyCost[fuel.resource]-=fuel.quantity;
+  const physical=attributable?physicalCapital(bodyCost):{remains:0,material:0};
+  const physicalRange=formation?{...formation.range,base:{remains:formation.unit.remains+formation.premium.remains,material:formation.unit.material}}:null;
+  const receipt={firstMember:v.nextMember,count,kind:p.birth,generation:p.inheritedGeneration,jobId:p.id,at:v.now,op:p.op,cost:copy(bodyCost),...(p.runeInheritance?{runeReceiptId:p.id}:{}),attributable};
+  if(physicalRange)receipt.physicalRange=physicalRange;
+  else {
+   need(count>0&&nat(count)&&Object.values(physical).every(n=>n%count===0),"Nonintegral body capital");
+   receipt.physicalPerBody={remains:physical.remains/count,material:physical.material/count};
+  }
+  v.capital.bodies.push(receipt);
+ }
+ function bodyPhysical(a,first,count,divisor={}){
+  if(a.physicalRange){
+   const range=a.physicalRange,firstMargin=range.first+(first-a.firstMember);
+   const {remains,material}=thermalFormationTotal({...range,first:firstMargin},count,{base:range.base,divisor});
+   return {remains,material};
+  }
+  return Object.fromEntries(["remains","material"].map(k=>[k,count*Math.floor(a.physicalPerBody[k]/(divisor[k]??1))]));
+ }
+ function recordInfrastructureCapital(v,p){const foundational=foundationCapitalOps.has(p.op);if(!foundational&&!infrastructureCapitalOps.has(p.op))return;v.capital.infrastructure.push({jobId:p.id,at:v.now,op:p.op,cost:copy(p.cost),...(p.relayExpansion?.structure?{structure:copy(p.relayExpansion.structure)}:{}),foundational,physical:foundational?{remains:0,material:0}:physicalCapital(p.cost)})}
+ // Birth receipts are append-only, in increasing, non-overlapping member order.
+ // Find the first receipt whose exclusive end is past the requested member.
+ function bodyReceiptStart(receipts,member){let lo=0,hi=receipts.length;while(lo<hi){const mid=lo+Math.floor((hi-lo)/2),a=receipts[mid];if(a.firstMember+a.count<=member)lo=mid+1;else hi=mid}return lo}
+ function bodyReclaimQuote(v,member){const a=v.capital.bodies[bodyReceiptStart(v.capital.bodies,member)];return a&&a.firstMember<=member?bodyPhysical(a,member,1,{remains:2,material:3}):{remains:0,material:0}}
+ function workforceTechniques(v){
+  const out=[{id:"basic",name:"Ordinary correction",mode:null,assetId:null}];
+  for(const [id,stage,method,mode,name] of [["thermal","imprintRefine","Thermal","reclaim","Thermal material breakdown"],["binding","imprintAssembly","Binding","repurpose","Binding shared commissioning"],["runic","imprintAssembly","Runic","repurpose","Runic compatible pattern retention"]]){
+   const a=retainedAsset(v,stage);if(a?.method===method&&nativeDevelopmentCount(a)>0)out.push({id,stage,mode,name,assetId:a.id});
+  }return out;
+ }
+ function workforcePart(v,r,firstMargin){
+  const w=worker(v,r.id);need(w&&w.firstMember===r.firstMember&&w.count===r.cohortCount&&!locked(v,w.id)&&!v.migration,"Cohort changed or committed to lich operation");
+  need(nat(r.quantity)&&r.quantity>0&&r.quantity<=w.count&&["discard","reclaim","depower","repurpose"].includes(r.mode),"Invalid workforce order");
+  const count=r.quantity,first=w.firstMember,end=first+count,output={remains:0,material:0};let formation=null,cost={},reused={remains:0,material:0},principal={remains:0,material:0},retainedGeneration=0,formationMana=0,retentionPremium={mana:0,remains:0};
+  if(r.mode==="reclaim"||r.mode==="repurpose"){const receipts=v.capital.bodies;for(let i=bodyReceiptStart(receipts,first);i<receipts.length;i++){const a=receipts[i];if(a.firstMember>=end)break;const n=Math.max(0,Math.min(end,a.firstMember+a.count)-Math.max(first,a.firstMember));if(n){const start=Math.max(first,a.firstMember),paid=bodyPhysical(a,start,n),salvage=bodyPhysical(a,start,n,{remains:2,material:3});for(const k of ["remains","material"]){principal[k]+=paid[k];output[k]+=salvage[k]}}}}
+  if(r.mode==="depower")need(nat(r.power)&&r.power<w.power,"Choose lower power");
+  if(r.mode==="repurpose"){need(r.to!==w.kind&&availableKind(v,r.to),"Target role not available");need(nkind(v,r.to)+pendingBirth(v,r.to)+count<=limit(v,r.to),"Insufficient target station capacity");if(r.technique==="runic")retainedGeneration=Math.min(w.generation,v.architecture[r.to]);const unit=baseRecipe(v,r.to,0,retainedGeneration),range=formationRange(v,r.to,0,retainedGeneration,firstMargin);cost=formationCost(unit,range,count);if(range){formation={range,unit};formationMana=cost.mana-unit.mana*count;}for(const k of ["remains","material"]){reused[k]=Math.min(cost[k]??0,output[k]);if(cost[k])cost[k]-=reused[k];output[k]=0}if(retainedGeneration){const p=inheritancePremium(r.to,retainedGeneration);retentionPremium={mana:1+Math.ceil(p.mana/2),remains:Math.ceil(p.remains/2)};for(const k of ["mana","remains"])if(retentionPremium[k])cost[k]=(cost[k]??0)+count*retentionPremium[k]}need(Object.values(cost).every(nat),"Unrepresentable conversion cost");}
+  const duration=2000+(r.mode==="repurpose"?3000:1000)*count;need(nat(duration)&&v.now+duration<=1e12&&Object.values(output).every(nat),"Workforce order exceeds numeric/time range");
+  const risk=r.mode!=="depower"&&v.recovery.active&&recoveryAnchor(w)&&recoveryAnchors(v)===count?{op:"release",member:first,reason:"Last fuel-independent collectors will be sacrificed",requiresAcceptance:true}:null;
+  const handlingPractice=r.mode==="repurpose"&&w.kind==="collector"&&r.to==="refiner"?collectorProficiency(w.mastery).tier:0;
+  const conversionPreview=r.mode==="repurpose"?(()=>{const old=production(w,v),next={kind:r.to,power:w.power,generation:retainedGeneration,mastery:0,handlingPractice},q=production(next,v);return {before:{out:old.out,cost:old.cost,duration:old.duration??durations[kinds[w.kind]]},after:{out:q.out,cost:q.cost,duration:q.duration??durations[kinds[r.to]]}}})():null;
+  return {id:w.id,firstMember:first,count,kind:w.kind,mode:r.mode,to:r.mode==="repurpose"?r.to:null,power:r.mode==="depower"?r.power:null,oldPower:w.power,generation:w.generation,mastery:w.mastery,duration,output,cost,reused,principal,retainedGeneration,retentionPremium,formationMana,...(formation?{formation}:{}),handlingPractice,conversionPreview,recoveryExposure:risk};
+ }

@@ -1,0 +1,81 @@
+export function mountConversionOpening(api){
+ const $=id=>document.getElementById(id),roles=Object.keys(api.kinds),glyph={Work:"◆",Build:"▦",Discover:"✧",Evolve:"⟲",Strategy:"≋",Thermal:"♨",Binding:"◇",Runic:"✧"};
+ const saveVersion=78,saveSchema="awakening-conversion-"+saveVersion,key="mortifacture-conversion-"+saveVersion;
+ const legacyArtifacts={77:"https://github.com/Vazhi/Mortifacture/blob/09ee9fc98df742c781b6edcff4d8341b76d53a1c/prototype/web/mortifacture-thermal-opening-polish-77.html",76:"https://github.com/Vazhi/Mortifacture/blob/b5200c57c118a3f4e61bfa473b97b9ec6f4cd9fe/prototype/web/mortifacture-thermal-opening-polish-76.html",75:"https://github.com/Vazhi/Mortifacture/blob/a277052da693afe7d1e33a05953a079e05df9da2/prototype/web/mortifacture-thermal-opening-polish-75.html",74:"https://github.com/Vazhi/Mortifacture/blob/f367303ffcc40dcd1a29361cba6d429f1eeb64ff/prototype/web/mortifacture-thermal-opening-polish-74.html",73:"https://github.com/Vazhi/Mortifacture/blob/79fb988e3db99ce1d82fe950d3f44c7334391b94/prototype/web/mortifacture-thermal-opening-polish-73.html",72:"https://github.com/Vazhi/Mortifacture/blob/64e6ad67ebdb15a10ebe13860485ce493c4bbd81/prototype/web/mortifacture-thermal-opening-polish-72.html",71:"https://github.com/Vazhi/Mortifacture/blob/885fca6b4b2be8d9ace508b18715b22751031c7a/prototype/web/mortifacture-thermal-reconciled-71.html",70:"https://github.com/Vazhi/Mortifacture/blob/57761bfb501ea3a804e272664f7c93c2a34e2f9c/prototype/web/mortifacture-thermal-reconciled-70.html",69:"https://github.com/Vazhi/Mortifacture/blob/a992d12554552c6e3369bdf74612bef4f86eaa1a/prototype/web/mortifacture-D-R.13-industrial.html",
+  68:"https://github.com/Vazhi/Mortifacture/blob/f9f896f7ca124fabda1e98e44039b3972eabe56c/prototype/web/mortifacture-D-R.13-industrial.html",
+  67:"https://github.com/Vazhi/Mortifacture/blob/7a4a8dae80e36ae67885a23e634bd9488ba00e72/prototype/web/mortifacture-D-R.13-industrial.html",
+  66:"https://github.com/Vazhi/Mortifacture/blob/d1306403196f599257d7e887799449a9c8617633/prototype/web/mortifacture-D-R.13-industrial.html",
+  65:"https://github.com/Vazhi/Mortifacture/blob/3dfebd34c14e3bff5a8cfae0aaa47528f3262b84/prototype/web/mortifacture-D-R.13-industrial.html",
+  63:"https://github.com/Vazhi/Mortifacture/blob/160c5fe5ef273dbdc8297d20380498a308c3573e/prototype/web/mortifacture-D-R.13-industrial.html",
+  64:"https://github.com/Vazhi/Mortifacture/blob/06217f0ab840acd32c8c48872cfbc2380fa0d964/prototype/web/mortifacture-D-R.13-industrial.html"
+ };
+ let v=api.submit(api.start(),{type:"protectLichCommitment"}),screen="Work",choice="draw",seen=new Set(["draw"]),muted=new Set(),sceneContinued=false,broken=false,message="",last=performance.now(),lastSave=0,eventIndex=0,notice="",rendered={},batches={},flowSamples=[],completion=null,tutorial=false,expandedExperiment=null,lastGain={},lastWorkerFailure={},participantReturn=null,resourceInfoKey=null,resourceInfoOrigin=null,resourceInfoDetailed=false,trialEdits={},titanEdits={},titanLot="",titanSpans={},autosaveBlocked=false,autosaveProblem="",allocationConfirmation=null,portraitPage="work",portraitTool="lich",portraitFamily="Thermal",portraitDetail=false,pressedControl=null;
+ const name=op=>api.ops[op]?.[1]??op,goLink=(op,label)=>workshopGoLink(op,label??name(op)),openPolicy=(section,label)=>'<button data-policy-open="'+esc(section)+'">'+esc(label)+'</button>';
+ // Workshop controls use stable keyed children. On the retained decision screens
+ // protect the actual pointer target across refresh, including the click after
+ // pointerup. No admission is driven by pointerdown, animation or rendering.
+ const controlKey=n=>{if(n.nodeType!==1)return "";const d=n.dataset??{};let r=d.request??"";try{const q=JSON.parse(r);if(["suspend","suspendWorkers","suspendCohort","suspendMask","relayEnable","patientReplication"].includes(q.type))r=JSON.stringify({type:q.type,kind:q.kind,id:q.id,firstMember:q.firstMember,count:q.count})}catch{}return [n.tagName,n.id,r,...Object.keys(d).sort().filter(k=>!["request","admit","enabled"].includes(k)).map(k=>k+"="+d[k]),n.getAttribute("name")??"",n.getAttribute("type")??""].join("|")};
+ // Closed command boundary: all UI submissions require a rendered binding.
+ let furnaceDraft=null,furnaceTier=null,furnaceReturn=null,furnaceBackdropDown=false;
+ let empowerDrafts={},u3Collapsed=new Set(),u3DetailKey=null,u3ReturnKey=null,u3ReturnElement=null,u3BackdropDown=false;
+ const u3Dialog=document.createElement("dialog");u3Dialog.id="u3-detail";u3Dialog.className="mw-action-detail";u3Dialog.setAttribute("aria-label","Action details");$("mw").append(u3Dialog);
+ const fleetDialog=document.createElement("dialog");fleetDialog.id="furnace-fleet";fleetDialog.className="mw-action-detail";fleetDialog.setAttribute("aria-label","Mana Furnace fleet");$("mw").append(fleetDialog);
+ const fleetStyle=document.createElement("style");fleetStyle.textContent="#mw #furnace-fleet{position:fixed;inset:0;margin:auto;width:min(480px,calc(100vw - 32px));max-width:none;height:max-content;max-height:calc(100dvh - 32px);padding:0;border:0;border-radius:8px;background:transparent;overflow:auto;box-shadow:none}#mw #furnace-fleet:not([open]){display:none!important}#mw #furnace-fleet[open]{display:block}#mw #furnace-fleet::backdrop{background:#0005}#mw #furnace-fleet .completion-result{background:linear-gradient(#171d24,#0e151c)}#furnace-fleet .controls{flex-wrap:wrap}";document.head.append(fleetStyle);
+ const displayedIntent=new WeakMap(),displayedFields=new WeakMap(),fieldBaselines=new Map(),editScopes=new Map(),allocationDrafts=new Map();
+ let thermalNoticeEvent=null,thermalNoticeBackdropDown=false;
+ let heldIntent=null,keyboardIntent=null,cancelledSpace=null,quoteCache=null,activeIntent=null,submitIntent=null,drafts=new WeakMap(),feedbackSeen="",feedbackUntil=0;
+ const canonical=x=>JSON.stringify(x,(_k,y)=>y&&typeof y==="object"&&!Array.isArray(y)?Object.fromEntries(Object.keys(y).sort().map(k=>[k,y[k]])):y);
+ const memberIdentity=id=>{const w=v.workers.find(w=>w.id===id);return w?{id:w.id,firstMember:w.firstMember,count:w.count,kind:w.kind}:null};
+ const jobIdentity=j=>j?{id:j.id,op:j.op,actor:j.actor,actors:j.actors,target:j.target,cost:j.cost,out:j.out,duration:j.due-j.start,scope:j.scope,demandId:j.demandId,stationOrder:j.stationOrder,titanHarvest:j.titanHarvest?.id}:null;
+ const affectedJobs=fn=>v.jobs.filter(fn).map(jobIdentity).sort((a,b)=>a.id-b.id);
+ const materialWorker=(id,view=v)=>{const w=view.workers.find(w=>w.id===id);return w?{id:w.id,firstMember:w.firstMember,count:w.count,kind:w.kind,power:w.power,generation:w.generation,terms:api.production(w,view)}:null};
+ const materialStatus=(op,view=v)=>{if(view===v&&quoteCache?.has(op))return quoteCache.get(op);const q=api.status(view,op),z={op,ready:q.ready,current:q.current,visible:q.visible,complete:q.complete,mode:actionMode(q),cost:q.cost,duration:q.duration,benefit:q.benefit,effect:q.effect,target:materialWorker(q.target,view),targetId:q.target,targetKind:q.targetKind,recovery:q.recoveryExposure,inheritance:q.inheritedGeneration??q.inheritance?.generation,trial:q.trial?{ids:q.trial.ids,parts:q.trial.parts,cost:q.trial.cost,out:q.trial.out,duration:q.trial.duration,qualified:q.trial.qualified,metric:q.trial.metric,participants:(q.trial.ids??[]).map(id=>materialWorker(id,view))}:null,thermal:q.thermal?{chosen:q.thermal.chosen,participants:q.thermal.participants.map(w=>({id:w.id,member:w.member,power:w.power})),cost:q.cost,yield:q.thermal.yield,final:q.thermal.final,willVent:q.thermal.willVent}:null,productive:q.productiveInvestment,development:q.development,furnaceDevelopment:q.furnaceDevelopment,furnaceLevel:q.furnaceLevel,pressure:q.pressure,transfer:q.transfer,quote:q.quote};if(view===v)quoteCache?.set(op,z);return z};
+
+ function runeRequest(mode){const r={type:"runeOrder",...JSON.parse($("rune-target").value),quantity:Number($("rune-quantity").value)};if(mode==="master"){r.mode="master";r.quantity=1}else if(mode==="copy"){r.mode="embed";r.masterId=api.runeStatus(v).master?.jobId}return r}
+ function correctionRequest(d){const target=JSON.parse($("correction-cohort").value),quantity=Number($("correction-quantity").value),mode=d.correction,power=Number($("correction-power")?.value??0),to=$("correction-role")?.value,technique=d.technique??"basic";return {type:"workforceOrder",technique,...(target.kind?{targets:api.workforceTargets(v,target.kind,quantity,mode,power,to)}:{...target,quantity}),mode,...(mode==="depower"?{power}:mode==="repurpose"?{to}:{})}}
+
+ // Stable, model-owned draft ledger; a lost member interval is never rebound to a new row.
+ function allocationRows(op,options,defaultCount){
+  let a=allocationDrafts.get(op);const initial=!a,autoConduction=op==="trialConductionThermal";if(!a){a={rows:new Map(),invalid:new Set()};allocationDrafts.set(op,a)}
+  const present=new Set();
+  for(const w of options){const key=w.firstMember,max=w.maximum??w.cohortCount,identity=canonical([w.id,key,w.cohortCount]),old=a.rows.get(key);present.add(key);
+   if(!old)a.rows.set(key,{identity,id:w.id,firstMember:key,cohortCount:w.cohortCount,max,value:String(initial||autoConduction?defaultCount(w):0),explicit:false,present:true});
+   else {const autoGrowth=autoConduction&&!old.explicit&&old.present&&!a.invalid.has(key)&&old.id===w.id&&w.cohortCount>=old.cohortCount&&max>=old.max;if(autoGrowth){old.value=String(max)}else if((old.identity!==identity||!old.present||Number(old.value)>max)&&(old.explicit||Number(old.value)>0||a.invalid.has(key))){a.invalid.add(key);old.value="0"}Object.assign(old,{identity,id:w.id,firstMember:key,cohortCount:w.cohortCount,max,present:true})}
+  }
+  for(const [key,row] of a.rows)if(row.present&&!present.has(key)){if(row.explicit||Number(row.value)>0){a.invalid.add(key);row.value="0"}row.present=false}
+  return a;
+ }
+ const allocationOptions=op=>op==="titans"?api.titanStatus(v).targets:api.trialOptions(v,op);
+ const allocationDefault=op=>w=>op==="trialConductionThermal"?w.maximum:["titans","trialAssemblyThermal"].includes(op)?0:w.suggested??0;
+ function allocation(op){const a=allocationRows(op,allocationOptions(op),allocationDefault(op));const lot=op==="titans"?titanLot:trialEdits[op]?.lot;if(lot&&!api.titanStatus(v).lots.some(l=>String(l.id)===String(lot)&&l.remaining===l.mass)){a.invalid.add("framework");if(op==="titans")titanLot="";else trialEdits[op].lot=""}return a}
+ function allocationValue(op,w){return esc(allocationDrafts.get(op)?.rows.get(w.firstMember)?.value??"0")}
+ function allocationTargets(op,admission=false){const a=allocation(op);if(admission&&a.invalid.size)throw Error("Participant allocation changed. Review updated intervals and select again");const targets=[];for(const row of a.rows.values()){if(!row.present)continue;const count=Number(row.value);if(row.value===""||!Number.isSafeInteger(count)||count<0||count>row.max){if(admission)throw Error("Enter a valid participant count");continue}if(count)targets.push({id:row.id,firstMember:row.firstMember,cohortCount:row.cohortCount,count})}return targets}
+ function allocationNotice(op){const a=allocationDrafts.get(op);return a?.invalid.size?'<div class="risk" data-mw-key="allocation-invalid-'+esc(op)+'" role="status">Participant allocation changed ('+[...a.invalid].map(x=>typeof x==="number"?"member #"+num(x):"framework").join(", ")+'). Affected selections reset. Select the intended forms and review the updated allocation.<button data-review-allocation="'+esc(op)+'">Review updated allocation</button></div>':""}
+ function allocationInput(x){const d=x.dataset,op=d.titanTarget?"titans":d.trialOp;if(!op)return false;const a=allocation(op),first=Number(d.titanFirst??d.trialFirst),count=Number(d.titanCount??d.trialCount),id=Number(d.titanTarget??d.trialId),row=a.rows.get(first);if(!row||!row.present||row.id!==id||row.cohortCount!==count){if(row)a.invalid.add(first);requote("Participant allocation changed. No command sent.");return true}row.value=x.value;row.explicit=true;return true}
+ function explicitTrial(op){const edit=trialEdits[op]??{},targets=allocationTargets(op,true);return {type:"invokeTrial",op,targets,...($("trial-birth-goal")?{birthGoal:Number($("trial-birth-goal").value)}:{}),...($("trial-intensity")?{intensity:Number($("trial-intensity").value)}:{}),...((edit.lot||$("trial-framework")?.value)?{lotId:Number(edit.lot||$("trial-framework").value)}:{})}}
+ function titanRequest(d){return d.titanJoin?{type:"titanOrder",mode:"join",targets:allocationTargets("titans",true),...(titanLot||$("titan-lot")?.value?{lotId:Number(titanLot||$("titan-lot").value)}:{})}:{type:"titanOrder",mode:"separate",id:Number(d.titanSeparate)}}
+ function empowerQuote(role){
+  const {mode,quantity}=empowerDrafts[role]??{mode:"highest",quantity:1};
+  return api.roleEmpowerQuote(v,role,mode,quantity);
+ }
+ function changeEmpowerDraft(d){
+  const role=d.empowerRole;
+  if(!roles.includes(role))return;
+  const q=empowerQuote(role),mode=d.empowerMode??q.mode,quantity=q.quantity+Number(d.empowerDelta??0);
+  if(!roleEmpowerModes.includes(mode)||!Number.isSafeInteger(quantity)||quantity<1||
+   (d.empowerDelta==="1"&&quantity>q.maximum))return;
+  empowerDrafts[role]={mode,quantity};
+  render();persist();
+ }
+ function restoreEmpowerDrafts(raw){
+  return Object.fromEntries(roles.flatMap(role=>{
+   const draft=raw?.[role];
+   return roleEmpowerModes.includes(draft?.mode)&&Number.isSafeInteger(draft?.quantity)&&draft.quantity>0?[[role,{mode:draft.mode,quantity:draft.quantity}]]:[];
+  }));
+ }
+ function lichStopRequest(){
+  const job=api.lichJob(v),step=job?.empowerStep;
+  return job?.extraction?api.pilotStatus(v).abort:step?{type:"stop",orderId:step.orderId,jobId:job.id}:{type:"stop"};
+ }
+ const fixedTypes=new Set(["modifyTarget","default","priority","thermalForgeBatch","thermalForgeFuel","thermalFiring","thermalParticipant","imprintChoice","developmentMode","inheritancePolicy","bindingAssemblyBatch","patientProcess","combustionFuel","empowerMode","compressionBatch","pressureCharge","chamberLaneCharge"]);
+ const sensitiveTypes=new Set(["setFurnaceFleet","empowerOrder","select","invoke","project","invokeTrial","thermalPilot","finishExtraction","runeOrder","workforceOrder","titanOrder","titanPolicy","retireInfrastructure","fragmentStructure","abandonArchitecture","demand","stop","suspendWorkers","suspend","suspendCohort","suspendMask","buyFamilyResearch","cancelDemand","cancelStationOrder","patientReplication","relayEnable","relayCancel","relayTarget","runeInheritance","productionPolicy","refinerPolicyPatch","expandRelayWithStructure","relayRoute","circulationRoute","salvageArchitecture","chamberPolicy","chamberRoute","chamberReserve","stationOrder"]);

@@ -2,7 +2,10 @@
 // Validate a single exported playtest record against the engine in this checkout.
 // A match establishes replay integrity, not historical build identity or gameplay acceptance.
 import {readFile} from "node:fs/promises";
-import {conversionOpening as api} from "../prototype/engine.mjs";
+import {assembleSources} from "../prototype/web/build.mjs";
+
+await assembleSources();
+const {conversionOpening:api}=await import("../prototype/engine.mjs");
 
 function firstDifference(expected,actual,path=[]){
  if(Object.is(expected,actual))return null;

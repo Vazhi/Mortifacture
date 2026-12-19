@@ -1,0 +1,113 @@
+ function withoutLichJob(v){
+  const replaced=lichJob(v);
+  return replaced?{...v,jobs:v.jobs.filter(j=>j!==replaced)}:v;
+ }
+ function workforceQuote(v,r){
+  v=withoutLichJob(v);
+  const targets=r.targets??[{id:r.id,firstMember:r.firstMember,cohortCount:r.cohortCount,quantity:r.quantity}];
+  need(Array.isArray(targets)&&targets.length>0&&targets.length<=v.workers.length&&new Set(targets.map(t=>t.id)).size===targets.length,"Invalid or duplicated correction intervals");
+  need(targets.every(t=>t&&Object.keys(t).length===4&&["id","firstMember","cohortCount","quantity"].every(k=>nat(t[k]))),"Invalid correction interval");
+  const technique=workforceTechniques(v).find(t=>t.id===(r.technique??"basic")&&(!t.mode||t.mode===r.mode));need(technique,"Unavailable correction technique for this order");
+  if(r.mode==="repurpose"){
+   const selected=new Map(targets.map(t=>[t.id,t.quantity]));
+   // A pattern is indivisible. Ordinary jobs lose exactly the selected prefix.
+   const jobs=v.jobs.flatMap(j=>{
+    const n=selected.get(j.actor);
+    if(!n||j.birth!==r.to)return [j];
+    const w=worker(v,j.actor);
+    need(w&&j.n===w.count&&n<=j.n,"Unexpected cohort commitment");
+    return n===j.n?[]:[scaled(j,j.n-n)];
+   });
+   v={...v,jobs};
+  }
+  let firstMargin=refinerAdmissions(v);
+  const parts=targets.slice().sort((a,b)=>a.firstMember-b.firstMember).map(t=>{
+   const part=workforcePart(v,{...t,mode:r.mode,power:r.power,to:r.to,technique:technique.id},firstMargin);
+   if(part.to==="refiner")firstMargin+=part.count;
+   return part;
+  });
+  const count=parts.reduce((n,q)=>n+q.count,0),cost={},output={remains:0,material:0},reused={remains:0,material:0},principal={remains:0,material:0};
+  for(const q of parts){for(const [k,n] of Object.entries(q.cost))cost[k]=(cost[k]??0)+n;for(const k of ["remains","material"]){output[k]+=q.output[k];reused[k]+=q.reused[k];principal[k]+=q.principal[k]}}
+  need(nat(count)&&Object.values(cost).every(nat)&&Object.values(output).every(nat)&&Object.values(reused).every(nat)&&Object.values(principal).every(nat),"Unrepresentable correction totals");
+  if(r.mode==="repurpose")need(nkind(v,r.to)+pendingBirth(v,r.to)+count<=limit(v,r.to),"Insufficient target station capacity");
+  let duration=2000+(r.mode==="repurpose"?3000:1000)*count;
+  const basicOutput=copy(output),basicMana=cost.mana??0;
+  if(technique.id==="thermal"){
+   // Pool actual attributable physical principal only across bodies destroyed by this order.
+   // Floor aggregate recovery; separate orders cannot improve the pooled recovery bound.
+   output.remains=principal.remains-Math.ceil(principal.remains/4);output.material=principal.material-Math.ceil(principal.material/3);
+   need(output.remains>basicOutput.remains||output.material>basicOutput.material,"No extra attributable material to recover");
+   cost.mana=count;duration+=1000*count;
+  }else if(technique.id==="binding"){
+   const formationMana=parts.reduce((sum,part)=>sum+part.formationMana,0),saved=Math.floor(Math.max(0,basicMana-formationMana-count)/2);need(count>1&&saved>0,"Shared commissioning requires several forms with reusable setup");
+   cost.mana=basicMana-saved;duration+=1000*count;
+  }else if(technique.id==="runic"){
+   need(parts.some(q=>q.retainedGeneration>0),"No compatible earned pattern to retain");duration+=2000*count;
+  }
+  need(nat(duration)&&v.now+duration<=1e12&&Object.values(cost).every(nat)&&Object.values(output).every(nat),"Workforce order exceeds numeric/time range");
+  const anchors=parts.filter(q=>recoveryAnchor(worker(v,q.id))),removed=anchors.reduce((n,q)=>n+q.count,0),risk=r.mode!=="depower"&&v.recovery.active&&removed>0&&removed===recoveryAnchors(v)?{op:"release",member:anchors[0].firstMember,reason:r.mode==="repurpose"?"Last fuel-independent collectors will change role":"Last fuel-independent collectors will be sacrificed",requiresAcceptance:true}:null;
+  return {...parts[0],parts,count,kind:parts.every(q=>q.kind===parts[0].kind)?parts[0].kind:"mixed",cost:densePayment(v,cost),output,reused,principal,technique,basicOutput,duration,recoveryExposure:risk};
+ }
+ function workforceTargets(v,kind,quantity,mode,power,to){
+  need(availableKind(v,kind)&&nat(quantity)&&quantity>0,"Invalid role correction quantity");
+  let remaining=quantity;const targets=[];
+  const eligible=v.workers.filter(w=>w.kind===kind&&!locked(v,w.id)&&(mode!=="depower"||nat(power)&&w.power>power)&&(mode!=="repurpose"||w.kind!==to)).sort((a,b)=>a.mastery-b.mastery||a.generation-b.generation||a.power-b.power||a.firstMember-b.firstMember);
+  for(const w of eligible){if(!remaining)break;const count=Math.min(w.count,remaining);targets.push({id:w.id,firstMember:w.firstMember,cohortCount:w.count,quantity:count});remaining-=count}
+  need(!remaining,"Insufficient eligible forms for requested quantity");return targets;
+ }
+ function infrastructureOptions(v){
+  if(v.migration)return [];
+  const retired=new Set(v.capital.retired.map(x=>x.jobId)),live=v.capital.infrastructure.filter(x=>!retired.has(x.jobId)),byJob=new Map(live.map(a=>[a.jobId,a])),out=[];
+  const last=op=>live.findLast(x=>x.op===op),asset=x=>x&&byJob.get(x.jobId);
+  function add(op,receipts,level,capacityLoss,effect,extra={}){
+   if(!receipts.length||receipts.some(a=>!a||a.foundational))return;
+   const output={remains:0,material:0};for(const a of receipts){output.remains+=Math.floor(a.physical.remains/2);output.material+=Math.floor(a.physical.material/3)}
+   const duration=5000+1000*(receipts.length-1);if(!Object.values(output).every(nat)||!nat(duration)||v.now+duration>1e12)return;
+   out.push({op,jobId:receipts.at(-1).jobId,receiptIds:receipts.map(a=>a.jobId),level,duration,output,capacityLoss,effect,...extra});
+  }
+  for(const [op,n,loss] of [["expandWorkshop",v.workshopExtra,{assembler:1}],["expandConduit",v.conduitExtra,{channeler:2}]])if(n&&v.stationOrders?.active?.op!==op)add(op,[last(op)],n,loss,"Remove latest paid expansion");
+  const x=v.compression,ch=x.chamber,ci=v.circulation;
+  if(x.expansions.length)add("expandCompression",[asset(x.expansions.at(-1))],x.expansions.length,{batch:1,chargePerLane:2},"Reduce compression and lane charge; release excess local crystals; interrupt affected charge commitments");
+  else if(x.installation&&!ch.installation)add("installCompression",[asset(x.installation)],1,{batch:2,chargePerLane:4},"Remove compression equipment; reset empowerment to raw");
+  if(ch.expansions.length)add("expandPressureChamber",[asset(ch.expansions.at(-1))],ch.expansions.length,{lanes:1,crystal:chargeMaximum(v)},"Remove latest pressure lane; release excess local crystals and interrupt affected work");
+  else if(ch.installation)add("installPressureChamber",[asset(ch.installation)],1,{lanes:1,crystal:chamberCapacity(v)},"Remove pressure chamber; return local crystals and disconnect chamber relays");
+  if(ci.expansions.length)add("expandCirculation",[asset(ci.expansions.at(-1))],ci.expansions.length,{local:4,batch:2},"Reduce circulation capacity; return excess directed stock");
+  else if(ci.installation&&!v.relays.length)add("installCirculation",[asset(ci.installation)],1,{local:12},"Remove circulation; return all directed stock");
+  for(const r of v.relays){if(r.expansions.length)add("expandRelay",[asset(r.expansions.at(-1))],r.expansions.length,{batch:2,...(r.kind==="chamber"?{}:{local:4})},"Downsize relay "+r.id+"; cancel unpaid transfer and return excess directed stock",{relayId:r.id});
+   else add("installRelay",[asset(r.installation)],1,r.kind==="chamber"?{}:{local:12},"Remove relay "+r.id+"; cancel unpaid transfer and return directed stock",{relayId:r.id})}
+  return out;
+ }
+ function infrastructureQuote(v,op,jobId=null){const q=infrastructureOptions(v).findLast(x=>x.op===op&&(jobId===null||x.jobId===jobId));need(q,"No removable paid asset or dependent equipment must be removed first");return q}
+ function cancelRelayForCorrection(v,r){if(r.job){evt(v,"relayCanceled",{id:r.id,reason:"infrastructure retired",quote:copy(r.job)});r.job=null}}
+ function shrinkChamber(v,all=false,removed=false){
+  const ch=v.compression.chamber;
+  for(const j of v.jobs.filter(j=>j.chamber&&(all||j.chamber.lane>chamberLanes(v))))interrupt(v,j);
+  for(const r of v.relays.filter(r=>r.kind==="chamber")){cancelRelayForCorrection(v,r);r.target=Math.min(r.target,chamberCapacity(v));if(removed)Object.assign(r,{kind:null,resource:null,target:0,direction:"deliver",enabled:false})}
+  ch.target=Math.min(ch.target,chamberCapacity(v));if(ch.laneCharge!==null)ch.laneCharge=Math.min(ch.laneCharge,chargeMaximum(v))||null;
+  const next=Math.min(ch.stored,chamberCapacity(v));if(next!==ch.stored)allocateChamber(v,next,"infrastructure retirement");
+  if(removed)Object.assign(ch,{mode:"off",target:0,laneCharge:null,operation:"refine",materialTarget:null});
+ }
+ function returnDirected(v,asset,next,label){const delta=asset.stored-next;if(delta){asset.stored=next;asset.returned+=delta;evt(v,"directedStockReturned",{resource:asset.resource,quantity:delta,asset:label});}}
+ function applyInfrastructureRetirement(v,q){
+  const x=v.compression,ch=x.chamber,ci=v.circulation;
+  if(q.op==="expandWorkshop")v.workshopExtra--;else if(q.op==="expandConduit")v.conduitExtra--;
+  else if(q.op==="expandCompression"){x.expansions.pop();x.batch=Math.min(x.batch,compressionMaximum(v));x.charge=Math.min(x.charge,chargeMaximum(v));shrinkChamber(v,true)}
+  else if(q.op==="installCompression"){x.installation=null;x.batch=1;x.charge=4;x.empowerMode="raw"}
+  else if(q.op==="expandPressureChamber"){ch.expansions.pop();shrinkChamber(v)}
+  else if(q.op==="installPressureChamber"){ch.installation=null;shrinkChamber(v,true,true)}
+  else if(q.op==="expandCirculation"){ci.expansions.pop();ci.target=Math.min(ci.target,circulationCapacity(v));returnDirected(v,ci,Math.min(ci.stored,circulationCapacity(v)),"circulation")}
+  else if(q.op==="installCirculation"){returnDirected(v,ci,0,"circulation");Object.assign(ci,{installation:null,kind:null,resource:null,target:0,mode:"manual",direction:"deliver"})}
+  else if(q.op==="expandRelay"||q.op==="installRelay"){const r=v.relays.find(r=>r.id===q.relayId);need(r,"Relay changed");cancelRelayForCorrection(v,r);if(q.op==="expandRelay"){r.expansions.pop();r.target=Math.min(r.target,relayCapacity(v,r));if(r.kind!=="chamber")returnDirected(v,r,Math.min(r.stored,relayCapacity(v,r)),"relay "+r.id)}
+   else{if(r.kind!=="chamber")returnDirected(v,r,0,"relay "+r.id);v.relays=v.relays.filter(a=>a!==r);if(v.relayTarget===r.id)v.relayTarget=null}}
+  else throw Error("Unknown retirement operation");
+ }
+ function prepareCorrection(v){const parked=selectedPaused(v);cancelLich(v,"restructure");endProject(v,"replaced");v.manual=null;if(!parked)v.selected=null}
+ function startWorkforce(v,r){
+  need(Object.keys(r).every(k=>["type","id","firstMember","cohortCount","quantity","targets","mode","power","to","technique","acceptExposure"].includes(k))&&(!r.targets||!["id","firstMember","cohortCount","quantity"].some(k=>Object.hasOwn(r,k))),"Invalid workforce request");
+  const q=workforceQuote(v,r);need(!q.recoveryExposure||r.acceptExposure===true,"Explicit recovery exposure acceptance required");need(Object.entries(q.cost).every(([k,n])=>available(v)[k]>=n),"Insufficient paid conversion resources");
+  prepareCorrection(v);
+  for(const part of q.parts){let w=worker(v,part.id),j=job(v,w.id);if(j){need(j.actor===w.id&&j.n===w.count,"Unexpected cohort commitment");interrupt(v,j,part.count);if(part.count<w.count){const x={...w,id:v.nextId++,count:part.count};w.count-=part.count;w.firstMember+=part.count;v.workers.push(x);w=x}}else w=split(v,w,part.count);part.id=w.id}
+  q.id=q.parts[0].id;
+  begin(v,{op:"release",actor:"lich",target:null,actors:["lich",...q.parts.map(x=>x.id)],cost:q.cost,out:q.output,birth:null,n:1,start:v.now,due:v.now+q.duration,scope:"once",source:"manual",workforce:q,recoveryExposure:q.recoveryExposure});
+ }
+ // A Titan is a coordinated commitment over real body intervals, not a new body.

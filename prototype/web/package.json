@@ -3,7 +3,7 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "test": "node development-browser.mjs",
+    "test": "node build.mjs --check && node development-browser.mjs",
     "build": "node build.mjs --write",
     "check": "node build.mjs --check"
   },
