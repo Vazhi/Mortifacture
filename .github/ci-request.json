@@ -1,0 +1,7 @@
+{
+  "schema": "mortifacture-ci-request-v1",
+  "candidate": "b51bb379fc6c3593df472062b8fc01139920e16d",
+  "scope": "full",
+  "approval": "Owner 2026-12-19 granted full implementation authority, including overriding prior execution restrictions, and made repository public for continued verification.",
+  "requestId": "two-build-native-20261219-b51bb37"
+}
