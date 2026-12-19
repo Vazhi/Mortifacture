@@ -1,0 +1,7 @@
+# Verification, build and reproduction
+
+Answer the specific acceptance or defect question for the exact candidate. Prefer direct deterministic execution, actual native evidence where required, and the smallest decisive affected-invariant or representative interaction witness. Reuse pinned evidence only when its inputs, dependencies, code and assertions remain applicable. Current schema/entrypoints matter; historical suite success and save migration are not pre-alpha gates under the approved owner directive.
+
+Read [Verification Policy](../../Verification%20Policy.md) Architecture-first verification and Test budget and ownership for selecting evidence; consult Owner-operated local verification for that path, Actions budget and One opt-in workflow and five scopes only for explicitly authorized hosted execution. Codex also follows H4/H8. Check actual entrypoint selectors, environment and build/artifact parity where relevant; never run broad suites simply because a generic command exists. Do not manufacture a green result by weakening laws or relabeling adapters as native execution.
+
+Report exact candidate, command/environment, results, pending checks, material gate significance and reproducible evidence. Material unverified correctness blocks affected integration; nonblocking coverage limitations may be carried by Lead under governing policy. No hosted CI without specific owner permission.
