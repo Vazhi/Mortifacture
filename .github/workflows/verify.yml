@@ -5,8 +5,12 @@ on:
     paths: ['prototype/**', 'scripts/**', '.github/workflows/verify.yml', '.gitignore']
   push:
     branches: [main]
-    paths: ['prototype/**', 'scripts/**', '.github/workflows/verify.yml', '.gitignore']
   workflow_dispatch:
+    inputs:
+      source_only:
+        description: Transfer current source without repeating verification
+        type: boolean
+        default: false
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: true
@@ -20,14 +24,42 @@ jobs:
       - uses: actions/checkout@v5
         with:
           persist-credentials: false
+      - name: Select changed work
+        id: work
+        env:
+          EVENT: ${{ github.event_name }}
+          BEFORE: ${{ github.event.before }}
+          SOURCE_ONLY: ${{ inputs.source_only }}
+        run: |
+          verify=true
+          if [[ "$EVENT" == workflow_dispatch && "$SOURCE_ONLY" == true ]]; then
+            verify=false
+          elif [[ "$EVENT" == push && "$BEFORE" =~ ^[0-9a-f]{40}$ && "$BEFORE" != 0000000000000000000000000000000000000000 ]] && git fetch --no-tags --depth=1 origin "$BEFORE"; then
+            if git diff --quiet "$BEFORE" HEAD -- prototype scripts .github/workflows .gitignore; then
+              verify=false
+            fi
+          fi
+          echo "verify=$verify" >> "$GITHUB_OUTPUT"
       - uses: actions/setup-node@v5
+        if: steps.work.outputs.verify == 'true'
         with:
           node-version: '24'
       - name: Browser dependencies
+        if: steps.work.outputs.verify == 'true'
         run: |
           npm install --prefix prototype/web --no-save --no-package-lock --no-audit --no-fund
           npx --prefix prototype/web playwright install --with-deps chromium
       - name: Verify current candidate
+        if: steps.work.outputs.verify == 'true'
         run: bash scripts/local-ci.sh full "$(git rev-parse HEAD)"
         env:
           MORTIFACTURE_REPORT_DIR: ${{ runner.temp }}/mortifacture-verification
+      - name: Package current tracked source
+        if: github.event_name != 'pull_request'
+        run: git archive --format=zip --output="$RUNNER_TEMP/mortifacture-current.zip" HEAD
+      - uses: actions/upload-artifact@v6
+        if: github.event_name != 'pull_request'
+        with:
+          name: current-source
+          path: ${{ runner.temp }}/mortifacture-current.zip
+          retention-days: 1
