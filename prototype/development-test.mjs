@@ -1,5 +1,7 @@
 import assert from "node:assert/strict";
 import {conversionOpening as api} from "./engine.mjs";
+import {eventQueue,affordablePrefix,settlePhases} from "./task-scheduler.mjs";
+import {channelDelta,fundedThrough,nextPhysicalBoundary,nextManaBoundary,firstManaShortage,manaMicro} from "./mana-flow.mjs";
 import {paidEmpowerSeed} from "./paid-fixture.mjs";
 import {g2dCurrentFlows} from "./web/workshop-resource-view-g2d-r5-78.mjs";
 const replay=v=>assert.deepEqual(api.load(api.save(v)),v);
@@ -40,3 +42,85 @@ const original=api.start(),currentSave=api.save(original),foreign=JSON.stringify
 assert.throws(()=>api.load(foreign),/Incompatible save/);
 assert.equal(api.save(original),currentSave);
 assert.deepEqual(api.load(currentSave),original);
+
+console.log("PASS current-schema replay and non-destructive foreign-schema rejection");
+
+// Independent small-domain scalar oracles for shared primitives, not historical game trajectories.
+const queue=eventQueue([{id:5,due:9},{id:3,due:4},{id:1,due:4},{id:2,due:7}]);
+const queued={id:4,due:4};queue.push(queued);queued.due=0;
+assert.deepEqual(Array.from({length:5},()=>queue.pop()),[{id:1,due:4},{id:3,due:4},{id:4,due:4},{id:2,due:7},{id:5,due:9}]);
+assert.equal(queue.pop(),null);
+const phases=[],attempts=new Map();
+settlePhases([{id:4},{id:2},{id:3},{id:1}],{
+ compare:(a,b)=>a.id-b.id,pure:j=>j.id%2===1,
+ attempt:j=>{phases.push("attempt "+j.id);const k=(attempts.get(j.id)??0)+1;attempts.set(j.id,k);return j.id===1&&k===1||j.id===2?j:null},
+ fail:j=>phases.push("fail "+j.id)
+});
+assert.deepEqual(phases,["attempt 1","attempt 3","attempt 2","fail 2","attempt 4","attempt 1"]);
+let prefixCases=0;
+const caps={mana:6,remains:4},keys=Object.keys(caps);
+for(let n=1;n<=4;n++)for(let m=0;m<=6;m++)for(let r=0;r<=4;r++)
+for(let cm=0;cm<=2;cm++)for(let cr=0;cr<=2;cr++)for(let om=0;om<=2;om++)for(let or=0;or<=2;or++){
+ const stock={mana:m,remains:r},cost={mana:cm,remains:cr},out={mana:om,remains:or},s={...stock};
+ let count=0;
+ while(count<n&&keys.every(k=>s[k]>=cost[k]&&s[k]-cost[k]+out[k]<=caps[k])){
+  for(const k of keys)s[k]+=out[k]-cost[k];count++;
+ }
+ const total=x=>Object.fromEntries(keys.map(k=>[k,x[k]*n]));
+ assert.equal(affordablePrefix(stock,caps,total(cost),total(out),n),count);
+ prefixCases++;
+}
+assert.throws(()=>affordablePrefix({mana:5},{mana:9},{mana:3},{mana:0},2),/Nonuniform/);
+const scale=1000000n;
+const outputAt=(q,t)=>BigInt(q.count)*(BigInt(q.mana)*scale*BigInt(Math.max(0,t-(q.outputDelay??0)))/BigInt(q.duration-(q.outputDelay??0)));
+const drainAt=(q,t)=>BigInt(q.count)*(BigInt(q.drain??0)*scale*BigInt(t)/BigInt(q.duration));
+const fuelAt=(q,k,t)=>Number(BigInt(q.count)*((BigInt(q.fuel[k])*BigInt(t)+BigInt(q.duration)-1n)/BigInt(q.duration)));
+const quotes=[
+ {duration:17,mana:3,count:1,fuel:{remains:3}},
+ {duration:19,mana:4,count:3,drain:2,outputDelay:6,fuel:{remains:3,material:2}},
+ {duration:23,mana:1,count:2,drain:3,outputDelay:2,fuel:{material:4}},
+ {duration:11,mana:0,ritual:true,count:1,drain:2,fuel:{remains:2}}
+];
+let flowCases=0;
+for(const q of quotes)for(let from=0;from<=q.duration;from++){
+ const fuelKeys=Object.keys(q.fuel);
+ let boundary=Infinity;
+ for(let t=from+1;t<=q.duration;t++)if(fuelKeys.some(k=>fuelAt(q,k,t)>fuelAt(q,k,from))){boundary=t;break}
+ assert.equal(nextPhysicalBoundary(q,from),boundary);
+ for(const fraction of [0,123456,999999]){
+  let next=null;
+  for(let t=from+1;t<=q.duration;t++)if(outputAt(q,t)-outputAt(q,from)>=scale-BigInt(fraction)){next=t;break}
+  assert.equal(nextManaBoundary(q,from,fraction),next);
+ }
+ for(let to=from;to<=q.duration;to++){
+  const d=channelDelta(q,from,to),mid=Math.floor((from+to)/2),a=channelDelta(q,from,mid),b=channelDelta(q,mid,to);
+  const mana=x=>manaMicro(x.mana.whole,x.mana.fraction);
+  const drain=x=>x.drain?manaMicro(x.drain.whole,x.drain.fraction):0n;
+  assert.equal(mana(d),outputAt(q,to)-outputAt(q,from));
+  assert.equal(drain(d),drainAt(q,to)-drainAt(q,from));
+  assert.equal(mana(d),mana(a)+mana(b));assert.equal(drain(d),drain(a)+drain(b));
+  for(const k of fuelKeys){assert.equal(d.fuel[k],fuelAt(q,k,to)-fuelAt(q,k,from));assert.equal(d.fuel[k],a.fuel[k]+b.fuel[k]);}
+  const member=channelDelta({...q,count:1},from,to);
+  assert.equal(mana(d),mana(member)*BigInt(q.count));
+  assert.equal(drain(d),drain(member)*BigInt(q.count));
+  for(const k of fuelKeys)assert.equal(d.fuel[k],member.fuel[k]*q.count);
+  for(const budget of [0,1,3,7,20]){
+   const available=Object.fromEntries(fuelKeys.map(k=>[k,budget]));let last=from;
+   for(let t=from;t<=to;t++){if(fuelKeys.every(k=>fuelAt(q,k,t)-fuelAt(q,k,from)<=available[k]))last=t;else break}
+   assert.equal(fundedThrough(q,from,to,available),last);
+  }
+  flowCases++;
+ }
+}
+for(const balance of [0n,100000n,500000n,1000000n,4000000n]){
+ const flows=[{q:quotes[1],from:1,length:18},{q:quotes[2],from:2,length:12},{q:quotes[3],from:0,length:11}],span=18;
+ let expected=null;
+ for(let t=1;t<=span;t++){
+  const remaining=balance+flows.reduce((sum,f)=>{const end=f.from+Math.min(t,f.length);return sum+outputAt(f.q,end)-outputAt(f.q,f.from)-drainAt(f.q,end)+drainAt(f.q,f.from)},0n);
+  if(remaining<0n){expected=t;break}
+ }
+ assert.equal(firstManaShortage(balance,flows,span),expected);
+}
+const partitionSeed=api.submit(seed,{type:"select",op:"draw"}),end=partitionSeed.now+13789;
+assert.deepEqual(api.advanceTo(partitionSeed,end),api.advanceTo(api.advanceTo(api.advanceTo(partitionSeed,partitionSeed.now+1111),partitionSeed.now+9001),end));
+console.log("PASS scheduler ordering/phases, "+prefixCases+" scalar prefix cases, "+flowCases+" flow partitions, funding/rounding/cohort and live replay invariants");
