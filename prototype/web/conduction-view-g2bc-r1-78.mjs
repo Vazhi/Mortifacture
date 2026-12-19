@@ -1,4 +1,4 @@
-import {g2bcDeficitLinks} from "./compact-actions-g2bc-r1-78.mjs";
+import {g2bcDeficitLinks} from "./compact-actions-g2d-r2-78.mjs";
 import {esc,money,num,seconds} from "./workshop-presentation.mjs";
 // Schema77 Conduction presentation. The engine and shell own quotes, drafts and admissions.
 export function renderConductionU2({c,api,v,ed,targets,q,error,broken,artSource,rulerSource,goLink,find,participantRow,modeControls,bankDetails,max,disclosure}){

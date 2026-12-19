@@ -1,6 +1,6 @@
 import {g2dOperatingWindow,g2dPersistentJob,g2dResources} from "../thermal-opening-g2d-observation-78.mjs";
 import {esc,num,rate,seconds} from "./workshop-presentation.mjs";
-import {workshopProductionQuote} from "./workshop-workforce-view-g2bc-r1-78.mjs";
+import {workshopProductionQuote} from "./workshop-workforce-view-g2d-r5-78.mjs";
 
 // Read-only projections from engine totals and quotes. The shell owns the sample history.
 export function sampleResourceTotals(api,v){

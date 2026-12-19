@@ -1,10 +1,11 @@
 {
-  "name": "mortifacture-workshop-tests",
+  "name": "mortifacture",
   "private": true,
   "type": "module",
   "scripts": {
-    "test": "node conversion-opening-tests.mjs",
-    "test:smoke": "MORTIFACTURE_TEST_TIER=smoke node conversion-opening-tests.mjs"
+    "test": "node development-browser.mjs",
+    "build": "node build.mjs --write",
+    "check": "node build.mjs --check"
   },
   "devDependencies": {
     "playwright": "1.64.1"

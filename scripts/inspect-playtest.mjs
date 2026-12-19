@@ -2,8 +2,7 @@
 // Validate a single exported playtest record against the engine in this checkout.
 // A match establishes replay integrity, not historical build identity or gameplay acceptance.
 import {readFile} from "node:fs/promises";
-import {conversionOpening as api} from "../prototype/conversion-opening.mjs";
-import {auditCapital} from "../prototype/capital-provenance.mjs";
+import {conversionOpening as api} from "../prototype/engine.mjs";
 
 function firstDifference(expected,actual,path=[]){
  if(Object.is(expected,actual))return null;
@@ -23,19 +22,15 @@ function firstDifference(expected,actual,path=[]){
 }
 
 function inspectRecord(record){
- if(!record||record.schema!=="D-R.13-industrial-candidate"||typeof record.final!=="string"||!record.state||typeof record.state!=="object"||Array.isArray(record.state))throw Error("Expected a D-R.13 playtest record from Session → Export playtest record");
+ if(!record||record.schema!=="thermal-opening-polish-78-candidate"||typeof record.final!=="string"||!record.state||typeof record.state!=="object"||Array.isArray(record.state))throw Error("Expected a current playtest record from Session → Export playtest record");
  const replayed=api.load(record.final);
  const difference=firstDifference(record.state,replayed);
- let capital;
- if(!difference){try{const proof=auditCapital(replayed,{replay:false});capital={status:"match",bodyReceipts:proof.birthReceipts.length,infrastructureReceipts:proof.infrastructureReceipts.length,inscriptions:proof.inscriptions.length,masterPatterns:proof.masters.length,inscriptionRemovals:proof.removals.length,attributedGross:proof.attributedGross}}catch(error){capital={status:"mismatch",error:error.message}}}
- else capital={status:"not checked",reason:"Replay mismatch"};
  return {
-  capital,
   replay:difference?"mismatch":"match",
   ...(difference?{firstDifference:difference}:{}),
   schema:replayed.schema,simulationMs:replayed.now,journalCommands:replayed.journal.length,diagnosticEvents:replayed.events.length,
   phase:replayed.phase,population:api.population(replayed),cohorts:replayed.workers.length,stock:replayed.stock,manaFraction:replayed.manaFraction,
-  note:"Compared against this checkout's engine. Matching replay and capital provenance do not identify the historical source commit or establish playtest acceptance."
+  note:"Compared against this checkout's engine. Matching replay establishes current-engine state integrity, not player acceptance."
  };
 }
 
@@ -49,7 +44,7 @@ async function main(){
   const record=JSON.parse(await readFile(args[0],"utf8"));
   const result=inspectRecord(record);
   console.log(JSON.stringify(result,null,2));
-  return result.replay==="match"&&result.capital.status==="match"?0:1;
+  return result.replay==="match"?0:1;
  }catch(error){
   console.error(JSON.stringify({replay:"unverified",error:error.message},null,2));return 1;
  }

@@ -1,4 +1,4 @@
-import {g2bcStructuredDeficits,g2bcDeficitLinks} from "./compact-actions-g2bc-r1-78.mjs";
+import {g2bcStructuredDeficits,g2bcDeficitLinks} from "./compact-actions-g2d-r2-78.mjs";
 // U3c: read-only projections and persistent chrome. No engine submissions.
 import {esc,money,num,rate,seconds} from "./workshop-presentation.mjs";
 export const u3cPersonalOps=new Set(["draw","recover","embody","deepenDraw","deepenRecovery","refine","compactRemains","densifyMaterial","thermalPilot"]);
