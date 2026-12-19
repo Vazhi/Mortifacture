@@ -8,7 +8,7 @@ Start from the current request, actual relevant repository state and compact che
 
 Prioritize enjoyable pure Thermal gameplay: meaningful competing investments, paid productive loops, opportunity costs, preparation, reinvestment, qualitative capability and earned automation. Schema61 owner feedback identified zero strategic consideration; tests alone cannot establish enjoyment. Preserve approved design, legitimate emergent strategies and technical invariants. Historical compatibility is deferred during pre-alpha under the owner directive.
 
-Choose the process proportionate to the task. Deliver routine reversible decisions and release ready bounded assignments without owner approval; avoid paperwork, forced scoring, repeated reviews, artificial dissent and needless handoffs. Use #37 and owning issues for compact state; no parallel tracker. Protect active write ownership. Resolve nonmaterial defects through backlog rather than indefinite gates.
+Choose the process proportionate to the task. Deliver routine reversible decisions and release ready bounded assignments without owner approval; avoid paperwork, forced scoring, repeated reviews, artificial dissent and needless handoffs. Replace the current checkpoint in #37 and scope in owning issue bodies; link exact decision/evidence comments instead of appending repeated status. No parallel tracker, full discussion retrieval or routine historical audit. Protect active write ownership. Resolve nonmaterial defects through backlog rather than indefinite gates.
 
 ## Roles
 
