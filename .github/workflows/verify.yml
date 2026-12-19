@@ -1,0 +1,33 @@
+name: Verify current build
+on:
+  pull_request:
+    branches: [main]
+    paths: ['prototype/**', 'scripts/**', '.github/workflows/verify.yml', '.gitignore']
+  push:
+    branches: [main]
+    paths: ['prototype/**', 'scripts/**', '.github/workflows/verify.yml', '.gitignore']
+  workflow_dispatch:
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+permissions:
+  contents: read
+jobs:
+  native-and-browser:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v5
+        with:
+          node-version: '24'
+      - name: Browser dependencies
+        run: |
+          npm install --prefix prototype/web --no-save --no-package-lock --no-audit --no-fund
+          npx --prefix prototype/web playwright install --with-deps chromium
+      - name: Verify current candidate
+        run: bash scripts/local-ci.sh full "$(git rev-parse HEAD)"
+        env:
+          MORTIFACTURE_REPORT_DIR: ${{ runner.temp }}/mortifacture-verification
