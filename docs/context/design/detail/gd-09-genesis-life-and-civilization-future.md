@@ -1,0 +1,5 @@
+<!-- Detailed design/technical specification, 2026-12-03. The current constitution and active scope govern where this earlier detail is superseded. -->
+## GD-09 — Genesis, life and civilization (future)
+
+Genesis Threshold is the deliberate adoption of demonstrated self-reproducing biological life as the civilization's foundation. Discovery, experimentation and demonstration alone do not end recovery protection. Adoption is a qualitative, irreversible transition within that civilization, not merely a guard toggle. Natural reproduction supports population-level adaptive inheritance: heritable variation and selection under player-shaped conditions can yield capabilities unavailable through directed undead manufacturing. Living and undead systems conditionally complement and compete for actual scarce inputs; neither fixed composition nor compulsory interdependence. Undead precision and viable infrastructure can remain useful. No full genetics/ecology specification; define self-reproduction, adoption, environmental viability, and meaningful biological reward before implementation. First life is not necessarily campaign completion.
+

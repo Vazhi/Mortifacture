@@ -1,0 +1,103 @@
+ function roleEmpowerTerms(v,w){
+  const source=v.compression.empowerMode==="raw"?null:concentrationSource(v)?.id;
+  return quoteEmpowerMember(v,w,durations.empower,source,chargeMaximum(v),v.activeTraits[stageForKind(w.kind)]==="Thermal");
+ }
+
+ function empowerJob(v,s,orderId,index,exposure=null){
+  const w=resolveEmpowerMember(v,s);need(w,"Empower member or eligibility changed");
+  need(JSON.stringify(roleEmpowerTerms(v,w))===JSON.stringify(s),"Empower price, duration or dependency changed");
+  const p={op:"empower",actor:"lich",target:w.id,actors:["lich"],cost:copy(s.cost),out:{},birth:null,n:1,start:v.now,due:v.now+s.duration,scope:"once",source:"empowerOrder",empowerStep:{orderId,index,terms:copy(s)}};
+  if(s.asset!==null){p.thermalAssetId=s.asset;p.method="Thermal"}if(s.pressure)p.pressure=copy(s.pressure);if(exposure)p.recoveryExposure=copy(exposure);
+  return p;
+ }
+ function roleEmpowerQuote(v,role,mode="highest",quantity=1){
+  const active=v.empowerOrders.active,last=v.empowerOrders.records.findLast(order=>order.role===role);
+  const q={role,mode,quantity,frontier:null,allEqual:false,maximum:0,steps:[],forecasts:[],
+   cost:{},duration:0,deficit:{},nextMissing:[],missing:[],ready:false,recoveryExposure:null,projectedExposure:null,
+   active:active?{id:active.id,role:active.role,mode:active.mode,quantity:active.quantity,completed:active.receipts.length,
+    step:copy(active.steps[active.receipts.length]),cost:copy(active.cost),duration:active.duration,jobId:job?.id,due:job?.due}:null,
+   last:last?{role:last.role,quantity:last.quantity,completed:last.receipts.length,reason:last.reason}:null};
+  if(!visible(v,"empower")||!availableKind(v,role)||!roleEmpowerModes.includes(mode)||macro(v)){
+   q.missing=["Role Empower unavailable"];
+   return q;
+  }
+  const {frontier,allEqual,maximum,blocker,members}=planEmpowerMembers(v,role,mode,quantity);
+  Object.assign(q,{frontier,allEqual,maximum});
+  if(blocker){
+   q.missing=[blocker];
+   return q;
+  }
+  try{
+   Object.assign(q,quoteEmpowerOrder(members,w=>roleEmpowerTerms(v,w),available(v)));
+   need(timeSupported(v.now+q.duration),"Order duration exceeds supported range");
+   const operating=w=>{
+    const {cost,out,duration}=production(w,v);
+    return {cost,out,duration:duration??durations[kinds[w.kind]]};
+   };
+   q.forecasts=members.map(w=>({member:w.firstMember,before:operating(w),after:operating({...w,power:w.power+1})}));
+   const p=empowerJob(v,q.steps[0],v.empowerOrders.nextId,0);
+   q.recoveryExposure=recoveryRisk(v,"empower",p.target);
+   let anchors=recoveryAnchors(v);
+   for(const [i,w] of members.entries()){
+    if(recoveryAnchor(w)&&w.power===w.generation&&--anchors===0&&v.recovery.active){
+     q.projectedExposure={member:w.firstMember,step:i+1};
+     break;
+    }
+   }
+   q.nextMissing=empowerAdmissionIssues(v,p);
+   if(!nat(v.empowerOrders.nextId+1))q.nextMissing.push("Supported order ID range exhausted");
+   q.missing=[...q.nextMissing];
+   if(active)q.missing.push("An Empower order is active");
+   q.request={type:"empowerOrder",role,mode,quantity,frontier,allEqual,steps:copy(q.steps)};
+   q.ready=!q.missing.length;
+  }catch(err){q.missing=[err.message]}
+  return q;
+ }
+ function empowerAdmissionIssues(v,p){
+  const missing=jobIssues(v,p);
+  if(isPaused(v,p))missing.push("Task suspended");
+  if(!nat(v.stats.empowered+1)||!nat(v.nextJob+1)||representablePrefix(v,p,1)<1)
+   missing.push("Supported accounting range exhausted");
+  return missing;
+ }
+ function endEmpower(v,reason){const a=v.empowerOrders.active;if(!a)return;a.ended=v.now;a.reason=reason;a.pendingJob=null;delete a.continuation;v.empowerOrders.records.push(copy(a));v.empowerOrders.active=null;evt(v,"empowerOrderEnded",{orderId:a.id,reason,completed:a.receipts.length,quantity:a.quantity})}
+ function admitEmpowerStep(v,a,exposure=null,enqueue){
+  const s=a.steps[a.receipts.length],p=empowerJob(v,s,a.id,a.receipts.length,exposure);
+  const risk=recoveryRisk(v,"empower",p.target);need(!risk||exposure&&risk.member===exposure.member,"New recovery exposure requires explicit consent");
+  const missing=empowerAdmissionIssues(v,p);need(!missing.length,missing.join(" · "));
+  begin(v,p,enqueue);a.pendingJob=p.id;
+ }
+ function startEmpower(v,r){
+  need(Object.keys(r).every(k=>["type","role","mode","quantity","frontier","allEqual","steps","acceptExposure"].includes(k))&&(!Object.hasOwn(r,"acceptExposure")||r.acceptExposure===true),"Invalid Empower request");
+  const q=roleEmpowerQuote(v,r.role,r.mode,r.quantity),asked={...r};delete asked.acceptExposure;
+  need(q.ready,q.missing.join(" · "));need(JSON.stringify(asked)===JSON.stringify(q.request),"Stale finite Empower quote");
+  need(!q.recoveryExposure||r.acceptExposure===true,"Explicit recovery exposure acceptance required");
+  const parked=selectedPaused(v);cancelLich(v,"selection");endProject(v,"replaced");v.manual=null;if(!parked)v.selected=null;v.paused=false;
+  const a={id:v.empowerOrders.nextId++,role:r.role,mode:r.mode,quantity:r.quantity,frontier:r.frontier,allEqual:r.allEqual,steps:copy(r.steps),cost:copy(q.cost),duration:q.duration,started:v.now,receipts:[],pendingJob:null};
+  v.empowerOrders.active=a;evt(v,"empowerOrderStarted",{orderId:a.id,role:a.role,mode:a.mode,quantity:a.quantity,frontier:a.frontier,steps:copy(a.steps)});admitEmpowerStep(v,a,q.recoveryExposure);
+ }
+ function empowerInvalid(v,p){
+  if(p.op!=="empower")return null;const a=v.empowerOrders.active,x=p.empowerStep;
+  if(!a||!x||a.id!==x.orderId||a.pendingJob!==p.id||a.receipts.length!==x.index||JSON.stringify(a.steps[x.index])!==JSON.stringify(x.terms))return "Empower order entitlement changed";
+  const w=resolveEmpowerMember(v,x.terms);if(!w)return "Empower member or eligibility changed";
+  try{if(JSON.stringify(roleEmpowerTerms(v,w))!==JSON.stringify(x.terms))return "Empower price, duration or dependency changed"}catch(err){return err.message}
+  const risk=recoveryRisk(v,"empower",w.id);if(risk&&p.recoveryExposure?.member!==risk.member)return "New recovery exposure requires explicit consent";
+  if(!nat(v.stats.empowered+1))return "Supported empowerment accounting range exhausted";return null;
+ }
+ function completeEmpower(v,p){
+  const a=v.empowerOrders.active,x=p.empowerStep,w=resolveEmpowerMember(v,x.terms);
+  need(a&&a.pendingJob===p.id&&w,"Empower completion entitlement lost");
+  const receipt={orderId:a.id,index:x.index,jobId:p.id,member:x.terms.member,incarnation:x.terms.incarnation,role:a.role,from:w.power,to:w.power+1,cost:copy(p.cost),duration:p.due-p.start,at:v.now};
+  w.power++;v.stats.empowered++;a.receipts.push(receipt);a.pendingJob=null;evt(v,"empowerStepPaid",copy(receipt));
+  if(a.receipts.length===a.quantity)endEmpower(v,"complete");else a.continuation=receipt.jobId;
+ }
+ function continueEmpower(v,enqueue){const a=v.empowerOrders.active;if(!a||lichJob(v))return;
+  const last=a.receipts.at(-1);if(!last||a.continuation!==last.jobId||a.pendingJob!==null){endEmpower(v,"Missing successful continuation receipt");return}
+  delete a.continuation;
+  try{admitEmpowerStep(v,a,null,enqueue)}catch(err){endEmpower(v,err.message)}
+ }
+ function empowerStatus(v){
+  const j=lichJob(v),current=j?.op==="empower",a=v.empowerOrders.active;
+  return {id:"empower",category:ops.empower[0],title:ops.empower[1],benefit:"Choose a finite role order in Workshop. Ordinary jobs continue unchanged.",visible:visible(v,"empower"),complete:false,current,ready:false,selected:false,target:current?j.target:null,targetKind:current?a?.role:null,cost:current?copy(j.cost):{},duration:current?j.due-j.start:durations.empower,scope:current?j.scope:null,missing:[current?"Finite order in progress":"Choose a role, mode and quantity in Workshop"],facts:requirements(v,"empower"),guidance:[],choices:[],recoveryExposure:current?j.recoveryExposure??null:null,energyMode:v.compression.empowerMode,crystalAvailable:!!v.compression.installation&&!!concentrationSource(v),workingCharge:{selected:v.compression.charge,capacity:chargeMaximum(v)}};
+ }
+

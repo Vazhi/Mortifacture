@@ -1,0 +1,68 @@
+ function extractionDraft(){
+  return {dose:1,intensity:0,retention:"0",route:"none",...trialEdits.thermalPilot,chargeMaximum:api.chamberStatus(v).perLaneMaximum};
+ }
+ function extractionRequest(repeat=false){
+  const {dose,intensity,retention,route}=extractionDraft();
+  return {type:"thermalPilot",dose,intensity,retention:retention===""?null:Number(retention),route,repeat};
+ }
+ function pilotRequest(repeat){
+  const r=extractionRequest(repeat);
+  return {...r,signature:api.pilotPlan(v,r).signature};
+ }
+ function extractionView(){
+  const status=api.pilotStatus(v);
+  if(status.current)return {status,quote:status.quote};
+  try{return {status,quote:api.pilotPlan(v,extractionRequest())}}
+  catch(e){return {status,quote:{missing:[e.message]}}}
+ }
+ function pilotControl(){
+  const {status,quote}=extractionView();
+  return renderExtractionPanel(status,quote,extractionDraft(),v.now,broken);
+ }
+ function changeExtractionDraft(d){
+  const ed=trialEdits.thermalPilot??={},draft=extractionDraft();
+  if(d.extractRoute){
+   ed.route=d.extractRoute;
+   ed.intensity=ed.route==="none"?0:ed.route==="manual"?1:Math.max(1,draft.intensity);
+  }else if(d.extractCharge){
+   ed.intensity=Math.max(1,Math.min(draft.chargeMaximum,draft.intensity+Number(d.extractCharge)));
+  }else{
+   const {quote}=extractionView();
+   if(d.extractDose==="max"){if(quote.maximum>0)ed.dose=quote.maximum}
+   else ed.dose=Math.max(1,draft.dose+Number(d.extractDose));
+  }
+  render();
+ }
+
+ function furnaceStaffingSummary(){if(v.activeTraits.imprintChannel!=="Thermal")return "";const f=api.furnaceStatus(v);return '<div class="detail" data-mw-key="furnace-staffing"><b>Furnace staffing · '+num(f.staffed)+' / '+num(f.installed)+'</b><p>'+num(f.working)+' working · '+num(f.vacant)+' vacant</p></div>'}
+ function furnaceBasis(fs=api.furnaceStatus(v)){const c=api.chamberStatus(v);return canonical({policy:fs.policy,tiers:fs.tiers,entitlements:fs.workers.map(w=>({member:w.member,level:w.level,power:w.power,generation:w.generation})).sort((a,b)=>a.member-b.member),installation:c.installation,maximum:c.perLaneMaximum,lanes:c.lanes})}
+ function furnaceDraftFor(fs){const f=fs.policy;return {basis:furnaceBasis(fs),target:f.target===null?null:String(f.target),retention:String(f.retention),charge:String(f.charge||1),charged:f.charge>0}}
+ function furnaceRequest(){const f=api.furnaceStatus(v),d=furnaceDraft;if(!f.installed||!d)throw Error("Fleet editor unavailable");if(d.basis!==furnaceBasis(f))throw Error("Fleet terms changed; review before applying");const target=d.target===null?null:furnaceInteger(d.target),retention=furnaceInteger(d.retention),charge=d.charged?furnaceInteger(d.charge):0;if((d.target!==null&&target===null)||retention===null||charge===null||(d.charged&&charge===0)||charge>api.chamberStatus(v).perLaneMaximum)throw Error("Enter supported exact quantities");return {type:"setFurnaceFleet",target,retention,charge,fallback:true}}
+ function chargeGuidance(){const c=api.chamberStatus(v);return '<p class="ui-note">Proof: manual lattice max 1 crystal. Furnace charge requires an installed pressure chamber; current cap '+num(c.perLaneMaximum)+' per lane. Installed cap starts at 4; compression expansions double it, pressure expansions add lanes. Capacity is not available fuel or a free lane.</p><p>Free assigned '+num(c.free)+' · available general '+num(c.generalCrystals)+' · occupied lanes '+num(c.activeLanes.length)+' / '+num(c.lanes)+'</p><div class="controls">'+["lattice","condenseMana","installPressureChamber","installCompression","expandCompression","expandPressureChamber"].filter(id=>find(id)&&!find(id).complete).map(id=>goLink(id)).join("")+'</div>'}
+ function cinderGuidance(inPressure=false){const c=api.chamberStatus(v),fs=api.furnaceStatus(v),eligible=c.combustion.eligible;return '<div class="detail" data-mw-key="productive-cinder-guidance"><b>Cinder · '+num(c.combustion.cinder)+' owned</b><p>'+(!eligible?'Locked source: retain Thermal Conduction first. ':!c.installation?'Install a pressure chamber to enable charged production. ':'Current source: complete charged productive refinement or Stoking. ')+'After retained Thermal Conduction, each crystal consumed by successful charged productive refinement or Stoking yields one Cinder. Proofs, extraction, uncharged or interrupted work earn none.</p><div class="controls">'+(!eligible&&find("trialConductionThermal")?goLink("trialConductionThermal","Thermal Conduction"):"")+(!c.installation&&find("lattice")&&!find("lattice").complete?goLink("lattice"):"")+(!c.installation&&find("installPressureChamber")?goLink("installPressureChamber"):"")+(find("condenseMana")?goLink("condenseMana","Condense crystals"):"")+(eligible&&c.installation&&!inPressure?'<button data-u3-detail="pressure">Configure pressure refinement</button>':"")+(eligible&&!fs.installed&&find("buildManaFurnace")?goLink("buildManaFurnace"):"")+(eligible&&fs.vacant>0&&find("createStoker")?goLink("createStoker"):"")+(eligible&&fs.installed?'<p>Open Architecture → Mana Furnaces to configure the fleet.</p>':"")+(find("lining")?goLink("lining","Cinder lining"):"")+'</div></div>'}
+
+
+ function furnaceEditor(fs){
+  const d=furnaceDraft,stale=d.basis!==furnaceBasis(fs),cap=api.chamberStatus(v).perLaneMaximum;
+  let r=null;
+  try{r=furnaceRequest()}catch{}
+  return renderFurnaceEditor(fs,d,stale,cap,r,broken);
+ }
+ function fleetTierEditor(fs){
+  const q=api.furnaceDevelopment(v,furnaceTier);
+  return renderFurnaceTier(fs,furnaceTier,q);
+ }
+ function renderFurnaceOverlay(){
+  if(!fleetDialog.open||!furnaceDraft)return;
+  const fs=api.furnaceStatus(v);
+  setHTML("furnace-fleet",renderFurnaceDialog(fs,{
+   investment:u3bPanelArt("fleet"),
+   staffLink:fs.vacant&&find("createStoker")?goLink("createStoker","Staff · Workers"):"",
+   editor:fs.installed?furnaceEditor(fs):"<p>Construct a furnace from the Architecture card to configure production.</p>",tier:fs.installed?fleetTierEditor(fs):"",terms:fs.installed?renderFurnaceTerms(fs,v.now,v.events,name):"",
+   guidance:'<div class="controls">'+["condenseMana","installPressureChamber","expandPressureChamber","expandCompression"].filter(id=>find(id)&&!find(id).complete).map(id=>goLink(id)).join("")+'</div>',message,
+  }));
+ }
+ function openFurnace(opener){const fs=api.furnaceStatus(v);if(!fs.installed&&!api.status(v,"buildManaFurnace").visible)return requote("Furnace fleet unavailable");if(u3Dialog.open)u3Dialog.close();if($("policies").open)$("policies").close();if($("info").open)$("info").close();cancelKeyboard();furnaceReturn={opener,scroll:$("mw-scroll").scrollTop};furnaceDraft=furnaceDraftFor(fs);furnaceBackdropDown=false;fleetDialog.showModal();render();fleetDialog.querySelector("button")?.focus({preventScroll:true})}
+ function finishFurnace(){if(!fleetDialog.open)return;const ret=furnaceReturn;furnaceDraft=null;furnaceReturn=null;furnaceBackdropDown=false;fleetDialog.close();render();if(ret){$("mw-scroll").scrollTop=ret.scroll;(ret.opener?.isConnected?ret.opener:$("mw-content").querySelector('[data-u3-detail="mana-furnaces"]'))?.focus({preventScroll:true})}}
+ function stepFurnace(d){if(!furnaceDraft)return;const [field,step]=d.furnaceStep.split(":"),draft=furnaceDraft;if(!["target","retention","charge"].includes(field))return;if(step==="max")draft[field]=field==="target"?null:String(api.chamberStatus(v).perLaneMaximum);else if(step==="capacity"&&field==="target"){if(draft.target===null)draft.target=String(api.furnaceStatus(v).tiers[0]?.capacity??0)}else{const n=furnaceInteger(draft[field]),next=n===null?NaN:n+Number(step);if(Number.isSafeInteger(next)&&next>=0&&(field!=="charge"||next<=api.chamberStatus(v).perLaneMaximum||next<n))draft[field]=String(next)}render()}
+

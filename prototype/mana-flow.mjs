@@ -1,0 +1,44 @@
+// Continuous channel arithmetic. No inventory mutation or timers.
+// Mana is measured in millionths; material inputs remain whole units.
+export const MANA_SCALE=1000000;
+const scale=BigInt(MANA_SCALE);
+const nat=n=>Number.isSafeInteger(n)&&n>=0;
+const need=(ok,why)=>{if(!ok)throw Error(why)};
+function safe(n){need(n>=0n&&n<=BigInt(Number.MAX_SAFE_INTEGER),"Channel accounting exceeds supported range");return Number(n)}
+function validate(q){need(q&&nat(q.duration)&&q.duration>0&&nat(q.mana)&&(q.mana>0||q.ritual===true)&&nat(q.count)&&q.count>0&&nat(q.drain??0)&&nat(q.outputDelay??0)&&(q.outputDelay??0)<q.duration&&q.fuel&&Object.values(q.fuel).every(nat),"Invalid immutable channel quote")}
+function time(q,t){need(nat(t)&&t<=q.duration,"Invalid channel elapsed time");return BigInt(t)}
+function earned(q,t){const at=time(q,t),delay=BigInt(q.outputDelay??0),elapsed=at>delay?at-delay:0n;return BigInt(q.count)*(BigInt(q.mana)*scale*elapsed/BigInt(q.duration-(q.outputDelay??0)))}
+function paid(q,k,t){const at=time(q,t);if(q.feedSchedule){let total=at?BigInt(q.setup?.[k]??0):0n;for(const s of q.feedSchedule){const d=BigInt(s.duration),cycles=(at+d-1n)/d,n=cycles>BigInt(s.cycles)?BigInt(s.cycles):cycles;total+=n*BigInt(s.cost[k]??0)}return total}const d=BigInt(q.duration),numerator=BigInt(q.fuel[k])*at;return BigInt(q.count)*((numerator+d-1n)/d)}
+export function nextPhysicalBoundary(q,from){validate(q);time(q,from);let next=Infinity;if(q.feedSchedule){if(from===0&&Object.values(q.setup??{}).some(n=>n>0))next=1;for(const s of q.feedSchedule){if(!Object.values(s.cost).some(n=>n>0))continue;const d=BigInt(s.duration),paid=(BigInt(from)+d-1n)/d;if(paid<BigInt(s.cycles))next=Math.min(next,Number(paid*d)+1)}return next}
+ for(const x of Object.values(q.fuel)){if(!x)continue;const d=BigInt(q.duration),n=BigInt(x),paid=(n*BigInt(from)+d-1n)/d;if(paid<n)next=Math.min(next,Number(paid*d/n)+1)}return next}
+
+function pair(micro){return {whole:safe(micro/scale),fraction:Number(micro%scale)}}
+// Per-member cumulative rounding is deliberate: splitting identical cohorts
+// cannot mint fractional mana or avoid discrete fuel payments.
+export function channelDelta(q,from,to){validate(q);time(q,from);time(q,to);need(to>=from,"Channel time cannot reverse");const drain=BigInt(q.count)*(BigInt(q.drain??0)*scale*BigInt(to)/BigInt(q.duration)-BigInt(q.drain??0)*scale*BigInt(from)/BigInt(q.duration));return {mana:pair(earned(q,to)-earned(q,from)),...(q.drain?{drain:pair(drain)}:{}),fuel:Object.fromEntries(Object.keys(q.fuel).map(k=>[k,safe(paid(q,k,to)-paid(q,k,from))]))}}
+// The caller must debit fuel before crediting mana. Return the last affordable
+// millisecond, allowing a partial interval without a free output or negative stock.
+export function fundedThrough(q,from,to,available){validate(q);time(q,from);time(q,to);need(to>=from&&available&&Object.values(available).every(nat),"Invalid channel funding");const can=t=>Object.keys(q.fuel).every(k=>paid(q,k,t)-paid(q,k,from)<=BigInt(available[k]??0));let lo=from,hi=to;while(lo<hi){const mid=lo+Math.ceil((hi-lo)/2);if(can(mid))lo=mid;else hi=mid-1}return lo}
+// Convert earned mana into spendable whole stock without losing its remainder.
+export function addChannelMana(stock,fraction,delta){need(nat(stock)&&nat(fraction)&&fraction<MANA_SCALE&&delta&&nat(delta.whole)&&nat(delta.fraction)&&delta.fraction<MANA_SCALE,"Invalid mana balance");return pair((BigInt(stock)+BigInt(delta.whole))*scale+BigInt(fraction)+BigInt(delta.fraction))}
+// Find the next whole-mana credit boundary without per-unit or per-ms polling.
+// 'fraction' is the civilization's unspent fractional balance.
+export function nextManaBoundary(q,from,fraction=0){validate(q);time(q,from);need(nat(fraction)&&fraction<MANA_SCALE,"Invalid mana remainder");const needMicro=scale-BigInt(fraction),base=earned(q,from);if(earned(q,q.duration)-base<needMicro)return null;let lo=from+1,hi=q.duration;while(lo<hi){const mid=lo+Math.floor((hi-lo)/2);if(earned(q,mid)-base>=needMicro)hi=mid;else lo=mid+1}return lo}
+
+export const manaMicro=(whole,fraction=0)=>BigInt(whole)*scale+BigInt(fraction);
+export const manaPair=micro=>pair(micro);
+// Find first unsupported millisecond of a simultaneous flow. Each cumulative
+// contribution is linear between discrete fuel boundaries, with at most one
+// micro-unit rounding error per member. Skip provably funded intervals; only
+// subdivide the narrow uncertain range. No polling of healthy channels.
+export function firstManaShortage(balance,flows,span){
+ need(typeof balance==="bigint"&&balance>=0n&&nat(span),"Invalid shared mana funding");
+ if(!span||!flows.some(f=>f.q.drain))return null;
+ const at=t=>balance+flows.reduce((sum,f)=>{const d=channelDelta(f.q,f.from,f.from+Math.min(t,f.length));return sum+manaMicro(d.mana.whole,d.mana.fraction)-(d.drain?manaMicro(d.drain.whole,d.drain.fraction):0n)},0n);
+ const error=flows.reduce((n,f)=>n+BigInt(f.q.count)*BigInt((f.q.mana?1:0)+(f.q.drain?1:0))*2n,0n);
+ // A producer or consumer can stop at a physical-fuel boundary. Split at
+ // those knees before using a linear lower bound.
+ const ends=[...new Set([span,...flows.flatMap(f=>[Math.min(span,f.length),Math.min(span,f.length,Math.max(0,(f.q.outputDelay??0)-f.from))])])].filter(x=>x>0).sort((a,b)=>a-b);
+ function find(lo,hi,a,b){if(a>=error&&b>=error)return null;if(lo===hi)return b<0n?hi:null;const mid=lo+Math.floor((hi-lo)/2),x=at(mid);return find(lo,mid,a,x)??find(mid+1,hi,at(mid+1),b)}
+ let prev=0;for(const end of ends){if(end>prev){const hit=find(prev+1,end,at(prev+1),at(end));if(hit!==null)return hit;prev=end}}return null;
+}

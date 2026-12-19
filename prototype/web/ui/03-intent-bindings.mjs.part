@@ -1,0 +1,113 @@
+ function fixedTerms(r){switch(r.type){
+  case "thermalFiring":{const w=r.id==null?null:memberIdentity(r.id);if(r.id!=null&&(!w||w.firstMember!==r.firstMember||w.count!==r.cohortCount))throw Error("Channeler interval changed");return {source:v.activeTraits.imprintChannel,member:w,concentration:api.thermalConcentrationReady(v)}}
+  case "thermalParticipant":{const w=r.id===null?null:memberIdentity(r.id);if(r.id!==null&&!w)throw Error("Participant changed");return {target:w,project:v.project?.id??null}}
+  case "imprintChoice":return {stage:r.op,proof:api.status(v,r.op).methods,active:v.activeTraits[r.op]};
+  case "developmentMode":return {stage:r.stage,asset:v.commissionLedger.filter(x=>x.stage===r.stage&&x.retiredAt===null).map(x=>x.id)};
+  case "inheritancePolicy":{const q=api.inheritanceStatus(v,r.kind);return {known:q.known,generation:r.generation,premium:q.premium}}
+  case "patientProcess":{const q=api.patientProcessStatus(v,r.kind);return {available:q.available,maximum:q.maximum,asset:q.assetId}}
+  case "bindingAssemblyBatch":{const q=api.bindingAssemblyStatus(v);return {available:q.available,maximum:q.maximum}}
+  case "thermalForgeBatch":case "thermalForgeFuel":{const q=api.thermalForgeStatus(v);return {available:q.available,maximum:q.maximum,asset:q.assetId,source:q.sourceAssetId}}
+  case "compressionBatch":case "pressureCharge":case "chamberLaneCharge":case "combustionFuel":case "empowerMode":{const q=api.chamberStatus(v);return {installation:q.installation,eligible:q.legacyEligible,maximum:q.perLaneMaximum,combustion:q.combustion?.eligible,compression:v.compression.installation,batch:v.compression.batch,batchMaximum:api.status(v,"condenseMana").compression.maximum,laneCharge:q.laneCharge,workingCharge:v.compression.charge,empowerMode:v.compression.empowerMode}}
+  case "modifyTarget":case "default":case "priority":return {actor:r.actor??"lich",operation:r.op??null,role:r.kind??null};
+  default:throw Error("Unclassified fixed command "+r.type);
+ }}
+ function requestTerms(r,context={}){
+  if(fixedTypes.has(r.type))return fixedTerms(r);
+  if(!sensitiveTypes.has(r.type))throw Error("Unclassified mechanical command "+r.type);
+  switch(r.type){
+   case "empowerOrder":{
+    const q=context.empowerDefault?api.roleEmpowerQuote(v,r.role,"highest",1):empowerQuote(r.role);
+    if(!q.ready||canonical(q.request)!==canonical(r))throw Error("Empower quote changed");
+    return {recovery:q.recoveryExposure,projectedExposure:q.projectedExposure,forecasts:q.forecasts,deficit:q.deficit,job:jobIdentity(api.lichJob(v))};
+   }
+   case "setFurnaceFleet":{const f=api.furnaceStatus(v);if(!f.installed)throw Error("No installed furnaces");return {fleet:f,chargeMaximum:api.chamberStatus(v).perLaneMaximum}}
+   case "select":case "invoke":case "project":{if(context.u3Role){return {role:context.u3Role,prior:v.modifyTarget[r.op],selected:v.selected,manual:v.manual,defaultAction:v.defaultAction,quote:materialStatus(r.op,u3aRoleView(v,r.op,context.u3Role))}}if(r.op==="expandManaFurnace"&&Object.hasOwn(r,"furnaceTier")){const q=api.status(v,r.op,r.furnaceTier),f=api.furnaceDevelopment(v,r.furnaceTier);if(!f||f.member!==r.furnaceMember)throw Error("Development entitlement changed");return {quote:f,ready:q.ready,current:q.current,cost:q.cost,duration:q.duration}}return materialStatus(r.op)}
+   case "thermalPilot":{const q=api.pilotPlan(v,r);if(r.signature!==q.signature)throw Error("Extraction quote changed");return {signature:q.signature,ready:q.ready,job:jobIdentity(api.lichJob(v))}}
+   case "invokeTrial":{const q=api.trialPlan(v,r);return {cost:q.cost,out:q.out,duration:q.duration,ready:q.ready,qualified:q.qualified,metric:q.metric,receiver:q.receiver,reaction:q.reaction,route:q.route,signature:q.signature,birthCount:q.birthCount,structure:q.structure,feed:q.feed,recoveryExposure:q.recoveryExposure,workers:r.targets.map(x=>materialWorker(x.id))}}
+   case "runeOrder":return api.runeQuote(v,r);
+   case "workforceOrder":return api.workforceQuote(v,r);
+   case "titanOrder":return api.titanQuote(v,r);
+   case "titanPolicy":{const g=api.titanStatus(v).groups.find(g=>g.id===r.id);if(!g)throw Error("Titan no longer available");return {id:g.id,count:g.count,parts:g.parts,span:g.span,enabled:g.enabled,active:g.active,quote:g.quote,jobs:affectedJobs(j=>j.titanHarvest?.id===r.id)}}
+   case "retireInfrastructure":return api.infrastructureQuote(v,r.op,r.jobId);
+   case "fragmentStructure":return api.structureQuote(v,r.id);
+   case "abandonArchitecture":return api.abandonPreview(v,r.stage);
+   case "demand":{const q=api.demandStatus(v,r.kind);return {cost:q.cost,quote:q.quote,canRequest:q.canRequest,inheritance:api.inheritanceStatus(v,r.kind),role:r.kind}}
+   case "finishExtraction":{const next=api.pilotStatus(v).finish;if(canonical(next)!==canonical(r))throw Error("Extraction intent changed");return next}
+   case "stop":{const j=api.lichJob(v);if((j?.extraction||Object.hasOwn(r,"intentId")||Object.hasOwn(r,"orderId"))&&canonical(r)!==canonical(lichStopRequest()))throw Error("Active step changed");if(context.transmutation&&(v.project?.op!=="trialTransmutationThermal"||j?.op!=="trialTransmutationThermal"))throw Error("Transmutation no longer active");if(context.conduction&&j?.op!=="trialConductionThermal")throw Error("Conduction no longer active");return {selected:v.selected,manual:v.manual,project:v.project,job:jobIdentity(j)}}
+   case "cancelDemand":return {queue:v.queue.filter(q=>q.kind===r.kind),jobs:affectedJobs(j=>j.birth===r.kind&&j.demandId!=null)};
+   case "cancelStationOrder":return {order:api.stationOrderStatus(v).active,jobs:affectedJobs(j=>!!j.stationOrder)};
+   case "stationOrder":{const q=api.stationOrderStatus(v),s=api.status(v,r.op);return {available:q.available,level:r.op==="expandWorkshop"?v.workshopExtra:v.conduitExtra,cost:s.cost,duration:s.duration,quote:s.quote,architecture:v.architecture.assembler,assemblers:v.workers.filter(w=>w.kind==="assembler").map(w=>materialWorker(w.id)),payment:r.payment}}
+   case "suspendWorkers":return {suspended:v.suspendAll};
+   case "suspend":return {suspended:!!v.suspended[r.kind],global:v.suspendAll};
+   case "suspendCohort":{const w=api.cohortStatus(v).find(w=>w.id===r.id);if(!w||w.firstMember!==r.firstMember||w.count!==r.count)throw Error("Cohort changed");return {identity:memberIdentity(r.id),saved:w.savedSuspended,global:v.suspendAll,resume:w.resumeDuringAll}}
+   case "suspendMask":return v.masks[r.id]??false;
+   case "buyFamilyResearch":{const q=api.familyResearchStatus(v).find(x=>x.family===r.family);return {cost:q.cost,ready:q.ready,bought:q.bought}}
+   case "patientReplication":{const q=api.patientStatus(v);return {available:q.available,enabled:q.enabled,maximum:q.maximum}}
+   case "relayEnable":case "relayCancel":case "relayTarget":case "relayRoute":{const q=api.relayStatus(v).find(x=>x.id===r.id),raw=v.relays.find(x=>x.id===r.id);if(!q)throw Error("Relay changed");return {id:q.id,kind:q.kind,resource:q.resource,direction:q.direction,target:q.target,enabled:q.enabled,capacity:q.capacity,batch:q.batch,...(r.type==="relayCancel"||r.type==="relayRoute"?{job:raw?.job}:{}),...(r.type==="relayTarget"?{expansion:q.expansion}: {})}}
+   case "runeInheritance":{const q=api.runeStatus(v);return {master:q.master?.jobId,inheritance:q.inheritance}}
+   case "productionPolicy":case "refinerPolicyPatch":{if(context.proposal){const q=allocationDecision(context.proposal,context.source);return {signature:q.signature,earlyReopen:q.earlyReopen,same:q.same,request:q.request,patch:q.patch}}const p=api.productionPolicyStatus(v,r.kind);return {inputs:p?.inputs,output:p?.output,role:r.kind}}
+   case "expandRelayWithStructure":return api.relayFrameworkQuote(v,r.id,r.lotId);
+   case "salvageArchitecture":return api.salvageQuote(v,r.assetId,r.quantity);
+   case "circulationRoute":{const q=api.circulationStatus(v);return {installation:q.installation,kind:q.kind,resource:q.resource,direction:q.direction,mode:q.mode,target:q.target,stored:q.stored,capacity:q.capacity}}
+   case "chamberPolicy":case "chamberRoute":case "chamberReserve":{const q=api.chamberStatus(v);return {installation:q.installation,mode:q.mode,target:q.target,operation:q.operation,materialTarget:q.materialTarget,capacity:q.capacity,locked:q.locked,stored:r.type==="chamberReserve"?q.stored:undefined,allocation:r.type==="chamberReserve"?u3bPressureBounds(api,v):undefined}}
+   default:throw Error("Unclassified sensitive command "+r.type);
+  }
+ }
+ function makeBinding(request,context={}){const kind=fixedTypes.has(request.type)?"fixed":sensitiveTypes.has(request.type)?"sensitive":null;if(!kind)throw Error("Unclassified command "+request.type);const terms=requestTerms(request,context);return {kind,request,context,terms,signature:canonical({request,context,terms})}}
+ function refinerBinding(proposal,source){const q=allocationDecision(proposal,source);return makeBinding(source==="allocation"?q.patch:q.request,{proposal,source})}
+ function formBinding(f){const r=policyRequest(f);return r.type==="productionPolicy"&&r.kind==="refiner"?refinerBinding(r,f.dataset.policyForm==="thermalAllocation"?"allocation":"policies"):makeBinding(r)}
+ function directRequest(x,value=x.value){const d=x.dataset;if(d.firing)return {type:"thermalFiring",...JSON.parse(d.firing),mode:value};if(x.id==="thermal-forge-batch")return {type:"thermalForgeBatch",batch:Number(value)};if(x.id==="thermal-forge-fuel")return {type:"thermalForgeFuel",resource:value};if(x.id==="default-select")return {type:"default",op:value||null};if(x.id==="thermal-participant")return {type:"thermalParticipant",id:value?Number(value):null};if(d.modify)return {type:"modifyTarget",op:d.modify,kind:value||null};if(d.priority)return {type:"priority",actor:d.priority,value:Number(value)};return null}
+ const navigationKeys=new Set(["deficitReturn","sessionOpen","pressureStep","empowerRole","u1Tip","u3Collapse","u3Detail","portraitBack","tool","select","nav","portraitTasks","resourceView","tutorial","close","policyOpen","experimentDetail","participantGo","go","conductionStep","conductionParticipantStep","proofPlan","proofRoute","extractDose","extractRoute","extractCharge","reviewAllocation","mode","furnaceOpen","furnaceStep","furnaceCancel","furnaceReview","furnaceTier","furnaceCharged"]);
+ const navigationIds=new Set(["mw-mode","tutorial-toggle","tasks-open","menu-open","save","export","new"]);
+ function commandBinding(b){const d=b.dataset??{};try{
+  if(b.matches("form[data-policy-form]"))return formBinding(b);
+  if(b.type==="submit"&&b.form?.dataset.policyForm)return formBinding(b.form);
+  if(d.allocationConfirm==="reopen"){if(!allocationConfirmation)throw Error("Allocation confirmation expired");return refinerBinding(allocationConfirmation.request,allocationConfirmation.source)}
+  if(d.admit)return makeBinding({type:d.admit,op:d.op,...(d.admit==="select"&&repeatInvestmentActions.has(d.op)?{repeat:true}:{})},d.u3Role?{u3Role:d.u3Role}:{});
+  if(d.thermalExperiment||d.customTrial||d.pilot){const op=d.pilot?"thermalPilot":d.thermalExperiment??d.customTrial;if(op!=="trialConductionThermal"&&op!=="thermalPilot")allocationTargets(op,true);return makeBinding(d.pilot?pilotRequest(d.pilot==="repeat"):d.thermalExperiment?thermalTrialRequest(op):explicitTrial(op))}
+  if(d.demand)return makeBinding({type:"demand",kind:d.demand,count:Number($("demand-count").value)});
+  if(d.furnaceApply)return makeBinding(furnaceRequest());
+  if(d.request){const r=JSON.parse(d.request);return makeBinding(r,d.empowerDefault?{empowerDefault:true}:r.type==="stop"?(b.id==="mt-action"?{transmutation:true}:b.id==="w3-cancel"?{conduction:true}:{}):{})}
+  if(d.runeOrder)return makeBinding(runeRequest(d.runeOrder));
+  if(d.correction)return makeBinding(correctionRequest(d));
+  if(d.titanJoin||d.titanSeparate)return makeBinding(titanRequest(d));
+  if(d.titanPolicy)return makeBinding({type:"titanPolicy",id:Number(d.titanPolicy),span:Number($("titan-span-"+d.titanPolicy).value),enabled:true});
+  if(d.retireInfrastructure)return makeBinding({type:"retireInfrastructure",op:d.retireInfrastructure,jobId:Number(d.receipt)});
+  if(d.fragmentStructure)return makeBinding({type:"fragmentStructure",id:Number(d.fragmentStructure)});
+  if(d.retire)return makeBinding({type:"abandonArchitecture",stage:d.retire,assetId:Number(d.asset)});
+  if(d.method&&d.go)return makeBinding({type:"imprintChoice",op:d.go,method:d.method});
+  if(b.id==="stop")return makeBinding(lichStopRequest());
+  if(b.id==="suspend-all")return makeBinding({type:"suspendWorkers",value:!v.suspendAll});
+  if(d.allocationConfirm==="cancel"||navigationIds.has(b.id)||Object.keys(d).some(k=>navigationKeys.has(k)))return {kind:"navigation",signature:canonical({key:controlKey(b)})};
+  return {kind:"unclassified",error:"Unclassified control"};
+ }catch(e){return {kind:"invalid",error:String(e.message??e)}}}
+ function scopeNode(x){return x.closest("form[data-policy-form],[data-card],[data-u3-card],#policy-content,#task-content")??x.closest("dialog")??$("mw-content")}
+ function scopeKey(x){const s=scopeNode(x);return s?controlKey(s):""}
+ function fieldKey(x){return scopeKey(x)+"|"+controlKey(x)}
+ function directBindings(x){const m=new Map();if(!directRequest(x))return m;for(const o of x.options??[]){try{if(!o.disabled)m.set(o.value,makeBinding(directRequest(x,o.value)))}catch{}}return m}
+ function stampIntents(root=document){quoteCache=new Map();try{for(const b of root.querySelectorAll("button,form[data-policy-form]")){if(b.hidden||b.closest("dialog:not([open])"))continue;const binding=commandBinding(b);displayedIntent.set(b,binding);if(b.dataset.policyForm==="stationOrder"){const output=b.querySelector("[data-station-terms]");if(output){const q=binding.terms;const text=q?"Next personal expansion quote: "+money(q.cost)+" · "+seconds(q.duration)+". Delegated orders pay actual material, fuel and capacity terms at dispatch; future prices can increase.":"Review current station selection.";if(output.textContent!==text)output.textContent=text}}}for(const x of root.querySelectorAll("select")){if(x.closest("dialog:not([open])"))continue;displayedFields.set(x,directBindings(x))}}finally{quoteCache=null}}
+ function requote(text="Terms changed. Review the updated action and activate it again. No command sent."){message=text;feedbackSeen="";render();if($("policies").open)$("policy-error").textContent=message;if(fleetDialog.open&&$("fleet-feedback"))$("fleet-feedback").textContent=message;return false}
+ function sameBinding(a,b){return !!a&&!!b&&a.kind===b.kind&&!!a.signature&&a.signature===b.signature}
+ function refreshBinding(b){return b.context?.proposal?refinerBinding(b.context.proposal,b.context.source):makeBinding(b.request,b.context)}
+ function isCurrent(b){try{return sameBinding(b,refreshBinding(b))}catch{return false}}
+ function draftField(x){return x?.matches?.("input,select,textarea")&&(x.closest("form[data-policy-form]")||x.dataset.trialOp||x.dataset.trialIntensity||x.dataset.trialGoal||x.dataset.trialFramework||x.dataset.titanTarget||x.dataset.titanSpan||["demand-count","rune-target","rune-quantity","correction-cohort","correction-quantity","correction-power","correction-role","titan-lot"].includes(x.id))}
+ function scopeSnapshot(x){const s=scopeNode(x),map=new Map();if(s)for(const b of [s,...s.querySelectorAll("button,form[data-policy-form]")]){const q=commandBinding(b);if(q.kind==="fixed"||q.kind==="sensitive")map.set(controlKey(b),q)}return map}
+ function captureEdit(x){if(draftField(x)){const key=scopeKey(x);if(!editScopes.has(key))editScopes.set(key,{quotes:scopeSnapshot(x),stale:new Set()})}if(x?.matches?.("select")&&directRequest(x)){const key=fieldKey(x);if(!fieldBaselines.has(key))fieldBaselines.set(key,displayedFields.get(x)??directBindings(x))}}
+ function updateEdit(x){if(!draftField(x))return;const key=scopeKey(x),old=editScopes.get(key),stale=old?.stale??new Set();if(old)for(const [k,b] of old.quotes)if(!isCurrent(b))stale.add(k);editScopes.set(key,{quotes:scopeSnapshot(x),stale})}
+ function validDrafts(b){const s=b.matches("form")?b:b.form??scopeNode(b);return ![...(s?.querySelectorAll("input,select")??[])].some(x=>draftField(x)&&(s.matches("form")||drafts.has(x))&&(!x.checkValidity()||x.type==="number"&&x.value===""&&!["materialTarget","charge"].includes(x.name)||x.selectedOptions?.[0]?.dataset.staleChoice))}
+ function checkIntent(b,e,shownOverride=null){const click=e.type==="click",pointer=click&&e.detail>0,held=pointer?heldIntent:click&&keyboardIntent?.released?keyboardIntent:null,now=commandBinding(b),shown=shownOverride??(held?held.binding:displayedIntent.get(b));if(pointer)heldIntent=null;if(click){if(held===keyboardIntent)keyboardIntent=null;else cancelKeyboard()}
+  if(held&&held.element!==b)return requote();if(now.kind==="navigation"){activeIntent=null;return true}
+  if(now.kind==="unclassified")return requote("Control is not bound to a game action. No command sent.");
+  if(now.kind==="invalid")return requote(now.error+". No command sent.");
+  const key=scopeKey(b),edit=editScopes.get(key),prior=edit?.quotes.get(controlKey(b));if(edit&&(edit.stale.has(controlKey(b))||prior&&!sameBinding(prior,now))){editScopes.delete(key);return requote()}
+  if(!sameBinding(shown,now)||held&&held.key!==controlKey(b))return requote();
+  if((b.matches("form[data-policy-form]")||b.form?.dataset.policyForm||b.dataset.titanPolicy||b.dataset.titanJoin||b.dataset.runeOrder||b.dataset.correction||b.dataset.customTrial||b.dataset.thermalExperiment||b.dataset.pilot||b.dataset.demand)&&!validDrafts(b))return requote("Review the changed or incomplete selection before proceeding. No command sent.");
+  message="";feedbackSeen="";activeIntent={binding:now,element:b,confirmed:false};return true;
+ }
+ function restoreDirectSelection(x){if(x.isConnected){const i=[...x.options].findIndex(o=>o.defaultSelected);x.selectedIndex=i<0?0:i}}
+ function rejectDirect(x,text){x.blur?.();drafts.delete(x);const result=requote(text);restoreDirectSelection(x);return result}
+ function checkDirect(x){const key=fieldKey(x),shown=(fieldBaselines.get(key)??displayedFields.get(x))?.get(x.value);fieldBaselines.delete(key);let now;try{now=makeBinding(directRequest(x))}catch(e){return rejectDirect(x,e.message+". No command sent.")}if(!x.isConnected||!sameBinding(shown,now)||!x.selectedOptions?.length||x.selectedOptions[0].disabled)return rejectDirect(x);message="";feedbackSeen="";activeIntent={binding:now,element:x,confirmed:false};return true}
+ document.addEventListener("focusin",e=>captureEdit(e.target),true);
+ function bound(){if(!activeIntent?.binding?.request)throw Error("Missing command binding");return structuredClone(activeIntent.binding.request)}
+ function confirmIntent(text){const guard=activeIntent;if(guard&&!isCurrent(guard.binding))return requote();const accepted=window.confirm(text);if(accepted&&guard){if(!isCurrent(guard.binding))return requote();guard.confirmed=true}return accepted}
+ function resetInteraction(){heldIntent=null;cancelKeyboard();submitIntent=null;activeIntent=null;editScopes.clear();fieldBaselines.clear();drafts=new WeakMap();allocationDrafts.clear();if(fleetDialog.open)fleetDialog.close();if(u3Dialog.open)u3Dialog.close();u3DetailKey=null;u3ReturnKey=null;u3ReturnElement=null;furnaceDraft=null;furnaceTier=null;furnaceReturn=null;feedbackSeen="";feedbackUntil=0}

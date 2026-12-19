@@ -1,0 +1,3 @@
+# Independent review
+
+Challenge the requested decision or candidate using the actual diff and decisive evidence. Read [milestone acceptance](policy/acceptance.md), [evidence criteria](policy/milestone-evidence.md), and only relevant design/architecture/verification clauses. Distinguish author reports, independent inspection, actual reruns and human experience. Return finding, evidence, consequence, uncertainty, material blocker versus backlog and disposition; no artificial dissent, repetitive review or unrelated history reconstruction. Review is read-only unless separately assigned. Lead owns integration and owner experiential acceptance.

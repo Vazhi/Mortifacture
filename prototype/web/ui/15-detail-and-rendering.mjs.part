@@ -1,0 +1,103 @@
+ function renderU3Detail(){
+  if(!u3Dialog.open||!u3DetailKey)return;
+  const k=u3DetailKey,arch=u3bKeys.includes(k)?u3bArchitectureDetail(k):null,lich=u3cLichDetail(k),role=Object.hasOwn(u3Recruit,k),q=role||arch||lich?null:api.status(v,k),title=arch?arch.title:lich?lich.title:role?u3RoleTitle(k):q.title;
+  const h=arch?arch.html:lich?lich.html:role?u3RoleDetail(k):'<p>'+esc(q.effect??q.benefit)+'</p><p>'+esc(money(q.cost)+" · "+rate(q.duration/1000)+"s")+'</p>'+((q.missing??[]).length?'<p class="risk">'+g2bcDeficitLinks(q.missing)+'</p>':"")+collectorInfo(q);
+  setHTML("u3-detail",'<div class="completion-result" data-mw-key="u3-detail-'+esc(k)+'"><h2>'+esc(title)+'</h2>'+h+(arch&&message?'<p class="risk" role="status">'+esc(message)+'</p>':"")+'<button class="primary" data-close="u3-detail">Close</button></div>');
+ }
+ function openU3Detail(b,k=b.dataset.u3Detail){if(k==="mana-furnaces"){openFurnace(b);return}if($("policies").open)$("policies").close();if($("info").open)$("info").close();if(fleetDialog.open)finishFurnace();if(!u3Dialog.open){u3ReturnKey=k;u3ReturnElement=b;u3Dialog.showModal()}u3DetailKey=k;u1Tooltip.hide();render();u3Dialog.querySelector('[data-close="u3-detail"]')?.focus({preventScroll:true})}
+
+ function portraitContent(ts){
+  const all=ts.flatMap(t=>t.items),get=id=>all.find(c=>c.id===id),status=id=>api.status(v,id);
+  const cardsFor=(page,tool)=>all.filter(c=>{const r=portraitLocation(c);return r.page===page&&(!tool||r.tool===tool)});
+  const list=(items,icon="structure")=>items.map(c=>portraitChoice(c,icon)).join("");
+  const research=get("research-"+portraitFamily),researchShortcut=research&&!research.researchUpgrade?.bought?goLink(research.id,portraitFamily+" research"):"";
+  // Exactly one contextual surface: list OR the selected action's real controls.
+  if(portraitDetail&&!Object.hasOwn(u3bCanonical,choice)&&!u3cPersonalOps.has(choice)&&!portraitJournal.has(choice)&&choice!=="recovery"){
+   const selected=get(choice);
+   if(selected){
+    const label=["workers","worker-detail","excavation"].includes(portraitTool)?"Workshop":portraitTool==="lich"?"Lich":"Architecture";
+    return '<div class="mw-detail-view" data-mw-key="detail-'+esc(choice)+'"><button class="back mw-back" data-portrait-back="true">‹ '+(portraitPage==="work"?label:portraitPage==="journal"?"Journal":"Back to inquiry list")+'</button>'+card(selected)+'</div>';
+   }
+  }
+  if(portraitPage==="inquiry"){
+   const available=cardsFor("inquiry").filter(c=>!c.researchUpgrade),selected=available.filter(c=>c.category===portraitFamily),other=available.filter(c=>c.category!==portraitFamily);
+   let html=portraitChoice(research?.researchUpgrade?.bought?null:research,"crystal",research?.researchUpgrade?.title)+list(selected,"fire");
+   if(!v.discoveries.embody&&!available.length)html+='<p class="desc">Restore your body to unlock inquiries.</p>';
+   else if(v.discoveries.embody&&!selected.length)html+='<p class="desc">No unresolved '+esc(portraitFamily)+' inquiry.</p>';
+   return html+(other.length?'<h3>Other family inquiries</h3>'+list(other,"structure"):"");
+  }
+  if(portraitPage==="journal")return u3cJournal(ts);
+  if(portraitTool==="lich"){
+   const ids=g2dPersonalIds;
+   const remaining=cardsFor("work","lich").filter(c=>!ids.includes(c.id)&&!["idleDefault","recovery"].includes(c.id));
+   return renderG2dGroups(g2dPersonalGroups,u3cPersonalCard)+(get("idleDefault")?idleActionControl():"")+portraitDetailGroup("personal-other","Additional personal work",list(remaining,"crystal"));
+  }
+  if(portraitTool==="worker-detail")return u3WorkerPanel();
+  if(portraitTool==="excavation")return u3ExcavationPanel();
+  if(portraitTool==="workers"){
+   let html=furnaceStaffingSummary();
+   if(!v.discoveries.embody)return html+'<p class="desc">Restore your body to construct permanent workers.</p>';
+   const grouped=g2dWorkshopRoles;
+   const primary=["animate","forge","createStoker","createChanneler","developExcavation","developExcavationTools"];
+   const other=roles.filter(k=>!grouped.includes(k)&&api.availableKind(v,k));
+   html+=renderG2dWorkshop(u3RoleCard,u3ExcavationCard,k=>api.availableKind(v,k),other);
+   const remaining=cardsFor("work","workers").filter(c=>!["thermal-allocation","empower","advance",...primary,...other.map(k=>Object.keys(api.builds).find(op=>api.builds[op]===k))].includes(c.id));
+   return html+(get("thermal-allocation")?goLink("thermal-allocation","Thermal production and allocation"):"")+portraitDetailGroup("worker-other","Additional workforce management",list(remaining,"skull"));
+  }
+  let html=(v.discoveries.embody?"":'<p class="desc">Restore your body before developing productive infrastructure.</p>');
+  html+=researchShortcut;
+  const core=[...Object.keys(u3bCanonical),"conduit","workshop","foundry","expandConduit","expandWorkshop"];
+  html+=u3bKeys.map(k=>u3bArchitectureCard(k)).join("")+core.filter(id=>!Object.hasOwn(u3bCanonical,id)).map(id=>portraitChoice(get(id),"structure")).join("");
+  if(v.activeTraits.imprintRefine==="Thermal"&&!api.status(v,"lining").visible)html+=portraitDetailGroup("cinder-source","Cinder and charged production",cinderGuidance());
+  const equipment=["installCompression","expandCompression","installPressureChamber","expandPressureChamber","installCirculation","expandCirculation","circulate","installRelay","expandRelay","salvageArchitecture","scale","thermal-allocation"];
+  const remaining=cardsFor("work","architecture").filter(c=>!core.includes(c.id));
+  const shared=remaining.filter(c=>equipment.includes(c.id)||!families.includes(c.category));
+  if(v.discoveries.embody)html+=portraitDetailGroup("shared-equipment","Equipment and logistics",list(shared)+openPolicy("equipment","Equipment controls")+(shared.some(c=>["installCirculation","expandCirculation","circulate","installRelay","expandRelay"].includes(c.id))?openPolicy("logistics","Circulation and relays"):""));
+  else html+=list(shared);
+  // Selected family first, retained families next, other families still reachable.
+  const retained=api.architectureStatus(v).retained??[];
+  const order=[portraitFamily,...families.filter(f=>f!==portraitFamily&&retained.some(x=>x.method===f)),...families.filter(f=>f!==portraitFamily&&!retained.some(x=>x.method===f))];
+  for(const f of order){
+   const options=remaining.filter(c=>!shared.includes(c)&&c.category===f);
+   if(options.length)html+=portraitDetailGroup("architecture-"+f,f+" development",list(options,f==="Thermal"?"fire":"structure"));
+  }
+  return html;
+ }
+ function updatePortrait(ts,stock,flows,reservations){
+  const body=!!v.discoveries.embody,collectors=api.workerStatus(v,"collector"),refiners=api.workerStatus(v,"refiner");
+  const available=new Set(ts.flatMap(t=>t.items).map(c=>c.id)),fleet=v.activeTraits.imprintChannel==="Thermal"?api.furnaceStatus(v):{installed:0,working:0};
+  const era=v.phase==="awakening"?"AWAKENING":v.phase==="expansion"?"FOUNDRY ERA":"FOUNDING ERA";
+  textTo("phase",era);
+  updateU1Scenes({page:portraitPage,tool:portraitTool,body,collectors:{...collectors,display:portraitAmount(collectors.total)},refiners,retained:v.activeTraits.imprintRefine==="Thermal",reaction:v.project?.op==="trialTransmutationThermal",fleet:{installed:fleet.installed,working:fleet.working??fleet.active??0},lattice:!!v.discoveries.lattice,pressure:!!v.compression.chamber.installation,available,inquiry:body});
+  $("mw-mode-icon").setAttribute("d",portraitFamilyPath[portraitFamily]);textTo("mw-mode-name",portraitFamily.toUpperCase());$("mw-mode").style.color={Thermal:"#f3cd92",Binding:"#bad9b0",Runic:"#c9b8f4"}[portraitFamily];
+  for(const b of document.querySelectorAll("#mw-mode-menu [data-mode]")){b.classList.toggle("chosen",b.dataset.mode===portraitFamily);b.setAttribute("aria-pressed",String(b.dataset.mode===portraitFamily))}
+  for(const k of [...api.raw,...Object.values(api.dense),"cinder"]){
+   const x=u3cStock(api,v,k),owned=resourceQuantity(v,k,x.owned),el=$("resource-"+k);el.hidden=!x.visible;
+   portraitReading("mw-stock-"+k,portraitAmount(x.owned,k==="mana"?v.manaFraction:0),owned+" owned");
+   if(api.raw.includes(k)){$("mw-available-"+k).hidden=true;$("mw-dense-"+k).hidden=true}
+   const measured=g2dCurrentRate(flows,k),reading=$("g2bc-rate-"+k);if(reading){if(reading.textContent!==measured)reading.textContent=measured;reading.dataset.rateSign=measured.startsWith("+")?"positive":measured.startsWith("−")?"negative":"neutral"}
+    const label=k+" · "+owned+" owned · current recurring net quote "+measured+" (conditional on continued funding) · "+num(x.available)+" available · "+num(x.allocated)+" assigned · "+num(x.claimed)+" claimed · "+num(x.reserved)+" Lich reserve";
+   if(el.getAttribute("aria-label")!==label)el.setAttribute("aria-label",label);if(el.title!==label)el.title=label;
+   el.setAttribute("aria-expanded",String($("info").open&&resourceInfoKey===k));
+  }
+  $("resources").classList.toggle("u3c-cinder",!$("resource-cinder").hidden);
+  if($("info").open){renderResourceInfo();$("info").style.setProperty("--u3c-info-top",Math.ceil($("resources").getBoundingClientRect().bottom+4)+"px")}
+  // The strip displays paid measured net rates, never projected flows.
+  const preparationReturn=portraitPage==="work"&&participantReturn&&find(participantReturn.source)?goLink(participantReturn.source,"Return to Conduction draft"):"";
+  setHTML("mw-content",deficitReturnLink()+preparationReturn+portraitContent(ts));const idleDraw=$("mw-content").querySelector('[data-u3-card="draw"]');if(idleDraw)idleDraw.toggleAttribute("data-g2bc-idle-selected",choice==="draw"&&!v.selected&&!api.lichJob(v)&&!v.defaultAction&&!v.project&&!v.manual);updateThermalPortrait();
+  $("mw").dataset.hiddenPage=String(document.hidden||portraitPage!=="work");
+ }
+ function render(){
+  for(const op of allocationDrafts.keys())allocation(op);
+  $("game").classList.remove("intro");$("game").classList.toggle("tutorial-off",!tutorial&&v.phase!=="expansion");$("objective").hidden=!tutorial&&v.phase!=="expansion";$("tutorial-toggle").textContent=tutorial?"Tutorial: On":"Tutorial: Off";$("tutorial-toggle").setAttribute("aria-pressed",String(tutorial));
+  if(v.discoveries.embody)sceneContinued=true;
+  const ts=tabs();if(portraitDetail&&!ts.some(t=>t.items.some(c=>c.id===choice)))portraitDetail=false;const stock=api.inventoryStatus(v),o=api.objectives(v);$("objective").hidden=portraitDetail||portraitPage!=="work"||(!tutorial&&v.phase!=="expansion");
+  const flows=resourceFlows(),reservations=api.lichReservation(v);updatePortrait(ts,stock,flows,reservations);
+ const dest=find(o.id)?o.id:o.steps?.find(x=>find(x.id))?.id;
+ setHTML("objective",o.id==="expansion"?'<div class="objective-head"><small>Playtest endpoint</small><button data-tool="architecture">Architecture</button></div><div class="objective-title">'+esc(o.title)+'</div><p class="frontier-note">Further expansion is playable. No later major breakpoint is implemented.</p>':tutorial?'<div class="objective-head"><small>Optional tutorial</small><div class="objective-actions">'+(dest?goLink(dest,"View guidance"):"")+'<button data-tutorial="off" aria-label="Hide tutorial">Hide</button></div></div><div class="objective-title">'+esc(o.title)+'</div><p class="objective-benefit">'+esc(o.benefit)+' · Suggestions, not required tasks.</p>':"");
+ const j=api.lichJob(v),activity=u3cActivity(api,v,name);$("suspend-all").hidden=!api.population(v);$("activity").classList.toggle("has-workers",!!api.population(v));$("stop").disabled=broken||!activity.stop;$("stop").textContent="Stop";$("suspend-all").textContent=v.suspendAll?"Resume workers":"Pause workers";$("suspend-all").setAttribute("aria-pressed",String(v.suspendAll));portraitReading("u3c-current-text",activity.text,activity.text);$("current").title=activity.text;$("u3c-job-icon").setAttribute("href","#u1-"+activity.icon);$("progress").setAttribute("aria-valuenow",String(Math.round(activity.progress)));if(message!==feedbackSeen){feedbackSeen=message;feedbackUntil=performance.now()+6000}const feedback=message&&performance.now()<feedbackUntil?message:"";for(const id of ["mw-feedback","task-feedback","info-feedback"]){textTo(id,feedback);$(id).title=feedback;$(id).hidden=!feedback}$("progress").firstElementChild.style.width=j?Math.max(0,Math.min(100,(v.now-j.start)/(j.due-j.start)*100))+"%":"0%";
+ if($("tasks").open)setHTML("task-content",'<p>Suspend all workers parks independent workers and relays, remembers earlier settings, and never stops the lich. Resume individual cohorts temporarily or resume all workers to restore saved preferences. Use Stop task to stop the lich.</p>'+["lich",...roles].map(k=>'<div class="task-line"><b>'+k+'</b><select data-priority="'+k+'" aria-label="'+k+' priority">'+policyOptions([0,1,2],v.priorities[k]??1)+'</select>'+'</div>').join("")+'<h3>Individual cohorts</h3>'+api.cohortStatus(v).filter(w=>!w.titanId).map(w=>'<div class="task-line"><div><b>'+esc(w.kind)+' × '+num(w.count)+'</b><small>Members '+num(w.firstMember)+'–'+num(w.firstMember+w.count-1)+' · power '+w.power+' · lineage '+w.generation+' · '+(v.suspendAll?(w.resumeDuringAll?"temporarily enabled":"globally suspended")+(w.savedSuspended||w.roleSuspended?" · previously suspended":""):w.savedSuspended?"individually suspended":w.roleSuspended?"role suspended":w.active?"working":"enabled")+'</small></div>'+request({type:"suspendCohort",id:w.id,firstMember:w.firstMember,count:w.count,value:v.suspendAll?!w.suspended:!w.savedSuspended},v.suspendAll?(w.suspended?"Resume temporarily":"Suspend again"):(w.savedSuspended?"Enable cohort":"Suspend cohort"))+'</div>').join("")+openPolicy("production","Production policies"))
+ if($("policies").open)setHTML("policy-content",'<div class="controls">'+["proofs","production","equipment","logistics","salvage","recovery"].map(x=>openPolicy(x,x==="proofs"?"construction":x)).join("")+'</div>'+policyHtml(policyPage));
+ renderThermalNotice();renderFurnaceOverlay();renderU3Detail();pruneKeyboard();stampIntents();u1Tooltip.refresh();
+ }
+ // The journal and captured state are essential. Optional diagnostics must not prevent their export.

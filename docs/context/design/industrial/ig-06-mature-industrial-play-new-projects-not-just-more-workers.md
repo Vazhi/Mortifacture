@@ -1,0 +1,14 @@
+<!-- Detailed design/technical specification, 2026-12-03. The current constitution and active scope govern where this earlier detail is superseded. -->
+## IG-06 — Mature industrial play: new projects, not just more workers
+
+Foundry is not the finish line and not a universal fixed-price purchase. It expands how the economy is organized and what can be produced. Represent mass equivalent workers as cohorts without losing relevant joint attributes. Player works at role, facility and order scale rather than managing hundreds of identical cards.
+
+Develop three substantial recurring industrial applications, initially as vertical slices, each using real existing outputs:
+1. **Productive equipment and process development.** Material and worker effort build or retrofit durable capacity for collection, refinement, energy or construction. Distinguish knowledge from installed equipment and paid principal. Improved processing enables further equipment and higher-volume uses. Do not create a second interchangeable upgrade list.
+2. **Large productive assemblies.** Paid energy, bodies/material, actual station work and/or coordinated facilities create larger units or industrial assets. Thermal can concentrate force; Binding can coordinate simultaneous work and incorporate intact frameworks; Runic can sustain complex assembly economically. Equivalent functional outcomes are not family-gated. Output is a useful asset that enables recurring work, not a badge or an arbitrary certificate.
+3. **Advanced material/energy operations.** Use higher intensity, parallel service or sustained refinement to deliver useful higher-capacity inputs to equipment and large assemblies. Begin with existing raw/dense/structural stock and actual capacities; add a material only for a genuine distinct application. Each family develops its native means, and hybrids use real outputs from one subsystem as inputs to another. No mandatory Thermal product for general industrial advancement.
+
+Examples of productive feedback (not scripted recipes): stronger refinement finances better extraction equipment; improved extraction feeds parallel construction; reliable energy supports a large transformation; better construction supplies the infrastructure for stronger energy and refinement; an intact framework avoids paid rebuilding and supports a new facility; a preserved technique makes a long assembly economical. Escalating costs and productive investment may grow across many orders of magnitude. New opportunities must change the constraint or action set, not merely inflate a requirement. The industrial phase should offer worthwhile reinvestment after each discovery and after Foundry; avoid a single terminal project masquerading as mature play.
+
+Later world reconstruction may apply these industrial capabilities to physical environment state; do not implement environmental proxies, biological systems, epoch mechanics or prestige within this scope.
+

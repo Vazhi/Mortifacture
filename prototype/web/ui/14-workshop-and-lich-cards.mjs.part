@@ -1,0 +1,60 @@
+ function u3RoleCard(k){return renderWorkshopRoleCard(api,v,k,u3Collapsed.has(k),u3Investment,api.roleEmpowerQuote(v,k,"highest",1),broken)}
+ function u3ExcavationCard(op){return renderExcavationCard(api,v,op,u3Collapsed.has(op),u3Investment)}
+ function u3ExcavationPanel(){return renderExcavationPanel(api,v,u3Collapsed,u3Investment)}
+ function u3WorkerPanel(){
+  return renderWorkshopWorkers(api,v,roles,broken,portraitHead("Workforce","Workers","Automatic worker activity and saved role policies."),openPolicy("production","Production policies"));
+ }
+ function u3RoleDetail(k){
+  return renderWorkshopRoleDetail(api,v,k,{
+   recovery:()=>goLink("recovery","Reliquary · recovery status and formation price"),
+   productionPolicy:openPolicy("production","Recruitment lineage and production policy"),
+   energyPolicy:openPolicy("equipment","Empowerment energy settings"),
+   empower:empowerQuote(k),broken,
+  });
+ }
+
+ function u3bArchitectureCard(key){
+  return renderArchitectureCard(api,v,key,u3Investment,{tier:furnaceTier,broken,collapsed:u3Collapsed.has(key)});
+ }
+ function u3bArchitectureDetail(k){
+  if(k==="pressure")return {title:"Pressure Chamber",html:renderPressurePanel(api,v,()=>cinderGuidance(true))};
+  if(k==="compression"||k==="condenseMana")return {title:"Compression",html:renderCompressionPanel(api,v,u3Investment,{tier:furnaceTier,broken})};
+  return renderArchitectureDetail(api,v,k,furnaceTier,key=>key==="lining"?cinderGuidance():key==="reaction"?capacityMarkup("developTransmutation"):"");
+ }
+
+ function u3cPersonalCard(op){
+  if(op==="thermalPilot"){
+   if(!api.status(v,op).visible)return "";
+   const {status,quote}=extractionView();
+   return renderExtractionCard(status,quote,broken,u3Collapsed.has(op));
+  }
+  const m=u3cPersonalModel(api,v,op);if(!m)return "";
+  return renderU3aCard({id:op,title:m.title,icon:m.icon,summary:m.summary,benefit:m.benefit,investments:[u3Investment(m.q,m.label,m.transition)],collapsed:u3Collapsed.has(op)});
+ }
+ function u3cPersonalDetail(op){
+  if(op==="thermalPilot")return {title:"Extract Mana",html:pilotControl()};
+  const m=u3cPersonalModel(api,v,op),q=api.status(v,op);
+  if(!m)return {title:q.title??"Personal work",html:"<p>This action is no longer available.</p>"};
+  return {title:m.title,html:'<p>'+esc(m.benefit)+'</p><p>'+esc(m.summary+" · "+m.transition)+'</p><p>'+esc(money(q.cost)+" · "+seconds(q.duration??0)+" · "+actionCadence(q))+'</p>'+((q.missing??[]).length?'<p class="risk">'+g2bcDeficitLinks(q.missing)+'</p>':"")+(op==="draw"?'<p>Potential personal channel rate is not independent worker production.</p>':op==="recover"?'<p>After embodiment personal remains recovery is free. Collectors work independently.</p>':op==="refine"?capacityMarkup(op):"")};
+ }
+ function u3cLichDetail(k){
+  const link=(op,label)=>find(op)?goLink(op,label):"";
+  if(k==="phylactery")return {title:"Phylactery",html:u3cPhylactery(api,v,name,portraitFamily)};
+  if(k==="reliquary")return {title:"Reliquary",html:u3cReliquary(api,v,link,'<button data-session-open="true">Session · technical details</button>')};
+  return u3cPersonalOps.has(k)?u3cPersonalDetail(k):null;
+ }
+ function u3cJournal(ts){
+  const all=ts.flatMap(t=>t.items),records=all.filter(c=>c.thermalRecord||c.conductionRecord),discoveries=Object.entries(v.discoveries).filter(([op,d])=>!(op==="imprintRefine"&&d.method==="Thermal"&&records.some(c=>c.thermalRecord))&&!(op==="imprintChannel"&&d.method==="Thermal"&&records.some(c=>c.conductionRecord))),purchased=api.familyResearchStatus(v).filter(q=>q.bought),receipts=u3cJournalReceipts(v);
+  const line=(title,body,key)=>'<div class="detail" data-mw-key="'+esc(key)+'"><strong>'+esc(title)+'</strong><p>'+esc(body)+'</p></div>';
+  const d=discoveries.map(([op,x])=>line(name(op), (x.method??"Shared")+' · '+rate(x.at/1000)+'s'+(x.proof?.cost?' · '+money(x.proof.cost)+' paid':""),"discovery-"+op)).join("");
+  const research=purchased.map(q=>line(q.title,q.family+" · "+(q.active?"Active":"Dormant")+" · "+q.benefit,"research-"+q.family)).join("");
+  const experiments=records.map(c=>portraitChoice(c,"fire")).join("")+receipts.experiments.map((e,i)=>line(name(e.op??"trialTransmutationThermal"),rate(e.at/1000)+"s · "+(e.type==="experimentUnderprepared"?"Settled without breakthrough":e.type==="experimentAborted"?"Aborted before payment":e.type==="failed"?"Unpaid failure":e.type==="thermalPilotStopped"?"Repeat ended":e.type==="experimentInterrupted"?"Interrupted":e.type==="thermalPilotSettled"?"Paid extraction":"Paid reaction ended")+(e.paid||e.cost&&e.type!=="failed"?" · paid "+money(e.paid??e.cost):"")+(e.out?" · output "+money(e.out):"")+(e.metric?" · "+e.metric:"")+(e.reason?" · "+e.reason:""),"experiment-"+i)).join("");
+  const milestones=receipts.milestones.map((e,i)=>line(e.label??e.type,rate(e.at/1000)+"s"+(e.method?" · "+e.method:""),"milestone-"+i)).join("")+receipts.recovery.map((e,i)=>line(e.type==="recoveryCertified"?"Independent recovery witnessed":"Recovery anchor exposed",rate(e.at/1000)+"s · "+(e.remains?num(e.remains)+" remains settled":e.reason??"Exposure recorded"),"recovery-"+i)).join("");
+  const paidReactions=receipts.thermalSessions.map(s=>line("Thermal reaction #"+num(s.id),num(s.paidPulses)+" settled pulses · "+num(s.paidReactionMass)+" paid reaction mass · "+money(s.cost)+" paid · "+(s.completed?s.finalStreak+" / 3 final productive pulses; collector converted":s.ended===undefined?"Ongoing":"Ended without conversion · "+s.reason),"thermal-session-"+s.id)).join("");
+  const history='<p>'+num(v.stats.sacrificed)+' sacrificed/dismantled forms.</p>'+(find("recovery")?goLink("recovery","Live recovery · Reliquary"):"");
+  return '<button class="back mw-back" data-select="lich" data-u3-journal-back="1">‹ Lich</button>'+portraitHead("Recorded knowledge","Journal","Actual discoveries, research and paid outcome receipts.")+
+   portraitDetailGroup("journal-discoveries","Discoveries",d||'<p>No discoveries recorded yet.</p>',true)+
+   portraitDetailGroup("journal-research","Purchased research",research||'<p>No purchased research.</p>')+
+   portraitDetailGroup("journal-milestones","Milestones and recovery",milestones+history)+
+   portraitDetailGroup("journal-experiments","Experiment records",(experiments+paidReactions)||'<p>No meaningful paid experiment receipts.</p>');
+ }

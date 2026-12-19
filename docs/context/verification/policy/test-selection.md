@@ -1,0 +1,3 @@
+# Current verification selection
+
+Use deterministic source assembly and current-schema native/browser checks. Changed economic laws need affected paid, adverse and contention witnesses, gross conservation, current replay and partition where relevant. UI changes need relevant actual interaction and build parity. Do not add an old suite or freeze obsolete balance merely to increase test count. Extend an existing current witness for distinct material risk. Reuse evidence only when relevant code, inputs and dependencies are unchanged. An actual human playtest establishes player experience; automation does not. Report the actual candidate and limitations.

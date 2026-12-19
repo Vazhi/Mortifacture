@@ -1,0 +1,103 @@
+ function creditFeed(v,p){
+  for(const id of p.participants){const w=worker(v,id),cycles=p.integration.sustain?(p.integration.feed.find(f=>f.member===w.firstMember)?.cycles??0):1;w.serviceAt=v.now;w.mastery=serviceMastery(w,cycles);w.generationWork=Math.min(4,w.generationWork+cycles)}
+  evt(v,p.integration.upstreamStage==="imprintChannel"?"assemblyFeed":"conductionFeed",{op:p.op,jobId:p.id,...copy(p.integration)});
+ }
+ function installReceiver(v,p){
+  const q=p.integration.receiver;need(q.delivered===q.load+q.surplus&&q.conduitNeeded===!done(v,"conduit"),"Receiver settlement mismatch");
+  if(q.conduitNeeded){v.discoveries.conduit={at:v.now,jobId:p.id,receiver:true};v.capital.infrastructure.push({jobId:p.id,at:v.now,op:"conduit",cost:copy(q.conduitPhysical),internalMana:q.conduitEnergy,foundational:true,physical:{remains:0,material:0}});v.investments.material+=q.conduitPhysical.material;evt(v,"discovered",{op:"conduit",label:ops.conduit[1],benefit:ops.conduit[2],jobId:p.id,internalMana:q.conduitEnergy,cost:copy(q.conduitPhysical)})}
+  evt(v,"thermalReceiverCommissioned",{jobId:p.id,...copy(q)});
+ }
+ function sustainedConductionQuote(v,t,parts,intensity){
+ const window=36000,ws=parts.map(x=>worker(v,x.id)),ids=parts.map(x=>x.id),n=parts.reduce((s,x)=>s+x.count,0),gen=Math.max(0,...ws.map(w=>w.generation));
+ const feed=parts.map(x=>{const w=worker(v,x.id),p=production(w,v),duration=p.duration??durations.refine,cycles=Math.floor(window/duration),batchCost=Object.fromEntries(Object.entries(p.cost).map(([k,a])=>[k,a*x.count]));return {member:w.firstMember,count:x.count,duration,cycles,batchCost,cost:Object.fromEntries(Object.entries(batchCost).map(([k,a])=>[k,a*cycles])),material:p.out.material*x.count*cycles}});
+ const yielded=feed.reduce((s,x)=>s+x.material,0),warmup=Math.max(4000,...feed.filter(x=>x.cycles>0).map(x=>x.duration)),duration=warmup+window;
+ const chosen=intensity??Math.max(1,Math.ceil(Math.pow(yielded/12,4/3)));need(nat(chosen)&&chosen>0,"Choose a positive ritual intensity");
+ const conversionCapacity=Math.floor(12*Math.pow(chosen,.75)),transformed=Math.min(yielded,conversionCapacity),workingMana=Math.ceil(duration*chosen/3000),setup={material:5};
+ const cost={mana:workingMana+2,remains:0,material:setup.material};for(const x of feed)for(const [k,a] of Object.entries(x.cost))cost[k]=(cost[k]??0)+a;
+ const out={mana:4*transformed},net=out.mana-cost.mana,remainsEquivalent=cost.remains+4*(cost.compact??0),qualified=n>0&&transformed>=12&&net>=24&&net>=5*remainsEquivalent;
+ const openingMana=Math.ceil(cost.mana*warmup/duration),schedule=feed.filter(x=>x.cycles>0).map(x=>({duration:x.duration,cycles:x.cycles,cost:Object.fromEntries(Object.entries(x.batchCost).filter(([k,a])=>k!=="mana"&&a>0))}));
+ need(nat(duration)&&nat(conversionCapacity)&&Object.values(cost).every(nat)&&Object.values(out).every(nat),"Sustained experiment exceeds supported accounting range");
+ const sustain={window,warmup,intensity:chosen,workingMana,conversionCapacity,transformed,unusedMaterial:yielded-transformed,openingMana,schedule,setup};
+ const metric=transformed+"/12 transformed material; "+net+"/24 net mana over 36s; "+net+" mana / "+remainsEquivalent+" remains equivalent (≥5 per remain)";
+ return {cost,out,birth:null,ids,parts,participantCount:n,method:t.method,trait:traitText.imprintChannel[t.method],power:ws[0]?.power??0,gen,integrated:true,qualified,metric,duration,required:1,coordination:null,feed,upstreamAsset:retainedAsset(v,"imprintRefine")?.id??null,netMana:net,internallyRefined:yielded,sustain};
+ }
+ // Common direct paid feed; all internal energy is routed once, not credited as material or crystals.
+ function thermalFeed(v,parts,intensity=1,commission=false){
+  need(nat(intensity)&&intensity>0,"Choose positive working charge");
+  const feed=parts.map(x=>{const w=worker(v,x.id),p=production(w,v);return {member:w.firstMember,count:x.count,cost:Object.fromEntries(Object.entries(p.cost).map(([k,n])=>[k,n*x.count])),material:p.out.material*x.count,duration:p.duration??durations.refine}});
+  const cost={mana:2,material:2};let yielded=0;for(const f of feed){yielded+=f.material;for(const [k,n] of Object.entries(f.cost))cost[k]=(cost[k]??0)+n;need(nat(f.material)&&nat(f.duration)&&Object.values(f.cost).every(nat),"Feed exceeds supported accounting range")}
+  const grossMana=3*yielded,internalCrystal=Math.min(intensity,Math.floor(grossMana/4)),burnMana=4*internalCrystal,release=Math.ceil(4000/(1+1.25*Math.sqrt(internalCrystal))),work=Math.max(4000,...feed.map(f=>f.duration)),duration=work+release,delivered=grossMana-burnMana,net=delivered-cost.mana,asset=retainedAsset(v,"imprintRefine"),conduitNeeded=commission&&!done(v,"conduit"),load=commission?thermalReceiverCore+(conduitNeeded?thermalConduit.mana:0):0,qualified=parts.length>0&&!!asset&&(!commission||delivered>=load&&release<=1000&&net>0);
+  const feedCost=copy(cost);feedCost.mana-=2;feedCost.material-=2;
+  if(conduitNeeded){cost.remains=(cost.remains??0)+thermalConduit.remains;cost.material+=thermalConduit.material}
+  const surplus=commission?Math.max(0,delivered-load):delivered;
+  need([yielded,grossMana,burnMana,delivered,surplus,duration,internalCrystal,internalCrystal*combustionFuels.crystal.cinder].every(nat)&&Object.values(cost).every(nat),"Reaction exceeds supported accounting range");
+  const reaction={grossMana,burnMana,internalCrystal,cinder:internalCrystal*combustionFuels.crystal.cinder,feedDuration:work,duration:release,netPer12s:net*12000/duration};
+  const receiver=commission?{sourceAsset:asset?.id??null,load,core:thermalReceiverCore,conduitNeeded,conduitEnergy:conduitNeeded?thermalConduit.mana:0,conduitPhysical:conduitNeeded?{remains:thermalConduit.remains,material:thermalConduit.material}:{},feedCost,ignition:{mana:2,material:2},delivered,surplus,release,stockCost:copy(cost)}:null;
+  return {cost,out:{mana:surplus},birth:null,ids:parts.map(x=>x.id),parts,participantCount:parts.reduce((n,p)=>n+p.count,0),method:"Thermal",trait:traitText.imprintChannel.Thermal,power:worker(v,parts[0]?.id)?.power??0,gen:Math.max(0,...parts.map(p=>worker(v,p.id).generation)),integrated:true,qualified,metric:commission?delivered+"/"+load+" mana delivered · "+release+"/1000 ms release · "+net+" useful direct net mana":net+" net mana · "+release+"ms release",duration,required:1,coordination:null,feed,upstreamAsset:asset?.id??null,netMana:surplus-cost.mana,internallyRefined:yielded,reaction,...(receiver?{receiver}:{})};
+ }
+
+ function releaseChamber(v,generalLimit=Infinity){
+  return {manual:done(v,"lattice"),installation:v.compression.chamber.installation?.jobId??null,
+   lanes:chamberLanes(v),maximum:chargeMaximum(v),stored:chamberStored(v),
+   general:Math.min(available(v).crystal,generalLimit)};
+ }
+ function proofRoute(v,parts,C,choice,generalLimit=Infinity){
+  const released=new Map(parts.map(x=>[x.id,x.count]));
+  const jobs=v.jobs.filter(j=>j.op!=="refine"||released.get(j.actor)!==j.n);
+  return chooseReleaseRoute(C,choice,releaseChamber(v,generalLimit),jobs);
+ }
+ function validReleaseClaim(v,p){
+  return releaseClaimValid(p.releaseRoute,p.cost.crystal??0,releaseChamber(v),v.jobs.filter(j=>j!==p));
+ }
+ const {revisedProofQuote,revisedTrialPlan,conductionDraft}=createConductionQuotes({
+  available,production,stationAllowance,proofRoute:(v,parts,C,choice)=>proofRoute(withoutLichJob(v),parts,C,choice),refineDuration:()=>durations.refine,
+  conductionTrait:()=>traitText.imprintChannel.Thermal,
+ });
+ function startRevisedTrial(v,r){
+  const q=revisedTrialPlan(v,r);need(q.ready,q.missing.join(" · "));need(typeof r.signature==="string"&&r.signature===q.signature,"Conduction terms changed; review the live quote");
+  need(nat(v.nextJob+1)&&grossResourcesValid(v,q.cost,q.out),"Conduction exceeds supported accounting or stock range");
+  need(!q.qualified||nat(v.nextCommission+1),"Conduction exceeds supported commission identity range");
+  prepareCorrection(v);const ps=q.parts.map(x=>detachTrial(v,worker(v,x.id),x.count)),ids=ps.map(w=>w.id);
+  const p={op:r.op,actor:"lich",target:null,actors:["lich",...ids],participants:ids,participantState:ps.map(w=>({id:w.id,count:w.count,firstMember:w.firstMember,kind:w.kind,power:w.power,generation:w.generation,mastery:w.mastery})),integration:copy(q),template:v.architecture.refiner,cost:copy(q.cost),out:{},birth:null,n:1,start:v.now,due:v.now+q.duration,scope:"once",source:"manual",method:"Thermal",releaseRoute:copy(q.route)};
+  begin(v,p);
+ }
+ function conductionQuote(v,t,parts,intensity){if(t.method==="Thermal")return revisedProofQuote(v,parts,intensity??0);if(t.method==="Runic")return sustainedConductionQuote(v,t,parts,intensity);
+ const ws=parts.map(x=>worker(v,x.id)),w=ws[0],power=w?.power??0,gen=Math.max(0,...ws.map(x=>x.generation)),ids=parts.map(x=>x.id);
+ const feed=parts.map(x=>{const w=worker(v,x.id),p=production(w,v);return {member:w.firstMember,count:x.count,cost:Object.fromEntries(Object.entries(p.cost).map(([k,n])=>[k,n*x.count])),material:p.out.material*x.count,duration:p.duration??durations.refine}});
+ const sum=key=>feed.reduce((n,p)=>n+(p.cost[key]??0),0),yielded=feed.reduce((n,p)=>n+p.material,0);
+ const asset=v.commissionLedger.find(a=>a.stage==="imprintRefine"&&a.retiredAt===null)?.id??null;
+ const work=Math.max(4000,...feed.map(p=>p.duration)),n=parts.reduce((s,x)=>s+x.count,0),method=t.method;
+ const cost={mana:sum("mana")+2,remains:sum("remains"),material:2+Math.floor(Math.max(0,n-1)/2)};if(sum("compact"))cost.compact=sum("compact");
+ const out={mana:3*yielded},duration=work+4000+1000*n,after=out.mana-cost.mana-2,qualified=n>0&&yielded>=8&&after>=12,metric=yielded+"/8 internally refined material; net "+after+"/12 mana";
+ if(qualified){cost.mana+=2;cost.material+=3}
+ return {cost,out,birth:null,ids,parts,participantCount:n,method,trait:traitText.imprintChannel[method],power,gen,integrated:true,qualified,metric,duration,required:1,coordination:yielded,feed,upstreamAsset:asset,netMana:out.mana-cost.mana,internallyRefined:yielded};
+ }
+ function assemblyQuote(v,t,parts,birthGoal,intensity){
+ const ws=parts.map(x=>worker(v,x.id)),w=ws[0],power=w?.power??0,gen=Math.max(0,...ws.map(x=>x.generation)),method=t.method,n=parts.reduce((s,x)=>s+x.count,0),ids=parts.map(x=>x.id);
+ const feed=parts.map(x=>{const w=worker(v,x.id),p=production(w,v,true);return {member:w.firstMember,count:x.count,cost:Object.fromEntries(Object.entries(p.cost).map(([k,n])=>[k,n*x.count])),mana:p.out.mana*x.count,duration:p.duration??durations.channel}});
+ const energy=feed.reduce((s,p)=>s+p.mana,0),fuel=feed.reduce((s,p)=>s+(p.cost.remains??0),0),compact=feed.reduce((s,p)=>s+(p.cost.compact??0),0),fuelEquivalent=fuel+4*compact;
+ const unit=recipe(v,"collector",method==="Runic"?gen:0),energyPer=unit.mana+(method==="Thermal"?1:0);
+ const goal=birthGoal??(method==="Thermal"?6:method==="Binding"?2*n:6);
+ const births=Math.min(goal,Math.floor(energy/energyPer)),used=births*energyPer;
+ const work=Math.max(12000,...feed.map(p=>p.duration));
+ // Experimental thermal release uses only actual surplus energy from the paid feed. Each charge represents four mana; no external crystal or raw mana is minted.
+ const charge=method==="Thermal"&&births?Math.min(intensity??1,Math.floor((energy-used)/4)):0,burnMana=4*charge,assemblyWork=method==="Thermal"?Math.max(3000,3000*births):6000+3000*Math.max(0,births-(method==="Binding"?2*n:6));
+ const duration=work+Math.ceil(assemblyWork/(1+1.25*Math.sqrt(charge)));
+ const asset=v.commissionLedger.find(a=>a.stage==="imprintChannel"&&a.retiredAt===null)?.id??null;
+ let qualified=false,metric="";
+ if(method==="Thermal"){qualified=births>=6&&charge>=2&&duration<=20000;metric=births+" forms; "+(duration/1000).toFixed(3)+"s; "+burnMana+" internal mana released as working charge"}
+ if(method==="Binding"){qualified=births>=6;metric=births+"/6 forms in one coordinated batch; "+energy+" internal mana supplied"}
+ if(method==="Runic"){qualified=births>=6&&energyPer<=2&&fuelEquivalent+births*unit.remains<=2*births;metric=births+"/6 forms; "+energyPer+"/2 internal mana per form; "+(fuelEquivalent+births*unit.remains)+"/"+(2*births)+" total remains equivalent for feed and construction"}
+ const cost={mana:2,remains:fuel+births*unit.remains,material:2+births};if(compact)cost.compact=compact;if(qualified||method==="Thermal"){cost.mana+=3;cost.material+=3}
+
+ return {cost,out:{},birth:births?"collector":null,birthCount:births,birthGoal:goal,ids,parts,participantCount:n,method,trait:traitText.imprintAssembly[method],power,gen,integrated:true,qualified,metric,duration,required:1,coordination:method==="Binding"?births:null,feed,upstreamAsset:asset,upstreamStage:"imprintChannel",internalMana:energy,usedMana:used,unusedMana:energy-used-burnMana,burnMana,charge,assemblyWork,energyPer,unit:copy(unit),...(method==="Thermal"?{reaction:{grossMana:energy,burnMana,internalCrystal:charge,cinder:charge*combustionFuels.crystal.cinder,feedDuration:work,duration:duration-work}}:{})};
+ }
+ function trialFramework(v,op,q,lotId){if(lotId===undefined)return q;need(["trialConductionBinding","trialAssemblyBinding"].includes(op),"Framework not applicable to this experiment");const lot=v.titans.lots.find(l=>l.id===lotId),setup=op==="trialConductionBinding"?2+Math.floor(Math.max(0,q.participantCount-1)/2):2;need(lot&&lot.remaining===lot.mass&&lot.mass>0&&lot.mass<=setup,"Choose an intact structure fitting the setup (maximum "+setup+" remains)");const timeSaved=Math.min(2000,500*lot.mass);return {...q,cost:{...q.cost,material:q.cost.material-lot.mass},duration:q.duration-timeSaved,structure:{lotId,mass:lot.mass,materialSaved:lot.mass,timeSaved}}}
+ function trialQuote(v,op,selection,birthGoal,intensity,lotId){if(op===thermalOp){const w=thermalTarget(v),q=w?pulseQuote(v,w):null;return {cost:q?pulseCost(q):{},out:{},birth:null,ids:w?[w.id]:[],method:"Thermal",trait:"Sustain a paid reaction; no material output",power:w?.power??0,gen:w?.generation??0}}const t=trials[op],parts=trialParts(v,t,selection??trialActors(v,t)),ids=parts.map(x=>x.id),n=parts.reduce((s,x)=>s+x.count,0),w=worker(v,ids[0]),power=w?.power??0,gen=Math.max(w?.generation??0,v.architecture[t.kind]),r=t.imprint==="imprintRefine",c=t.imprint==="imprintChannel";let cost,out={},birth=null;
+ if(c)return trialFramework(v,op,conductionQuote(v,t,parts,intensity),lotId);if(t.imprint==="imprintAssembly")return trialFramework(v,op,assemblyQuote(v,t,parts,birthGoal,intensity),lotId);
+ if(integratedTrial(op)){let qualified=false,work=0,metric="",duration;const actualGen=Math.max(0,...parts.map(x=>worker(v,x.id).generation));if(t.method==="Binding"){const feed=parts.map(x=>({count:x.count,p:production(worker(v,x.id),v)}));work=feed.reduce((n,x)=>n+x.count*(1+x.p.out.remains),0);qualified=n>0&&work>=8;cost={mana:3+n+feed.reduce((s,x)=>s+x.count*(x.p.cost.mana??0),0),remains:2*work};duration=8000+2000*n;metric=work+"/8 coordinated material yield";}else{work=parts.reduce((s,x)=>s+x.count*(3+worker(v,x.id).generation),0);cost={mana:parts.reduce((s,x)=>s+x.count*Math.max(3,10-2*worker(v,x.id).generation),0),remains:parts.reduce((s,x)=>s+x.count*Math.max(3+worker(v,x.id).generation,12-3*worker(v,x.id).generation),0)};qualified=n>0&&work>0&&cost.remains*2<=5*work;duration=10000;metric=cost.remains+"/"+work+" remains per material before commissioning (maximum 2.5 per material)";}if(qualified){cost.mana+=4;cost.remains+=2}return {cost,out:{material:work},birth:null,ids,parts,participantCount:n,method:t.method,trait:traitText[t.imprint][t.method],power,gen:actualGen,integrated:true,qualified,metric,duration,required:1,coordination:t.method==="Binding"?work:null};}
+ if(t.method==="Thermal")cost=r?{mana:Math.max(4,18-5*power),remains:6}:c?{mana:Math.max(4,20-5*power),material:6,remains:4}:{mana:Math.max(4,26-6*power),material:8,remains:4};
+ else if(t.method==="Binding")cost=r?{mana:5,remains:16}:c?{mana:6,material:12,remains:6}:{mana:8,material:12,remains:12};
+ else cost=r?{mana:Math.max(3,10-2*gen),remains:Math.max(3,12-3*gen)}:c?{mana:Math.max(3,12-2*gen),material:Math.max(3,10-2*gen)}:{mana:Math.max(3,16-3*gen),material:Math.max(3,10-2*gen),remains:Math.max(3,8-2*gen)};
+ if(r)out.material=t.method==="Thermal"?4:t.method==="Binding"?5:3;else if(c)out.mana=t.method==="Thermal"?28:t.method==="Binding"?24:20;else birth="collector";
+ return {cost,out,birth,ids,method:t.method,trait:traitText[t.imprint][t.method],power,gen}}

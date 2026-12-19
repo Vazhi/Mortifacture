@@ -1,11 +1,13 @@
 {
-  "name": "mortifacture-workshop-tests",
+  "name": "mortifacture",
   "private": true,
   "type": "module",
   "scripts": {
-    "test": "node browser-tests.mjs"
+    "test": "node build.mjs --check && node development-browser.mjs",
+    "build": "node build.mjs --write",
+    "check": "node build.mjs --check"
   },
   "devDependencies": {
-    "playwright": "1.56.1"
+    "playwright": "1.64.1"
   }
 }
