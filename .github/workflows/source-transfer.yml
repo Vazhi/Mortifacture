@@ -3,6 +3,9 @@ on:
   push:
     branches: [ci/approved]
     paths: ['.github/transfer-request.txt']
+concurrency:
+  group: current-source-transfer
+  cancel-in-progress: false
 permissions:
   contents: read
 jobs:
@@ -12,10 +15,21 @@ jobs:
     steps:
       - uses: actions/checkout@v5
         with:
-          ref: e77a5358874e7a7bc4ddccee6c829daf7213e1c2
           persist-credentials: false
+          path: request
+      - name: Read exact candidate
+        id: target
+        run: |
+          read -r candidate < request/.github/transfer-request.txt
+          [[ "$candidate" =~ ^[0-9a-f]{40}$ ]]
+          echo "sha=$candidate" >> "$GITHUB_OUTPUT"
+      - uses: actions/checkout@v5
+        with:
+          ref: ${{ steps.target.outputs.sha }}
+          persist-credentials: false
+          path: candidate
       - name: Package current tracked source
-        run: git archive --format=zip --output="$RUNNER_TEMP/mortifacture-current.zip" HEAD
+        run: git -C candidate archive --format=zip --output="$RUNNER_TEMP/mortifacture-current.zip" HEAD
       - uses: actions/upload-artifact@v6
         with:
           name: current-source
