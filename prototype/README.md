@@ -12,6 +12,13 @@ The numbered `.mjs.part` files are contiguous source compartments in lexical ord
 
 ## Build and verify
 
+Use Node 24 or later. For browser verification install the pinned dependency and Chromium:
+
+```bash
+npm install --prefix prototype/web --no-save --no-package-lock --no-audit --no-fund
+npx --prefix prototype/web playwright install --with-deps chromium
+```
+
 - Build: `node prototype/web/build.mjs --write`
 - Current build and native witnesses: `scripts/local-ci.sh smoke`
 - Current browser interactions: `scripts/local-ci.sh browser`
@@ -19,4 +26,4 @@ The numbered `.mjs.part` files are contiguous source compartments in lexical ord
 
 The builder assembles the native sources before checking or writing development HTML. Run it before invoking individual native tests directly. No historical suites or legacy fallback.
 
-Stable and development have independent autosave namespaces. Development starts fresh under schema 79. After acceptance, `node prototype/web/build.mjs --promote` promotes the checked development build to the stable slot without changing its simulation or overwriting its save namespace.
+Stable and development have independent autosave namespaces. Development uses the current schema and a fresh save when replay semantics change; see the live checkpoint for the candidate's schema. After acceptance, `node prototype/web/build.mjs --promote` promotes the checked development build to the stable slot without changing its simulation or overwriting its save namespace.
