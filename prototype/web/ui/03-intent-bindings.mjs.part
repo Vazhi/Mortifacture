@@ -21,6 +21,7 @@
     return {recovery:q.recoveryExposure,projectedExposure:q.projectedExposure,forecasts:q.forecasts,deficit:q.deficit,job:jobIdentity(api.lichJob(v))};
    }
    case "setFurnaceFleet":{const f=api.furnaceStatus(v);if(!f.installed)throw Error("No installed furnaces");return {fleet:f,chargeMaximum:api.chamberStatus(v).perLaneMaximum}}
+   case "parkInvestment":case "abandonInvestment":return materialStatus(r.op);
    case "select":case "invoke":case "project":{if(context.u3Role){return {role:context.u3Role,prior:v.modifyTarget[r.op],selected:v.selected,manual:v.manual,defaultAction:v.defaultAction,quote:materialStatus(r.op,u3aRoleView(v,r.op,context.u3Role))}}if(r.op==="expandManaFurnace"&&Object.hasOwn(r,"furnaceTier")){const q=api.status(v,r.op,r.furnaceTier),f=api.furnaceDevelopment(v,r.furnaceTier);if(!f||f.member!==r.furnaceMember)throw Error("Development entitlement changed");return {quote:f,ready:q.ready,current:q.current,cost:q.cost,duration:q.duration}}return materialStatus(r.op)}
    case "thermalPilot":{const q=api.pilotPlan(v,r);if(r.signature!==q.signature)throw Error("Extraction quote changed");return {signature:q.signature,ready:q.ready,job:jobIdentity(api.lichJob(v))}}
    case "invokeTrial":{const q=api.trialPlan(v,r);return {cost:q.cost,out:q.out,duration:q.duration,ready:q.ready,qualified:q.qualified,metric:q.metric,receiver:q.receiver,reaction:q.reaction,route:q.route,signature:q.signature,birthCount:q.birthCount,structure:q.structure,feed:q.feed,recoveryExposure:q.recoveryExposure,workers:r.targets.map(x=>materialWorker(x.id))}}

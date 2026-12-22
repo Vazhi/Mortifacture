@@ -2,8 +2,8 @@
  refillChamber(v);updateProductionBands(v);merge(v);continueExtraction(v,extractionReceipt,enqueue);continueEmpower(v,enqueue);
  if(!lichJob(v)){let op=null,scope="recurring",source=null;
  if(v.project?.op===thermalOp){const q=thermalStatus(v);if(q.ready)begin(v,thermalPulse(v),enqueue);else endProject(v,"ineligible")}else if(v.project){const q=status(v,v.project.op);if(q.ready){op=v.project.op;scope="project";source="project"}else endProject(v,"ineligible")}
- if(!lichJob(v)&&!op&&v.manual){const q=status(v,v.manual);if(q.ready){op=v.manual;scope="once";source="manual"}else v.manual=null}
-  if(!lichJob(v)&&!op&&v.selected&&!selectedPaused(v)){const q=status(v,v.selected);if(q.ready&&!q.recoveryExposure){op=v.selected;source="selected"}else {if(q.recoveryExposure)evt(v,"recoveryDecisionRequired",q.recoveryExposure);v.selected=null}}
+ if(!lichJob(v)&&!op&&v.manual){const q=status(v,v.manual);if(q.ready){op=v.manual;scope="once";source="manual"}else if(!investmentProject(v,v.manual))v.manual=null}
+  if(!lichJob(v)&&!op&&v.selected&&!selectedPaused(v)){const q=status(v,v.selected);if(q.ready&&!q.recoveryExposure){op=v.selected;source="selected"}else {if(q.recoveryExposure)evt(v,"recoveryDecisionRequired",q.recoveryExposure);if(!investmentProject(v,v.selected))v.selected=null}}
  if(!lichJob(v)&&!op&&v.defaultAction){const q=status(v,v.defaultAction);if(q.ready&&!q.recoveryExposure){let p=describe(v,v.defaultAction);if(!isPaused(v,{...p,scope:"recurring"})){op=v.defaultAction;source="default"}}}
  if(!lichJob(v)&&!op&&v.circulation.mode==="auto"&&circulationQuote(v)&&!automaticCirculationReasons(v).length){op="circulate";source="circulation"}
  if(op){const q=status(v,op);let target=q.target;if(trials[op]){const parts=trialParts(v,trials[op],trialActors(v,trials[op]));target={parts:parts.map(x=>{const w=detachTrial(v,worker(v,x.id),x.count);return {id:w.id,count:w.count}})}}else if(target!=null)target=detach(v,worker(v,target)).id;const p=describe(v,op,"lich",target);p.scope=scope;p.source=source;if(scope==="project")p.projectId=v.project.id;p.fallback=source==="default";begin(v,p,enqueue)}}

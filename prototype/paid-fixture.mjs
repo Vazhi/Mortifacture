@@ -28,7 +28,10 @@ function scenario(initial = api.start()) {
   assert(q.ready, op + " " + q.missing.join(" · "));
   submit({type:"invoke", op});
   assert.equal(api.lichJob(v)?.op, op);
+  const level=q.productiveInvestment?.level;
   due();
+  if(q.investmentProgress)while(api.lichJob(v)?.investmentSlice&&api.lichJob(v).op===op&&v.civilization.counts[op]!==level+1)due();
+  if(q.investmentProgress)assert.equal(v.civilization.counts[op],level+1,"Paid fixture must complete every funded slice");
  }
  function supply(cost) {
   for (let i = 0; i < 60; i++) {
@@ -43,7 +46,7 @@ function scenario(initial = api.start()) {
   assert.fail("Paid supply exhausted for " + JSON.stringify(cost) + "; actual " + JSON.stringify(v.stock));
  }
  function acquire(op) {
-  supply(api.status(v, op).cost);
+  const q=api.status(v,op);supply(q.investmentProgress?q.investmentProgress.totalCost:q.cost);
   buy(op);
  }
  return {get state() {return v}, submit, advance, due, work, empower, buy, supply, acquire};
