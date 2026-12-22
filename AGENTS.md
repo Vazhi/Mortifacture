@@ -16,5 +16,6 @@ Select the workflow by the actual request before loading task-specific context. 
 | Review, audit, evaluate, or continue active review | [mortifacture-review](skills/mortifacture-review/SKILL.md) |
 | Plan, prioritize, design a solution, or continue active planning | [mortifacture-plan](skills/mortifacture-plan/SKILL.md) |
 | Commit, merge, integrate, close completed work, or continue active integration | [mortifacture-integrate](skills/mortifacture-integrate/SKILL.md) |
+| Playtest, analyze player feedback or saves, or continue active playtest analysis | [mortifacture-playtest](skills/mortifacture-playtest/SKILL.md) |
 
 For continuation, recover the active workflow and candidate first. If no skill matches, use the existing task routes and current authority; do not invent or fetch unavailable skills. Add each newly approved skill to this table as it is created. The skill defines execution procedure; task routes select context and canonical project policy governs. Reuse context already retrieved during the assignment.
