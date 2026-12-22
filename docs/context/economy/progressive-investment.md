@@ -4,13 +4,13 @@ Current mechanical specification for the next pure Thermal slice, transcribed fr
 
 ## Scope and target identity
 
-- Stage one: the four existing shared productive investments. Stage two: Develop Transmutation and Develop Mana Furnace (expandManaFurnace), after validating the common primitive and reconciling target lifecycle. Freeze furnace tier and actual member/vacancy in the quote; recipient must remain valid across parking, no retargeting. Retained architecture identity survives. Resolve the invalid-recipient lifecycle case before second-stage release rather than permanently locking paid progress to an invalid unprotected target.
+- Stage one: the four existing productive investments in `productiveInvestments`: `deepenDraw` (mana channel), `deepenRecovery` (remains recovery), `developExcavation` (excavation method), and `developExcavationTools` (excavation tooling). The first two are personal and the latter two worker investments. Stage two: Develop Transmutation and Develop Mana Furnace (expandManaFurnace), after validating the common primitive and reconciling target lifecycle. Freeze furnace tier and actual member/vacancy in the quote; recipient must remain valid across parking, no retargeting. Retained architecture identity survives. Resolve the invalid-recipient lifecycle case before second-stage release rather than permanently locking paid progress to an invalid unprotected target.
 - No blanket activation for other developments, births, Empower/Advance, experiments, extraction or ordinary cycles. Pressure/compression expansion and Cinder/Restore Body remain separate decisions.
 
 ## Funded progress
 
 - Exact one-second funded work installments, cumulative exact integer apportionment. Full next slice affordable at admission; atomically debit actual payment at slice completion. An interrupted or unfunded slice earns nothing. Retain prior paid slices; effect only after full payment.
-- Existing enabled Lich reservation protection applies to active slice only; parked work holds none. Pause uses configured idle fallback. Automatic shortage resumption at a lawful idle-completion/resource-wake boundary, without preempting an active idle cycle, when no explicit work and actor, target and next installment are valid. Explicit Stop parks; manual resume explicit.
+- Existing enabled Lich reservation protection applies to active slice only; parked work holds none. Pause uses configured idle fallback. Funding-paused work may resume automatically at a lawful idle-completion/resource-wake boundary, without preempting an active idle cycle, when no explicit work and actor, target and next installment are valid. Explicit Stop manually parks the project; manually parked projects never resume automatically and require explicit manual resume.
 - One active/resume intent; multiple distinct manually parked target-level projects permitted, no duplicate level/target. Explicit abandonment forfeits paid progress, no refund or early effect.
 
 ## Forecast admission
