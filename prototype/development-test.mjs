@@ -56,6 +56,59 @@ for(const op of ["deepenDraw","deepenRecovery","developExcavation","developExcav
 }
 console.log("PASS four progressive operations: exact slices, paid retention, explicit abandon, full-cost completion and replay");
 
+// A reachable low-stock project must wait for idle work to finish.
+let low=api.start();
+low=work(low,"draw",10000);low=work(low,"recover",7500);
+low=api.submit(low,{type:"invoke",op:"embody"});low=api.advanceTo(low,api.lichJob(low).due);
+low=api.submit(low,{type:"default",op:"draw"});
+low=api.submit(low,{type:"invoke",op:"deepenDraw"});
+low=api.advanceTo(low,api.lichJob(low).due);
+assert.equal(api.status(low,"deepenDraw").investmentProgress.paid,1);
+assert.equal(api.status(low,"deepenDraw").investmentProgress.state,"funding-paused");
+const idle=api.lichJob(low);assert.equal(idle.op,"draw");
+const mid=api.advanceTo(low,low.now+1000);assert.equal(api.lichJob(mid).id,idle.id);
+assert.equal(api.status(mid,"deepenDraw").investmentProgress.paid,1);
+let resumed=api.advanceTo(mid,idle.due);
+assert.equal(api.lichJob(resumed).op,"deepenDraw");
+assert.equal(api.lichJob(resumed).start,idle.due);
+assert.equal(api.status(resumed,"deepenDraw").investmentProgress.paid,1);
+let parkedLow=api.submit(low,{type:"parkInvestment",op:"deepenDraw",level:0,paid:1});
+parkedLow=api.advanceTo(parkedLow,parkedLow.now+10000);
+assert.equal(api.status(parkedLow,"deepenDraw").investmentProgress.state,"parked");
+assert.equal(api.status(parkedLow,"deepenDraw").investmentProgress.paid,1);replay(parkedLow);
+const until=low.now+10000;let whole=api.advanceTo(low,until),partitioned=low;
+while(partitioned.now<until)partitioned=api.advanceTo(partitioned,Math.min(until,partitioned.now+500));
+assert.equal(count(whole,"deepenDraw"),1);assert.deepEqual(partitioned,whole);replay(whole);
+console.log("PASS shortage fallback, non-preemptive automatic resumption, manual park and interval partition");
+
+// Real paid workers compete at the same due timestamp. The active slice alone is protected.
+let contention=paidEmpowerSeed({stage:"refiners",protectedLich:false});
+contention=api.submit(contention,{type:"priority",actor:"refiner",value:2});
+let witnessed=false;
+for(let i=0;i<1000;i++){
+ const q=api.status(contention,"deepenDraw");
+ if(q.ready&&contention.stock.mana<30&&contention.jobs.some(j=>j.op==="refine"&&j.due<=contention.now+1000)){
+  let unprotected=api.submit(contention,{type:"invoke",op:"deepenDraw"}),j=api.lichJob(unprotected);
+  unprotected=api.advanceTo(unprotected,j.due);
+  if(unprotected.events.some(ev=>ev.type==="failed"&&ev.jobId===j.id)){
+   const u=api.status(unprotected,"deepenDraw").investmentProgress;
+   assert.equal(u.paid,0);assert.deepEqual(u.paidCost,{mana:0,remains:0});
+   assert.equal(count(unprotected,"deepenDraw"),count(contention,"deepenDraw"));
+   let protectedSlice=api.submit(api.submit(contention,{type:"protectLichCommitment"}),{type:"invoke",op:"deepenDraw"});
+   const p=api.lichJob(protectedSlice);assert.equal(p.due,j.due);assert.deepEqual(p.cost,j.cost);
+   protectedSlice=api.advanceTo(protectedSlice,p.due);
+   const z=api.status(protectedSlice,"deepenDraw").investmentProgress;
+   assert.equal(z.paid,1);assert.deepEqual(z.paidCost,p.cost);
+   assert.equal(z.state,"funding-paused");assert(!api.lichJob(protectedSlice));
+   replay(unprotected);replay(protectedSlice);witnessed=true;break;
+  }
+ }
+ contention=api.advanceTo(contention,contention.now+500);
+ if(contention.stock.mana<q.cost.mana)break;
+}
+assert(witnessed,"No paid simultaneous contention witness found");
+console.log("PASS simultaneous due contention, unpaid failure and active-slice-only protection");
+
 // A foreign schema is rejected without changing an existing current state.
 const original=api.start(),currentSave=api.save(original),foreign=JSON.stringify({...JSON.parse(currentSave),schema:"awakening-conversion-78"});
 assert.throws(()=>api.load(foreign),/Incompatible save/);
