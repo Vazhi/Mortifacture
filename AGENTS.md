@@ -14,5 +14,6 @@ Select the workflow by the actual request before loading task-specific context. 
 | --- | --- |
 | Implement, fix, or continue active implementation | [mortifacture-implement](skills/mortifacture-implement/SKILL.md) |
 | Review, audit, evaluate, or continue active review | [mortifacture-review](skills/mortifacture-review/SKILL.md) |
+| Plan, prioritize, design a solution, or continue active planning | [mortifacture-plan](skills/mortifacture-plan/SKILL.md) |
 
 For continuation, recover the active workflow and candidate first. If no skill matches, use the existing task routes and current authority; do not invent or fetch unavailable skills. Add each newly approved skill to this table as it is created. The skill defines execution procedure; task routes select context and canonical project policy governs. Reuse context already retrieved during the assignment.
