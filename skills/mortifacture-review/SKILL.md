@@ -17,7 +17,7 @@ Deliver a decision-relevant assessment, not a second implementation cycle. Revie
 
 1. Compare the requested outcome and applicable canonical requirements with the actual changes. Inspect relevant definitions, callers, and effects, not unrelated role folders or full generated artifacts.
 2. Prioritize plausible material failures: scope drift, inconsistent authoritative state, unpaid effects, incorrect resource or identity accounting, time/replay errors, misleading controls, and actual player value, as applicable. For workflow or skill reviews, check activation, authority, task boundaries, retrieval overhead, state recovery, and completion against observed work.
-3. Inspect exact-candidate evidence. Distinguish reported tests, directly inspected results, actual reruns, and human experience. Use `docs/context/review/policy/acceptance.md` and `docs/context/review/policy/milestone-evidence.md` where relevant. Reuse valid evidence; run focused additional checks only when they can resolve consequential uncertainty. Do not require historical suites or invent performance metrics.
+3. Inspect exact-candidate evidence. Distinguish reported tests, directly inspected results, actual reruns, and human experience. Load milestone acceptance and evidence policies only for relevant gameplay integration, experiential acceptance, or release-readiness questions; otherwise use the review guide and target-specific evidence. Reuse valid evidence; run focused additional checks only when they can resolve consequential uncertainty. Do not require historical suites or invent performance metrics.
 4. Identify concrete counterexamples or missing decisive evidence. Separate observed defects, plausible risks, and unresolved questions. If an evidence gap cannot be closed with available capabilities, state the limitation instead of claiming a failure or a pass. Describe self-review as such; claim independent review only when actually independent.
 
 ## Disposition
@@ -26,4 +26,4 @@ Lead with the decision: acceptable, acceptable with nonblocking corrections, blo
 
 Report material blockers separately from backlog and optional improvements. For efficiency reviews, distinguish observed retrieval/rework from unmeasured token, time, or throughput savings. Do not manufacture dissent or expand review scope to justify more work.
 
-Stop once the requested judgment is supported. Do not fix, merge, or close work as part of a read-only review. If review findings are approved for implementation, the next workflow is implementation, not repeated review of unchanged evidence.
+Stop once the requested judgment is supported. Do not fix, merge, or close work as part of a read-only review. If corrections are approved, select the workflow matching the actual work, or use existing task routes when no skill fits. Do not repeat review of unchanged evidence.
