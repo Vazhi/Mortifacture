@@ -1,0 +1,7 @@
+# Workforce identity and productive capital
+
+Start: [TC-03 capital and method identity](../architecture/detail/tc-03-productive-capital-and-method-identity.md), [economic responsibilities](../architecture/registry/embedded.md#economic-and-settlement-responsibilities). When changing the intended player decision, consult [GD-05 lifecycle](../design/detail/gd-05-history-discoveries-and-architecture-lifecycle.md) or [GD-06 recovery](../design/detail/gd-06-recovery-and-risk.md) as relevant.
+
+Locate [capital/lifecycle](../../../prototype/engine/10-cohort-lifecycle-and-capital.mjs.part), [workforce corrections](../../../prototype/engine/11-workforce-correction.mjs.part), [workforce module](../../../prototype/thermal-opening-workforce.mjs). Follow actual operation into [empowerment](../../../prototype/engine/09-empowerment.mjs.part), [settlement](admission-settlement.md), state and [workforce UI](../../../prototype/web/ui/06-workforce-and-allocation.mjs.part) if affected. For parked investment recipients use [progressive investment](../economy/progressive-investment.md).
+
+Evidence: [paid fixture](../../../prototype/paid-fixture.mjs), [development witness](../../../prototype/development-test.mjs), [browser witness](../../../prototype/web/development-browser.mjs) for affected interactions; extend only where actual identity, principal, partition, replay or paid lifecycle risks require it. [Native commands](../../../prototype/README.md).

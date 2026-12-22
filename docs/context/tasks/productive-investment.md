@@ -1,0 +1,9 @@
+# Productive investment / forecast admission
+
+Start: [active mechanical specification](../economy/progressive-investment.md), [productive investment design (GD-04)](../design/detail/gd-04-productive-investment-resource-management-and-scale.md), [economic responsibilities](../architecture/registry/embedded.md). For due admission and timing follow [admission/settlement](admission-settlement.md); for target identity in the second stage follow [workforce lifecycle](workforce-lifecycle.md).
+
+Source starting points: [configuration](../../../prototype/engine/00-configuration.mjs.part), [productive economy](../../../prototype/engine/01-productive-economy.mjs.part), [quotes](../../../prototype/engine/14-worker-operation-and-job-quotes.mjs.part), [settlement](../../../prototype/engine/15-job-completion-and-admission.mjs.part), [scheduler](../../../prototype/engine/16-scheduler-and-dispatch.mjs.part). Trace actual calls into state, claims, command/replay and relevant focused modules rather than reading all engine parts.
+
+For player controls and rates: [intent bindings](../../../prototype/web/ui/03-intent-bindings.mjs.part), [cards/policies](../../../prototype/web/ui/12-cards-and-policies.mjs.part), [resource projection](../../../prototype/web/workshop-resource-view-g2d-r5-78.mjs); [interface route](interface-interaction.md) if needed.
+
+Evidence: extend the existing [development witness](../../../prototype/development-test.mjs) and affected [browser witness](../../../prototype/web/development-browser.mjs); second-stage furnace work also uses [furnace witness](../../../prototype/furnace-test.mjs). Existing tests do not yet prove the new mechanics. Select paid/adverse/contending paths and replay, partition and forecast cost as applicable; see [verification selection](../verification/policy/test-selection.md). Use [native entrypoints](../../../prototype/README.md).

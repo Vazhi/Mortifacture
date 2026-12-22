@@ -1,0 +1,7 @@
+# Admission, settlement and timing
+
+Start: [economic responsibilities](../architecture/registry/embedded.md), [time and numerics](../architecture/contracts/time-numerics.md). For forecast/progressive changes use [approved mechanics](../economy/progressive-investment.md); for deeper ownership or conversion semantics use the applicable section of [TC-02](../architecture/detail/tc-02-resources-containment-and-conversion.md).
+
+Locate the relevant [quotes](../../../prototype/engine/14-worker-operation-and-job-quotes.mjs.part) and [completion/admission](../../../prototype/engine/15-job-completion-and-admission.mjs.part). Follow actual dependencies into [reserves](../../../prototype/engine/03-reserves-and-relays.mjs.part), [inventory and mana flow](../../../prototype/engine/04-inventory-and-mana-flow.mjs.part), [dispatch](../../../prototype/engine/16-scheduler-and-dispatch.mjs.part), [replay](../../../prototype/engine/18-simulation-and-command-replay.mjs.part), [scheduler primitive](../../../prototype/task-scheduler.mjs) or [mana primitive](../../../prototype/mana-flow.mjs) as needed.
+
+Evidence: [development witness](../../../prototype/development-test.mjs), [furnace witness](../../../prototype/furnace-test.mjs) when relevant, [test selection](../verification/policy/test-selection.md). Verify the affected paid, adverse and simultaneous-due paths, accounting and current replay/partition as applicable. [Native commands](../../../prototype/README.md).
