@@ -5,25 +5,26 @@ description: Execute approved implementation, fixes, and continuation requests f
 
 # Implement Mortifacture
 
-Deliver a working change within the owner's requested scope. The live repository is authoritative; this skill is a workflow, not a replacement for project policy.
+Deliver the requested working outcome. The live repository governs; this skill selects the execution procedure, not project policy.
 
-## Orient
+## Orient and recover
 
-- Resolve the requested outcome and current candidate from the conversation. If "Continue" refers to another workflow, do not assume implementation.
-- Use the connected repository or a native checkout of `Vazhi/Mortifacture`. Verify the exact working ref and read `AGENTS.md` and `docs/context/README.md`; consult `docs/context/shared/authority.md` and issues #37/#54 when coordination or active scope needs them.
-- Follow the fitting task route(s). If none fits, establish the minimum reusable route under the existing route-maintenance policy before substantive execution. Read only relevant contracts and affected symbols/callers.
+- Resolve scope from the conversation. "Continue" follows the active workflow; do not assume implementation.
+- Use the connected repository or native checkout of `Vazhi/Mortifacture`. Establish the exact ref and read `AGENTS.md`, `docs/context/shared/authority.md`, and `docs/context/README.md` before mutations. Follow the current coordination pointers rather than fixed milestone numbers.
+- On continuation, recover the current working tree or published candidate, outstanding diff, and exact-ref verification results. Resume the first unfinished step; do not restart completed work.
+- Select fitting task routes. If none fits, establish the minimum reusable route under existing policy. Read only relevant contracts, symbols, and callers.
 
 ## Execute
 
-1. Apply `docs/context/implementation/README.md`. Check execution capability before choosing native checkout, bulk source transport, or bounded connector retrieval. Keep one exact working copy when possible; never request an artifact without a viable unpacking path. Keep fetched data and intermediate edits in the execution environment; if persistence is unavailable, checkpoint coherent changes before costly checks.
-2. Implement the smallest coherent playable outcome in canonical sources. Reuse authoritative economic and state rules. Apply current persistence policy; do not retain superseded mechanics or build compatibility adapters merely to avoid updating current dependents. Keep production, test scenarios, and verification infrastructure separate. Do not edit generated builds as independent source.
-3. Verify with `docs/context/verification/README.md` and the task route. Reuse native checks; select affected paid, adverse, deterministic, and player-interaction paths as appropriate. Rebuild development through the canonical builder. Distinguish adapted execution, native checks, and owner playtesting. Change tooling only for a demonstrated obstacle.
-4. Preserve verified candidate state and publish coherent changes using available repository tools. Verify expected base/head and actual diff; integrate technically verified checkpoints under current authority unless the owner explicitly limits integration. Preserve stable until accepted. Record the exact evidence, deferred checks and remaining scope in relevant trackers; close only completed work.
+1. Follow `docs/context/implementation/README.md`. If a writable native checkout and executable tools are available, use them. Otherwise, if exact-ref bulk transfer can actually reach an unpacking and execution environment, transfer once and verify the tree. Otherwise use bounded connector retrieval. Confirm capability before requesting artifacts; retain fetched data and candidate state. If state cannot persist between calls, checkpoint coherent edits before expensive verification.
+2. Implement in canonical sources, honoring current design, accounting, identity, and persistence contracts. Keep test scenarios and verification infrastructure separate from production. Replace superseded behavior rather than adding legacy adapters. Rebuild generated outputs through the canonical builder; do not treat them as independent source.
+3. Select relevant witnesses using `docs/context/verification/README.md` and the task route. Reuse native verification; separate native, adapted, and owner-playtest evidence. Use independent review when current authority and material risk warrant it.
+4. Verify the actual diff and expected base/head before publishing. Integrate technically verified checkpoints within authority and owner constraints. Preserve stable until accepted; update live coordination records and close only completed scope.
 
-## Efficiency and recovery
+## Completion and recovery
 
-Return compact results: relevant snippets, changed paths, diagnostics and evidence. Do not load generated HTML, whole role corpora, or unrelated historical context by default. Diagnose failed operations rather than repeating them; after two similar failures change approach or report the blocker. Continue within approved scope without administrative pauses; if blocked, preserve the best coherent checkpoint and identify the unmet prerequisite. Never claim background execution, verification, independent review, integration, or completion without evidence.
+Continue within scope until the requested implementation is technically verified and integrated where authorized, or a material blocker prevents further progress. Do not stop solely for routine approval or because an intermediate checkpoint exists. If blocked, preserve the coherent partial candidate, label it incomplete, and identify the exact unmet prerequisite. Deferred owner playtesting is not technical completion or human acceptance; distinguish them. Stop at the requested boundary rather than expanding scope.
 
-## Report
+Return compact excerpts, diagnostics, and evidence; avoid repeated whole-file or generated-build retrieval. After two similar failures, diagnose and change approach or report the blocker. Add tooling only for demonstrated need.
 
-State the actual outcome, exact commit/PR and verification links where available, outstanding work and material risks, and any significant unguided decisions. Note observed execution bottlenecks briefly when they affect the outcome; do not launch a separate efficiency study.
+Report the actual outcome, exact commit/PR and verification evidence, outstanding work, material risks, and significant unguided decisions. Never claim unperformed execution, review, or integration. Note relevant observed workflow bottlenecks without starting a separate study.
