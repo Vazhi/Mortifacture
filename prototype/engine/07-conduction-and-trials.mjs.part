@@ -56,16 +56,19 @@
   return {cost,out:{mana:surplus},birth:null,ids:parts.map(x=>x.id),parts,participantCount:parts.reduce((n,p)=>n+p.count,0),method:"Thermal",trait:traitText.imprintChannel.Thermal,power:worker(v,parts[0]?.id)?.power??0,gen:Math.max(0,...parts.map(p=>worker(v,p.id).generation)),integrated:true,qualified,metric:commission?delivered+"/"+load+" mana delivered · "+release+"/1000 ms release · "+net+" useful direct net mana":net+" net mana · "+release+"ms release",duration,required:1,coordination:null,feed,upstreamAsset:asset?.id??null,netMana:surplus-cost.mana,internallyRefined:yielded,reaction,...(receiver?{receiver}:{})};
  }
 
+ /** Builds the release-routing chamber view: lattice discovery enables manual release, installation identifies the chamber job if present, and lanes, maximum charge and stored charge describe chamber capacity. General crystal availability is capped by generalLimit (unbounded by default). */
  function releaseChamber(v,generalLimit=Infinity){
   return {manual:done(v,"lattice"),installation:v.compression.chamber.installation?.jobId??null,
    lanes:chamberLanes(v),maximum:chargeMaximum(v),stored:chamberStored(v),
    general:Math.min(available(v).crystal,generalLimit)};
  }
+ /** Chooses a release route for charge C using the requested choice and chamber view. Excludes refine jobs whose actor and entire job count match the selected participant allocation; all other jobs remain in the routing calculation. Does not remove jobs from simulation state. */
  function proofRoute(v,parts,C,choice,generalLimit=Infinity){
   const released=new Map(parts.map(x=>[x.id,x.count]));
   const jobs=v.jobs.filter(j=>j.op!=="refine"||released.get(j.actor)!==j.n);
   return chooseReleaseRoute(C,choice,releaseChamber(v,generalLimit),jobs);
  }
+ /** Checks a job's release route against its crystal cost (zero if absent), current chamber view and other jobs. Excludes the supplied job by object identity from competing claims. */
  function validReleaseClaim(v,p){
   return releaseClaimValid(p.releaseRoute,p.cost.crystal??0,releaseChamber(v),v.jobs.filter(j=>j!==p));
  }
