@@ -35,6 +35,7 @@
  function trialPlan(v,r){if(r.op==="trialConductionThermal")return revisedTrialPlan(v,r);need(r.type==="invokeTrial"&&Object.keys(r).every(k=>["type","op","targets","birthGoal","intensity","lotId"].includes(k))&&trials[r.op]&&integratedTrial(r.op)&&Array.isArray(r.targets)&&r.targets.length>0,"Invalid experiment allocation");const t=trials[r.op];need((!Object.hasOwn(r,"birthGoal")||t.imprint==="imprintAssembly"&&nat(r.birthGoal)&&r.birthGoal>0)&&(!Object.hasOwn(r,"intensity")||["trialConductionRunic","trialConductionThermal","trialAssemblyThermal"].includes(r.op)&&nat(r.intensity)&&r.intensity>0)&&(!Object.hasOwn(r,"lotId")||nat(r.lotId)&&["trialConductionBinding","trialAssemblyBinding"].includes(r.op)),"Invalid experiment goal or framework");const seen=new Set();for(const x of r.targets){const w=worker(v,x.id);need(Object.keys(x).length===4&&w&&w.kind===t.kind&&!locked(v,w.id)&&w.firstMember===x.firstMember&&w.count===x.cohortCount&&!seen.has(x.id)&&nat(x.count)&&x.count>0&&x.count<=stationAllowance(v,w),"Stale, duplicate or unavailable participant interval");seen.add(x.id)}const parts=trialParts(v,t,r.targets),p=describe(v,r.op,"lich",{parts,birthGoal:r.birthGoal,intensity:r.intensity,lotId:r.lotId});p.scope="once";p.source="manual";const q=trialQuote(v,r.op,parts,r.birthGoal,r.intensity,r.lotId),missing=admissionReasons(v,p);return {...q,missing,ready:!missing.length}}
  /** Starts an experiment after re-planning and requiring readiness; Thermal conduction delegates to startRevisedTrial. Prepares correction, detaches the quoted participant counts, rebuilds the descriptor using the resulting worker IDs and counts, marks it manual and once-only, and calls begin for job initiation. */
  function startTrial(v,r){if(r.op==="trialConductionThermal"){startRevisedTrial(v,r);return}const q=trialPlan(v,r);need(q.ready,q.missing.join(" · "));prepareCorrection(v);const parts=q.parts.map(x=>{const w=detachTrial(v,worker(v,x.id),x.count);return {id:w.id,count:w.count}});const p=describe(v,r.op,"lich",{parts,birthGoal:r.birthGoal,intensity:r.intensity,lotId:r.lotId});p.scope="once";p.source="manual";begin(v,p)}
+ /** Quotes personal extraction using the current pilot source ID, deepenDraw count, migration flag and available resources. Resolves the proof route against a view without the lich job, with intensity defaulting to zero. Only if the initial quote is ready, checks a prospective extraction job against that view and appends admission issues. Final readiness means the missing list is empty. */
  function pilotPlan(v,r){
   const view=withoutLichJob(v),C=r.intensity??0;
   const q=personalExtractionQuote(r,{
@@ -44,12 +45,14 @@
   if(q.ready)q.missing.push(...extractionAdmissionIssues(view,extractionJob(view,q)));
   return {...q,ready:q.missing.length===0};
  }
+ /** Builds a manual once-only Thermal pilot descriptor for the lich, with no target or birth and count one. Uses quoted costs, output, duration and release route, carries extraction terms, and defaults the intent ID to nextJob. Does not itself start or settle the job. */
  function extractionJob(v,q,intentId=v.nextJob){
   const terms=q.terms;
   return {op:"thermalPilot",actor:"lich",target:null,actors:["lich"],cost:terms.cost,out:terms.out,
    birth:null,n:1,start:v.now,due:v.now+terms.duration,source:"manual",scope:"once",method:"Thermal",
    releaseRoute:q.route,extraction:terms,intentId};
  }
+ /** Returns ordinary job issues plus an accounting-range blocker if the next job counter cannot advance as a natural number, fewer than one unit is representable, or gross resource settlement is invalid. */
  function extractionAdmissionIssues(v,p){
   const missing=jobIssues(v,p);
   if(!nat(v.nextJob+1)||representablePrefix(v,p,1)<1||!grossResourcesValid(v,p.cost,p.out))
