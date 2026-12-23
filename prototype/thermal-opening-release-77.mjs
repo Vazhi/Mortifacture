@@ -2,11 +2,16 @@
 // the live jobs, allocation and ledger writes.
 import {openingNat} from "./thermal-opening-state.mjs";
 
+/** Reads a job's chamber lane, falling back to its release-route lane when nullish. */
 export const releaseLane = job => job.chamber?.lane ?? job.releaseRoute?.lane;
+/** Reads the release-route assigned charge, defaulting to zero. */
 export const assignedReleaseCharge = job => job.releaseRoute?.assigned ?? 0;
+/** Adds chamber charge and release-route assigned charge for one job. */
 const assignedCharge = job => (job.chamber?.charge ?? 0) + assignedReleaseCharge(job);
+/** Sums assigned chamber charge across the supplied jobs; does not reserve stock. */
 export const claimedChamberCharge = jobs => jobs.reduce((total, job) => total + assignedCharge(job), 0);
 
+/** Selects a feasible no-charge, manual or installed release route from supplied chamber state and jobs. Returns null when no permitted route fits; does not allocate resources or lanes. */
 export function chooseReleaseRoute(charge, choice, chamber, jobs) {
   if (!openingNat(charge)) return null;
   if (charge === 0) {
@@ -20,10 +25,12 @@ export function chooseReleaseRoute(charge, choice, chamber, jobs) {
   }
   if (choice === "manual" || chamber.installation === null || charge > chamber.maximum) return null;
 
+  // Select the lowest unoccupied positive lane for deterministic installed routing.
   const occupied = new Set(jobs.map(releaseLane));
   let lane = 1;
   while (occupied.has(lane)) lane++;
   if (lane > chamber.lanes) return null;
+  // Prefer unclaimed stored chamber charge, then cover the remainder from general stock.
   const assigned = Math.min(charge, Math.max(0, chamber.stored - claimedChamberCharge(jobs)));
   const general = charge - assigned;
   return general <= chamber.general
@@ -31,6 +38,7 @@ export function chooseReleaseRoute(charge, choice, chamber, jobs) {
     : null;
 }
 
+/** Checks route charge totals and route-specific claim constraints against the chamber and other jobs. Installed claims require matching installation, a free valid lane and sufficient stored charge. This is not a fresh general-stock affordability check. */
 export function releaseClaimValid(route, charge, chamber, otherJobs) {
   if (!route || !openingNat(route.assigned) || !openingNat(route.general)
     || route.assigned + route.general !== charge) return false;
