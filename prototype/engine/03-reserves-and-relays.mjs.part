@@ -66,6 +66,12 @@
  function relayClaim(claims,q){claims.remains+=q.fuel;if(q.direction!=="return")claims[q.source]+=q.sourceUnits}
  // Gross integer settlement: local allocation is separate from global stock.
  // Validate every touched resource before changing any stock or accounting.
+ /**
+  * Validates every resource appearing in cost or output before settlement.
+  * Requires recognized resource keys, supported nonnegative integer amounts,
+  * enough stock to pay the full gross cost before output, and representable
+  * resulting stock, cumulative spending and cumulative production.
+  */
  function grossResourcesValid(v,cost,out={}){
   const touched=new Set([...Object.keys(cost),...Object.keys(out)]);
   for(const k of touched){
@@ -75,6 +81,7 @@
   }
   return true;
  }
+ /** Applies a validated gross transaction: stock changes by output minus cost, while spent and produced counters record their separate gross amounts. Returns false without mutation if validation fails. */
  function settleGrossResources(v,cost,out={}){
   if(!grossResourcesValid(v,cost,out))return false;
   for(const k of new Set([...Object.keys(cost),...Object.keys(out)])){
@@ -85,11 +92,21 @@
  }
  // The selected reserve route can use any unallocated and unprotected
  // source stock. In-flight relay quotes claim stock against later admissions.
+ /** Combines remains service fuel and source resource consumption into one cost; adds both amounts when remains is itself the source. */
  function reserveRelayCost(source,sourceUnits,fuel){
   const cost={remains:fuel};
   cost[source]=(cost[source]??0)+sourceUnits;
   return cost;
  }
+ /**
+  * Settles a frozen reserve conversion quote against current uncommitted stock.
+  * Requires the quoted Thermal asset to remain commissioned, any quoted Binding
+  * dependency to match, and dense output stock plus quantity to fit the lesser
+  * of route target and capacity. Gross settlement must also pass numeric checks.
+  * Failed settlement records failure without paying the quote. Successful settlement
+  * records conversion, fuel and observation accounting, and capability metrics
+  * when completion falls after the active measurement start and at or before its end.
+  */
  function settleReserveRelay(v,r,q){
   const a=uncommitted(v),out=dense[q.source],cost=reserveRelayCost(q.source,q.sourceUnits,q.fuel);
   const validSource=v.commissionLedger.some(x=>x.id===q.thermalAssetId&&x.method==="Thermal"&&x.retiredAt===null);
