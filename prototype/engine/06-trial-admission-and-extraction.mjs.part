@@ -59,6 +59,7 @@
    missing.push("Extraction exceeds supported accounting or stock range");
   return missing;
  }
+ /** Reports whether the current lich job is a Thermal pilot and copies the latest matching settlement, stop, abort or failure event. For an active pilot, includes copied extraction terms and release route, due time, lich reservation, and a stop command identifying the intent and job. Offers a finishExtraction command only when an extraction intent exists. Returns command descriptors without executing them. */
  function pilotStatus(v){
   const j=lichJob(v),active=v.extractionIntent;
   const last=v.events.findLast(e=>e.op==="thermalPilot"&&["thermalPilotSettled","thermalPilotStopped","experimentAborted","failed"].includes(e.type));
@@ -67,6 +68,7 @@
    due:j.due,reserved:lichReservation(v),abort:{type:"stop",intentId:j.intentId,jobId:j.id},
    finish:active?{type:"finishExtraction",intentId:active.id}:null};
  }
+ /** Clears the active extraction intent and emits thermalPilotStopped with its intent ID, job ID and reason. Does nothing if no intent exists. Does not itself cancel or settle the current job. */
  function endExtractionRepeat(v,reason){
   const active=v.extractionIntent;
   if(!active)return;
