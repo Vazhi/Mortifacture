@@ -37,12 +37,19 @@
  for(const r of v.relays)if(r.job?.assetId===assetId||r.job?.thermalAssetId===assetId){evt(v,"relayCanceled",{id:r.id,reason:"architecture abandoned",quote:copy(r.job)});r.job=null}evt(v,"architectureAbandoned",{assetId,stage,method:p.method,bonusStationsLost:p.bonusStationsLost,developmentLost:p.developmentLost,principalLost:p.principalLost,salvageMaterial:p.salvageMaterial,dormantAfter:p.dormantAfter})}
 
 
+ /** Selects the first unlocked worker matching any requested release role. Prefers roles with more than one member, then lower mastery, power, generation and ID in that order. Returns undefined when no candidate exists. */
  function excess(v){return v.workers.filter(w=>!locked(v,w.id)&&(!v.modifyTarget.release||w.kind===v.modifyTarget.release)).sort((a,b)=>(nkind(v,b.kind)>1)-(nkind(v,a.kind)>1)||a.mastery-b.mastery||a.power-b.power||a.generation-b.generation||a.id-b.id)[0]}
+ /** Maximum compression level allowance: one without installation, otherwise three times two to the number of compression expansions. */
  const compressionMaximum=v=>v.compression.installation?3*2**v.compression.expansions.length:1;
+ /** Charge capacity per chamber lane: zero without chamber installation, otherwise four times two to the number of compression expansions (not chamber expansions). */
  const chargeMaximum=v=>v.compression.chamber.installation?4*2**v.compression.expansions.length:0;
+ /** Returns zero without chamber installation, otherwise one lane plus one per chamber expansion. */
  function chamberLanes(v){const c=v.compression.chamber;return c.installation?1+c.expansions.length:0}
+ /** Total chamber charge capacity equals lane count times maximum charge per lane. */
  function chamberCapacity(v){return chamberLanes(v)*chargeMaximum(v)}
+ /** Returns chamber charge already claimed by jobs through the shared claim calculation. */
  function chamberLocked(v){return claimedChamberCharge(v.jobs)}
+ /** Quotes the next chamber expansion at 12 mana, 6 remains and 10 material, each multiplied by three to the current chamber expansion count. Duration is 8000 ms. Readiness requires installation and natural-number costs and projected capacity; this flag does not check resource affordability. */
  function chamberExpansionQuote(v){const n=v.compression.chamber.expansions.length,cost={mana:12*3**n,remains:6*3**n,material:10*3**n};return {level:n,nextLevel:n+1,cost,duration:8000,ready:!!v.compression.chamber.installation&&Object.values(cost).every(nat)&&nat((n+2)*chargeMaximum(v))}}
  const combustionFuels=Object.freeze({crystal:{mana:4,cinder:1},compact:{mana:3,cinder:2},matrix:{mana:2,cinder:3}});
  function combustionBurn(assetId,resource,quantity){const fuel=combustionFuels[resource];return {assetId,resource,quantity,mana:quantity*fuel.mana,cinder:quantity*fuel.cinder}}
