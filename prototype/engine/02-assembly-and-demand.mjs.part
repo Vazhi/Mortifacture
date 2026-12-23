@@ -45,25 +45,32 @@
   while(low<high){const n=low+Math.ceil((high-low)/2),next=quote(n);if(next){low=n;best=next}else high=n-1}
   return best;
  }
+ /** Reports retained Binding assembly availability, configured batch and maximum batch (two plus native development count). Without Binding architecture both batch values are one. */
  function bindingAssemblyStatus(v){const a=retainedAsset(v,"imprintAssembly"),available=a?.method==="Binding";return {available,batch:available?v.bindingAssemblyBatch:1,maximum:available?2+nativeDevelopmentCount(a):1,assetId:available?a.id:null}}
+ /** Reports Thermal forge availability, requiring expansion, positive native Thermal assembly development and a combustion source. Maximum batch is two plus twice development level; configured batch is clamped to that maximum. */
  function thermalForgeStatus(v){const a=retainedAsset(v,"imprintAssembly"),l=a?.method==="Thermal"?nativeDevelopmentCount(a):0,source=combustionSource(v),available=macro(v)&&l>0&&!!source;return {available,level:l,maximum:available?2+2*l:1,batch:available?Math.min(v.thermalForgeBatch,2+2*l):1,fuel:v.thermalForgeFuel,assetId:available?a.id:null,sourceAssetId:available?source.id:null}}
+ /** Builds a combustion-assisted batch candidate from an ordinary assembly plan. Chooses the largest batch within configured size, remaining demand and free capacity; returns null for unsupported pricing or combustion terms. This helper does not perform the full admission checks used by the Binding and patient candidate searches. */
  function thermalForgeCandidate(v,p,w,q){
   const forge=thermalForgeStatus(v);
   if(!forge.available||forge.batch<2)return null;
   const free=Math.min(capacity(v)-population(v)-pendingBirth(v),limit(v,q.kind)-nkind(v,q.kind)-pendingBirth(v,q.kind));
+  // Both global workforce capacity and destination-kind capacity must account for pending births.
   const count=Math.min(forge.batch,q.remaining,free);
   if(count<2)return null;
   const payment=optionalFormation(()=>patternPayment(assemblyFormation(v,q.kind,w),count));
   if(!payment)return null;
+  // Add fuel to the aggregate payment; burn demand scales by one unit of the burn argument per pair of births, rounded up.
   const {cost}=payment,burn=combustionBurn(forge.sourceAssetId,forge.fuel,Math.ceil(count/2));
   cost[burn.resource]=(cost[burn.resource]??0)+burn.quantity;
   const ordinaryDuration=p.due-v.now,retrofitLevel=thermalRetrofitCount(retainedAsset(v,"imprintAssembly"));
+  // Retrofit utilization grows with the square root of retrofit level. Divide ordinary sequential batch time by the combustion speed factor, round up, and retain a one-millisecond minimum.
   const utilization=1.25+0.25*Math.sqrt(retrofitLevel);
   const duration=Math.max(1,Math.ceil(ordinaryDuration*count/(1+utilization*Math.sqrt(burn.mana/4))));
   if(!nat(duration)||!Object.values(cost).every(nat)||!combustionRepresentable(v,burn))return null;
   const pattern={assetId:forge.assetId,method:"Thermal",count,...payment,duration,ordinaryDuration,burn:{...burn,ordinaryDuration:ordinaryDuration*count,duration,retrofitLevel}};
   return {...p,birthCount:count,pattern,cost,due:v.now+duration};
  }
+ /** Searches for the largest admissible Binding batch within configured and architectural limits, demand and free capacity. Each additional birth adds 65 percent of ordinary duration; the quote must pass time, admission and representability checks. */
  function bindingAssemblyCandidate(v,p,w,q){
   const z=bindingAssemblyStatus(v);if(!z.available||z.batch<2)return null;
   const free=Math.min(capacity(v)-population(v)-pendingBirth(v),limit(v,q.kind)-nkind(v,q.kind)-pendingBirth(v,q.kind)),formation=assemblyFormation(v,q.kind,w),ordinaryDuration=p.due-v.now;
@@ -75,6 +82,7 @@
    return issues(v,next).length||!representablePrefix(v,next,1)?null:next;
   });
  }
+ /** Searches for the largest admissible patient replication batch when enabled. Uses the patient quote and checks admission and representability. Starts at three rather than two when nominal setup mana is one, because two would yield no setup saving. */
  function patientCandidate(v,p,w,q){
   const z=patientStatus(v);if(!z.enabled)return null;
   const free=Math.min(capacity(v)-population(v)-pendingBirth(v),limit(v,q.kind)-nkind(v,q.kind)-pendingBirth(v,q.kind));
