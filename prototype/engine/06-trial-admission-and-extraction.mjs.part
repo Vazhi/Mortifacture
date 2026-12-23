@@ -19,7 +19,21 @@
  function trialOptions(v,op){const t=trials[op];need(t&&integratedTrial(op),"Unknown integrated experiment");const suggested=trialParts(v,t,trialActors(v,t));return trialPool(v,t).map(w=>({id:w.id,firstMember:w.firstMember,cohortCount:w.count,maximum:stationAllowance(v,w),suggested:suggested.find(x=>x.id===w.id)?.count??0,power:w.power,generation:w.generation,mastery:w.mastery}))}
  /** Detaches n forms for an experiment. Without an existing job, delegates to split. With a job, requires the worker to be its actor and the job to cover the whole cohort, then interrupts n forms. Returns the original worker for a full-cohort allocation; otherwise creates a new worker ID for the leading n forms, reduces the original count and advances its firstMember by n. */
  function detachTrial(v,w,n){const j=job(v,w.id);if(!j)return split(v,w,n);need(j.actor===w.id&&j.n===w.count,"Participant already committed to another operation");interrupt(v,j,n);if(n===w.count)return w;const x={...w,id:v.nextId++,count:n};w.count-=n;w.firstMember+=n;v.workers.push(x);return x}
+ /**
+  * Validates and quotes an integrated experiment request; Thermal conduction delegates
+  * immediately to revisedTrialPlan. Other requests must be invokeTrial with only
+  * recognized fields and a nonempty target array for a configured integrated trial.
+  * Optional birthGoal is a positive natural count for assembly imprints only;
+  * intensity is a positive natural count for the listed conduction/assembly trials;
+  * lotId is a natural ID for Binding conduction or assembly only.
+  * Each target must have four fields, identify an existing unlocked worker of the
+  * required kind, match its current firstMember and cohortCount, be unique by ID,
+  * and request a positive count within station allowance. These checks reject stale
+  * participant intervals before allocation. Builds a manual once-only lich descriptor,
+  * obtains the trial quote and returns admission blockers and readiness.
+  */
  function trialPlan(v,r){if(r.op==="trialConductionThermal")return revisedTrialPlan(v,r);need(r.type==="invokeTrial"&&Object.keys(r).every(k=>["type","op","targets","birthGoal","intensity","lotId"].includes(k))&&trials[r.op]&&integratedTrial(r.op)&&Array.isArray(r.targets)&&r.targets.length>0,"Invalid experiment allocation");const t=trials[r.op];need((!Object.hasOwn(r,"birthGoal")||t.imprint==="imprintAssembly"&&nat(r.birthGoal)&&r.birthGoal>0)&&(!Object.hasOwn(r,"intensity")||["trialConductionRunic","trialConductionThermal","trialAssemblyThermal"].includes(r.op)&&nat(r.intensity)&&r.intensity>0)&&(!Object.hasOwn(r,"lotId")||nat(r.lotId)&&["trialConductionBinding","trialAssemblyBinding"].includes(r.op)),"Invalid experiment goal or framework");const seen=new Set();for(const x of r.targets){const w=worker(v,x.id);need(Object.keys(x).length===4&&w&&w.kind===t.kind&&!locked(v,w.id)&&w.firstMember===x.firstMember&&w.count===x.cohortCount&&!seen.has(x.id)&&nat(x.count)&&x.count>0&&x.count<=stationAllowance(v,w),"Stale, duplicate or unavailable participant interval");seen.add(x.id)}const parts=trialParts(v,t,r.targets),p=describe(v,r.op,"lich",{parts,birthGoal:r.birthGoal,intensity:r.intensity,lotId:r.lotId});p.scope="once";p.source="manual";const q=trialQuote(v,r.op,parts,r.birthGoal,r.intensity,r.lotId),missing=admissionReasons(v,p);return {...q,missing,ready:!missing.length}}
+ /** Starts an experiment after re-planning and requiring readiness; Thermal conduction delegates to startRevisedTrial. Prepares correction, detaches the quoted participant counts, rebuilds the descriptor using the resulting worker IDs and counts, marks it manual and once-only, and calls begin for job initiation. */
  function startTrial(v,r){if(r.op==="trialConductionThermal"){startRevisedTrial(v,r);return}const q=trialPlan(v,r);need(q.ready,q.missing.join(" · "));prepareCorrection(v);const parts=q.parts.map(x=>{const w=detachTrial(v,worker(v,x.id),x.count);return {id:w.id,count:w.count}});const p=describe(v,r.op,"lich",{parts,birthGoal:r.birthGoal,intensity:r.intensity,lotId:r.lotId});p.scope="once";p.source="manual";begin(v,p)}
  function pilotPlan(v,r){
   const view=withoutLichJob(v),C=r.intensity??0;
