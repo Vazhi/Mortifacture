@@ -39,14 +39,25 @@
  function manaWake(v,limit){if(!v.jobs.some(j=>j.flow&&(j.cost.mana??0)>0))return Infinity;const t=Math.min(limit,nextFlowTick(v.now));if(t<=v.now)return Infinity;const plans=flowPlans(v,t),hit=firstManaShortage(availableManaMicro(v),plans,t-v.now);return hit===null?Infinity:v.now+hit}
  /** Applies produced and spent mana in scaled integer micro-units. Updates cumulative production and spending separately, and adds their net difference to owned mana. Splits each resulting total into whole and fractional fields using manaPair. */
  function creditDebit(v,produced,spent){const p=manaPair(manaMicro(v.stats.produced.mana,v.manaProducedFraction)+produced),s=manaPair(manaMicro(v.stats.spent.mana,v.manaSpentFraction)+spent),b=manaPair(manaMicro(v.stock.mana,v.manaFraction)+produced-spent);v.stats.produced.mana=p.whole;v.manaProducedFraction=p.fraction;v.stats.spent.mana=s.whole;v.manaSpentFraction=s.fraction;v.stock.mana=b.whole;v.manaFraction=b.fraction}
+ /** Advances continuous channels through simulation time t, settling funded fuel, recording progress and measurement, interrupting unfunded jobs, and applying aggregate mana output and drain. Handles forecast mana shortages before ordinary advancement. */
  function accrueChannels(v,t){
+  // Forecast mana exhaustion before advancing. Accrue through the millisecond before
+  // the shortage, cancel the draining lich job at the shortage time, then resume
+  // advancement from the preceding millisecond. Other consumer arrangements are rejected.
   const old=v.now,hasDrain=v.jobs.some(j=>j.flow&&(j.cost.mana??0)>0);if(hasDrain&&t>old){const plans=flowPlans(v,t),hit=firstManaShortage(availableManaMicro(v),plans,t-old);if(hit!==null){const at=old+hit;if(at>old+1)accrueChannels(v,at-1);v.now=at;const j=lichJob(v);need(j?.flow&&(j.cost.mana??0)>0,"Unsupported simultaneous mana consumers");evt(v,"channelFuelBlocked",{jobId:j.id,actor:j.actor,count:j.n,elapsed:j.flow.elapsed,needed:{mana:1/MANA_SCALE}});cancelLich(v,"Continuous mana supply exhausted");v.now=at-1;accrueChannels(v,t);return}}
+  // Accumulate mana in integer micro-units; non-mana fuel is settled per channel.
   v.now=t;let produced=0n,spent=0n;
+  // Process channels in deterministic order and cap progress by duration and funding.
   for(const j of flowOrder(v)){const q=flowQuote(j),from=j.flow.elapsed,to=Math.min(q.duration,t-j.start);if(to<=from)continue;const funded=fundedThrough(q,from,to,jobAvailable(v,j)),delta=channelDelta(q,from,funded);
    payFlowFuel(v,j,delta.fuel);if(g2dPersistentJob(j))g2dObservation.record(v,j.op,delta.fuel,{}, {manaOutput:manaMicro(delta.mana.whole,delta.mana.fraction),manaInput:delta.drain?manaMicro(delta.drain.whole,delta.drain.fraction):0n});produced+=manaMicro(delta.mana.whole,delta.mana.fraction);if(delta.drain)spent+=manaMicro(delta.drain.whole,delta.drain.fraction);j.flow.elapsed=funded;
+   // Measure whole-unit crossings from cumulative channel totals. Capability costs
+   // express dense fuel at four raw units per unit; only non-lich mana output counts
+   // toward capability output and industrial work, within their respective (start, end] windows.
    const before=channelDelta(q,0,from),after=channelDelta(q,0,funded),earned=after.mana.whole-before.mana.whole,debited=(after.drain?.whole??0)-(before.drain?.whole??0),cap=v.capability.active,ind=v.industrial.active?.current;if(cap&&t>cap.start&&t<=cap.end){for(const k of raw)cap.metrics.cost[k]+=(delta.fuel[k]??0)+4*(delta.fuel[dense[k]]??0)+(k==="mana"?debited:0);if(j.actor!=="lich")cap.metrics.output.mana+=earned}if(ind&&j.actor!=="lich"&&t>ind.start&&t<=ind.end)ind.work.mana+=earned;
+   // Insufficient funding ends the lich channel or interrupts the worker channel.
    if(funded<to){evt(v,"channelFuelBlocked",{jobId:j.id,actor:j.actor,count:j.n,elapsed:funded,needed:channelDelta(q,funded,Math.min(q.duration,funded+1)).fuel});if(j.actor==="lich")cancelLich(v,"Channel fuel unavailable");else interrupt(v,j)}
   }
+  // Apply combined mana production and drain after processing the channels.
   creditDebit(v,produced,spent);
  }
  function advanceFlows(v,t){
