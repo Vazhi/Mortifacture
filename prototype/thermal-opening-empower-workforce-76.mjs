@@ -1,14 +1,17 @@
 import {locked,openingNat,openingNeed} from "./thermal-opening-state.mjs";
 import {modificationCost,representableEmpowerment} from "./thermal-opening-workforce.mjs";
 
+/** Supported role-wide selection modes; callers validate mode before planning. */
 export const roleEmpowerModes = Object.freeze(["highest", "lowest", "equalize"]);
 
 // Schema76 cannot enter Foundry expansion. Every reachable member has its own
 // worker record, and ordinary jobs may hold that record without locking it.
+/** Requires an individual worker record, no occupation lock and a representable empowerment result. */
 function eligibleEmpowerMember(state, member) {
  return member.count === 1 && !locked(state, member.id) && representableEmpowerment(state, member);
 }
 
+/** Selects eligible workers in a role by power tier. Highest sorts descending, other modes ascending; ties prefer mastery then first member. Equalize selects below the role frontier unless all members are equal. Invalid quantities return a blocker and no members. */
 export function planEmpowerMembers(state, role, mode, quantity) {
  const members = state.workers.filter(w => w.kind === role);
  const frontier = members.reduce((highest, w) => Math.max(highest ?? w.power, w.power), null);
@@ -26,12 +29,14 @@ export function planEmpowerMembers(state, role, mode, quantity) {
  return {frontier, allEqual, maximum, blocker, members: blocker ? [] : selected.slice(0, quantity)};
 }
 
+/** Re-resolves a quoted member by first-member and incarnation IDs, checking role, power, generation and current eligibility. Returns null if the quoted identity or eligibility no longer matches. */
 export function resolveEmpowerMember(state, terms) {
  const w = state.workers.find(w => w.firstMember === terms.member && w.id === terms.incarnation);
  return w && w.kind === terms.role && w.power === terms.power && w.generation === terms.generation &&
   eligibleEmpowerMember(state, w) ? w : null;
 }
 
+/** Quotes one member's modification cost, identity, equipment and duration under the current compression mode. Non-raw modes require retained architecture and equipment; pressure mode records charge and its duration formula. Does not spend resources. */
 export function quoteEmpowerMember(state, w, rawDuration, sourceId, chargeCapacity, thermal) {
  const mode = state.compression.empowerMode;
  const cost = modificationCost(state, "empower", w);
@@ -47,6 +52,7 @@ export function quoteEmpowerMember(state, w, rawDuration, sourceId, chargeCapaci
   generation: w.generation, mode, cost, duration, asset, equipment, pressure};
 }
 
+/** Quotes each selected member, sums resource costs and sequential durations, and reports deficits against supplied availability. Rejects unsupported aggregate resource costs; does not admit the order. */
 export function quoteEmpowerOrder(members, quoteMember, available) {
  const steps = members.map(quoteMember);
  const cost = {};
