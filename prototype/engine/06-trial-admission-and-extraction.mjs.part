@@ -75,6 +75,7 @@
   v.extractionIntent=null;
   evt(v,"thermalPilotStopped",{op:"thermalPilot",intentId:active.id,jobId:active.jobId,reason});
  }
+ /** Requotes extraction and requires readiness and an exact match with the submitted quote signature before preparing correction. Clears pause, constructs and begins the pilot job. When repeat is requested, records the intent ID, assigned job ID and a copy of the accepted extraction terms. */
  function startPilot(v,r){
   const q=pilotPlan(v,r);
   need(q.ready,q.missing.join(" · "));
@@ -85,6 +86,7 @@
   begin(v,p);
   if(r.repeat)v.extractionIntent={id:p.intentId,jobId:p.id,terms:copy(p.extraction)};
  }
+ /** Attempts a successor cycle using the current intent and completion receipt. Returns without action if no successor request is produced. Ends repetition on a planning exception, admission blockers, changed extraction terms or a recurring-scope pause check. Otherwise constructs a job with the same intent ID, begins it using the supplied enqueue argument, and updates the intent's current job ID. The recurring scope is used for the pause check, not assigned to the actual once-only descriptor. */
  function continueExtraction(v,receipt,enqueue){
   const intent=v.extractionIntent,r=extractionSuccessorRequest(intent,receipt);
   if(!r)return;
