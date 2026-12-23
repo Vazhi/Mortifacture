@@ -94,10 +94,32 @@
   },assemblyFormation(v,q.kind,w).unit.mana===1?3:2);
  }
  // Forecast one request using the same quote builder as dispatch, without mutating the real queue.
+ /**
+  * Builds a construction status read model for destination worker kind k.
+  * Uses the worker query view and dispatch quote machinery to forecast costs and
+  * blockers, rather than admitting jobs or consuming actual queued demand.
+  * Queued units are unassigned; committed units are births in assembly jobs.
+  * Station allowances determine which assemblers can be considered, and pending
+  * births reserve destination stations for assemblers and channelers.
+  */
  function demandStatus(v,k){v=workerQueryView(v);const all=v.workers.filter(w=>w.kind==="assembler"),allowances=stationProjection(v,"assembler",all),ws=all.filter(w=>allowances.get(w)>0),free=ws.filter(w=>!job(v,w.id)),count=queued(v,k),committed=delegated(v,k),destination=["assembler","channeler"].includes(k)?{occupied:nkind(v,k),reserved:pendingBirth(v,k),total:limit(v,k)}:null;
+ // Forecast only this kind's existing orders, or a hypothetical single unit when none exist.
+ // The replacement queue belongs to the temporary view, not the real queue.
  const view={...v,queue:count?v.queue.filter(q=>q.kind===k):[{id:v.nextDemand,kind:k,remaining:1}]};
+ // Prefer idle stationed assemblers; if all are occupied, quote occupied ones instead.
+ // Describe recurring assembly, check admission and pause state, and compare actual
+ // worker operation selection for real queued demand on idle workers. A different
+ // operation or destination order is a blocker. Quote failures become status messages.
+ // The ordinary unit recipe is separate from the next job's potentially batched quote.
  const candidates=(free.length?free:ws).map(w=>{try{const p=describe(view,"assemble",w.id);p.scope="recurring";const missing=admissionReasons(view,p),paused=isPaused(view,p),actual=count&&free.includes(w)&&!missing.length?workerOperation(v,w):null;if(actual&&actual!=="assemble")missing.push("Competing work selected: "+(ops[actual]?.[1]??actual));else if(actual==="assemble"&&describe(v,actual,w.id).birth!==k)missing.push("Another worker order is selected first");return {cost:assemblyRecipe(v,k,w),quote:{cost:copy(p.cost),count:birthUnits(p),duration:p.due-p.start,pressure:!!p.chamber&&!p.chamber.burn,burn:p.chamber?.burn||p.pattern?.burn?copy(p.chamber?.burn??p.pattern.burn):null,patient:!!p.pattern&&!p.pattern.method,coordinated:p.pattern?.method==="Binding",thermalForge:p.pattern?.method==="Thermal"},paused,missing}}catch(err){return {cost:optionalFormation(()=>assemblyRecipe(v,k,w))??{},quote:null,paused:false,missing:["Cannot quote next order: "+err.message]}}});
+ // Keep candidate order: first unpaused and unblocked, then first unpaused, then first overall.
+ // Report transition, station, suspension and occupancy blockers; include candidate
+ // admission reasons when an idle assembler exists. Put full destination stations first.
  const best=candidates.find(p=>!p.paused&&!p.missing.length)??candidates.find(p=>!p.paused)??candidates[0],missing=[];if(v.migration)missing.push("Foundry transition pending");if(!ws.length)missing.push(all.length?"No stationed assemblers; restore or expand workshop capacity":"No assemblers; construct one personally");else if(candidates.every(p=>p.paused))missing.push("Recurring assembly suspended; requests can still be queued");else if(!free.length)missing.push("Assemblers occupied; requests wait for completion");if(best&&free.length)missing.push(...best.missing);if(destination&&destination.occupied+destination.reserved>=destination.total){const structural=missing.find(x=>x.startsWith(k+" stations occupied/reserved:"))??(k+" stations occupied/reserved: "+(destination.occupied+destination.reserved)+"/"+destination.total);const i=missing.indexOf(structural);if(i>=0)missing.splice(i,1);missing.unshift(structural)}
+ // Active jobs expose committed birth counts, nonnegative remaining milliseconds,
+ // original duration and copied payment costs. Deduplicate blockers in the read model.
+ // Request eligibility is distinct from readiness: any assembler and demand headroom
+ // suffice for canRequest, even when immediate construction is blocked.
  const active=v.jobs.filter(j=>j.op==="assemble"&&j.birth===k).map(j=>({count:birthUnits(j),remaining:Math.max(0,j.due-v.now),duration:j.due-j.start,cost:copy(j.cost)}));return {kind:k,destination,queued:count,committed,cost:best?.cost??recipePreview(v,k),nextQuote:best?.quote??null,active,inheritance:inheritanceStatus(v,k),patient:patientStatus(v),patientQuote:ws.length?patientQuote(v,free[0]??ws[0],k,patientStatus(v).maximum):null,missing:[...new Set(missing)],ready:!missing.length,canRequest:all.length>0&&demandHeadroom(v)>0}}
 
 
