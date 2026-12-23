@@ -221,4 +221,10 @@
   * Exceptions during the recurring admission check become blocked activity messages.
   */
  function circulationStatus(v){const c=v.circulation,j=lichJob(v),quote=circulationQuote(v);let activity=null;if(c.installation){if(j?.transfer)activity={state:"working",reason:"Transfer in progress"};else if(!c.kind||!c.resource)activity={state:"idle",reason:"No route configured"};else if(c.mode!=="auto")activity={state:"idle",reason:"Manual transfer mode"};else if(!quote)activity={state:c.direction==="return"||c.stored>=c.target?"idle":"blocked",reason:c.direction==="return"?"Nothing to return":c.stored>=c.target?"Target reached":"Need available "+c.resource+" for transfer"};else if(j)activity={state:"waiting",reason:"Lich occupied: "+(ops[j.op]?.[1]??j.op)};else {try{const r=automaticCirculationReasons(v);activity=r.length?{state:r[0]==="Suspended"?"suspended":"blocked",reason:r.join(" · ")}:{state:"waiting",reason:"Awaiting dispatch — no current admission blocker identified"}}catch(e){activity={state:"blocked",reason:"Cannot quote transfer: "+e.message}}}}return {...copy(c),activity,capacity:circulationCapacity(v),batch:circulationBatch(v),quote,active:j?.transfer?copy(j.transfer):null}}
+ /**
+  * Applies the job's transfer quote to circulation allocation and lifetime counters.
+  * Delivery increases stored and delivered; the other branch decreases stored and
+  * increases returned. Emits a copied quote with resulting storage and job ID.
+  * This helper does not independently validate the quote or change global stock.
+  */
  function settleTransfer(v,p){const c=v.circulation,q=p.transfer;if(q.direction==="deliver"){c.stored+=q.quantity;c.delivered+=q.quantity}else{c.stored-=q.quantity;c.returned+=q.quantity}evt(v,"circulationTransfer",{...copy(q),stored:c.stored,jobId:p.id})}
