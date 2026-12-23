@@ -29,11 +29,16 @@
   * Stoke and extraction plans then apply their respective material retention rules.
   */
  function jobAvailable(v,p){const a=p.actor==="lich"?available(v):uncommitted(v);if(p.chamber&&!p.chamber.burn)a.crystal+=Math.min(p.chamber.fuel,chamberStored(v));a.crystal+=assignedReleaseCharge(p);if(localConsumer(v,p)&&v.circulation.resource)a[v.circulation.resource]+=v.circulation.stored;for(const r of v.relays)if(r.resource&&relayConsumer(v,p,r))a[r.resource]+=r.stored;if(p.op==="stoke")a.material=Math.max(0,a.material-(p.furnaceRetention??0));if(p.extraction)a.material=extractionMaterialAvailable(a,p.extraction.retention);return a}
+ /** Quotes installation cost using installed relay count n: mana 12 + 4*n^2, remains and material each 8 + 3*n^2. Rejects unsupported integer prices. */
  function relayCapital(v){const n=v.relays.length,c={mana:12+4*n*n,remains:8+3*n*n,material:8+3*n*n};need(Object.values(c).every(nat),"Relay price exceeds integer range");return c}
+ /** Maps a relay route to its architectural stage: titan to channeling, reserve by resource, chamber by refine/assembly operation, and other routes by worker kind. */
  function relayStage(v,r){if(r.kind==="titan")return "imprintChannel";if(r.kind==="reserve")return {mana:"imprintChannel",remains:"imprintRefine",material:"imprintAssembly"}[r.resource];return stageForKind(r.kind==="chamber"?(v.compression.chamber.operation==="refine"?"refiner":"assembler"):r.kind)}
+ /** Finds the first retained Thermal asset in stageOps order, or null when concentration has no such source. */
  function concentrationSource(v){return stageOps.map(stage=>retainedAsset(v,stage)).find(a=>a?.method==="Thermal")??null}
  const concentrationOps=new Set(["condenseMana","compactRemains","densifyMaterial"]);
+ /** Returns the retained asset ID for the relay's stage only when its active trait is Binding; otherwise returns null. */
  function relayBinding(v,r){const stage=relayStage(v,r);return v.activeTraits[stage]==="Binding"?retainedAsset(v,stage)?.id??null:null}
+ /** Reads chamber charge from the compression chamber itself; other routes read their own stored allocation. */
  function relayStored(v,r){return r.kind==="chamber"?chamberStored(v):r.stored}
  function relayExpansionQuote(v,r=v.relays.find(x=>x.id===v.relayTarget)??v.relays[0]){if(!r)return null;const n=r.expansions.length,cost={mana:8+4*n*n,remains:4+2*n*n,material:4+2*n*n};return {id:r.id,level:n,nextLevel:n+1,cost,duration:8000,ready:Object.values(cost).every(nat)}}
  function relayFrameworkQuote(v,id,lotId){const r=v.relays.find(r=>r.id===id),base=relayExpansionQuote(v,r),lot=v.titans.lots.find(l=>l.id===lotId);need(r&&base?.ready&&lot&&lot.remaining===lot.mass&&lot.mass>0&&lot.mass<=base.cost.material&&!v.migration,"Choose an installed relay and intact structure fitting its expansion material");const structure={lotId,mass:lot.mass,materialSaved:lot.mass};const quote={...base.cost,material:base.cost.material-lot.mass};if(!quote.material)delete quote.material;const cost=densePayment(v,quote),missing=Object.entries(cost).filter(([k,n])=>available(v)[k]<n).map(([k,n])=>"Need "+(n-available(v)[k])+" more "+k);return {...base,baseCost:base.cost,quote,cost,structure,missing,ready:!missing.length}}
