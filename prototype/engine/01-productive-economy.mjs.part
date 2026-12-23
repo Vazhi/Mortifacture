@@ -83,6 +83,40 @@
  /** Resolves the worker firing-mode override before the global setting. An unavailable concentration mode falls back to steady without changing either stored setting. */
  function thermalChannelMode(v,w){const mode=w.thermalFiring??v.thermalFiring;return mode==="concentrate"&&!thermalConcentrationReady(v)?"steady":mode}
  // The retired Thermal family production bonus stays disabled in this schema.
+ /**
+  * Builds a worker production quote (cost, output, duration and optional receipt terms).
+  * This calculates terms; it does not itself admit a job or settle inventory.
+  *
+  * Evaluation order matters:
+  * 1. With state, stokers delegate to furnaceQuote. Other workers start with
+  *    baseProduction. Assembler power above three is priced as max(0, power -
+  *    generation) mana and shortens the final duration by the divisor
+  *    1 + log(1 + excess)/2, rounded up with a one-millisecond minimum.
+  *    Without state, return these base terms without architecture modifiers.
+  * 2. Collectors apply excavation output and tooling duration investments.
+  * 3. Refiners: Thermal returns revisedRefining immediately (bypassing the
+  *    later modifiers below); Binding multiplies cost and material output by
+  *    bindingBatch and uses 6000 ms; Runic reduces remains cost (minimum one)
+  *    and adds up to three material from development.
+  * 4. Channelers: Thermal multiplies remains cost by 12 after adding 2 + 2*level,
+  *    and mana output by 24*(1 + level) after adding four. Duration is 12000 ms.
+  *    Burst triples that remains cost, doubles output and sets outputDelay to
+  *    8000 ms. Binding doubles cost and output with 18000 ms duration.
+  *    Runic reduces nonzero remains cost by one and adds up to three mana.
+  * 5. Thermal assemblers add 1 + level mana cost. Duration starts at
+  *    max(4000, base duration - 3000), falls by 1000 ms per development level
+  *    to a 2000 ms linear floor, then uses logarithmic diminishing returns
+  *    toward 500 ms. Runic reduces duration by up to 3000 ms, without increasing
+  *    an already shorter duration or reducing it below 6000 ms.
+  * 6. Active Binding research adds one remains to collector output. An effective
+  *    inscription reduces mana cost and multiplies duration by 1.25 (rounded
+  *    up). Refiner handling practice scales duration by 100/(100 + 10*practice).
+  *    Runic refiners and channelers then apply configured patient processing.
+  * 7. External Thermal concentration quotes replace mana output with crystals:
+  *    min(compressionMaximum, floor(potential mana / 4)). Record converted
+  *    mana-equivalent and the unconverted remainder as dissipated. Internal
+  *    quotes skip this conversion. Finally apply excess assembler power speed.
+  */
  function production(w,v=null,internal=false){if(w.kind==="stoker"&&v)return furnaceQuote(v,w);const excess=w.kind==="assembler"?Math.max(0,w.power-3):0,p=baseProduction(excess?{...w,power:3}:w);if(excess)p.cost.mana=Math.max(0,w.power-w.generation);const finish=()=>{if(excess)p.duration=Math.max(1,Math.ceil(p.duration/(1+Math.log1p(excess)/2)));return p};if(!v)return finish();if(w.kind==="collector"){p.out.remains*=productiveInvestments.developExcavation.output(ccount(v,"developExcavation"));const l=ccount(v,"developExcavationTools");if(l)p.duration=productiveInvestments.developExcavationTools.output(l)}const op={refiner:"imprintRefine",channeler:"imprintChannel",assembler:"imprintAssembly"}[w.kind],m=v.activeTraits[op];if(w.kind==="refiner"){if(m==="Thermal")return revisedRefining(w.power,w.generation,w.mastery,developmentLevel(v,op),w.handlingPractice??0);else if(m==="Binding"){const n=bindingBatch(v);for(const k of Object.keys(p.cost))p.cost[k]*=n;p.out.material*=n;p.duration=6000}else if(m==="Runic"){p.cost.remains=Math.max(1,p.cost.remains-1);p.out.material+=Math.min(3,developmentLevel(v,op))}}if(w.kind==="channeler"){if(m==="Thermal"){const l=developmentLevel(v,op);p.cost.remains=12*((p.cost.remains??0)+2+2*l);p.out.mana=24*(p.out.mana+4)*(1+l);p.duration=12000;if(thermalChannelMode(v,w)==="burst"){p.cost.remains*=3;p.out.mana*=2;p.outputDelay=8000}}else if(m==="Binding"){const n=2;p.out.mana*=n;for(const k of Object.keys(p.cost))p.cost[k]*=n;p.duration=18000}else if(m==="Runic"){if(p.cost.remains)p.cost.remains=Math.max(0,p.cost.remains-1);p.out.mana+=Math.min(3,developmentLevel(v,op))}}if(w.kind==="assembler"&&m==="Thermal"){p.cost.mana=(p.cost.mana??0)+1+developmentLevel(v,op);const n=developmentLevel(v,op),base=Math.max(4000,p.duration-3000),linear=Math.max(2000,base-1000*n),beyond=Math.max(0,n-(base-2000)/1000);p.duration=beyond?Math.max(1,Math.ceil(500+(linear-500)/(1+Math.log1p(beyond)/2))):linear}if(w.kind==="assembler"&&m==="Runic")p.duration=Math.min(p.duration,Math.max(6000,p.duration-1000*Math.min(3,developmentLevel(v,op))));if(familyResearchActive(v,"Binding")&&w.kind==="collector")p.out.remains++;const inscription=runeEffect(v,w);if(inscription){p.cost.mana-=inscription.savedMana;p.duration=Math.ceil((p.duration??durations[kinds[w.kind]])*1.25);p.embeddedRune=inscription}if(w.kind==="refiner"&&w.handlingPractice){p.duration=Math.max(1,Math.ceil((p.duration??durations.refine)*100/(100+10*w.handlingPractice)))}if(m==="Runic"&&["refiner","channeler"].includes(w.kind))applyPatientProcess(v,w,p);if(w.kind==="channeler"&&m==="Thermal"&&!internal&&thermalChannelMode(v,w)==="concentrate"){const potential=p.out.mana;need(nat(potential),"Thermal channel potential exceeds supported integer range");const crystal=Math.min(compressionMaximum(v),Math.floor(potential/4));p.out={mana:0,crystal};p.thermalConcentration={assetId:combustionSource(v).id,equipmentId:v.compression.installation.jobId,potential,converted:4*crystal,dissipated:potential-4*crystal}}return finish()}
  function thermalRole(v,k){return (k==="refiner"||k==="channeler")&&retainedAsset(v,stageForKind(k))?.method==="Thermal"}
  function refinerAdmissions(v){return nkind(v,"refiner")+pendingBirth(v,"refiner")}
