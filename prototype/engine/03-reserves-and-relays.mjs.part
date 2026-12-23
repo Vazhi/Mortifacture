@@ -164,7 +164,16 @@
   if(!timeSupported(v.now+4000))return blocked("blocked",timeBlocker);
   return {quote:{kind:r.kind,resource:r.resource,direction:r.direction,quantity,source,sourceUnits:quantity*ratio,assetId:relayBinding(v,r),...(conversion?{thermalAssetId:thermal.id}:{}),fuel,start:v.now,due:v.now+4000},activity:{state:"waiting",reason:"Awaiting dispatch — no current admission blocker identified"}};
  }
+ /** Returns only the dispatch quote from relayAdmission, or null when blocked. Defaults to an empty resource-claims ledger when none is supplied. */
  function relayQuote(v,r,claims=blank()){return relayAdmission(v,r,claims).quote}
+ /**
+  * Dispatches admissible relay transfers using one shared resource-claims ledger.
+  * First claim resources for every existing in-flight transfer. Then visit a sorted
+  * copy of the relay list, ordered by oldest serviceAt and ascending ID for ties.
+  * Each accepted quote becomes the relay's job and immediately adds its claims,
+  * reducing the source budget for later admissions in the same pass.
+  * Emit a start event with a copied quote; actual resource settlement occurs later.
+  */
  function startRelays(v){const claims=blank();for(const r of v.relays)if(r.job)relayClaim(claims,r.job);for(const r of v.relays.slice().sort((a,b)=>a.serviceAt-b.serviceAt||a.id-b.id)){const q=relayQuote(v,r,claims);if(!q)continue;r.job=q;relayClaim(claims,q);evt(v,"relayStarted",{id:r.id,...copy(q)})}}
  function finishRelays(v){for(const r of v.relays.filter(r=>r.job?.due===v.now).sort((a,b)=>a.serviceAt-b.serviceAt||a.id-b.id)){const q=r.job;r.job=null;r.serviceAt=v.now;if(q.kind==="reserve"){settleReserveRelay(v,r,q);continue}const a=uncommitted(v),stored=relayStored(v,r),floor=r.kind==="chamber"?chamberLocked(v):0;const conversion=q.direction==="condense";const ok=(!conversion||v.commissionLedger.some(x=>x.id===q.thermalAssetId&&x.method==="Thermal"&&x.retiredAt===null))&&(q.assetId===null||relayBinding(v,r)===q.assetId)&&(r.kind!=="chamber"||v.compression.chamber.mode==="linked")&&a.remains>=q.fuel&&(q.direction==="return"?stored-q.quantity>=floor:a[q.source]>=q.sourceUnits+(q.source==="remains"?q.fuel:0)&&stored+q.quantity<=Math.min(r.target,relayCapacity(v,r))&&(!conversion||Number.isSafeInteger(v.stock.crystal+q.quantity)));const cost={remains:q.fuel,...(conversion?{mana:q.sourceUnits}:{})},out=conversion?{crystal:q.quantity}:{};if(!ok||!settleGrossResources(v,cost,out)){r.failed++;evt(v,"relayFailed",{id:r.id,...copy(q)});continue}g2dObservation.record(v,"relay",cost,out);r.fuel+=q.fuel;if(conversion){r.converted=(r.converted??0)+q.quantity}const delta=q.direction==="return"?-q.quantity:q.quantity;if(r.kind==="chamber")allocateChamber(v,stored+delta,"relay delivery");else r.stored+=delta;if(delta>0)r.delivered+=delta;else r.returned-=delta;const m=v.capability.active;if(m&&v.now>m.start&&v.now<=m.end){m.metrics.cost.remains+=q.fuel;if(delta>0)m.metrics.transferred[raw.includes(q.resource)?q.resource:raw.find(k=>dense[k]===q.resource)]+=delta*(raw.includes(q.resource)?1:4)}evt(v,"relayCompleted",{id:r.id,...copy(q),stored:relayStored(v,r)});}}
  function relayActivity(v,r,claims){return relayAdmission(v,r,claims).activity}
