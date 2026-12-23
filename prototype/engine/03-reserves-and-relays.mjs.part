@@ -8,10 +8,26 @@
  const available=v=>{const a={...v.stock,crystal:v.stock.crystal-chamberStored(v)};for(const k of raw)a[k]-=localStock(v,k);return a};
  /** Tests whether the plan actor is a non-lich worker of the configured circulation kind. Resource availability is checked separately. */
  function localConsumer(v,p){return p.actor!=="lich"&&worker(v,p.actor)?.kind===v.circulation.kind}
+ /**
+  * Quotes protected resources for the current lich job when commitment protection is enabled.
+  * Non-flow jobs reserve copied costs, using only the general crystal portion of a release route.
+  * Flow jobs reserve remaining costs. Sustained integration instead reserves mana using the
+  * largest of zero, remaining net drain and net drain before output begins. Net drain is
+  * calculated in integer micro-mana and rounded up to whole mana for the reservation.
+  */
  function lichReservation(v){const j=v.lichCommitmentProtection?lichJob(v):null;if(!j)return {};if(!j.flow){const r=copy(j.cost);if(j.releaseRoute)r.crystal=j.releaseRoute.general;return r}const r=Object.fromEntries(Object.keys(j.cost).map(k=>[k,flowRemaining(j,k,"cost")]));if(j.integration?.sustain){const q=flowQuote(j),from=j.flow.elapsed,remaining=channelDelta(q,from,q.duration),startup=channelDelta(q,from,Math.max(from,q.outputDelay??0)),net=d=>manaMicro(d.drain?.whole??0,d.drain?.fraction??0)-manaMicro(d.mana.whole,d.mana.fraction),need=[0n,net(remaining),net(startup)].reduce((a,b)=>a>b?a:b);r.mana=Number((need+BigInt(MANA_SCALE)-1n)/BigInt(MANA_SCALE))}return r}
+ /** Returns general availability minus protected lich commitments, clamped to zero per resource. */
  function uncommitted(v){const a=available(v),r=lichReservation(v);for(const k of keys)a[k]=Math.max(0,a[k]-(r[k]??0));return a}
+ /** Tests relay access: lich jobs are excluded; titan routes require a titan harvest, and other routes match worker kind. */
  function relayConsumer(v,p,r){return p.actor!=="lich"&&(r.kind==="titan"?!!p.titanHarvest:worker(v,p.actor)?.kind===r.kind)}
+ /** Selects eligible relays for resource k, prioritizing titan routes and then ascending relay ID for deterministic consumption order. */
  function consumingRelays(v,p,k){return v.relays.filter(r=>r.resource===k&&relayConsumer(v,p,r)).sort((a,b)=>(b.kind==="titan")-(a.kind==="titan")||a.id-b.id)}
+ /**
+  * Quotes resources accessible to a particular job without settling payment.
+  * Lich jobs use general availability; other jobs exclude protected lich commitments.
+  * Add eligible chamber fuel, assigned release charge and matching local allocations.
+  * Stoke and extraction plans then apply their respective material retention rules.
+  */
  function jobAvailable(v,p){const a=p.actor==="lich"?available(v):uncommitted(v);if(p.chamber&&!p.chamber.burn)a.crystal+=Math.min(p.chamber.fuel,chamberStored(v));a.crystal+=assignedReleaseCharge(p);if(localConsumer(v,p)&&v.circulation.resource)a[v.circulation.resource]+=v.circulation.stored;for(const r of v.relays)if(r.resource&&relayConsumer(v,p,r))a[r.resource]+=r.stored;if(p.op==="stoke")a.material=Math.max(0,a.material-(p.furnaceRetention??0));if(p.extraction)a.material=extractionMaterialAvailable(a,p.extraction.retention);return a}
  function relayCapital(v){const n=v.relays.length,c={mana:12+4*n*n,remains:8+3*n*n,material:8+3*n*n};need(Object.values(c).every(nat),"Relay price exceeds integer range");return c}
  function relayStage(v,r){if(r.kind==="titan")return "imprintChannel";if(r.kind==="reserve")return {mana:"imprintChannel",remains:"imprintRefine",material:"imprintAssembly"}[r.resource];return stageForKind(r.kind==="chamber"?(v.compression.chamber.operation==="refine"?"refiner":"assembler"):r.kind)}
