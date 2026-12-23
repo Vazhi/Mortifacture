@@ -175,6 +175,22 @@
   * Emit a start event with a copied quote; actual resource settlement occurs later.
   */
  function startRelays(v){const claims=blank();for(const r of v.relays)if(r.job)relayClaim(claims,r.job);for(const r of v.relays.slice().sort((a,b)=>a.serviceAt-b.serviceAt||a.id-b.id)){const q=relayQuote(v,r,claims);if(!q)continue;r.job=q;relayClaim(claims,q);evt(v,"relayStarted",{id:r.id,...copy(q)})}}
+ /**
+  * Completes relay jobs due exactly at the current simulation time, ordered by
+  * serviceAt and then ID. Clears each job and updates its service timestamp before
+  * settlement; reserve conversions use their dedicated settlement helper.
+  * Other routes recheck retained Thermal/Binding dependencies, linked chamber mode,
+  * uncommitted fuel and source stock, returnable charge above the locked floor,
+  * destination space and supported crystal accounting against the frozen quote.
+  * Ordinary delivery/return reallocates existing stock; concentration additionally
+  * consumes mana and produces crystal. All successful routes pay remains service fuel.
+  * Failed validation or gross settlement records failure and skips allocation changes.
+  * Successful settlement records observation and relay counters, then applies the
+  * signed allocation delta (negative for returns), using allocateChamber for chamber routes.
+  * Capability metrics count service fuel and positive transfers within (start, end],
+  * expressing dense-resource deliveries as four raw units per delivered unit.
+  * Completion events report the resulting local stored amount.
+  */
  function finishRelays(v){for(const r of v.relays.filter(r=>r.job?.due===v.now).sort((a,b)=>a.serviceAt-b.serviceAt||a.id-b.id)){const q=r.job;r.job=null;r.serviceAt=v.now;if(q.kind==="reserve"){settleReserveRelay(v,r,q);continue}const a=uncommitted(v),stored=relayStored(v,r),floor=r.kind==="chamber"?chamberLocked(v):0;const conversion=q.direction==="condense";const ok=(!conversion||v.commissionLedger.some(x=>x.id===q.thermalAssetId&&x.method==="Thermal"&&x.retiredAt===null))&&(q.assetId===null||relayBinding(v,r)===q.assetId)&&(r.kind!=="chamber"||v.compression.chamber.mode==="linked")&&a.remains>=q.fuel&&(q.direction==="return"?stored-q.quantity>=floor:a[q.source]>=q.sourceUnits+(q.source==="remains"?q.fuel:0)&&stored+q.quantity<=Math.min(r.target,relayCapacity(v,r))&&(!conversion||Number.isSafeInteger(v.stock.crystal+q.quantity)));const cost={remains:q.fuel,...(conversion?{mana:q.sourceUnits}:{})},out=conversion?{crystal:q.quantity}:{};if(!ok||!settleGrossResources(v,cost,out)){r.failed++;evt(v,"relayFailed",{id:r.id,...copy(q)});continue}g2dObservation.record(v,"relay",cost,out);r.fuel+=q.fuel;if(conversion){r.converted=(r.converted??0)+q.quantity}const delta=q.direction==="return"?-q.quantity:q.quantity;if(r.kind==="chamber")allocateChamber(v,stored+delta,"relay delivery");else r.stored+=delta;if(delta>0)r.delivered+=delta;else r.returned-=delta;const m=v.capability.active;if(m&&v.now>m.start&&v.now<=m.end){m.metrics.cost.remains+=q.fuel;if(delta>0)m.metrics.transferred[raw.includes(q.resource)?q.resource:raw.find(k=>dense[k]===q.resource)]+=delta*(raw.includes(q.resource)?1:4)}evt(v,"relayCompleted",{id:r.id,...copy(q),stored:relayStored(v,r)});}}
  function relayActivity(v,r,claims){return relayAdmission(v,r,claims).activity}
  function relayStatus(v){const claims=blank();for(const r of v.relays)if(r.job)relayClaim(claims,r.job);return v.relays.map(r=>({...copy(r),activity:relayActivity(v,r,claims),capacity:relayCapacity(v,r),local:relayStored(v,r),batch:relayBatch(v,r),expansion:relayExpansionQuote(v,r)}))}
