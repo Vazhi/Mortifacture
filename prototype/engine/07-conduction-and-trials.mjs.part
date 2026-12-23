@@ -93,14 +93,20 @@
   const p={op:r.op,actor:"lich",target:null,actors:["lich",...ids],participants:ids,participantState:ps.map(w=>({id:w.id,count:w.count,firstMember:w.firstMember,kind:w.kind,power:w.power,generation:w.generation,mastery:w.mastery})),integration:copy(q),template:v.architecture.refiner,cost:copy(q.cost),out:{},birth:null,n:1,start:v.now,due:v.now+q.duration,scope:"once",source:"manual",method:"Thermal",releaseRoute:copy(q.route)};
   begin(v,p);
  }
+ /** Dispatches Thermal to revisedProofQuote (default intensity zero) and Runic to sustainedConductionQuote. For other methods, quotes a single integrated feed batch, coordination costs, mana conversion and qualification, without starting a job. */
  function conductionQuote(v,t,parts,intensity){if(t.method==="Thermal")return revisedProofQuote(v,parts,intensity??0);if(t.method==="Runic")return sustainedConductionQuote(v,t,parts,intensity);
  const ws=parts.map(x=>worker(v,x.id)),w=ws[0],power=w?.power??0,gen=Math.max(0,...ws.map(x=>x.generation)),ids=parts.map(x=>x.id);
  const feed=parts.map(x=>{const w=worker(v,x.id),p=production(w,v);return {member:w.firstMember,count:x.count,cost:Object.fromEntries(Object.entries(p.cost).map(([k,n])=>[k,n*x.count])),material:p.out.material*x.count,duration:p.duration??durations.refine}});
  const sum=key=>feed.reduce((n,p)=>n+(p.cost[key]??0),0),yielded=feed.reduce((n,p)=>n+p.material,0);
+ // Record the first non-retired refinement commission ID, or null if none exists.
  const asset=v.commissionLedger.find(a=>a.stage==="imprintRefine"&&a.retiredAt===null)?.id??null;
  const work=Math.max(4000,...feed.map(p=>p.duration)),n=parts.reduce((s,x)=>s+x.count,0),method=t.method;
+ // Charge feed mana, remains and any nonzero compact cost, plus fixed mana and participant-scaled setup material.
  const cost={mana:sum("mana")+2,remains:sum("remains"),material:2+Math.floor(Math.max(0,n-1)/2)};if(sum("compact"))cost.compact=sum("compact");
+ // Qualification requires participants, eight refined material and twelve net mana after the prospective extra two-mana charge.
+ // Duration includes the longest feed (at least four seconds), four seconds overhead and one second per form.
  const out={mana:3*yielded},duration=work+4000+1000*n,after=out.mana-cost.mana-2,qualified=n>0&&yielded>=8&&after>=12,metric=yielded+"/8 internally refined material; net "+after+"/12 mana";
+ // Apply the additional qualification costs only when the thresholds are met.
  if(qualified){cost.mana+=2;cost.material+=3}
  return {cost,out,birth:null,ids,parts,participantCount:n,method,trait:traitText.imprintChannel[method],power,gen,integrated:true,qualified,metric,duration,required:1,coordination:yielded,feed,upstreamAsset:asset,netMana:out.mana-cost.mana,internallyRefined:yielded};
  }
