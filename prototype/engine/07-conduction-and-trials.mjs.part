@@ -110,22 +110,32 @@
  if(qualified){cost.mana+=2;cost.material+=3}
  return {cost,out,birth:null,ids,parts,participantCount:n,method,trait:traitText.imprintChannel[method],power,gen,integrated:true,qualified,metric,duration,required:1,coordination:yielded,feed,upstreamAsset:asset,netMana:out.mana-cost.mana,internallyRefined:yielded};
  }
+ /** Quotes integrated collector assembly using participant channel production as internal energy. Calculates affordable births, method-specific duration and qualification, stock costs and internal energy evidence without starting the experiment. */
  function assemblyQuote(v,t,parts,birthGoal,intensity){
  const ws=parts.map(x=>worker(v,x.id)),w=ws[0],power=w?.power??0,gen=Math.max(0,...ws.map(x=>x.generation)),method=t.method,n=parts.reduce((s,x)=>s+x.count,0),ids=parts.map(x=>x.id);
+ // Scale each participant's channel production and resource costs by allocated count.
  const feed=parts.map(x=>{const w=worker(v,x.id),p=production(w,v,true);return {member:w.firstMember,count:x.count,cost:Object.fromEntries(Object.entries(p.cost).map(([k,n])=>[k,n*x.count])),mana:p.out.mana*x.count,duration:p.duration??durations.channel}});
  const energy=feed.reduce((s,p)=>s+p.mana,0),fuel=feed.reduce((s,p)=>s+(p.cost.remains??0),0),compact=feed.reduce((s,p)=>s+(p.cost.compact??0),0),fuelEquivalent=fuel+4*compact;
+ // Runic uses the highest participant generation for the collector recipe; Thermal adds one mana per birth.
  const unit=recipe(v,"collector",method==="Runic"?gen:0),energyPer=unit.mana+(method==="Thermal"?1:0);
+ // Default goal is six births except Binding, which targets twice the allocated participant count.
  const goal=birthGoal??(method==="Thermal"?6:method==="Binding"?2*n:6);
+ // Limit births by both the requested goal and internally supplied energy.
  const births=Math.min(goal,Math.floor(energy/energyPer)),used=births*energyPer;
  const work=Math.max(12000,...feed.map(p=>p.duration));
  // Experimental thermal release uses only actual surplus energy from the paid feed. Each charge represents four mana; no external crystal or raw mana is minted.
  const charge=method==="Thermal"&&births?Math.min(intensity??1,Math.floor((energy-used)/4)):0,burnMana=4*charge,assemblyWork=method==="Thermal"?Math.max(3000,3000*births):6000+3000*Math.max(0,births-(method==="Binding"?2*n:6));
+ // Add feed work (at least 12 seconds) to assembly work accelerated by internal charge.
  const duration=work+Math.ceil(assemblyWork/(1+1.25*Math.sqrt(charge)));
  const asset=v.commissionLedger.find(a=>a.stage==="imprintChannel"&&a.retiredAt===null)?.id??null;
+ // Thermal requires six births, two charges and at most 20 seconds; Binding requires six births.
+ // Runic additionally limits energy per birth and combined feed/construction remains equivalent.
  let qualified=false,metric="";
  if(method==="Thermal"){qualified=births>=6&&charge>=2&&duration<=20000;metric=births+" forms; "+(duration/1000).toFixed(3)+"s; "+burnMana+" internal mana released as working charge"}
  if(method==="Binding"){qualified=births>=6;metric=births+"/6 forms in one coordinated batch; "+energy+" internal mana supplied"}
  if(method==="Runic"){qualified=births>=6&&energyPer<=2&&fuelEquivalent+births*unit.remains<=2*births;metric=births+"/6 forms; "+energyPer+"/2 internal mana per form; "+(fuelEquivalent+births*unit.remains)+"/"+(2*births)+" total remains equivalent for feed and construction"}
+ // Charge feed remains and compact, construction remains, and setup mana/material plus material per birth.
+ // Add three mana and three material for qualified quotes or any Thermal quote.
  const cost={mana:2,remains:fuel+births*unit.remains,material:2+births};if(compact)cost.compact=compact;if(qualified||method==="Thermal"){cost.mana+=3;cost.material+=3}
 
  return {cost,out:{},birth:births?"collector":null,birthCount:births,birthGoal:goal,ids,parts,participantCount:n,method,trait:traitText.imprintAssembly[method],power,gen,integrated:true,qualified,metric,duration,required:1,coordination:method==="Binding"?births:null,feed,upstreamAsset:asset,upstreamStage:"imprintChannel",internalMana:energy,usedMana:used,unusedMana:energy-used-burnMana,burnMana,charge,assemblyWork,energyPer,unit:copy(unit),...(method==="Thermal"?{reaction:{grossMana:energy,burnMana,internalCrystal:charge,cinder:charge*combustionFuels.crystal.cinder,feedDuration:work,duration:duration-work}}:{})};
