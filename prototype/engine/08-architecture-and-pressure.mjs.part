@@ -51,8 +51,11 @@
  function chamberLocked(v){return claimedChamberCharge(v.jobs)}
  /** Quotes the next chamber expansion at 12 mana, 6 remains and 10 material, each multiplied by three to the current chamber expansion count. Duration is 8000 ms. Readiness requires installation and natural-number costs and projected capacity; this flag does not check resource affordability. */
  function chamberExpansionQuote(v){const n=v.compression.chamber.expansions.length,cost={mana:12*3**n,remains:6*3**n,material:10*3**n};return {level:n,nextLevel:n+1,cost,duration:8000,ready:!!v.compression.chamber.installation&&Object.values(cost).every(nat)&&nat((n+2)*chargeMaximum(v))}}
+ // Per-unit combustion yields: crystal favors mana, matrix favors cinder, and compact lies between them.
  const combustionFuels=Object.freeze({crystal:{mana:4,cinder:1},compact:{mana:3,cinder:2},matrix:{mana:2,cinder:3}});
+ /** Builds a burn record for a configured fuel and quantity, retaining the source asset ID and multiplying per-unit mana and cinder yields. Assumes a recognized fuel; does not validate affordability or settle resources. */
  function combustionBurn(assetId,resource,quantity){const fuel=combustionFuels[resource];return {assetId,resource,quantity,mana:quantity*fuel.mana,cinder:quantity*fuel.cinder}}
+ /** Reports copied combustion accounting, net cinder produced minus spent, source eligibility, selected fuel and lane charge (defaulting to crystal and one), and copied fuel configuration. Pending entries describe chamber jobs with burn records, including job IDs and due times. */
  function combustionStatus(v){const ledger=v.thermal.combustion,source=combustionSource(v),c=v.compression.chamber;return {...copy(ledger),cinder:ledger.cinderProduced-ledger.cinderSpent,eligible:!!source,selected:c.combustionFuel??"crystal",units:c.laneCharge??1,fuels:copy(combustionFuels),pending:v.jobs.filter(j=>j.chamber?.burn).map(j=>({jobId:j.id,due:j.due,...copy(j.chamber.burn)}))}}
  function combustionRepresentable(v,b){const l=v.thermal.combustion;return nat(l.fuel[b.resource]+b.quantity)&&nat(l.releasedMana+b.mana)&&nat(l.cinderProduced+b.cinder)&&nat(l.completed+1)}
  function combustionQuote(v,p,lane,thermal){
