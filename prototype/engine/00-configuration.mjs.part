@@ -17,12 +17,15 @@ const thermalFormation={
  refiner:{mana:[15n,16n,8n],remains:[7n,4n,2n],material:[11n,16n,13n]},
  channeler:{mana:[90n,0n,0n],remains:[45n,0n,0n],material:[62n,0n,0n]}
 };
+/** Distinguishes unsupported formation intervals or totals from other range errors. */
 class FormationRangeError extends RangeError {}
+/** Computes per-resource formation costs for a contiguous member interval using exact BigInt arithmetic. The discount is 0–3; optional base costs and divisors adjust the per-member recipe before summation. */
 export function thermalFormationTotal(range,count,{base={},divisor={}}={}){
  const safe=n=>Number.isSafeInteger(n)&&n>=0;
  if(!safe(range.first)||!safe(count)||!safe(range.first+count)||!safe(range.discount)||range.discount>3)throw new FormationRangeError("Unsupported formation interval");
  const discount=BigInt(20-range.discount),first=BigInt(range.first),length=BigInt(count),out={};
  for(const [resource,[constant,linear,square]] of Object.entries(thermalFormation[range.kind])){
+  // For each member index n, integer division evaluates (19 + 20*base + (20-discount)*(constant + linear*n + square*n*n)) / (20*divisor).
   const denominator=20n*BigInt(divisor[resource]??1),fixed=19n+20n*BigInt(base[resource]??0);
   const polynomial=n=>fixed+discount*(constant+n*(linear+square*n));
   // The remainder repeats every denominator. Sum each residue's quadratic
@@ -31,6 +34,7 @@ export function thermalFormationTotal(range,count,{base={},divisor={}}={}){
   if(square===0n&&linear===0n)total=length*(polynomial(first)/denominator);
   else for(let i=0n;i<denominator&&i<length;i++){
    const n=first+i,terms=1n+(length-1n-i)/denominator;
+   // Sum the arithmetic progression indices and their squares: t*(t-1)/2 and t*(t-1)*(2*t-1)/6.
    const pairs=terms*(terms-1n)/2n,squares=pairs*(2n*terms-1n)/3n;
    total+=terms*(polynomial(n)/denominator)+discount*((linear+2n*square*n)*pairs+square*denominator*squares);
   }
@@ -40,6 +44,7 @@ export function thermalFormationTotal(range,count,{base={},divisor={}}={}){
  return out;
 }
 
+/** Creates the conversion-opening engine with an isolated observation ledger and a validated technical cap between 8 and 256. Its implementation continues through the numbered engine compartments. */
 export function createConversionOpening({technicalCap=256}={}){
  const g2dObservation=createG2dObservation();
  const need=openingNeed,nat=openingNat,copy=openingCopy,locked=completionLocked,raw=["mana","remains","material"],dense={mana:"crystal",remains:"compact",material:"matrix"},keys=[...raw,...Object.values(dense)],blank=()=>Object.fromEntries(keys.map(k=>[k,0]));
