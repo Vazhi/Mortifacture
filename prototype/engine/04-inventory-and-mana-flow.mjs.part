@@ -60,6 +60,7 @@
   // Apply combined mana production and drain after processing the channels.
   creditDebit(v,produced,spent);
  }
+ /** Advances channels at each canonical flow-clock boundary through t while flow jobs remain, then always accrues once at t to cover any partial interval and update simulation time. The final call also occurs when t is itself a processed boundary. */
  function advanceFlows(v,t){
   for(let next=nextFlowTick(v.now);next<=t&&v.jobs.some(j=>j.flow);next+=flowTick)accrueChannels(v,next);
   accrueChannels(v,t);
