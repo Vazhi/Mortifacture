@@ -33,16 +33,25 @@
  return {cost,out,birth:null,ids,parts,participantCount:n,method:t.method,trait:traitText.imprintChannel[t.method],power:ws[0]?.power??0,gen,integrated:true,qualified,metric,duration,required:1,coordination:null,feed,upstreamAsset:retainedAsset(v,"imprintRefine")?.id??null,netMana:net,internallyRefined:yielded,sustain};
  }
  // Common direct paid feed; all internal energy is routed once, not credited as material or crystals.
+ /** Quotes direct Thermal feed, optionally commissioning a receiver. Scales production by participant count, charges feed and ignition costs, and routes internally generated mana through combustion and receiver loads before returning stock output. Does not perform settlement. */
  function thermalFeed(v,parts,intensity=1,commission=false){
   need(nat(intensity)&&intensity>0,"Choose positive working charge");
   const feed=parts.map(x=>{const w=worker(v,x.id),p=production(w,v);return {member:w.firstMember,count:x.count,cost:Object.fromEntries(Object.entries(p.cost).map(([k,n])=>[k,n*x.count])),material:p.out.material*x.count,duration:p.duration??durations.refine}});
   const cost={mana:2,material:2};let yielded=0;for(const f of feed){yielded+=f.material;for(const [k,n] of Object.entries(f.cost))cost[k]=(cost[k]??0)+n;need(nat(f.material)&&nat(f.duration)&&Object.values(f.cost).every(nat),"Feed exceeds supported accounting range")}
+  // Each yielded material produces three mana; internal crystals consume four mana each.
+  // Working charge caps crystal count, and combustion shortens release time. Work takes
+  // at least four seconds and covers the longest feed duration. Commissioning additionally
+  // requires enough delivered mana for the receiver load, release within 1000 ms and positive net.
   const grossMana=3*yielded,internalCrystal=Math.min(intensity,Math.floor(grossMana/4)),burnMana=4*internalCrystal,release=Math.ceil(4000/(1+1.25*Math.sqrt(internalCrystal))),work=Math.max(4000,...feed.map(f=>f.duration)),duration=work+release,delivered=grossMana-burnMana,net=delivered-cost.mana,asset=retainedAsset(v,"imprintRefine"),conduitNeeded=commission&&!done(v,"conduit"),load=commission?thermalReceiverCore+(conduitNeeded?thermalConduit.mana:0):0,qualified=parts.length>0&&!!asset&&(!commission||delivered>=load&&release<=1000&&net>0);
+  // Separate feed costs from ignition; add physical conduit costs only when needed.
   const feedCost=copy(cost);feedCost.mana-=2;feedCost.material-=2;
   if(conduitNeeded){cost.remains=(cost.remains??0)+thermalConduit.remains;cost.material+=thermalConduit.material}
+  // Only surplus reaches stock during commissioning; ordinary feed returns all delivered mana.
   const surplus=commission?Math.max(0,delivered-load):delivered;
   need([yielded,grossMana,burnMana,delivered,surplus,duration,internalCrystal,internalCrystal*combustionFuels.crystal.cinder].every(nat)&&Object.values(cost).every(nat),"Reaction exceeds supported accounting range");
+  // Record internal combustion evidence, including cinder and net mana normalized to 12 seconds.
   const reaction={grossMana,burnMana,internalCrystal,cinder:internalCrystal*combustionFuels.crystal.cinder,feedDuration:work,duration:release,netPer12s:net*12000/duration};
+  // Receiver evidence separates core and conduit loads, feed, ignition and total stock costs.
   const receiver=commission?{sourceAsset:asset?.id??null,load,core:thermalReceiverCore,conduitNeeded,conduitEnergy:conduitNeeded?thermalConduit.mana:0,conduitPhysical:conduitNeeded?{remains:thermalConduit.remains,material:thermalConduit.material}:{},feedCost,ignition:{mana:2,material:2},delivered,surplus,release,stockCost:copy(cost)}:null;
   return {cost,out:{mana:surplus},birth:null,ids:parts.map(x=>x.id),parts,participantCount:parts.reduce((n,p)=>n+p.count,0),method:"Thermal",trait:traitText.imprintChannel.Thermal,power:worker(v,parts[0]?.id)?.power??0,gen:Math.max(0,...parts.map(p=>worker(v,p.id).generation)),integrated:true,qualified,metric:commission?delivered+"/"+load+" mana delivered · "+release+"/1000 ms release · "+net+" useful direct net mana":net+" net mana · "+release+"ms release",duration,required:1,coordination:null,feed,upstreamAsset:asset?.id??null,netMana:surplus-cost.mana,internallyRefined:yielded,reaction,...(receiver?{receiver}:{})};
  }
