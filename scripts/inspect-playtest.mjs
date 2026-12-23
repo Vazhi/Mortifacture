@@ -4,9 +4,11 @@
 import {readFile} from "node:fs/promises";
 import {assembleSources} from "../prototype/web/build.mjs";
 
+// Rebuild the generated engine module before importing the current checkout's replay API.
 await assembleSources();
 const {conversionOpening:api}=await import("../prototype/engine.mjs");
 
+/** Recursively compares JSON-like state and returns the first mismatch with its key path, or null for a match. Reports array lengths and missing keys; scalar values are included only for numbers, booleans and null. */
 function firstDifference(expected,actual,path=[]){
  if(Object.is(expected,actual))return null;
  const object=x=>x!==null&&typeof x==="object";
@@ -24,6 +26,7 @@ function firstDifference(expected,actual,path=[]){
  return null;
 }
 
+/** Validates the expected export envelope, loads the final replay through the current engine, compares state and returns diagnostic counters. The schema literal is the accepted export identifier, not a claim about historical build identity. */
 function inspectRecord(record){
  if(!record||record.schema!=="thermal-opening-polish-78-candidate"||typeof record.final!=="string"||!record.state||typeof record.state!=="object"||Array.isArray(record.state))throw Error("Expected a current playtest record from Session → Export playtest record");
  const replayed=api.load(record.final);
@@ -37,6 +40,7 @@ function inspectRecord(record){
  };
 }
 
+/** CLI entry: reads one JSON export and prints the replay report. Exit 0 means match or explicit help, 1 means mismatch or inspection error, and 2 means incorrect argument count. */
 async function main(){
  const args=process.argv.slice(2);
  if(args.length!==1||args[0]==="--help"||args[0]==="-h"){
