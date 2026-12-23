@@ -57,12 +57,16 @@
  function combustionBurn(assetId,resource,quantity){const fuel=combustionFuels[resource];return {assetId,resource,quantity,mana:quantity*fuel.mana,cinder:quantity*fuel.cinder}}
  /** Reports copied combustion accounting, net cinder produced minus spent, source eligibility, selected fuel and lane charge (defaulting to crystal and one), and copied fuel configuration. Pending entries describe chamber jobs with burn records, including job IDs and due times. */
  function combustionStatus(v){const ledger=v.thermal.combustion,source=combustionSource(v),c=v.compression.chamber;return {...copy(ledger),cinder:ledger.cinderProduced-ledger.cinderSpent,eligible:!!source,selected:c.combustionFuel??"crystal",units:c.laneCharge??1,fuels:copy(combustionFuels),pending:v.jobs.filter(j=>j.chamber?.burn).map(j=>({jobId:j.id,due:j.due,...copy(j.chamber.burn)}))}}
+ /** Checks that adding a burn to the current ledger leaves fuel usage, released mana, produced cinder and completed count within the natural-number representation. Does not update the ledger. */
  function combustionRepresentable(v,b){const l=v.thermal.combustion;return nat(l.fuel[b.resource]+b.quantity)&&nat(l.releasedMana+b.mana)&&nat(l.cinderProduced+b.cinder)&&nat(l.completed+1)}
+ /** Quotes combustion acceleration for a proposed chamber operation and lane. Returns null for missing source, invalid fuel or quantity, insufficient uncommitted fuel, unrepresentable ledger totals or a paused recurring operation with added fuel cost. Returns a burn record and accelerated duration without settling the burn. */
  function combustionQuote(v,p,lane,thermal){
   const c=v.compression.chamber,source=combustionSource(v),resource=c.combustionFuel??"crystal",quantity=c.laneCharge??1,recipe=combustionFuels[resource];if(!source||!recipe||!nat(quantity)||quantity<1||quantity>chargeMaximum(v))return null;
+  // Account for existing same-fuel chamber burn claims as well as the proposed operation's ordinary fuel cost.
   const claims=v.jobs.reduce((sum,j)=>sum+(j.chamber?.burn?.resource===resource?j.chamber.burn.quantity:0),0);
   if(uncommitted(v)[resource]<(p.cost[resource]??0)+quantity+claims)return null;
   const burn=combustionBurn(source.id,resource,quantity);if(!combustionRepresentable(v,burn)||isPaused(v,{...p,scope:"recurring",cost:{...p.cost,[resource]:(p.cost[resource]??0)+quantity}}))return null;
+  // Acceleration scales with the square root of released mana and retrofit count; Thermal raises base utilization from 1 to 1.25. Round duration up and keep at least one millisecond.
   const ordinaryDuration=p.due-v.now,retrofitLevel=thermalRetrofitCount(retainedAsset(v,p.op==="refine"?"imprintRefine":"imprintAssembly")),utilization=(thermal?1.25:1)+0.25*Math.sqrt(retrofitLevel),duration=Math.max(1,Math.ceil(ordinaryDuration/(1+Math.sqrt(burn.mana/4)*utilization)));
   return {operation:p.stationOrder?"fabricateStation":p.op,lane,charge:0,capacity:chargeMaximum(v),fuel:quantity,thermal,duration,burn:{...burn,ordinaryDuration,duration,retrofitLevel,utilization}};
  }
