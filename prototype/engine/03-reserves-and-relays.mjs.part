@@ -51,9 +51,18 @@
  function relayFrameworkQuote(v,id,lotId){const r=v.relays.find(r=>r.id===id),base=relayExpansionQuote(v,r),lot=v.titans.lots.find(l=>l.id===lotId);need(r&&base?.ready&&lot&&lot.remaining===lot.mass&&lot.mass>0&&lot.mass<=base.cost.material&&!v.migration,"Choose an installed relay and intact structure fitting its expansion material");const structure={lotId,mass:lot.mass,materialSaved:lot.mass};const quote={...base.cost,material:base.cost.material-lot.mass};if(!quote.material)delete quote.material;const cost=densePayment(v,quote),missing=Object.entries(cost).filter(([k,n])=>available(v)[k]<n).map(([k,n])=>"Need "+(n-available(v)[k])+" more "+k);return {...base,baseCost:base.cost,quote,cost,structure,missing,ready:!missing.length}}
  /** Validates the structural expansion request and its affordability, prepares correction, then submits a one-time manual Binding expansion job for the lich through begin(). The job carries the expansion quote and its scheduled completion time. */
  function startRelayFramework(v,r){need(Object.keys(r).length===3&&nat(r.id)&&nat(r.lotId),"Invalid structural relay expansion");const q=relayFrameworkQuote(v,r.id,r.lotId);need(q.ready,q.missing.join(" · "));prepareCorrection(v);begin(v,{op:"expandRelay",actor:"lich",target:null,actors:["lich"],cost:q.cost,quote:q.quote,out:{},birth:null,n:1,start:v.now,due:v.now+q.duration,scope:"once",source:"manual",method:"Binding",relayExpansion:q})}
+ /** Returns chamber-specific capacity for chamber routes; other relays hold 12 base units plus four per expansion. */
  function relayCapacity(v,r){return r.kind==="chamber"?chamberCapacity(v):12+4*r.expansions.length}
+ /**
+  * Computes transfer batch size with n expansions and a retained Binding asset bonus.
+  * Reserve routes use 1 + n (2 + n with Binding). Other concentration routes use
+  * the same formula capped by compressionMaximum. Ordinary transfers use 4 + 2*n
+  * (6 + 2*n with Binding). Conversion defaults to the condense direction.
+  */
  function relayBatch(v,r,conversion=r.direction==="condense"){const retained=relayBinding(v,r)!==null,n=r.expansions.length;return r.kind==="reserve"?(retained?2:1)+n:conversion?Math.min(compressionMaximum(v),(retained?2:1)+n):(retained?6:4)+2*n}
+ /** Checks global suspension and production masks: all, applicable mana concentration, circulate operation, matching route kind, or collector kind for titan routes. */
  function relayPaused(v,r){return v.suspendAll||Object.values(v.masks).some(m=>m.tag==="all"||m.tag==="mana"&&r.direction==="condense"&&(r.kind!=="reserve"||r.resource==="mana")||m.tag==="op"&&m.target==="circulate"||m.tag==="kind"&&(m.target===r.kind||r.kind==="titan"&&m.target==="collector"))}
+ /** Adds an in-flight quote's remains service fuel to shared claims, plus source units unless returning stored resources. Claims constrain later admissions without settling inventory. */
  function relayClaim(claims,q){claims.remains+=q.fuel;if(q.direction!=="return")claims[q.source]+=q.sourceUnits}
  // Gross integer settlement: local allocation is separate from global stock.
  // Validate every touched resource before changing any stock or accounting.
