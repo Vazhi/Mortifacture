@@ -56,6 +56,21 @@
  function pulseQuote(v,w){const h=v.thermal.coupling===incarnation(w)?heatAt(v,v.now+2000):0,y=h<14*unit?0:Math.min(4,1+Math.floor((h-14*unit)/(5*unit)));return {heat:h,y,mana:fuels(w.power),power:w.power,contributor:incarnation(w),final:y>0&&(v.thermal.pending?.pulses.length??0)===2}}
  /** Converts a pulse quote into mana and remains costs, adding four mana and two remains for a final pulse. */
  const pulseCost=q=>({mana:q.mana+(q.final?4:0),remains:q.y+(q.final?2:0)});
+ /**
+  * Builds the Thermal Transmutation operation status for reporting, not dispatch.
+  * Recovery means imprintRefine discovery is preserved but its active trait is absent.
+  * Collects blockers for embodiment, conflicting projects, retained methods, missing
+  * contributors, insufficient gross mana/remains and unsupported completion time.
+  * Payment and time checks are skipped for a current thermal job; that job's cost
+  * and saved thermal quote replace the prospective quote, and missing reports In progress.
+  * Visibility requires embodiment and no active imprintRefine trait; readiness requires
+  * no collected blockers and no current thermal job. Selection indicates a thermal project.
+  * Reports heat in display units, predicted minimum heat, contributor power and eligible
+  * participants, coupling mismatch (willVent), yield, final-pulse flag, pending mass,
+  * pulse streak, session ID, recovery exposure and recorded failed cycles.
+  * Duration is fixed at 2000 simulation time units. This report does not itself vent,
+  * pay resources or advance the reaction.
+  */
  function thermalStatus(v){const w=thermalTarget(v),q=w?pulseQuote(v,w):null,j=lichJob(v),current=j?.op===thermalOp,session=v.project?.op===thermalOp?v.project:null;
  const preserved=done(v,"imprintRefine"),complete=!!v.activeTraits.imprintRefine,recovery=preserved&&!complete,missing=[];if(!done(v,"embody"))missing.push("Restore your body");if(v.project&&v.project.op!==thermalOp)missing.push("Another finite project is active");if(complete)missing.push("Abandon the retained Transmutation method before changing it");if(!w)missing.push(v.thermal.chosen==null?"Requires an experienced collector":"Chosen participant unavailable; select another collector or Auto");if(q&&!current){const payment=pulseCost(q);if(v.stock.mana<payment.mana)missing.push("Need "+(payment.mana-v.stock.mana)+" more mana");if(v.stock.remains<payment.remains)missing.push("Need "+(payment.remains-v.stock.remains)+" more remains");}
  if(!current&&!timeSupported(v.now+2000))missing.push(timeBlocker);
