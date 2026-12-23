@@ -1,6 +1,10 @@
+ /** Finds the last recorded proof matching the optional method and having at least one existing unlocked participant. Excludes Thermal imprintRefine proofs. Reverses a copy so stored proof order is unchanged. */
  function liveProof(v,op,method){const proofs=v.proofs[op]??[];return proofs.slice().reverse().find(p=>(!method||p.method===method)&&p.participants.some(id=>worker(v,id)&&!locked(v,id))&&!(p.method==="Thermal"&&op==="imprintRefine"))}
+ /** Finds a live proof using the operation's selected imprint method, or any eligible method if no truthy choice exists. */
  function selectedProof(v,op){return liveProof(v,op,v.imprintChoice[op])}
+ /** Selects an existing unlocked participant from the selected proof, preferring lower mastery, then lower power, lower generation and lower worker ID. Returns no candidate if no eligible proof or participant exists. */
  function candidate(v,op){const p=selectedProof(v,op);return p&&p.participants.map(id=>worker(v,id)).filter(w=>w&&!locked(v,w.id)).sort((a,b)=>a.mastery-b.mastery||a.power-b.power||a.generation-b.generation||a.id-b.id)[0]}
+ /** Identifies configured trials other than the separately handled thermalOp. */
  const integratedTrial=op=>op!==thermalOp&&!!trials[op];
  // These are convenience defaults only, never limits or success conditions.
  function suggestedTrialSize(t){return t.method==="Thermal"&&t.imprint==="imprintChannel"?technicalCap:t.method==="Binding"?6:1}
