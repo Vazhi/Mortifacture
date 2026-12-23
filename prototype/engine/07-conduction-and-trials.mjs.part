@@ -72,10 +72,19 @@
  function validReleaseClaim(v,p){
   return releaseClaimValid(p.releaseRoute,p.cost.crystal??0,releaseChamber(v),v.jobs.filter(j=>j!==p));
  }
+ // Wire revised conduction quotation helpers to engine resource, production and station queries.
+ // Route quotations exclude the current lich job; duration and Thermal trait are supplied by callbacks.
  const {revisedProofQuote,revisedTrialPlan,conductionDraft}=createConductionQuotes({
   available,production,stationAllowance,proofRoute:(v,parts,C,choice)=>proofRoute(withoutLichJob(v),parts,C,choice),refineDuration:()=>durations.refine,
   conductionTrait:()=>traitText.imprintChannel.Thermal,
  });
+ /** Replans revised Thermal conduction and requires readiness, a matching string signature,
+  * representable job identity and valid gross resources. Qualified quotes additionally require
+  * a representable commission identity. Prepares correction and detaches quoted participants,
+  * then begins a manual once-only lich job with participant snapshots, copied integration
+  * evidence, refiner template, costs and release route. The descriptor has empty direct output
+  * even though admission validates the quoted output; integration evidence retains the quote.
+  */
  function startRevisedTrial(v,r){
   const q=revisedTrialPlan(v,r);need(q.ready,q.missing.join(" · "));need(typeof r.signature==="string"&&r.signature===q.signature,"Conduction terms changed; review the live quote");
   need(nat(v.nextJob+1)&&grossResourcesValid(v,q.cost,q.out),"Conduction exceeds supported accounting or stock range");
