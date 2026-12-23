@@ -1,7 +1,9 @@
+ /** Credits each participant with one service cycle for ordinary integrated feed, or the recorded feed cycles matched by firstMember for sustained feed (zero if unmatched). Updates service time and mastery, caps generation work at four, and emits assemblyFeed when the upstream stage is imprintChannel or conductionFeed otherwise, including copied integration evidence. */
  function creditFeed(v,p){
   for(const id of p.participants){const w=worker(v,id),cycles=p.integration.sustain?(p.integration.feed.find(f=>f.member===w.firstMember)?.cycles??0):1;w.serviceAt=v.now;w.mastery=serviceMastery(w,cycles);w.generationWork=Math.min(4,w.generationWork+cycles)}
   evt(v,p.integration.upstreamStage==="imprintChannel"?"assemblyFeed":"conductionFeed",{op:p.op,jobId:p.id,...copy(p.integration)});
  }
+ /** Settles receiver commissioning after checking delivered energy equals load plus surplus and the quoted conduit requirement matches current discovery state. When a conduit is needed, records its discovery, foundational infrastructure, physical cost and internal mana, increments material investment and emits discovered. Always emits thermalReceiverCommissioned with copied receiver evidence after validation. */
  function installReceiver(v,p){
   const q=p.integration.receiver;need(q.delivered===q.load+q.surplus&&q.conduitNeeded===!done(v,"conduit"),"Receiver settlement mismatch");
   if(q.conduitNeeded){v.discoveries.conduit={at:v.now,jobId:p.id,receiver:true};v.capital.infrastructure.push({jobId:p.id,at:v.now,op:"conduit",cost:copy(q.conduitPhysical),internalMana:q.conduitEnergy,foundational:true,physical:{remains:0,material:0}});v.investments.material+=q.conduitPhysical.material;evt(v,"discovered",{op:"conduit",label:ops.conduit[1],benefit:ops.conduit[2],jobId:p.id,internalMana:q.conduitEnergy,cost:copy(q.conduitPhysical)})}
