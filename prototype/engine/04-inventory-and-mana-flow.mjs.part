@@ -1,5 +1,7 @@
  const numericStockLimit=Object.fromEntries(keys.map(k=>[k,Number.MAX_SAFE_INTEGER]));
+ /** Totals remaining mass across titan structure lots for protected remains reporting. */
  const structureStock=v=>v.titans.lots.reduce((n,l)=>n+l.remaining,0);
+ /** Reports owned, available, uncommitted, allocated and protected stock for every resource. Allocated is owned minus available; protected reports remaining structure mass for remains only. These fields are not necessarily disjoint. */
  function inventoryStatus(v){
   const free=available(v),spendable=uncommitted(v),protectedStock={remains:structureStock(v)};
   return Object.fromEntries(keys.map(k=>[k,{
@@ -10,8 +12,11 @@
  // Ordinary inventory has no decay. Retain the canonical flow clock for
  // continuous fuel accounting and automatic dispatch of waiting work.
  const flowTick=1000;
+ /** Returns the next one-second clock boundary strictly after now, including when now is already on a boundary. */
  const nextFlowTick=now=>(Math.floor(now/flowTick)+1)*flowTick;
+ /** Builds a channel calculation quote from a job: duration, count, per-unit mana output, mana drain and positive non-mana fuel costs. Includes output delay when present; sustain integration supplies ritual warmup, feed schedule and setup, overriding ordinary output delay. */
  function flowQuote(j){const s=j.integration?.sustain;return {duration:j.due-j.start,count:j.n,mana:(j.out.mana??0)/j.n,...(j.outputDelay?{outputDelay:j.outputDelay}:{}),...(s?{ritual:true,outputDelay:s.warmup,feedSchedule:s.schedule,setup:s.setup}:{}),drain:(j.cost.mana??0)/j.n,fuel:Object.fromEntries(Object.entries(j.cost).filter(([k,x])=>k!=="mana"&&x>0).map(([k,x])=>[k,x/j.n]))}}
+ /** Returns the requested remaining cost or output for a job. Non-flow jobs use the stored amount directly. Flow jobs calculate the delta from elapsed channel progress to scheduled duration; fractional mana output or drain is rounded up to whole units for this report. Non-mana flow output is zero. */
  function flowRemaining(j,k,type){if(!j.flow)return j[type][k]??0;const d=channelDelta(flowQuote(j),j.flow.elapsed,j.due-j.start);return type==="out"?(k==="mana"?d.mana.whole+(d.mana.fraction>0?1:0):0):(k==="mana"?((d.drain?.whole??0)+(d.drain?.fraction>0?1:0)):d.fuel[k]??0)}
  function nextFuelWake(v){let next=Infinity;for(const j of v.jobs){if(!j.flow)continue;const at=j.start+nextPhysicalBoundary(flowQuote(j),j.flow.elapsed);if(at>v.now)next=Math.min(next,at)}return next}
  function payFlowFuel(v,j,cost){
