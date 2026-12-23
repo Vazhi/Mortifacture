@@ -9,14 +9,23 @@
   if(q.conduitNeeded){v.discoveries.conduit={at:v.now,jobId:p.id,receiver:true};v.capital.infrastructure.push({jobId:p.id,at:v.now,op:"conduit",cost:copy(q.conduitPhysical),internalMana:q.conduitEnergy,foundational:true,physical:{remains:0,material:0}});v.investments.material+=q.conduitPhysical.material;evt(v,"discovered",{op:"conduit",label:ops.conduit[1],benefit:ops.conduit[2],jobId:p.id,internalMana:q.conduitEnergy,cost:copy(q.conduitPhysical)})}
   evt(v,"thermalReceiverCommissioned",{jobId:p.id,...copy(q)});
  }
+ /** Quotes sustained conduction over a 36-second feed window plus warmup. Calculates participant production, intensity-dependent conversion, gross costs and mana output, qualification metrics and scheduled non-mana fuel. Returns the quote and supporting evidence without starting the experiment. */
  function sustainedConductionQuote(v,t,parts,intensity){
  const window=36000,ws=parts.map(x=>worker(v,x.id)),ids=parts.map(x=>x.id),n=parts.reduce((s,x)=>s+x.count,0),gen=Math.max(0,...ws.map(w=>w.generation));
+ // Count only complete production cycles within the feed window; scale each batch by allocated forms.
  const feed=parts.map(x=>{const w=worker(v,x.id),p=production(w,v),duration=p.duration??durations.refine,cycles=Math.floor(window/duration),batchCost=Object.fromEntries(Object.entries(p.cost).map(([k,a])=>[k,a*x.count]));return {member:w.firstMember,count:x.count,duration,cycles,batchCost,cost:Object.fromEntries(Object.entries(batchCost).map(([k,a])=>[k,a*cycles])),material:p.out.material*x.count*cycles}});
+ // Warmup is at least four seconds and covers the longest productive feed cycle.
  const yielded=feed.reduce((s,x)=>s+x.material,0),warmup=Math.max(4000,...feed.filter(x=>x.cycles>0).map(x=>x.duration)),duration=warmup+window;
+ // Default intensity inverts the conversion-capacity formula, rounded up and bounded below by one.
  const chosen=intensity??Math.max(1,Math.ceil(Math.pow(yielded/12,4/3)));need(nat(chosen)&&chosen>0,"Choose a positive ritual intensity");
+ // Conversion capacity grows sublinearly; working mana grows with intensity and total duration.
  const conversionCapacity=Math.floor(12*Math.pow(chosen,.75)),transformed=Math.min(yielded,conversionCapacity),workingMana=Math.ceil(duration*chosen/3000),setup={material:5};
+ // Include ignition mana, setup material and every feed cycle's resource costs.
  const cost={mana:workingMana+2,remains:0,material:setup.material};for(const x of feed)for(const [k,a] of Object.entries(x.cost))cost[k]=(cost[k]??0)+a;
+ // Qualification requires participants, sufficient conversion and net mana, and five net mana
+ // per remains equivalent (one compact counts as four remains).
  const out={mana:4*transformed},net=out.mana-cost.mana,remainsEquivalent=cost.remains+4*(cost.compact??0),qualified=n>0&&transformed>=12&&net>=24&&net>=5*remainsEquivalent;
+ // Allocate opening mana proportionally to warmup, rounding up; schedule positive non-mana batch costs.
  const openingMana=Math.ceil(cost.mana*warmup/duration),schedule=feed.filter(x=>x.cycles>0).map(x=>({duration:x.duration,cycles:x.cycles,cost:Object.fromEntries(Object.entries(x.batchCost).filter(([k,a])=>k!=="mana"&&a>0))}));
  need(nat(duration)&&nat(conversionCapacity)&&Object.values(cost).every(nat)&&Object.values(out).every(nat),"Sustained experiment exceeds supported accounting range");
  const sustain={window,warmup,intensity:chosen,workingMana,conversionCapacity,transformed,unusedMaterial:yielded-transformed,openingMana,schedule,setup};
