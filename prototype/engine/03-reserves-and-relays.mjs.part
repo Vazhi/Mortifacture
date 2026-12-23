@@ -123,8 +123,15 @@
  }
  // One admission decision supplies both the dispatch quote and its visible reason.
  // Settlement still rechecks the frozen quote against then-current stock and dependencies.
+ /**
+  * Returns a relay dispatch quote and activity description, or a null quote with
+  * the first applicable blocker. Uses existing job claims and protected resource
+  * availability without starting a transfer or settling its costs.
+  * The quote freezes dependencies, quantities, fuel and scheduled timing for settlement.
+  */
  function relayAdmission(v,r,claims){
   const blocked=(state,reason)=>({quote:null,activity:{state,reason}});
+  // Check existing work, configuration, enablement and production controls before pricing.
   if(r.job)return blocked("working","Transfer in progress");
   if(!r.kind)return blocked("idle","No route configured");
   if(!r.enabled)return blocked("suspended","Relay disabled");
@@ -132,15 +139,25 @@
   const conversion=r.direction==="condense",reserve=r.kind==="reserve",thermal=conversion?concentrationSource(v):null;
   if(conversion&&!thermal)return blocked("dormant","Concentration requires a retained Thermal architecture");
   if(r.kind==="chamber"&&v.compression.chamber.mode!=="linked")return blocked("blocked","Chamber is not in linked mode");
+  // Returning charge cannot cross the chamber's locked floor. Delivery is limited
+  // by both the configured target and installed capacity.
   const returning=r.direction==="return",stored=relayStored(v,r),floor=r.kind==="chamber"?chamberLocked(v):0,target=Math.min(r.target,relayCapacity(v,r));
+  // Concentration consumes four source units per output; ordinary transfers use one.
+  // Every transfer requires one remains as service fuel. Reserve destinations use
+  // global dense stock rather than the relay's local allocation.
   const source=conversion?(reserve?r.resource:"mana"):r.resource,ratio=conversion?4:1,fuel=1;
   const destination=reserve?v.stock[dense[source]]:stored;
   if(returning&&stored<=floor)return blocked(stored?"blocked":"idle",stored?"Stored charge is committed":"Nothing to return");
   if(!returning&&destination>=target)return blocked("idle","Target reached");
   const a=uncommitted(v);
   if(a.remains-claims.remains<fuel)return blocked("blocked","Need remains for relay service");
+  // Deduct earlier claims and avoid counting remains fuel twice as spendable source.
+  // Returning charge requires no additional source stock, but still needs service fuel.
   const sourceBudget=returning?Infinity:a[source]-claims[source]-(source==="remains"?fuel:0);
   if(!returning&&sourceBudget<ratio)return blocked("blocked","Need available "+source+" for transfer");
+  // Choose the smallest of batch limit, destination space (or returnable charge),
+  // and affordable whole output units. Check reserve accounting and supported time
+  // before issuing the four-second quote.
   const quantity=Math.min(relayBatch(v,r,conversion),returning?Math.max(0,stored-floor):Math.max(0,target-destination),Math.max(0,Math.floor(sourceBudget/ratio)));
   if(!quantity)return blocked("waiting","No admissible transfer identified");
   if(reserve&&!grossResourcesValid(v,reserveRelayCost(source,quantity*ratio,fuel),{[dense[source]]:quantity}))return blocked("blocked","Supported numeric accounting range exhausted");
