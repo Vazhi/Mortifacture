@@ -40,8 +40,16 @@
  function relayBinding(v,r){const stage=relayStage(v,r);return v.activeTraits[stage]==="Binding"?retainedAsset(v,stage)?.id??null:null}
  /** Reads chamber charge from the compression chamber itself; other routes read their own stored allocation. */
  function relayStored(v,r){return r.kind==="chamber"?chamberStored(v):r.stored}
+ /** Quotes the selected relay's next expansion (falling back to the first relay when no target matches). With n existing expansions, mana costs 8 + 4*n^2 and remains/material each cost 4 + 2*n^2. Duration is 8000 ms; readiness here checks integer pricing, not affordability. */
  function relayExpansionQuote(v,r=v.relays.find(x=>x.id===v.relayTarget)??v.relays[0]){if(!r)return null;const n=r.expansions.length,cost={mana:8+4*n*n,remains:4+2*n*n,material:4+2*n*n};return {id:r.id,level:n,nextLevel:n+1,cost,duration:8000,ready:Object.values(cost).every(nat)}}
+ /**
+  * Quotes an expansion using an intact titan structure to replace an equal mass of material.
+  * Requires an installed relay, valid base quote, positive intact lot fitting the material
+  * requirement, and no migration. Removes a zero material charge before densePayment
+  * calculates payment. Reports shortages against general available stock, without settling it.
+  */
  function relayFrameworkQuote(v,id,lotId){const r=v.relays.find(r=>r.id===id),base=relayExpansionQuote(v,r),lot=v.titans.lots.find(l=>l.id===lotId);need(r&&base?.ready&&lot&&lot.remaining===lot.mass&&lot.mass>0&&lot.mass<=base.cost.material&&!v.migration,"Choose an installed relay and intact structure fitting its expansion material");const structure={lotId,mass:lot.mass,materialSaved:lot.mass};const quote={...base.cost,material:base.cost.material-lot.mass};if(!quote.material)delete quote.material;const cost=densePayment(v,quote),missing=Object.entries(cost).filter(([k,n])=>available(v)[k]<n).map(([k,n])=>"Need "+(n-available(v)[k])+" more "+k);return {...base,baseCost:base.cost,quote,cost,structure,missing,ready:!missing.length}}
+ /** Validates the structural expansion request and its affordability, prepares correction, then submits a one-time manual Binding expansion job for the lich through begin(). The job carries the expansion quote and its scheduled completion time. */
  function startRelayFramework(v,r){need(Object.keys(r).length===3&&nat(r.id)&&nat(r.lotId),"Invalid structural relay expansion");const q=relayFrameworkQuote(v,r.id,r.lotId);need(q.ready,q.missing.join(" · "));prepareCorrection(v);begin(v,{op:"expandRelay",actor:"lich",target:null,actors:["lich"],cost:q.cost,quote:q.quote,out:{},birth:null,n:1,start:v.now,due:v.now+q.duration,scope:"once",source:"manual",method:"Binding",relayExpansion:q})}
  function relayCapacity(v,r){return r.kind==="chamber"?chamberCapacity(v):12+4*r.expansions.length}
  function relayBatch(v,r,conversion=r.direction==="condense"){const retained=relayBinding(v,r)!==null,n=r.expansions.length;return r.kind==="reserve"?(retained?2:1)+n:conversion?Math.min(compressionMaximum(v),(retained?2:1)+n):(retained?6:4)+2*n}
