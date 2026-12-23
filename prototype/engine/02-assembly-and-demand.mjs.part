@@ -1,11 +1,16 @@
+ /** Remaining safe-integer demand capacity after subtracting queued and delegated units. */
  const demandHeadroom=v=>Number.MAX_SAFE_INTEGER-queued(v)-delegated(v);
+ /** Sums unassigned request units, optionally restricted to a worker kind. */
  const queued=(v,k)=>v.queue.filter(q=>!k||q.kind===k).reduce((n,q)=>n+q.remaining,0);
+ /** Sums birth units committed to assembly jobs, optionally restricted to a destination kind. */
  const delegated=(v,k)=>v.jobs.filter(j=>j.op==="assemble"&&(!k||j.birth===k)).reduce((n,j)=>n+birthUnits(j),0);
+ /** Builds per-unit assembly pricing components from the assembler generation, operating mana, destination formation range, inheritance premium and inherited rune. Runic assembly discounts nominal mana and remains by one and material by up to three, with minimum unit costs of one. */
  function assemblyFormation(v,k,w){
   const unit=baseRecipe(v,k,w.generation),operatingMana=production(w,v).cost.mana??0;
   if(v.activeTraits.imprintAssembly==="Runic"){unit.mana=Math.max(1,unit.mana-1);unit.remains=Math.max(1,unit.remains-1);if(unit.material)unit.material=Math.max(1,unit.material-Math.min(3,developmentLevel(v,"imprintAssembly")))}
   return {unit,range:formationRange(v,k,w.generation,v.architecture[k]),operatingMana,premium:inheritancePremium(k,inheritanceLevel(v,k)),rune:inheritedRune(v,k)?.unit??{}};
  }
+ /** Combines nominal construction cost, operating mana, inheritance premium and rune cost before applying formation pricing for count units. Subtracts the supplied setup mana saving from the aggregate. Does not settle inventory. */
  function assemblyPayment(formation,count,setupSaved=0){
   const {unit,range,operatingMana,premium,rune}=formation;
   const grossUnit={...unit,mana:unit.mana+operatingMana};
@@ -14,12 +19,16 @@
   cost.mana-=setupSaved;
   return cost;
  }
+ /** Quotes ordinary assembly payment for one destination worker using the supplied assembler. */
  function assemblyRecipe(v,k,w){return assemblyPayment(assemblyFormation(v,k,w),1)}
+ /** Returns aggregate and ordinary single-unit costs for a batch; preserves formation terms and setup savings when range pricing applies. */
  function patternPayment(formation,count,setupSaved=0){
   const cost=assemblyPayment(formation,count,setupSaved);
   return {cost,unit:assemblyPayment(formation,1),...(formation.range?{formation:{...formation,setupSaved}}:{})};
  }
+ /** Reports Runic patient replication availability, enabled preference and batch limit. Requires expansion and positive native Runic assembly development for availability; the maximum is development level plus two when developed. */
  function patientStatus(v){const a=retainedAsset(v,"imprintAssembly"),level=a?.method==="Runic"?nativeDevelopmentCount(a):0;return {available:macro(v)&&level>0,enabled:v.patientReplication&&macro(v)&&level>0,maximum:level?level+2:1,assetId:level?a.id:null}}
+ /** Quotes a patient replication batch of at least two within the supported maximum. Shares nominal setup mana using ceil(setup * (n + 1) / 2), adds one second per extra unit and includes inherited rune duration per unit. Rejects nonpositive savings or unsupported completion times. */
  function patientQuote(v,w,k,n){
   const z=patientStatus(v);if(!z.available||!nat(n)||n<2||n>z.maximum)return null;
   const formation=assemblyFormation(v,k,w),p=production(w,v),mark=inheritedRune(v,k),setup=formation.unit.mana;
@@ -27,8 +36,10 @@
   if(saved<=0||!nat(saved)||!timeSupported(v.now+duration))return null;
   return optionalFormation(()=>({assetId:z.assetId,count:n,...patternPayment(formation,n,saved),duration,savedMana:saved,ordinaryDuration:p.duration}));
  }
+ /** Converts FormationRangeError from a quote callback into null while propagating unrelated errors. */
  function optionalFormation(quote){try{return quote()}catch(e){if(!(e instanceof FormationRangeError))throw e;return null}}
  // Aggregate price and working requirements are monotone in the pattern size.
+ /** Binary-searches for the largest accepted batch between min and max, assuming quote acceptance is monotone. Returns the accepted quote, not its size, or null if none is accepted. */
  function affordablePattern(max,quote,min=2){
   let low=min-1,high=max,best=null;
   while(low<high){const n=low+Math.ceil((high-low)/2),next=quote(n);if(next){low=n;best=next}else high=n-1}
