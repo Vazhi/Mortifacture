@@ -1,7 +1,12 @@
+ /** Returns crystal charge allocated to the compression chamber. */
  const chamberStored=v=>v.compression.chamber.stored;
+ /** Sums local allocations of resource k across non-chamber relays. Chamber charge is accounted for separately. */
  const relayStock=(v,k)=>v.relays.filter(r=>r.kind!=="chamber"&&r.resource===k).reduce((n,r)=>n+r.stored,0);
+ /** Combines matching circulation stock and relay allocations for resource k. */
  const localStock=(v,k)=>(v.circulation.resource===k?v.circulation.stored:0)+relayStock(v,k);
+ /** Copies global stock and subtracts chamber crystal and local allocations of raw resources. This is general availability, not a stock mutation or a deduction of lich commitments. */
  const available=v=>{const a={...v.stock,crystal:v.stock.crystal-chamberStored(v)};for(const k of raw)a[k]-=localStock(v,k);return a};
+ /** Tests whether the plan actor is a non-lich worker of the configured circulation kind. Resource availability is checked separately. */
  function localConsumer(v,p){return p.actor!=="lich"&&worker(v,p.actor)?.kind===v.circulation.kind}
  function lichReservation(v){const j=v.lichCommitmentProtection?lichJob(v):null;if(!j)return {};if(!j.flow){const r=copy(j.cost);if(j.releaseRoute)r.crystal=j.releaseRoute.general;return r}const r=Object.fromEntries(Object.keys(j.cost).map(k=>[k,flowRemaining(j,k,"cost")]));if(j.integration?.sustain){const q=flowQuote(j),from=j.flow.elapsed,remaining=channelDelta(q,from,q.duration),startup=channelDelta(q,from,Math.max(from,q.outputDelay??0)),net=d=>manaMicro(d.drain?.whole??0,d.drain?.fraction??0)-manaMicro(d.mana.whole,d.mana.fraction),need=[0n,net(remaining),net(startup)].reduce((a,b)=>a>b?a:b);r.mana=Number((need+BigInt(MANA_SCALE)-1n)/BigInt(MANA_SCALE))}return r}
  function uncommitted(v){const a=available(v),r=lichReservation(v);for(const k of keys)a[k]=Math.max(0,a[k]-(r[k]??0));return a}
