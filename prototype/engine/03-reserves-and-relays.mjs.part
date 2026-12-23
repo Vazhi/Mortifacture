@@ -202,8 +202,23 @@
  function circulationBatch(v){const c=v.circulation;return c.installation?4+2*c.expansions.length+(v.activeTraits[stageForKind(c.kind)]==="Binding"?2:0):0}
  /** Quotes the next expansion using n existing expansions: mana costs 8 + 4*n^2, remains and material each cost 6 + 3*n^2. Rejects prices outside the supported integer range; does not check affordability. */
  function circulationExpansionCost(v){const n=v.circulation.expansions.length,c={mana:8+4*n*n,remains:6+3*n*n,material:6+3*n*n};need(Object.values(c).every(nat),"Circulation price exceeds integer range");return c}
+ /**
+  * Returns null without an installed, configured route or a nonzero transfer quantity.
+  * Returns are limited by batch size and stored charge; deliveries by batch size,
+  * remaining target space and available source stock. Captures the retained asset ID
+  * when Binding is active for the route's stage. Does not dispatch or settle work.
+  */
  function circulationQuote(v){const c=v.circulation;if(!c.installation||!c.kind||!c.resource)return null;const quantity=Math.min(circulationBatch(v),c.direction==="return"?c.stored:Math.max(0,c.target-c.stored),c.direction==="return"?c.stored:available(v)[c.resource]);if(!quantity)return null;return {kind:c.kind,resource:c.resource,direction:c.direction,quantity,assetId:v.activeTraits[stageForKind(c.kind)]==="Binding"?retainedAsset(v,stageForKind(c.kind)).id:null}}
  // Automatic service and its status consult the same recurring admission contract.
+ /** Describes circulation as a recurring operation and returns its admission blockers using the shared admissionReasons helper. */
  function automaticCirculationReasons(v){const p=describe(v,"circulate");p.scope="recurring";return admissionReasons(v,p)}
+ /**
+  * Builds a copied circulation snapshot with capacity, batch, quote and active transfer.
+  * Activity is null without installation. Otherwise prioritizes active transfer,
+  * missing configuration, manual mode, absent quote, and an occupied lich, in that order.
+  * For remaining automatic candidates, reports recurring admission blockers or waiting
+  * for dispatch. The first blocker determines whether the state is suspended or blocked.
+  * Exceptions during the recurring admission check become blocked activity messages.
+  */
  function circulationStatus(v){const c=v.circulation,j=lichJob(v),quote=circulationQuote(v);let activity=null;if(c.installation){if(j?.transfer)activity={state:"working",reason:"Transfer in progress"};else if(!c.kind||!c.resource)activity={state:"idle",reason:"No route configured"};else if(c.mode!=="auto")activity={state:"idle",reason:"Manual transfer mode"};else if(!quote)activity={state:c.direction==="return"||c.stored>=c.target?"idle":"blocked",reason:c.direction==="return"?"Nothing to return":c.stored>=c.target?"Target reached":"Need available "+c.resource+" for transfer"};else if(j)activity={state:"waiting",reason:"Lich occupied: "+(ops[j.op]?.[1]??j.op)};else {try{const r=automaticCirculationReasons(v);activity=r.length?{state:r[0]==="Suspended"?"suspended":"blocked",reason:r.join(" · ")}:{state:"waiting",reason:"Awaiting dispatch — no current admission blocker identified"}}catch(e){activity={state:"blocked",reason:"Cannot quote transfer: "+e.message}}}}return {...copy(c),activity,capacity:circulationCapacity(v),batch:circulationBatch(v),quote,active:j?.transfer?copy(j.transfer):null}}
  function settleTransfer(v,p){const c=v.circulation,q=p.transfer;if(q.direction==="deliver"){c.stored+=q.quantity;c.delivered+=q.quantity}else{c.stored-=q.quantity;c.returned+=q.quantity}evt(v,"circulationTransfer",{...copy(q),stored:c.stored,jobId:p.id})}
